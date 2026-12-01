@@ -1,8 +1,8 @@
 /**
- * routes/acceso.routes.js  ->  /api/v1/auth
+ * routes/acceso.routes.js  ->  /api/v1/auth/accesos
  * ---------------------------------------------------------------------
  * Rutas de la entidad Acceso: verbo + URL completa + middlewares + controlador.
- * Se monta en config/app.js con app.use('/api/v1', ...). Cada ruta declara su
+ * Se monta en config/app.js con app.use('/api/v1/auth/accesos', ...). Cada ruta declara su
  * propia autenticacion (las publicas no llevan autenticar).
  */
 
@@ -14,6 +14,6 @@ const { PERMISOS: P } = require('../utils/constants');
 
 const router = express.Router();
 
-router.get('/auth/accesos', autenticar, exigirPermiso(P.ACCESOS_VER), c.listar);
+router.get('/', autenticar, exigirPermiso(P.ACCESOS_VER), c.listar);
 
 module.exports = router;
