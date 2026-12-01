@@ -1,0 +1,53 @@
+{
+  "name": "discoteca-api",
+  "version": "1.0.0",
+  "description": "API REST del Sistema de Gestion Integral para Discoteca (Node.js + Express + MySQL, POO).",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "jest --runInBand",
+    "db:reset": "node scripts/db.js",
+    "db:reset:test": "node scripts/db.js --test",
+    "token": "node scripts/generarToken.js",
+    "telegram:probar": "node scripts/probarTelegram.js",
+    "docs:api": "node docs/api/generar.js",
+    "test:api": "node scripts/newman.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "apirest",
+    "mysql",
+    "poo"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "globalSetup": "./tests/globalSetup.js",
+    "setupFiles": [
+      "./tests/setupEnv.js"
+    ],
+    "testTimeout": 20000
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.6.1",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "newman": "^6.2.3",
+    "supertest": "^7.3.2"
+  }
+}
