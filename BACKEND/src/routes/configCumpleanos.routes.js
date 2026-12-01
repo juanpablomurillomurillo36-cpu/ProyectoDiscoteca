@@ -1,8 +1,8 @@
 /**
- * routes/configCumpleanos.routes.js  ->  /api/v1/configuracion
+ * routes/configCumpleanos.routes.js  ->  /api/v1/configuracion/cumpleanos
  * ---------------------------------------------------------------------
  * Rutas de la entidad ConfigCumpleanos: verbo + URL completa + middlewares + controlador.
- * Se monta en config/app.js con app.use('/api/v1', ...). Cada ruta declara su
+ * Se monta en config/app.js con app.use('/api/v1/configuracion/cumpleanos', ...). Cada ruta declara su
  * propia autenticacion (las publicas no llevan autenticar).
  */
 
@@ -14,8 +14,8 @@ const { PERMISOS: P } = require('../utils/constants');
 
 const router = express.Router();
 
-router.get('/configuracion/cumpleanos', autenticar, exigirPermiso(P.NOTIFICACIONES_CUMPLEANOS), c.obtener);
-router.put('/configuracion/cumpleanos', autenticar, exigirPermiso(P.NOTIFICACIONES_CUMPLEANOS), exigirCuerpo, c.actualizar);
-router.post('/configuracion/cumpleanos/ejecucion', autenticar, exigirPermiso(P.NOTIFICACIONES_CUMPLEANOS), c.ejecutar);
+router.get('/', autenticar, exigirPermiso(P.NOTIFICACIONES_CUMPLEANOS), c.obtener);
+router.put('/', autenticar, exigirPermiso(P.NOTIFICACIONES_CUMPLEANOS), exigirCuerpo, c.actualizar);
+router.post('/ejecucion', autenticar, exigirPermiso(P.NOTIFICACIONES_CUMPLEANOS), c.ejecutar);
 
 module.exports = router;
