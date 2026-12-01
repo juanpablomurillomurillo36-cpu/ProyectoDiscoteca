@@ -143,7 +143,7 @@ El trabajo partió de los documentos de la carpeta [`SRC/`](SRC/):
 
 - **SRS v2.0** (`SRS-Discoteca-v2.0.md`): 20 características, 145 historias de usuario, 207 requerimientos funcionales, requerimientos no funcionales, reglas de negocio (`RN-xx`) y una lista de asuntos pendientes (`TBD-xx`).
 - **Historias de usuario** (`historias-usuario-Discoteca.md`), con sus escenarios de aceptación.
-- **Modelo físico original** (`schemadatabases.sql`), la base de datos dada por el curso.
+- **Modelo físico original** (`schemadatabases.sql`), la base de datos dada por el curso. Ya no está en el repositorio: quedó incorporado en [`BACKEND/database/01_schema.sql`](BACKEND/database/01_schema.sql) con los cambios mínimos de [`CAMBIOS.md`](BACKEND/database/CAMBIOS.md).
 
 ### 2. Metodología: Spec-Driven Development con GitHub spec-kit
 

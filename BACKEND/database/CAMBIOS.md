@@ -1,6 +1,6 @@
 # Cambios al modelo físico
 
-Base: `SRC/schemadatabases.sql` (exportado de MySQL Workbench). Política de **mínimo cambio** (constitución v2.0.0, Principio IV): se conservan los nombres existentes y solo se agrega lo que una spec exige.
+Base: `schemadatabases.sql`, el modelo físico original del curso (exportado de MySQL Workbench), ya retirado del repositorio: `01_schema.sql` lo contiene junto con los cambios de abajo. Política de **mínimo cambio** (constitución v2.0.0, Principio IV): se conservan los nombres existentes y solo se agrega lo que una spec exige.
 
 | Fecha | Spec | Cambio | Justificación |
 |---|---|---|---|
