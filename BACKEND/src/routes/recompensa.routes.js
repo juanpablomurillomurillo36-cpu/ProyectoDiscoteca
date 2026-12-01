@@ -1,8 +1,8 @@
 /**
- * routes/recompensa.routes.js  ->  /api/v1/puntos
+ * routes/recompensa.routes.js  ->  /api/v1/puntos/recompensas
  * ---------------------------------------------------------------------
  * Rutas de la entidad Recompensa: verbo + URL completa + middlewares + controlador.
- * Se monta en config/app.js con app.use('/api/v1', ...). Cada ruta declara su
+ * Se monta en config/app.js con app.use('/api/v1/puntos/recompensas', ...). Cada ruta declara su
  * propia autenticacion (las publicas no llevan autenticar).
  */
 
@@ -16,9 +16,9 @@ const router = express.Router();
 const id = validarIdNumerico('id');
 const verRecompensas = exigirAlgunPermiso(P.PUNTOS_RECOMPENSAS, P.PUNTOS_CANJEAR);
 
-router.get('/puntos/recompensas', autenticar, verRecompensas, c.listar);
-router.get('/puntos/recompensas/:id', autenticar, id, verRecompensas, c.obtener);
-router.post('/puntos/recompensas', autenticar, exigirPermiso(P.PUNTOS_RECOMPENSAS), exigirCuerpo, c.crear);
-router.put('/puntos/recompensas/:id', autenticar, id, exigirPermiso(P.PUNTOS_RECOMPENSAS), exigirCuerpo, c.actualizar);
+router.get('/', autenticar, verRecompensas, c.listar);
+router.get('/:id', autenticar, id, verRecompensas, c.obtener);
+router.post('/', autenticar, exigirPermiso(P.PUNTOS_RECOMPENSAS), exigirCuerpo, c.crear);
+router.put('/:id', autenticar, id, exigirPermiso(P.PUNTOS_RECOMPENSAS), exigirCuerpo, c.actualizar);
 
 module.exports = router;

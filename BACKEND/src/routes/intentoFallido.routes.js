@@ -1,8 +1,8 @@
 /**
- * routes/intentoFallido.routes.js  ->  /api/v1/ingresos
+ * routes/intentoFallido.routes.js  ->  /api/v1/ingresos/intentos-fallidos
  * ---------------------------------------------------------------------
  * Rutas de la entidad IntentoFallido: verbo + URL completa + middlewares + controlador.
- * Se monta en config/app.js con app.use('/api/v1', ...). Cada ruta declara su
+ * Se monta en config/app.js con app.use('/api/v1/ingresos/intentos-fallidos', ...). Cada ruta declara su
  * propia autenticacion (las publicas no llevan autenticar).
  */
 
@@ -13,6 +13,6 @@ const { PERMISOS: P } = require('../utils/constants');
 
 const router = express.Router();
 
-router.get('/ingresos/intentos-fallidos', autenticar, exigirPermiso(P.INGRESOS_VER), c.listar); // solo lectura
+router.get('/', autenticar, exigirPermiso(P.INGRESOS_VER), c.listar); // solo lectura
 
 module.exports = router;
