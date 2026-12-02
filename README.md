@@ -142,7 +142,7 @@ La colección Postman y el OpenAPI **se generan desde las rutas reales de Expres
 
 ## Cómo probar todos los endpoints
 
-Hay tres formas de probar la API. Las dos primeras prueban los 251 endpoints de una sola vez. La tercera sirve para revisarlos a mano, uno por uno, con la [lista completa](#lista-completa-de-endpoints) que aparece al final de esta sección.
+Hay tres formas de probar la API. Las dos primeras (con Jest y Newman o con curl, y con la colección de Postman) prueban los 251 endpoints de una sola vez. La tercera sirve para revisarlos a mano, uno por uno, con la [lista completa](#lista-completa-de-endpoints) que aparece al final de esta sección.
 
 Antes de cualquiera de las tres, deje la base limpia y la API encendida:
 
@@ -162,6 +162,33 @@ npm run test:api      # 527 peticiones Postman con Newman: éxito y error de cad
 ```
 
 `npm run test:api` hace todo solo: recrea la base de pruebas, levanta la API en un puerto libre, simula Telegram y siembra los tokens que normalmente llegan por correo. El resultado esperado es `527 peticiones, 2099 aserciones, 0 fallas`, y el reporte queda en `BACKEND/docs/postman/reporte-newman.xml`. Para esta opción no hace falta tener `npm run dev` encendido.
+
+### Opción 1b · Automática con curl
+
+```bash
+npm run test:curl
+```
+
+Hace las mismas 527 peticiones de la colección Postman (el caso de éxito y los de error de los 251 endpoints), pero cada una con el comando `curl` real:
+
+1. Recrea la base de pruebas `DB_NAME_TEST` y siembra los tokens que normalmente llegan por correo.
+2. Levanta la API en un puerto libre con Telegram simulado.
+3. Hace login con `admin`, `empleado` y `cliente` y usa sus tokens en el resto de las peticiones.
+4. Guarda los ids que devuelve cada `POST` (`idRol`, `idCliente`, `idVenta`…) y los usa en las peticiones siguientes.
+
+Al terminar muestra un resumen como este:
+
+```
+Peticiones curl: 527 · correctas: 527 · fallas: 0
+Endpoints de la API: 251 · con su caso de exito correcto: 251
+```
+
+Deja dos archivos en `BACKEND/docs/curl/`:
+
+- `reporte-curl.txt`: el resultado de cada petición, con el código recibido, el esperado y el error si falló.
+- `comandos-curl.sh`: cada comando `curl` que se ejecutó, con su URL, token y cuerpo reales, para copiarlo y repetirlo a mano. Los tokens de ese archivo vencen a las 8 horas y apuntan al puerto de esa corrida.
+
+`npm run test:curl:listar` solo escribe `comandos-curl.sh`, sin base de datos ni servidor: sirve para ver todos los comandos con sus `{{variables}}`. En Windows, `curl` ya viene instalado desde Windows 10. Los comandos del `.sh` se pegan en **Git Bash**.
 
 ### Opción 2 · Colección completa en Postman
 
