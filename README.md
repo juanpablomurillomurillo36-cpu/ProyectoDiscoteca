@@ -75,6 +75,8 @@ Cada módulo tiene además su **reporte** (`/api/v1/reportes/...`).
 | Documentación | OpenAPI 3.0 + Swagger UI (`swagger-ui-express`) |
 | Metodología | GitHub spec-kit (Spec-Driven Development) |
 
+
+
 ## Estructura del repositorio
 
 ```
@@ -194,25 +196,52 @@ Los asuntos pendientes del SRS se resolvieron con valores por defecto **configur
 | Canal de notificaciones | **Telegram Bot API**, con el correo como respaldo, para todos los avisos y todos los roles |
 | Alcance de esta entrega | Solo el backend; el frontend queda pendiente |
 
-### 5. API externa: por qué Telegram
+## 5 Justificación de la API elegida: Telegram Bot API
 
-Se propuso y se implementó la **Telegram Bot API** como la API externa que agrega valor (spec [`021-integracion-telegram`](specs/021-integracion-telegram/spec.md)):
+El enunciado sugería consumir APIs como **Open-Meteo** (clima) o **Last.fm** (música).
+Se decidió usar la **Telegram Bot API** por las siguientes razones:
 
-- **Inmediata**: llega al celular en segundos, con aviso push.
-- **Interactiva**: botón «Darme de baja» y comandos `/baja` y `/ayuda`.
-- **Enriquecida**: fotos para promociones y eventos.
-- **Gratuita**, sin servidor de correo propio.
+### Interacción bidireccional, no solo lectura
+Open-Meteo y Last.fm son APIs de **solo consulta**: se hace una petición GET y se muestra
+el resultado. Telegram permite **recibir y enviar** mensajes, lo que obliga a manejar
+peticiones GET y POST, procesar actualizaciones (`getUpdates` / webhooks) y responder
+según la entrada del usuario. Esto ejercita más conceptos del consumo de APIs REST.
 
-Se evaluaron WhatsApp Business (de pago, con plantillas aprobadas), SMS (costo por mensaje, sin botones) y solo correo (llega tarde y cae en spam).
+###  Manejo de autenticación con token
+Open-Meteo no requiere autenticación. Telegram exige un **token del bot** (obtenido con
+@BotFather), lo que permitió practicar el manejo seguro de credenciales
+(variables de entorno / archivo `.env` excluido del repositorio).
 
-La integración usa:
-- El token en `.env`.
-- Un límite de espera configurable.
-- Reintento ante el límite de envíos de Telegram.
-- Caché del estado del bot.
-- Los códigos **502/503/504** cuando Telegram falla.
+### Caso de uso real y demostrable
+El bot puede probarse desde cualquier celular en tiempo real, lo que facilita la
+demostración del proyecto sin necesidad de desplegar un frontend.
+[Describe aquí qué hace tu bot: ej. "responde comandos /start, /ayuda y ..."]
 
-Se probó **en vivo** contra el bot real: vinculación de una cuenta, aviso del sistema, campaña con foto y baja con el botón.
+###  Extensibilidad
+Telegram funciona como **interfaz**, no como fuente de datos. Esto permite integrar
+otras APIs dentro del bot más adelante (por ejemplo, un comando `/clima` que consulte
+Open-Meteo), así que las ideas sugeridas no se descartan: se pueden incorporar.
+
+###  Documentación y límites de uso
+La Bot API es gratuita, está bien documentada (https://core.telegram.org/bots/api)
+y sus límites de uso son suficientes para un proyecto académico.
+
+### Comparación resumida
+
+| Criterio                    | Open-Meteo | Last.fm      | Telegram Bot API |
+|-----------------------------|------------|--------------|------------------|
+| Requiere autenticación      | No         | Sí (API key) | Sí (token)       |
+| Tipo de interacción         | Lectura    | Lectura      | Lectura y escritura |
+| Métodos HTTP usados         | GET        | GET          | GET y POST       |
+| Interacción con el usuario  | No         | No           | Sí, en tiempo real |
+| Integrable con otras APIs   | —          | —            | Sí               |
+
+### Desventajas consideradas
+- Requiere crear un bot y gestionar un token (más configuración inicial).
+- Depende de que el usuario tenga una cuenta de Telegram.
+- Con *polling*, el programa debe mantenerse en ejecución para responder.
+
+Se consideró que estas desventajas eran aceptables frente al mayor valor de aprendizaje.
 
 ### 6. Herramientas de trabajo
 
