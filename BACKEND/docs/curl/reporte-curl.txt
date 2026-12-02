@@ -1,0 +1,574 @@
+
+== 000 Preparacion (tokens y salud)
+OK   200 (esperado 200)  POST /auth/login  · Login Administrador
+OK   200 (esperado 200)  POST /auth/login  · Login Empleado
+OK   200 (esperado 200)  POST /auth/login  · Login Cliente
+OK   200 (esperado 200)  GET /  · Indice de recursos
+OK   404 (esperado 404)  GET /no-existe  · Ruta inexistente -> 404 RUTA_NO_ENCONTRADA
+OK   200 (esperado 200)  GET /salud  · Salud de la API y la BD
+OK   404 (esperado 404)  POST /salud  · Metodo no soportado en /salud -> 404
+
+== 001 Roles y permisos
+OK   201 (esperado 201)  POST /permisos
+OK   422 (esperado 422)  POST /permisos  · Formato modulo.accion invalido -> 422
+OK   200 (esperado 200)  GET /permisos?q=roles&limit=5
+OK   401 (esperado 401)  GET /permisos  · Sin token -> 401
+OK   200 (esperado 200)  GET /permisos/modulos
+OK   403 (esperado 403)  GET /permisos/modulos  · Cliente sin permiso -> 403
+OK   200 (esperado 200)  GET /permisos/121
+OK   404 (esperado 404)  GET /permisos/999999
+OK   200 (esperado 200)  PATCH /permisos/121/estado
+OK   422 (esperado 422)  PATCH /permisos/121/estado
+OK   201 (esperado 201)  POST /roles
+OK   409 (esperado 409)  POST /roles  · Nombre duplicado -> 409
+OK   200 (esperado 200)  GET /roles
+OK   401 (esperado 401)  GET /roles  · Sin token -> 401
+OK   200 (esperado 200)  GET /roles/6
+OK   404 (esperado 404)  GET /roles/999999
+OK   200 (esperado 200)  PUT /roles/6
+OK   404 (esperado 404)  PUT /roles/999999
+OK   200 (esperado 200)  GET /roles/6/permisos
+OK   400 (esperado 400)  GET /roles/abc/permisos  · Id no numerico -> 400
+OK   200 (esperado 200)  PUT /roles/6/permisos
+OK   422 (esperado 422)  PUT /roles/6/permisos
+OK   200 (esperado 200)  PATCH /roles/6/estado
+OK   422 (esperado 422)  PATCH /roles/6/estado
+
+== 002 Gestion de usuarios
+OK   201 (esperado 201)  POST /usuarios
+OK   422 (esperado 422)  POST /usuarios
+OK   200 (esperado 200)  GET /usuarios?q=postman
+OK   403 (esperado 403)  GET /usuarios
+OK   200 (esperado 200)  GET /usuarios/7
+OK   404 (esperado 404)  GET /usuarios/999999
+OK   200 (esperado 200)  PUT /usuarios/7
+OK   409 (esperado 409)  PUT /usuarios/7  · Correo de otro usuario -> 409
+OK   200 (esperado 200)  PATCH /usuarios/7/estado
+OK   422 (esperado 422)  PATCH /usuarios/7/estado
+OK   200 (esperado 200)  PATCH /usuarios/estado  · Cambio de estado por lote
+OK   422 (esperado 422)  PATCH /usuarios/estado
+OK   200 (esperado 200)  GET /usuarios/7/historial
+OK   404 (esperado 404)  GET /usuarios/999999/historial
+OK   200 (esperado 200)  GET /reportes/usuarios?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/usuarios?formato=pdf  · Formato no JSON -> 422
+
+== 003 Gestion de acceso
+OK   401 (esperado 401)  POST /auth/login  · Credenciales invalidas -> 401
+OK   422 (esperado 422)  POST /auth/login  · Sin contrasena -> 422
+OK   200 (esperado 200)  GET /auth/sesion
+OK   401 (esperado 401)  GET /auth/sesion  · Sin token -> 401
+OK   200 (esperado 200)  GET /auth/accesos?limit=5
+OK   403 (esperado 403)  GET /auth/accesos
+OK   200 (esperado 200)  POST /auth/recuperar
+OK   422 (esperado 422)  POST /auth/recuperar
+OK   200 (esperado 200)  POST /auth/restablecer  · Restablecer con el token del correo (Newman lo siembra en {{tokenRecuperacion}})
+OK   422 (esperado 422)  POST /auth/restablecer
+OK   201 (esperado 201)  POST /auth/registro
+OK   422 (esperado 422)  POST /auth/registro
+OK   200 (esperado 200)  POST /auth/login  · Login para cerrar sesion
+OK   200 (esperado 200)  POST /auth/logout
+OK   401 (esperado 401)  POST /auth/logout  · Token ya revocado -> 401
+
+== 004 Proveedores
+OK   201 (esperado 201)  POST /proveedores
+OK   422 (esperado 422)  POST /proveedores
+OK   200 (esperado 200)  GET /proveedores
+OK   403 (esperado 403)  GET /proveedores
+OK   200 (esperado 200)  GET /proveedores/6
+OK   404 (esperado 404)  GET /proveedores/999999
+OK   200 (esperado 200)  PUT /proveedores/6
+OK   422 (esperado 422)  PUT /proveedores/6
+OK   201 (esperado 201)  POST /proveedores/6/documentos
+OK   422 (esperado 422)  POST /proveedores/6/documentos
+OK   200 (esperado 200)  PATCH /proveedores/6/estado
+OK   422 (esperado 422)  PATCH /proveedores/6/estado
+OK   200 (esperado 200)  PATCH /proveedores/6/estado  · Reactivar para las compras
+OK   200 (esperado 200)  GET /reportes/proveedores?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/proveedores?formato=pdf  · Formato no JSON -> 422
+
+== 005 Productos y existencias
+OK   201 (esperado 201)  POST /productos
+OK   422 (esperado 422)  POST /productos
+OK   201 (esperado 201)  POST /productos/7/existencia-inicial
+OK   409 (esperado 409)  POST /productos/7/existencia-inicial  · Ya tiene existencia inicial -> 409
+OK   200 (esperado 200)  GET /productos?q=Postman
+OK   422 (esperado 422)  GET /productos?sort=precio
+OK   200 (esperado 200)  GET /productos/alertas
+OK   401 (esperado 401)  GET /productos/alertas  · Sin token -> 401
+OK   200 (esperado 200)  GET /productos/7
+OK   404 (esperado 404)  GET /productos/999999
+OK   200 (esperado 200)  PUT /productos/7
+OK   422 (esperado 422)  PUT /productos/7
+OK   201 (esperado 201)  POST /productos/7/ajustes
+OK   422 (esperado 422)  POST /productos/7/ajustes  · Sin motivo -> 422
+OK   200 (esperado 200)  GET /productos/7/movimientos
+OK   404 (esperado 404)  GET /productos/999999/movimientos
+OK   200 (esperado 200)  PATCH /productos/7/limites
+OK   422 (esperado 422)  PATCH /productos/7/limites
+OK   200 (esperado 200)  PATCH /productos/7/estado
+OK   200 (esperado 200)  PATCH /productos/7/estado  · Reactivar (lo usan compras, pedidos y ventas)
+OK   422 (esperado 422)  PATCH /productos/7/estado
+OK   200 (esperado 200)  GET /configuracion/alertas-stock
+OK   403 (esperado 403)  GET /configuracion/alertas-stock
+OK   200 (esperado 200)  PUT /configuracion/alertas-stock
+OK   422 (esperado 422)  PUT /configuracion/alertas-stock
+OK   200 (esperado 200)  POST /configuracion/alertas-stock/enviar-resumen
+OK   403 (esperado 403)  POST /configuracion/alertas-stock/enviar-resumen
+OK   200 (esperado 200)  GET /reportes/inventario?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/inventario?formato=pdf  · Formato no JSON -> 422
+
+== 006 Compras
+OK   201 (esperado 201)  POST /compras
+OK   409 (esperado 409)  POST /compras  · Proveedor suspendido -> 409
+OK   200 (esperado 200)  GET /compras
+OK   422 (esperado 422)  GET /compras?desde=2026-12-03&hasta=2026-12-01
+OK   200 (esperado 200)  GET /compras/6
+OK   404 (esperado 404)  GET /compras/999999
+OK   200 (esperado 200)  GET /compras/6/detalles
+OK   404 (esperado 404)  GET /compras/999999/detalles
+OK   200 (esperado 200)  PUT /compras/6
+OK   404 (esperado 404)  PUT /compras/999999
+OK   201 (esperado 201)  POST /compras/6/adjuntos
+OK   422 (esperado 422)  POST /compras/6/adjuntos
+OK   200 (esperado 200)  PATCH /compras/6/estado
+OK   409 (esperado 409)  PATCH /compras/6/estado  · Transicion invalida -> 409
+OK   200 (esperado 200)  GET /reportes/compras?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/compras?formato=pdf  · Formato no JSON -> 422
+
+== 007 Clientes
+OK   201 (esperado 201)  POST /categorias-clientes
+OK   409 (esperado 409)  POST /categorias-clientes
+OK   200 (esperado 200)  GET /categorias-clientes
+OK   403 (esperado 403)  GET /categorias-clientes
+OK   200 (esperado 200)  GET /categorias-clientes/6
+OK   404 (esperado 404)  GET /categorias-clientes/999999
+OK   200 (esperado 200)  PUT /categorias-clientes/6
+OK   409 (esperado 409)  PUT /categorias-clientes/6
+OK   200 (esperado 200)  PATCH /categorias-clientes/6/estado
+OK   200 (esperado 200)  PATCH /categorias-clientes/6/estado  · Reactivar
+OK   422 (esperado 422)  PATCH /categorias-clientes/6/estado
+OK   201 (esperado 201)  POST /clientes
+OK   422 (esperado 422)  POST /clientes
+OK   200 (esperado 200)  GET /clientes?q=Juliana
+OK   403 (esperado 403)  GET /clientes
+OK   200 (esperado 200)  GET /clientes/10
+OK   404 (esperado 404)  GET /clientes/999999
+OK   200 (esperado 200)  PUT /clientes/10
+OK   422 (esperado 422)  PUT /clientes/10
+OK   201 (esperado 201)  POST /clientes/10/qr
+OK   404 (esperado 404)  POST /clientes/999999/qr
+OK   200 (esperado 200)  GET /clientes/me
+OK   403 (esperado 403)  GET /clientes/me  · El Administrador no es cliente -> 403
+OK   200 (esperado 200)  PUT /clientes/me
+OK   422 (esperado 422)  PUT /clientes/me
+OK   200 (esperado 200)  GET /clientes/me/qr
+OK   401 (esperado 401)  GET /clientes/me/qr  · Sin token -> 401
+OK   201 (esperado 201)  POST /clientes  · Cliente para eliminar
+OK   204 (esperado 204)  DELETE /clientes/11  · Eliminar (baja logica: queda inactivo)
+OK   409 (esperado 409)  DELETE /clientes/11  · Ya esta inactivo -> 409
+OK   200 (esperado 200)  PATCH /clientes/11/estado
+OK   422 (esperado 422)  PATCH /clientes/10/estado
+OK   201 (esperado 201)  POST /categorias-clientes  · Categoria para eliminar
+OK   204 (esperado 204)  DELETE /categorias-clientes/7
+OK   404 (esperado 404)  DELETE /categorias-clientes/999999
+OK   200 (esperado 200)  GET /reportes/clientes?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/clientes?formato=pdf  · Formato no JSON -> 422
+
+== 008 Clientes VIP
+OK   201 (esperado 201)  POST /niveles-vip
+OK   403 (esperado 403)  POST /niveles-vip
+OK   200 (esperado 200)  GET /niveles-vip
+OK   401 (esperado 401)  GET /niveles-vip  · Sin token -> 401
+OK   200 (esperado 200)  GET /niveles-vip/6
+OK   404 (esperado 404)  GET /niveles-vip/999999
+OK   200 (esperado 200)  PUT /niveles-vip/6
+OK   422 (esperado 422)  PUT /niveles-vip/6
+OK   201 (esperado 201)  POST /clientes-vip
+OK   409 (esperado 409)  POST /clientes-vip  · Ya es VIP -> 409
+OK   200 (esperado 200)  GET /clientes-vip
+OK   403 (esperado 403)  GET /clientes-vip
+OK   200 (esperado 200)  GET /clientes-vip/6
+OK   404 (esperado 404)  GET /clientes-vip/999999
+OK   200 (esperado 200)  PUT /clientes-vip/6
+OK   422 (esperado 422)  PUT /clientes-vip/6
+OK   201 (esperado 201)  POST /clientes-vip/6/adjuntos
+OK   422 (esperado 422)  POST /clientes-vip/6/adjuntos
+OK   200 (esperado 200)  PATCH /clientes-vip/6/estado
+OK   200 (esperado 200)  PATCH /clientes-vip/6/estado  · Reactivar
+OK   422 (esperado 422)  PATCH /clientes-vip/6/estado  · Inactivar sin motivo -> 422
+OK   200 (esperado 200)  PATCH /niveles-vip/6/estado
+OK   409 (esperado 409)  PATCH /niveles-vip/2/estado  · Nivel con VIP activos -> 409
+OK   200 (esperado 200)  GET /reportes/clientes-vip?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/clientes-vip?formato=pdf  · Formato no JSON -> 422
+
+== 009 Control de entradas
+OK   201 (esperado 201)  POST /ingresos
+OK   409 (esperado 409)  POST /ingresos  · QR invalido -> 409 denegado con motivo
+OK   200 (esperado 200)  GET /ingresos
+OK   403 (esperado 403)  GET /ingresos
+OK   200 (esperado 200)  GET /ingresos/intentos-fallidos
+OK   403 (esperado 403)  GET /ingresos/intentos-fallidos
+OK   200 (esperado 200)  GET /ingresos/ocupacion
+OK   401 (esperado 401)  GET /ingresos/ocupacion  · Sin token -> 401
+OK   201 (esperado 201)  POST /ingresos/salidas
+OK   409 (esperado 409)  POST /ingresos/salidas  · No esta adentro -> 409
+OK   201 (esperado 201)  POST /ingresos/registro-rapido
+OK   422 (esperado 422)  POST /ingresos/registro-rapido
+OK   200 (esperado 200)  GET /qr?cliente=10
+OK   403 (esperado 403)  GET /qr
+OK   200 (esperado 200)  GET /qr/bd58b9be76e94f23c401acb5119d5d80/cliente
+OK   404 (esperado 404)  GET /qr/00000000000000000000000000000000/cliente
+OK   200 (esperado 200)  GET /configuracion/aforo
+OK   403 (esperado 403)  GET /configuracion/aforo
+OK   200 (esperado 200)  PUT /configuracion/aforo
+OK   422 (esperado 422)  PUT /configuracion/aforo
+OK   201 (esperado 201)  POST /clientes/10/qr  · Regenerar QR (el anterior queda inactivo)
+OK   200 (esperado 200)  PATCH /qr/14/estado  · Inactivar el QR vigente (p. ej. perdido)
+OK   409 (esperado 409)  PATCH /qr/11/estado  · Reactivar un QR reemplazado -> 409
+OK   200 (esperado 200)  GET /reportes/ingresos?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/ingresos?formato=pdf  · Formato no JSON -> 422
+
+== 010 Servicios
+OK   201 (esperado 201)  POST /servicios
+OK   422 (esperado 422)  POST /servicios
+OK   200 (esperado 200)  GET /servicios
+OK   401 (esperado 401)  GET /servicios  · Sin token -> 401
+OK   200 (esperado 200)  GET /servicios/7
+OK   404 (esperado 404)  GET /servicios/999999
+OK   200 (esperado 200)  PUT /servicios/7
+OK   422 (esperado 422)  PUT /servicios/7
+OK   200 (esperado 200)  PATCH /servicios/7
+OK   404 (esperado 404)  PATCH /servicios/999999
+OK   200 (esperado 200)  PATCH /servicios/7/estado
+OK   422 (esperado 422)  PATCH /servicios/7/estado
+OK   200 (esperado 200)  GET /reportes/servicios?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/servicios?formato=pdf  · Formato no JSON -> 422
+
+== 011 Empleados
+OK   201 (esperado 201)  POST /categorias-empleados
+OK   403 (esperado 403)  POST /categorias-empleados
+OK   200 (esperado 200)  GET /categorias-empleados
+OK   401 (esperado 401)  GET /categorias-empleados  · Sin token -> 401
+OK   200 (esperado 200)  GET /categorias-empleados/6
+OK   404 (esperado 404)  GET /categorias-empleados/999999
+OK   200 (esperado 200)  PUT /categorias-empleados/6
+OK   409 (esperado 409)  PUT /categorias-empleados/6
+OK   200 (esperado 200)  PATCH /categorias-empleados/6/estado
+OK   422 (esperado 422)  PATCH /categorias-empleados/6/estado
+OK   201 (esperado 201)  POST /empleados
+OK   422 (esperado 422)  POST /empleados
+OK   200 (esperado 200)  GET /empleados
+OK   403 (esperado 403)  GET /empleados
+OK   200 (esperado 200)  GET /empleados/6
+OK   404 (esperado 404)  GET /empleados/999999
+OK   200 (esperado 200)  PUT /empleados/6
+OK   422 (esperado 422)  PUT /empleados/6
+OK   422 (esperado 422)  PATCH /empleados/6/estado
+OK   201 (esperado 201)  POST /empleados  · Empleado para inactivar
+OK   200 (esperado 200)  PATCH /empleados/7/estado
+OK   200 (esperado 200)  GET /reportes/empleados?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/empleados?formato=pdf  · Formato no JSON -> 422
+
+== 012 Agenda de empleados
+OK   201 (esperado 201)  POST /agenda-empleados
+OK   409 (esperado 409)  POST /agenda-empleados  · Se cruza con otra actividad -> 409
+OK   200 (esperado 200)  GET /agenda-empleados?desde=2026-12-01&hasta=2027-01-30
+OK   422 (esperado 422)  GET /agenda-empleados?desde=2026-12-03&hasta=2026-12-01
+OK   200 (esperado 200)  GET /agenda-empleados/6
+OK   404 (esperado 404)  GET /agenda-empleados/999999
+OK   200 (esperado 200)  PUT /agenda-empleados/6
+OK   422 (esperado 422)  PUT /agenda-empleados/6
+OK   200 (esperado 200)  PATCH /agenda-empleados/6/estado
+OK   409 (esperado 409)  PATCH /agenda-empleados/6/estado
+OK   200 (esperado 200)  GET /reportes/agenda-empleados?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/agenda-empleados?formato=pdf  · Formato no JSON -> 422
+
+== 013 Reservas
+OK   201 (esperado 201)  POST /espacios
+OK   403 (esperado 403)  POST /espacios
+OK   200 (esperado 200)  GET /espacios
+OK   401 (esperado 401)  GET /espacios  · Sin token -> 401
+OK   200 (esperado 200)  GET /espacios/disponibles?fecha=2026-12-31&horaInicio=22:00&numeroPersonas=4
+OK   422 (esperado 422)  GET /espacios/disponibles?fecha=ayer
+OK   200 (esperado 200)  GET /espacios/7
+OK   404 (esperado 404)  GET /espacios/999999
+OK   200 (esperado 200)  PUT /espacios/7
+OK   422 (esperado 422)  PUT /espacios/7
+OK   200 (esperado 200)  PATCH /espacios/7/estado
+OK   200 (esperado 200)  PATCH /espacios/7/estado  · Reactivar para las reservas
+OK   422 (esperado 422)  PATCH /espacios/7/estado
+OK   201 (esperado 201)  POST /reservas
+OK   409 (esperado 409)  POST /reservas  · Espacio ocupado en ese horario -> 409
+OK   200 (esperado 200)  GET /reservas
+OK   403 (esperado 403)  GET /reservas
+OK   200 (esperado 200)  GET /reservas/6
+OK   404 (esperado 404)  GET /reservas/999999
+OK   200 (esperado 200)  GET /reservas/6/detalles
+OK   404 (esperado 404)  GET /reservas/999999/detalles
+OK   200 (esperado 200)  PUT /reservas/6
+OK   422 (esperado 422)  PUT /reservas/6
+OK   200 (esperado 200)  PATCH /reservas/6/estado
+OK   409 (esperado 409)  PATCH /reservas/6/estado
+OK   204 (esperado 204)  DELETE /reservas/3  · Eliminar una reserva pendiente o cancelada (semilla 3)
+OK   409 (esperado 409)  DELETE /reservas/6  · Reserva confirmada no se elimina -> 409
+OK   201 (esperado 201)  POST /clientes/me/reservas
+OK   422 (esperado 422)  POST /clientes/me/reservas
+OK   200 (esperado 200)  GET /clientes/me/reservas
+OK   403 (esperado 403)  GET /clientes/me/reservas
+OK   201 (esperado 201)  POST /clientes/me/reservas  · Reserva para cancelar
+OK   200 (esperado 200)  PATCH /clientes/me/reservas/8/cancelacion
+OK   403 (esperado 403)  PATCH /clientes/me/reservas/6/cancelacion  · Reserva de otro cliente -> 403
+OK   200 (esperado 200)  PATCH /reservas/7/estado  · Confirmar la reserva del cliente (para su pre-pedido)
+OK   200 (esperado 200)  GET /reportes/reservas?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/reservas?formato=pdf  · Formato no JSON -> 422
+
+== 014 Eventos y fichas tecnicas
+OK   201 (esperado 201)  POST /eventos
+OK   422 (esperado 422)  POST /eventos
+OK   200 (esperado 200)  GET /eventos
+OK   403 (esperado 403)  GET /eventos
+OK   200 (esperado 200)  GET /eventos/6
+OK   404 (esperado 404)  GET /eventos/999999
+OK   200 (esperado 200)  PUT /eventos/6
+OK   422 (esperado 422)  PUT /eventos/6  · El codigo no se modifica -> 422
+OK   201 (esperado 201)  POST /eventos/6/adjuntos
+OK   422 (esperado 422)  POST /eventos/6/adjuntos
+OK   200 (esperado 200)  GET /eventos/6/asistentes
+OK   404 (esperado 404)  GET /eventos/999999/asistentes
+OK   201 (esperado 201)  POST /tematicas
+OK   422 (esperado 422)  POST /tematicas
+OK   200 (esperado 200)  GET /tematicas
+OK   401 (esperado 401)  GET /tematicas  · Sin token -> 401
+OK   201 (esperado 201)  POST /fichas-tecnicas
+OK   409 (esperado 409)  POST /fichas-tecnicas  · El evento ya tiene ficha -> 409
+OK   200 (esperado 200)  GET /fichas-tecnicas
+OK   403 (esperado 403)  GET /fichas-tecnicas
+OK   200 (esperado 200)  GET /fichas-tecnicas/4
+OK   404 (esperado 404)  GET /fichas-tecnicas/999999
+OK   200 (esperado 200)  PUT /fichas-tecnicas/4
+OK   422 (esperado 422)  PUT /fichas-tecnicas/4
+OK   200 (esperado 200)  PATCH /fichas-tecnicas/4/servicios/3
+OK   404 (esperado 404)  PATCH /fichas-tecnicas/4/servicios/6  · Servicio que no esta en la ficha -> 404
+OK   200 (esperado 200)  PATCH /fichas-tecnicas/4/servicios/5  · Registrar el segundo servicio
+OK   200 (esperado 200)  PATCH /fichas-tecnicas/4/estado
+OK   200 (esperado 200)  PATCH /fichas-tecnicas/4/estado  · Completar
+OK   422 (esperado 422)  PATCH /fichas-tecnicas/4/estado
+OK   201 (esperado 201)  POST /eventos  · Evento para eliminar
+OK   201 (esperado 201)  POST /fichas-tecnicas  · Ficha para eliminar
+OK   204 (esperado 204)  DELETE /fichas-tecnicas/5
+OK   404 (esperado 404)  DELETE /fichas-tecnicas/999999
+OK   204 (esperado 204)  DELETE /eventos/7  · Cancelar el evento (con motivo)
+OK   422 (esperado 422)  DELETE /eventos/6  · Sin motivo -> 422
+OK   200 (esperado 200)  PATCH /eventos/6/estado
+OK   409 (esperado 409)  PATCH /eventos/6/estado
+OK   200 (esperado 200)  GET /reportes/eventos?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/eventos?formato=pdf  · Formato no JSON -> 422
+OK   200 (esperado 200)  GET /reportes/fichas-tecnicas?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/fichas-tecnicas?formato=pdf  · Formato no JSON -> 422
+
+== 015 Agenda de eventos y fiestas privadas
+OK   201 (esperado 201)  POST /eventos  · Evento para la agenda
+OK   201 (esperado 201)  POST /agenda-eventos
+OK   422 (esperado 422)  POST /agenda-eventos
+OK   200 (esperado 200)  GET /agenda-eventos
+OK   403 (esperado 403)  GET /agenda-eventos
+OK   200 (esperado 200)  GET /agenda-eventos/6
+OK   404 (esperado 404)  GET /agenda-eventos/999999
+OK   200 (esperado 200)  GET /agenda-eventos/6/servicios
+OK   404 (esperado 404)  GET /agenda-eventos/999999/servicios
+OK   200 (esperado 200)  PUT /agenda-eventos/6
+OK   422 (esperado 422)  PUT /agenda-eventos/6
+OK   200 (esperado 200)  PUT /agenda-eventos/6/asignaciones
+OK   403 (esperado 403)  PUT /agenda-eventos/6/asignaciones
+OK   200 (esperado 200)  GET /agenda-eventos/6/notificaciones
+OK   404 (esperado 404)  GET /agenda-eventos/999999/notificaciones
+OK   200 (esperado 200)  PATCH /agenda-eventos/6/estado
+OK   422 (esperado 422)  PATCH /agenda-eventos/6/estado
+OK   200 (esperado 200)  GET /cartelera  · Cartelera publica
+OK   422 (esperado 422)  GET /cartelera?desde=2026-12-03&hasta=2026-12-01
+OK   200 (esperado 200)  GET /configuracion/recordatorios-eventos
+OK   403 (esperado 403)  GET /configuracion/recordatorios-eventos
+OK   200 (esperado 200)  PUT /configuracion/recordatorios-eventos
+OK   422 (esperado 422)  PUT /configuracion/recordatorios-eventos
+OK   201 (esperado 201)  POST /clientes/me/eventos
+OK   422 (esperado 422)  POST /clientes/me/eventos
+OK   200 (esperado 200)  GET /clientes/me/eventos
+OK   403 (esperado 403)  GET /clientes/me/eventos
+OK   200 (esperado 200)  GET /clientes/me/eventos/9
+OK   404 (esperado 404)  GET /clientes/me/eventos/999999
+OK   200 (esperado 200)  PUT /clientes/me/eventos/9
+OK   422 (esperado 422)  PUT /clientes/me/eventos/9
+OK   200 (esperado 200)  PUT /clientes/me/eventos/9/servicios
+OK   422 (esperado 422)  PUT /clientes/me/eventos/9/servicios
+OK   200 (esperado 200)  PATCH /clientes/me/eventos/9/cancelacion
+OK   404 (esperado 404)  PATCH /clientes/me/eventos/999999/cancelacion
+OK   200 (esperado 200)  GET /reportes/agenda-eventos?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/agenda-eventos?formato=pdf  · Formato no JSON -> 422
+
+== 016 Pedidos
+OK   201 (esperado 201)  POST /pedidos
+OK   409 (esperado 409)  POST /pedidos  · Sin existencia suficiente -> 409
+OK   200 (esperado 200)  GET /pedidos
+OK   403 (esperado 403)  GET /pedidos
+OK   200 (esperado 200)  GET /pedidos/6
+OK   404 (esperado 404)  GET /pedidos/999999
+OK   200 (esperado 200)  GET /pedidos/6/detalles
+OK   404 (esperado 404)  GET /pedidos/999999/detalles
+OK   200 (esperado 200)  PUT /pedidos/6
+OK   422 (esperado 422)  PUT /pedidos/6
+OK   200 (esperado 200)  PATCH /pedidos/6/cliente
+OK   409 (esperado 409)  PATCH /pedidos/6/cliente  · Cliente inactivo -> 409
+OK   200 (esperado 200)  PATCH /pedidos/6/estado
+OK   409 (esperado 409)  PATCH /pedidos/6/estado  · Pagado solo con la venta -> 409
+OK   200 (esperado 200)  PATCH /pedidos/6/estado  · Entregar (descuenta existencias)
+OK   201 (esperado 201)  POST /clientes/me/pedidos
+OK   409 (esperado 409)  POST /clientes/me/pedidos  · Sin reserva propia confirmada -> 409
+OK   200 (esperado 200)  GET /clientes/me/pedidos
+OK   403 (esperado 403)  GET /clientes/me/pedidos
+OK   200 (esperado 200)  GET /clientes/me/pedidos/7
+OK   403 (esperado 403)  GET /clientes/me/pedidos/6  · Pedido ajeno -> 403
+OK   200 (esperado 200)  PUT /clientes/me/pedidos/7
+OK   403 (esperado 403)  PUT /clientes/me/pedidos/6
+OK   200 (esperado 200)  GET /reportes/pedidos?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/pedidos?formato=pdf  · Formato no JSON -> 422
+
+== 017 Ventas
+OK   201 (esperado 201)  POST /pedidos/6/cobro
+OK   409 (esperado 409)  POST /pedidos/6/cobro  · Ya cobrado -> 409
+OK   201 (esperado 201)  POST /ventas
+OK   422 (esperado 422)  POST /ventas
+OK   200 (esperado 200)  GET /ventas?sort=-total&limit=5
+OK   422 (esperado 422)  GET /ventas?sort=precio
+OK   200 (esperado 200)  GET /ventas/7
+OK   404 (esperado 404)  GET /ventas/999999
+OK   200 (esperado 200)  GET /ventas/7/detalles
+OK   404 (esperado 404)  GET /ventas/999999/detalles
+OK   200 (esperado 200)  GET /ventas/7/comprobante
+OK   409 (esperado 409)  GET /ventas/4/comprobante  · Venta anulada -> 409
+OK   200 (esperado 200)  POST /ventas/comprobantes
+OK   409 (esperado 409)  POST /ventas/comprobantes
+OK   200 (esperado 200)  POST /ventas/7/comprobante/envio
+OK   409 (esperado 409)  POST /ventas/1/comprobante/envio  · Consumidor final sin correo -> 409
+OK   201 (esperado 201)  POST /ventas  · Venta pendiente de pago
+OK   200 (esperado 200)  PATCH /ventas/8/estado
+OK   403 (esperado 403)  PATCH /ventas/8/estado  · Solo el Administrador anula una pagada -> 403
+OK   200 (esperado 200)  GET /reportes/ventas?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/ventas?formato=pdf  · Formato no JSON -> 422
+
+== 018 Notificaciones (Telegram)
+OK   201 (esperado 201)  POST /telegram/vinculos  · Generar mi enlace t.me/<bot>?start=<codigo>
+OK   401 (esperado 401)  POST /telegram/vinculos  · Sin token -> 401
+OK   200 (esperado 200)  GET /telegram/vinculos/me
+OK   401 (esperado 401)  GET /telegram/vinculos/me  · Sin token -> 401
+OK   200 (esperado 200)  DELETE /telegram/vinculos/me  · Desvincular (semilla: el Administrador esta vinculado)
+OK   404 (esperado 404)  DELETE /telegram/vinculos/me  · Sin vinculo activo -> 404
+OK   201 (esperado 201)  POST /telegram/clientes/10/vinculos
+OK   404 (esperado 404)  POST /telegram/clientes/999999/vinculos
+OK   201 (esperado 201)  POST /plantillas
+OK   422 (esperado 422)  POST /plantillas
+OK   200 (esperado 200)  GET /plantillas?tipo=promocion
+OK   403 (esperado 403)  GET /plantillas
+OK   200 (esperado 200)  GET /plantillas/5
+OK   404 (esperado 404)  GET /plantillas/999999
+OK   200 (esperado 200)  PUT /plantillas/5
+OK   403 (esperado 403)  PUT /plantillas/5
+OK   201 (esperado 201)  POST /plantillas/5/duplicado
+OK   404 (esperado 404)  POST /plantillas/999999/duplicado
+OK   200 (esperado 200)  POST /plantillas/5/prueba  · Prueba a mi Telegram (o correo)
+OK   404 (esperado 404)  POST /plantillas/999999/prueba
+OK   200 (esperado 200)  DELETE /plantillas/6
+OK   409 (esperado 409)  DELETE /plantillas/2  · Plantilla en uso (cumpleanos) -> 409, inactivela
+OK   201 (esperado 201)  POST /listas
+OK   422 (esperado 422)  POST /listas
+OK   200 (esperado 200)  GET /listas
+OK   403 (esperado 403)  GET /listas
+OK   200 (esperado 200)  GET /listas/3
+OK   404 (esperado 404)  GET /listas/999999
+OK   200 (esperado 200)  PUT /listas/3
+OK   422 (esperado 422)  PUT /listas/3
+OK   200 (esperado 200)  POST /listas/3/miembros
+OK   422 (esperado 422)  POST /listas/3/miembros
+OK   200 (esperado 200)  POST /listas/3/importacion
+OK   422 (esperado 422)  POST /listas/3/importacion
+OK   200 (esperado 200)  GET /listas/3/exportacion
+OK   404 (esperado 404)  GET /listas/999999/exportacion
+OK   201 (esperado 201)  POST /listas  · Lista para eliminar
+OK   200 (esperado 200)  DELETE /listas/4
+OK   409 (esperado 409)  DELETE /listas/1  · Lista usada por campanas -> 409
+OK   201 (esperado 201)  POST /campanas
+OK   403 (esperado 403)  POST /campanas  · Evento especial sin permiso -> 403
+OK   200 (esperado 200)  GET /campanas
+OK   403 (esperado 403)  GET /campanas
+OK   200 (esperado 200)  GET /campanas/3
+OK   404 (esperado 404)  GET /campanas/999999
+OK   200 (esperado 200)  PUT /campanas/3
+OK   422 (esperado 422)  PUT /campanas/3
+OK   200 (esperado 200)  PATCH /campanas/3/estado
+OK   409 (esperado 409)  PATCH /campanas/3/estado
+OK   200 (esperado 200)  PATCH /campanas/3/estado  · Reanudar
+OK   200 (esperado 200)  POST /campanas/3/envio  · Enviar ya (Telegram con boton de baja o correo)
+OK   409 (esperado 409)  POST /campanas/2/envio  · Campana ya enviada -> 409
+OK   200 (esperado 200)  GET /campanas/metricas?tipo=promocion
+OK   403 (esperado 403)  GET /campanas/metricas
+OK   200 (esperado 200)  GET /configuracion/cumpleanos
+OK   403 (esperado 403)  GET /configuracion/cumpleanos
+OK   200 (esperado 200)  PUT /configuracion/cumpleanos
+OK   422 (esperado 422)  PUT /configuracion/cumpleanos
+OK   200 (esperado 200)  POST /configuracion/cumpleanos/ejecucion
+OK   403 (esperado 403)  POST /configuracion/cumpleanos/ejecucion
+OK   200 (esperado 200)  GET /clientes/me/suscripciones
+OK   403 (esperado 403)  GET /clientes/me/suscripciones
+OK   200 (esperado 200)  PUT /clientes/me/suscripciones
+OK   422 (esperado 422)  PUT /clientes/me/suscripciones
+OK   200 (esperado 200)  POST /suscripciones/baja?token=Ny5ldmVudG8.3TQhhVnIpPXXXIiO_WfqhcidZziv7JcS  · Baja desde el enlace del correo (Newman siembra {{tokenBaja}})
+OK   422 (esperado 422)  POST /suscripciones/baja?token=alterado.xx
+
+== 019 Programa de puntos
+OK   200 (esperado 200)  GET /puntos/reglas?estado=activa
+OK   403 (esperado 403)  GET /puntos/reglas
+OK   201 (esperado 201)  POST /puntos/reglas
+OK   409 (esperado 409)  POST /puntos/reglas  · Ya hay una regla por valor activa -> 409
+OK   200 (esperado 200)  PUT /puntos/reglas/5
+OK   422 (esperado 422)  PUT /puntos/reglas/2  · valorBase solo en la regla por valor -> 422
+OK   201 (esperado 201)  POST /puntos/recompensas
+OK   422 (esperado 422)  POST /puntos/recompensas
+OK   200 (esperado 200)  GET /puntos/recompensas?disponibles=true
+OK   403 (esperado 403)  GET /puntos/recompensas
+OK   200 (esperado 200)  GET /puntos/recompensas/6
+OK   404 (esperado 404)  GET /puntos/recompensas/999999
+OK   200 (esperado 200)  PUT /puntos/recompensas/6
+OK   409 (esperado 409)  PUT /puntos/recompensas/6
+OK   200 (esperado 200)  GET /puntos/clientes?q=71555666
+OK   422 (esperado 422)  GET /puntos/clientes  · Sin criterio de busqueda -> 422
+OK   200 (esperado 200)  GET /puntos/clientes/6
+OK   404 (esperado 404)  GET /puntos/clientes/999999
+OK   200 (esperado 200)  GET /puntos/clientes/6/movimientos
+OK   422 (esperado 422)  GET /puntos/clientes/6/movimientos?tipo=regalo
+OK   201 (esperado 201)  POST /puntos/canjes  · Canjear Entrada gratis (500) con 900 puntos
+OK   409 (esperado 409)  POST /puntos/canjes  · Recompensa agotada -> 409
+OK   200 (esperado 200)  GET /clientes/me/puntos
+OK   403 (esperado 403)  GET /clientes/me/puntos
+OK   200 (esperado 200)  GET /reportes/puntos?formato=json  · Reporte del modulo
+OK   422 (esperado 422)  GET /reportes/puntos?formato=pdf  · Formato no JSON -> 422
+
+== 020 Medicion y desempeno
+OK   200 (esperado 200)  GET /indicadores/top-clientes?periodo=anio
+OK   422 (esperado 422)  GET /indicadores/top-clientes?periodo=quincena
+OK   200 (esperado 200)  GET /indicadores/servicios-solicitados?periodo=anio
+OK   403 (esperado 403)  GET /indicadores/servicios-solicitados
+OK   200 (esperado 200)  GET /indicadores/programacion-servicios?desde=2026-12-01&hasta=2027-01-30
+OK   422 (esperado 422)  GET /indicadores/programacion-servicios?empleado=abc
+OK   200 (esperado 200)  GET /indicadores/ventas-mensuales
+OK   422 (esperado 422)  GET /indicadores/ventas-mensuales?anio=1990
+OK   200 (esperado 200)  GET /indicadores/top-tematicas?periodo=anio&orden=desc
+OK   422 (esperado 422)  GET /indicadores/top-tematicas?orden=arriba
+OK   200 (esperado 200)  GET /indicadores/tematicos-vs-privadas?periodo=anio
+OK   422 (esperado 422)  GET /indicadores/tematicos-vs-privadas?formato=pdf
+
+== 021 Integracion API externa Telegram
+OK   200 (esperado 200)  GET /telegram/estado?fresco=true  · Estado en vivo (salta la cache)
+OK   200 (esperado 200)  GET /telegram/estado  · Estado desde la cache (meta.cache.enCache = true)
+OK   403 (esperado 403)  GET /telegram/estado  · Solo Administrador -> 403
+
+Peticiones curl: 527 · correctas: 527 · fallas: 0
+Endpoints de la API: 251 · con su caso de exito correcto: 251

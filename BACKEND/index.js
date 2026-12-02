@@ -57,6 +57,7 @@ async function iniciarServidor() {
 
     // 018 HU-126 / HU-128: campanas programadas y felicitacion de cumpleanos (revisa cada minuto).
     const campanas = require('./src/services/campana.service');
+    const cumpleanos = require('./src/services/configCumpleanos.service');
     setInterval(() => {
       campanas.procesarPendientes().catch((error) => console.error('[CAMPANAS]', error.message));
       cumpleanos.procesar().catch((error) => console.error('[CUMPLEANOS]', error.message));
