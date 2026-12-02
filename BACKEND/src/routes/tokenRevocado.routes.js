@@ -2,7 +2,7 @@
  * routes/tokenRevocado.routes.js  ->  /api/v1/auth
  * ---------------------------------------------------------------------
  * Rutas de la entidad TokenRevocado: verbo + URL completa + middlewares + controlador.
- * Se monta en config/app.js con app.use('/api/v1', ...). Cada ruta declara su
+ * Se monta en config/app.js con app.use('/api/v1/auth', ...). Cada ruta declara su
  * propia autenticacion (las publicas no llevan autenticar).
  */
 
@@ -12,6 +12,6 @@ const { autenticar } = require('../middleware/autenticacion');
 
 const router = express.Router();
 
-router.post('/auth/logout', autenticar, c.cerrarSesion);
+router.post('/logout', autenticar, c.cerrarSesion);
 
 module.exports = router;

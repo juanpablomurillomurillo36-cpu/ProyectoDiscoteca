@@ -233,7 +233,7 @@ Los listados admiten `?page`, `?limit` (hasta 100), `?q` (búsqueda) y filtros p
 
 ### 2.4 Base de datos
 
-- `database/01_schema.sql` crea **todas las tablas**. Parte del modelo físico original del curso (`../SRC/schemadatabases.sql`) con la regla de **cambio mínimo**: se conservan los nombres existentes y solo se agrega lo que una spec exige.
+- `database/01_schema.sql` crea **todas las tablas**. Parte del modelo físico original del curso (`schemadatabases.sql`, ya retirado del repositorio porque este archivo lo reemplaza) con la regla de **cambio mínimo**: se conservan los nombres existentes y solo se agrega lo que una spec exige.
 - Cada cambio queda justificado en `database/CAMBIOS.md`, con la spec y el requisito que lo pide.
 - `database/02_datos_prueba.sql` carga los **datos semilla**: usuarios, productos, clientes, VIP, reservas, eventos, ventas, plantillas, recompensas…
 - La tabla **`bitacora`** registra quién cambió qué y cuándo, con los valores anterior y nuevo, en todos los módulos.
