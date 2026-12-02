@@ -13,7 +13,9 @@
     "token": "node scripts/generarToken.js",
     "telegram:probar": "node scripts/probarTelegram.js",
     "docs:api": "node docs/api/generar.js",
-    "test:api": "node scripts/newman.js"
+    "test:api": "node scripts/newman.js",
+    "test:curl": "node scripts/probarCurl.js",
+    "test:curl:listar": "node scripts/probarCurl.js --listar"
   },
   "keywords": [
     "nodejs",
