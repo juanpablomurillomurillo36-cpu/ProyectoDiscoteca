@@ -18,3 +18,4 @@ coverage/
 
 # Reporte JSON de Newman (grande; el JUnit reporte-newman.xml si se versiona)
 docs/postman/reporte-newman.json
+docs/curl/
