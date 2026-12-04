@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha técnica · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./ficha-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="fichas-tecnicas.html">Fichas técnicas</a> / <span aria-current="page" data-campo="evento.nombre"></span></nav>
+            <h1 class="atomo-titulo--pagina">Ficha técnica · <span data-campo="evento.nombre"></span></h1>
+            <p class="atomo-texto--secundario"><span class="atomo-insignia" data-insignia="estado"></span> · <span data-campo="franjaHoraria"></span> · <a class="atomo-enlace" data-href="evento-detalle.html?id={evento.id}">Ver evento</a></p>
+          </div>
+          <div class="organismo-encabezado__acciones molecula-grupo-botones molecula-grupo-botones--fila" data-transiciones data-permiso="fichas_tecnicas.cambiar_estado">
+            <button class="atomo-boton atomo-boton--primario" type="button" data-estado="en_proceso" data-mostrar-si="estado=pendiente">Iniciar preparación</button>
+            <button class="atomo-boton atomo-boton--secundario" type="button" data-estado="pendiente" data-mostrar-si="estado=en_proceso">Volver a pendiente</button>
+            <button class="atomo-boton atomo-boton--primario" type="button" data-estado="completado" data-mostrar-si="estado=en_proceso">Marcar completada</button>
+            <button class="atomo-boton atomo-boton--peligro" type="button" data-estado="cancelado" data-mostrar-si="estado=pendiente|en_proceso">Cancelar ficha</button>
+          </div>
+        </div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tabla" aria-labelledby="fd-serv-titulo">
+            <h2 class="atomo-titulo--menor" id="fd-serv-titulo">Servicios requeridos · <span data-campo="serviciosPendientes"></span> pendiente(s)</h2>
+            <p class="atomo-texto--secundario">Marque cada servicio cuando quede registrado. La ficha solo se completa sin servicios pendientes.</p>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+              <thead><tr><th scope="col">Registrado</th><th scope="col">Servicio</th><th scope="col" class="organismo-tabla__numero">Cantidad</th></tr></thead>
+              <tbody data-lista="servicios" data-servicios><template><tr>
+                <td><label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" data-campo-valor="idServicio" data-registrar-servicio><span class="atomo-solo-lectores">Registrado: <span data-campo="servicio"></span></span></label></td>
+                <td data-campo="servicio"></td>
+                <td class="organismo-tabla__numero" data-campo="cantidad"></td>
+              </tr></template></tbody>
+            </table></div>
+          </section>
+          <section class="organismo-tarjeta" aria-labelledby="fd-datos-titulo">
+            <h2 class="atomo-titulo--menor" id="fd-datos-titulo">Datos</h2>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Evento</dt><dd class="molecula-detalle__valor"><span class="atomo-dato--codigo" data-campo="evento.codigo"></span></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Temática</dt><dd class="molecula-detalle__valor" data-campo="tematica.nombre"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Inicio de la franja</dt><dd class="molecula-detalle__valor" data-campo="franjaInicio" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Fin de la franja</dt><dd class="molecula-detalle__valor" data-campo="franjaFin" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Invitados</dt><dd class="molecula-detalle__valor" data-campo="cantidadInvitados"></dd></div>
+              <div class="molecula-detalle__fila molecula-detalle__fila--ancha"><dt class="molecula-detalle__termino">Observaciones</dt><dd class="molecula-detalle__valor" data-campo="observaciones"></dd></div>
+            </dl>
+          </section>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="fd-hist-titulo">
+          <h2 class="atomo-titulo--menor" id="fd-hist-titulo">Historial de cambios</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Acción</th><th scope="col">Cambio</th><th scope="col" class="organismo-tabla__numero">Por (id)</th></tr></thead>
+            <tbody data-lista="historial"><template><tr><td data-campo="fechaHora" data-formato="fechaHora"></td><td data-campo="accion" data-formato="legible"></td><td><span class="organismo-tabla__secundario" data-campo="valorAnterior" data-formato="pares"></span><span data-campo="valorNuevo" data-formato="pares"></span></td><td class="organismo-tabla__numero" data-campo="idUsuario"></td></tr></template></tbody>
+          </table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin cambios registrados.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

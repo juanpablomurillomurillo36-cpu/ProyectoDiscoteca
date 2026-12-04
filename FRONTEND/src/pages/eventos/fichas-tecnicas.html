@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fichas técnicas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./fichas-tecnicas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Eventos / <span aria-current="page">Fichas técnicas</span></nav>
+          <h1 class="atomo-titulo--pagina">Fichas técnicas</h1>
+          <p class="atomo-texto--secundario">Temática, franja horaria, invitados y servicios que necesita cada evento. Un evento tiene una sola ficha.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="fichas_tecnicas.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva ficha</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-fichas" aria-labelledby="fi-titulo">
+        <h2 class="atomo-solo-lectores" id="fi-titulo">Fichas técnicas</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="fi-q">Buscar ficha</label><input class="atomo-campo" id="fi-q" name="q" type="search" placeholder="Evento…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="fi-tem">Temática</label><select class="atomo-campo" id="fi-tem" name="tematica"><option value="">Todas</option><template><option></option></template></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="fi-estado">Estado</label><select class="atomo-campo" id="fi-estado" name="estado"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="en_proceso">En proceso</option><option value="completado">Completado</option><option value="cancelado">Cancelado</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="fi-desde">Desde</label><input class="atomo-campo" id="fi-desde" name="desde" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="fi-hasta">Hasta</label><input class="atomo-campo" id="fi-hasta" name="hasta" type="date"></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Evento</th><th scope="col">Temática</th><th scope="col">Franja</th><th scope="col" class="organismo-tabla__numero">Invitados</th><th scope="col" class="organismo-tabla__numero">Servicios pendientes</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><a class="atomo-enlace" data-href="ficha-detalle.html?id={id}"><strong data-campo="evento.nombre"></strong></a><span class="organismo-tabla__secundario atomo-dato--codigo" data-campo="evento.codigo"></span></td>
+            <td data-campo="tematica.nombre"></td>
+            <td data-campo="franjaHoraria"></td>
+            <td class="organismo-tabla__numero" data-campo="cantidadInvitados"></td>
+            <td class="organismo-tabla__numero" data-campo="serviciosPendientes"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones">
+              <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="ficha-detalle.html?id={id}">Ver</a>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-mostrar-si="estado=pendiente|en_proceso" data-permiso="fichas_tecnicas.editar">Editar</button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-ficha" aria-labelledby="dialogo-ficha-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-ficha-titulo" data-titulo-dialogo>Nueva ficha técnica</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="ff-evento">Evento (solicitado o programado)</label><select class="atomo-campo" id="ff-evento" name="idEvento" data-tipo="entero" data-origen="evento.id" data-solo-crear required><option value="">Seleccione…</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="ff-tem">Temática</label><select class="atomo-campo" id="ff-tem" name="idTematica" data-tipo="entero" data-origen="tematica.id"><option value="">Seleccione…</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="ff-tem-nueva">…o escriba una nueva</label><input class="atomo-campo" id="ff-tem-nueva" name="tematica" maxlength="60" data-origen="sin-valor"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="ff-ini">Inicio de la franja</label><input class="atomo-campo" id="ff-ini" name="franjaInicio" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="ff-fin">Fin de la franja</label><input class="atomo-campo" id="ff-fin" name="franjaFin" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="ff-inv">Invitados</label><input class="atomo-campo" id="ff-inv" name="cantidadInvitados" type="number" min="1" step="1" required data-tipo="entero"><p class="molecula-campo__ayuda">No puede superar el aforo del evento.</p><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <fieldset class="organismo-lineas" data-lineas-raiz data-ignorar>
+            <legend class="atomo-titulo--menor">Servicios requeridos</legend>
+            <div class="organismo-tabla__desplazable">
+              <table class="organismo-tabla__tabla organismo-lineas__tabla">
+                <thead><tr><th scope="col">Servicio</th><th scope="col">Cantidad</th><th scope="col" class="organismo-tabla__numero">Subtotal</th><th scope="col"><span class="atomo-solo-lectores">Quitar</span></th></tr></thead>
+                <tbody data-lineas><template><tr class="organismo-lineas__linea">
+                  <td><select class="atomo-campo atomo-campo--chico" data-campo-linea="idServicio" data-tipo="entero" aria-label="Servicio" required><option value="">Seleccione…</option><template><option></option></template></select></td>
+                  <td><input class="atomo-campo atomo-campo--chico" data-campo-linea="cantidad" data-tipo="entero" type="number" min="1" step="1" value="1" aria-label="Cantidad" required></td>
+                  <td class="organismo-tabla__numero" data-subtotal>$ 0</td>
+                  <td class="organismo-tabla__acciones"><button class="atomo-boton atomo-boton--icono atomo-boton--fantasma" type="button" data-quitar-linea aria-label="Quitar servicio"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-trash"></use></svg></button></td>
+                </tr></template></tbody>
+                <tfoot><tr><th scope="row" colspan="2">Costo estimado</th><td class="organismo-tabla__numero atomo-dato--fuerte" data-total>$ 0</td><td></td></tr></tfoot>
+              </table>
+            </div>
+            <p class="molecula-campo__error" data-error-lineas hidden></p>
+            <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-agregar-linea><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Agregar servicio</button>
+          </fieldset>
+          <div class="molecula-campo"><label class="atomo-etiqueta" for="ff-obs">Observaciones</label><textarea class="atomo-campo atomo-campo--area" id="ff-obs" name="observaciones" maxlength="500" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

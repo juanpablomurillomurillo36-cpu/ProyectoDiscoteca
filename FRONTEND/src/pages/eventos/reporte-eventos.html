@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de eventos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-eventos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Eventos / <span aria-current="page">Reporte de eventos</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de eventos</h1>
+          <p class="atomo-texto--secundario">Eventos por tipo, temática y estado, y fichas técnicas por temática.</p>
+        </div>
+      </div>
+      <div class="organismo-pestanas" data-pestanas>
+        <div class="organismo-pestanas__lista" role="tablist" aria-label="Reportes">
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-eventos" aria-controls="pan-eventos" aria-selected="true">Eventos</button>
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-fichas" aria-controls="pan-fichas" aria-selected="false" data-permiso="fichas_tecnicas.reporte">Fichas técnicas</button>
+        </div>
+        <section class="organismo-pestanas__panel plantilla-contenido__pila" role="tabpanel" id="pan-eventos" aria-labelledby="pes-eventos">
+          <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-eventos" novalidate>
+            <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="re-tipo">Tipo</label><select class="atomo-campo" id="re-tipo" name="tipo"><option value="">Todos</option><option value="tematico">Temático</option><option value="fiesta_privada">Fiesta privada</option></select></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="re-estado">Estado</label><select class="atomo-campo" id="re-estado" name="estado"><option value="">Todos</option><option value="solicitado">Solicitado</option><option value="programado">Programado</option><option value="en_curso">En curso</option><option value="finalizado">Finalizado</option><option value="cancelado">Cancelado</option></select></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="re-desde">Desde</label><input class="atomo-campo" id="re-desde" name="desde" type="date"></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="re-hasta">Hasta</label><input class="atomo-campo" id="re-hasta" name="hasta" type="date"></div>
+            <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+          </form>
+          <div data-parcial="estado-carga"></div>
+          <div class="plantilla-contenido" data-contenido hidden>
+            <div class="plantilla-contenido__indicadores">
+              <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Eventos</p><p class="molecula-tarjeta-dato__valor" data-campo="total" data-formato="numero"></p></article>
+              <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Por tipo</p><p class="molecula-tarjeta-dato__nota" data-campo="porTipo" data-formato="pares"></p></article>
+              <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Por estado</p><p class="molecula-tarjeta-dato__nota" data-campo="porEstado" data-formato="pares"></p></article>
+              <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Por temática</p><p class="molecula-tarjeta-dato__nota" data-campo="porTematica" data-formato="pares"></p></article>
+            </div>
+            <section class="organismo-tabla" aria-labelledby="re-lista-titulo"><h2 class="atomo-titulo--menor" id="re-lista-titulo">Eventos</h2>
+              <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla"><thead><tr><th scope="col">Código</th><th scope="col">Evento</th><th scope="col">Inicio</th><th scope="col">Tipo</th><th scope="col">Temática</th><th scope="col" class="organismo-tabla__numero">Aforo</th><th scope="col">Estado</th></tr></thead>
+              <tbody data-lista="eventos"><template><tr><td class="atomo-dato--codigo" data-campo="codigo"></td><td><a class="atomo-enlace" data-href="evento-detalle.html?id={id}" data-campo="nombre"></a></td><td data-campo="inicio" data-formato="fechaHora"></td><td data-campo="tipo" data-formato="legible"></td><td data-campo="tematica"></td><td class="organismo-tabla__numero" data-campo="capacidadMaxima"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody></table></div>
+              <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin eventos para estos filtros.</p></section>
+          </div>
+        </section>
+        <section class="organismo-pestanas__panel plantilla-contenido__pila" role="tabpanel" id="pan-fichas" aria-labelledby="pes-fichas" hidden>
+          <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-fichas" novalidate>
+            <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="rf-desde">Desde</label><input class="atomo-campo" id="rf-desde" name="desde" type="date"></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="rf-hasta">Hasta</label><input class="atomo-campo" id="rf-hasta" name="hasta" type="date"></div>
+            <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+          </form>
+          <div data-parcial="estado-carga"></div>
+          <div class="plantilla-contenido" data-contenido hidden>
+            <div class="plantilla-contenido__indicadores">
+              <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Fichas técnicas</p><p class="molecula-tarjeta-dato__valor" data-campo="total" data-formato="numero"></p></article>
+            </div>
+            <div class="plantilla-contenido__mitades">
+              <section class="organismo-tabla" aria-labelledby="rf-tem-titulo"><h2 class="atomo-titulo--menor" id="rf-tem-titulo">Por temática</h2>
+                <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Temática</th><th scope="col" class="organismo-tabla__numero">Eventos</th></tr></thead>
+                <tbody data-lista="porTematica"><template><tr><td data-campo="tematica"></td><td class="organismo-tabla__numero" data-campo="eventos"></td></tr></template></tbody></table></div>
+                <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin fichas en el periodo.</p></section>
+            </div>
+            <section class="organismo-tabla" aria-labelledby="rf-det-titulo"><h2 class="atomo-titulo--menor" id="rf-det-titulo">Detalle</h2>
+              <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla"><thead><tr><th scope="col">Temática</th><th scope="col">Evento</th><th scope="col">Fecha</th><th scope="col">Franja</th><th scope="col" class="organismo-tabla__numero">Invitados</th><th scope="col">Servicios</th><th scope="col">Estado</th></tr></thead>
+              <tbody data-lista="filas"><template><tr><td data-campo="tematica"></td><td data-campo="evento.nombre"></td><td data-campo="fecha" data-formato="fecha"></td><td data-campo="franja"></td><td class="organismo-tabla__numero" data-campo="invitados"></td><td data-campo="servicios" data-formato="lista"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody></table></div>
+              <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin fichas en el periodo.</p></section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
