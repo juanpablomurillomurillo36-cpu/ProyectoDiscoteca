@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compra · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./compra-formulario.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="compras.html">Compras</a> / <span aria-current="page" data-titulo-formulario>Nueva compra</span></nav>
+          <h1 class="atomo-titulo--pagina" data-titulo-formulario>Nueva compra</h1>
+          <p class="atomo-texto--secundario">Solo se puede editar mientras esté pendiente o aprobada.</p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="compras.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-left"></use></svg>Volver</a>
+        </div>
+      </div>
+      <div data-parcial="estado-carga"></div>
+      <form class="organismo-tarjeta organismo-formulario" id="form-compra" novalidate data-contenido hidden>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="organismo-formulario__rejilla">
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="compra-fecha">Fecha de compra</label><input class="atomo-campo" id="compra-fecha" name="fechaCompra" type="date" required><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="compra-proveedor">Proveedor (activo)</label><select class="atomo-campo" id="compra-proveedor" name="idProveedor" data-tipo="entero" data-origen="proveedor.id" required><option value="">Seleccione…</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="compra-descripcion">Descripción</label><input class="atomo-campo" id="compra-descripcion" name="descripcion" required minlength="3" maxlength="300"><p class="molecula-campo__error" hidden></p></div>
+        </div>
+        <fieldset class="organismo-lineas" data-lineas-raiz data-ignorar>
+          <legend class="atomo-titulo--menor">Productos</legend>
+          <div class="organismo-tabla__desplazable">
+            <table class="organismo-tabla__tabla organismo-lineas__tabla">
+              <thead><tr><th scope="col">Producto</th><th scope="col">Cantidad</th><th scope="col">Costo unitario</th><th scope="col" class="organismo-tabla__numero">Subtotal</th><th scope="col"><span class="atomo-solo-lectores">Quitar</span></th></tr></thead>
+              <tbody data-lineas>
+                <template>
+                  <tr class="organismo-lineas__linea">
+                    <td><select class="atomo-campo atomo-campo--chico" data-campo-linea="idProducto" data-tipo="entero" aria-label="Producto" required><option value="">Seleccione…</option><template><option></option></template></select></td>
+                    <td><input class="atomo-campo atomo-campo--chico" data-campo-linea="cantidad" data-tipo="entero" type="number" min="1" step="1" value="1" aria-label="Cantidad" required></td>
+                    <td><input class="atomo-campo atomo-campo--chico" data-campo-linea="costoUnitario" data-tipo="numero" type="number" min="0.01" step="0.01" aria-label="Costo unitario" required></td>
+                    <td class="organismo-tabla__numero" data-subtotal>$ 0</td>
+                    <td class="organismo-tabla__acciones"><button class="atomo-boton atomo-boton--icono atomo-boton--fantasma" type="button" data-quitar-linea aria-label="Quitar línea"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-trash"></use></svg></button></td>
+                  </tr>
+                </template>
+              </tbody>
+              <tfoot><tr><th scope="row" colspan="3">Total</th><td class="organismo-tabla__numero atomo-dato--fuerte" data-total>$ 0</td><td></td></tr></tfoot>
+            </table>
+          </div>
+          <p class="molecula-campo__error" data-error-lineas hidden></p>
+          <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-agregar-linea><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Agregar producto</button>
+        </fieldset>
+        <div class="organismo-formulario__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="compras.html">Cancelar</a>
+          <button class="atomo-boton atomo-boton--primario" type="submit">Guardar compra</button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
