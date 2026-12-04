@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis reservas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./mis-reservas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Mi espacio / <span aria-current="page">Mis reservas</span></nav>
+          <h1 class="atomo-titulo--pagina">Mis reservas</h1>
+          <p class="atomo-texto--secundario">Reserve una mesa o sala VIP. Puede cancelar hasta 2 horas antes de la hora de inicio.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva reserva</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-mis-reservas" aria-labelledby="mr-titulo">
+        <h2 class="atomo-solo-lectores" id="mr-titulo">Mis reservas</h2>
+        <form class="organismo-tabla__filtros" data-filtros>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="mr-estado">Estado</label><select class="atomo-campo" id="mr-estado" name="estado"><option value="">Todas</option><option value="pendiente">Pendiente</option><option value="confirmada">Confirmada</option><option value="cumplida">Cumplida</option><option value="cancelada">Cancelada</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Reserva</th><th scope="col">Fecha y hora</th><th scope="col">Espacio</th><th scope="col" class="organismo-tabla__numero">Personas</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><span class="atomo-dato--codigo" data-campo="codigo"></span><span class="organismo-tabla__secundario" data-campo="observaciones"></span></td>
+            <td><span data-campo="inicio" data-formato="fechaHora"></span><span class="organismo-tabla__secundario">hasta <span data-campo="fin" data-formato="hora"></span></span></td>
+            <td><span data-campo="espacio.nombre"></span><span class="organismo-tabla__secundario" data-campo="espacio.tipo" data-formato="legible"></span></td>
+            <td class="organismo-tabla__numero" data-campo="numeroPersonas"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones"><button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="cancelar" data-mostrar-si="estadosSiguientes=cancelada" data-etiqueta="Cancelar la reserva {codigo}">Cancelar</button></td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-reserva" aria-labelledby="dialogo-reserva-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-reserva-titulo" data-titulo-dialogo>Nueva reserva</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="mrf-fecha">Fecha</label><input class="atomo-campo" id="mrf-fecha" name="fecha" type="date" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="mrf-personas">Personas</label><input class="atomo-campo" id="mrf-personas" name="numeroPersonas" type="number" min="1" max="50" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="mrf-hi">Hora de llegada</label><input class="atomo-campo" id="mrf-hi" name="horaInicio" type="time" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="mrf-hf">Hora de salida</label><input class="atomo-campo" id="mrf-hf" name="horaFin" type="time" required><p class="molecula-campo__ayuda">Si es de madrugada, se entiende del día siguiente.</p><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="mrf-tipo">Tipo de espacio</label><select class="atomo-campo" id="mrf-tipo" name="tipo" data-ignorar><option value="">Cualquiera</option><option value="mesa">Mesa</option><option value="sala_vip">Sala VIP</option></select></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="mrf-espacio">Espacio disponible</label>
+              <div class="molecula-campo__con-boton"><select class="atomo-campo" id="mrf-espacio" name="idEspacio" data-tipo="entero" required><option value="">Busque los disponibles…</option><template><option></option></template></select><button class="atomo-boton atomo-boton--secundario" type="button" data-buscar-espacios><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-search"></use></svg>Buscar</button></div>
+              <p class="molecula-campo__ayuda" data-resultado-espacios aria-live="polite"></p><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="mrf-obs">Observaciones</label><textarea class="atomo-campo atomo-campo--area" id="mrf-obs" name="observaciones" maxlength="255" placeholder="Celebración, necesidades especiales…" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Reservar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

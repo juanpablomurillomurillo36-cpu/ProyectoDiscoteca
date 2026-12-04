@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis fiestas privadas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./mis-eventos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Mi espacio / <span aria-current="page">Mis fiestas privadas</span></nav>
+          <h1 class="atomo-titulo--pagina">Mis fiestas privadas</h1>
+          <p class="atomo-texto--secundario">Solicite una fiesta privada. Mientras esté «Solicitada» puede modificarla o cancelarla; el equipo la revisará y la programará.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Solicitar fiesta</button></div>
+      </div>
+      <div class="plantilla-contenido__dos-columnas">
+        <section class="organismo-tabla" id="tabla-mis-eventos" aria-labelledby="me-titulo">
+          <h2 class="atomo-solo-lectores" id="me-titulo">Mis solicitudes</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+            <thead><tr><th scope="col">Fiesta</th><th scope="col">Fecha</th><th scope="col" class="organismo-tabla__numero">Invitados</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+            <tbody data-lista><template><tr>
+              <td><a class="atomo-enlace" data-href="mis-eventos.html?id={id}"><strong data-campo="nombre"></strong></a><span class="organismo-tabla__secundario atomo-dato--codigo" data-campo="codigo"></span></td>
+              <td><span data-campo="inicio" data-formato="fechaHora"></span><span class="organismo-tabla__secundario">hasta <span data-campo="fin" data-formato="fechaHora"></span></span></td>
+              <td class="organismo-tabla__numero" data-campo="capacidadMaxima"></td>
+              <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+              <td class="organismo-tabla__acciones">
+                <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="mis-eventos.html?id={id}">Ver</a>
+                <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-mostrar-si="estado=solicitado">Modificar</button>
+                <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="cancelar" data-mostrar-si="estado=solicitado">Cancelar</button>
+              </td>
+            </tr></template></tbody>
+          </table></div>
+          <div data-parcial="estado-carga"></div>
+        </section>
+        <section class="organismo-tarjeta" aria-labelledby="me-det-titulo" data-detalle>
+          <h2 class="atomo-titulo--menor" id="me-det-titulo">Detalle</h2>
+          <p class="atomo-texto--secundario" data-sin-seleccion>Elija «Ver» en una solicitud para conocer su estado, servicios y personal asignado.</p>
+          <div data-parcial="estado-carga"></div>
+          <div class="plantilla-contenido" data-contenido hidden>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila molecula-detalle__fila--ancha"><dt class="molecula-detalle__termino">Fiesta</dt><dd class="molecula-detalle__valor"><span data-campo="nombre"></span> · <span class="atomo-insignia" data-insignia="estado"></span></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Inicio</dt><dd class="molecula-detalle__valor" data-campo="inicio" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Fin</dt><dd class="molecula-detalle__valor" data-campo="fin" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Invitados</dt><dd class="molecula-detalle__valor" data-campo="invitados"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Valor estimado</dt><dd class="molecula-detalle__valor" data-campo="valorEstimado" data-formato="moneda"></dd></div>
+              <div class="molecula-detalle__fila molecula-detalle__fila--ancha"><dt class="molecula-detalle__termino">Servicios</dt><dd class="molecula-detalle__valor" data-campo="servicios" data-formato="lista"></dd></div>
+              <div class="molecula-detalle__fila molecula-detalle__fila--ancha"><dt class="molecula-detalle__termino">Personal asignado</dt><dd class="molecula-detalle__valor" data-campo="empleadosAsignados" data-formato="lista"></dd></div>
+              <div class="molecula-detalle__fila molecula-detalle__fila--ancha"><dt class="molecula-detalle__termino">Descripción</dt><dd class="molecula-detalle__valor" data-campo="descripcion"></dd></div>
+            </dl>
+            <section aria-labelledby="me-hist-titulo">
+              <h3 class="atomo-titulo--menor" id="me-hist-titulo">Historial</h3>
+              <ol class="plantilla-contenido__pila" data-lista="historial"><template><li><span class="atomo-insignia" data-insignia="estado"></span> <span class="organismo-tabla__secundario" data-campo="fecha" data-formato="fechaHora"></span></li></template></ol>
+            </section>
+          </div>
+        </section>
+      </div>
+      <dialog class="organismo-modal" id="dialogo-fiesta" aria-labelledby="dialogo-fiesta-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-fiesta-titulo" data-titulo-dialogo>Solicitar fiesta privada</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="mef-nombre">Nombre de la fiesta</label><input class="atomo-campo" id="mef-nombre" name="nombre" required minlength="3" maxlength="100" placeholder="Cumpleaños de…"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="mef-ini">Inicio</label><input class="atomo-campo" id="mef-ini" name="inicio" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="mef-fin">Fin</label><input class="atomo-campo" id="mef-fin" name="fin" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="mef-inv">Invitados</label><input class="atomo-campo" id="mef-inv" name="invitados" type="number" min="1" step="1" required data-tipo="entero" data-origen="capacidadMaxima"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="mef-desc">Descripción</label><textarea class="atomo-campo atomo-campo--area" id="mef-desc" name="descripcion" maxlength="1000" placeholder="Temática, música, decoración que le gustaría…" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Enviar solicitud</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
