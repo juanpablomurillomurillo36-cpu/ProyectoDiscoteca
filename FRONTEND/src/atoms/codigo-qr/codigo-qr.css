@@ -1,0 +1,2 @@
+/* Átomo código QR: lienzo de tamaño fijo (width/height en el HTML) sobre fondo blanco para que lo lean las cámaras. */
+.atomo-qr { display: block; width: min(100%, 15rem); height: auto; aspect-ratio: 1; margin-inline: auto; background: #fff; border-radius: var(--radio-m); image-rendering: pixelated; }

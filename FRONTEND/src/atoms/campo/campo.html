@@ -1,0 +1,11 @@
+<!-- Átomo: campo. Las opciones que vienen de la API se clonan desde el <template> interno del <select>. -->
+<div class="vitrina__muestra vitrina__muestra--columna">
+  <input class="atomo-campo" type="text" placeholder="Texto" aria-label="Texto de ejemplo">
+  <input class="atomo-campo" type="email" placeholder="correo@dominio.com" aria-label="Correo de ejemplo">
+  <select class="atomo-campo" aria-label="Lista de ejemplo">
+    <option value="">Seleccione…</option>
+    <template><option></option></template>
+  </select>
+  <textarea class="atomo-campo atomo-campo--area" aria-label="Área de ejemplo" placeholder="Descripción"></textarea>
+  <input class="atomo-campo" type="text" aria-invalid="true" value="Valor inválido" aria-label="Campo inválido">
+</div>
