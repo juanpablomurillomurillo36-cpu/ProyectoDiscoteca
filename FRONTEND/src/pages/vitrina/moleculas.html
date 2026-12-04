@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- Vitrina Atomic Design: generada a partir de los fragmentos .html de cada componente.
+     Es HTML estático: no llama a la API y vitrina.js solo resuelve íconos, pestañas y el QR. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrina · Moléculas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <link rel="stylesheet" href="./vitrina.css">
+  <script type="module" src="./vitrina.js"></script>
+</head>
+<body class="vitrina">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <header class="vitrina__barra">
+    <span class="atomo-logo">
+      <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
+      <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">VITRINA</span></span>
+    </span>
+    <nav aria-label="Niveles de Atomic Design">
+      <ul class="vitrina__niveles">
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="atomos.html">Átomos</a></li>
+        <li><a class="atomo-enlace" href="moleculas.html" aria-current="page">Moléculas</a></li>
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="organismos.html">Organismos</a></li>
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="plantillas.html">Plantillas</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="vitrina__cuerpo">
+    <nav class="vitrina__indice" aria-label="Componentes de esta página">
+      <p class="atomo-titulo--menor">Moléculas</p>
+      <ul>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-aviso">Aviso</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-barra-progreso">Barra de progreso</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-buscador">Buscador</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-campo-formulario">Campo de formulario</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-detalle">Detalle</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-estado-carga">Estados de carga</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-grupo-botones">Grupo de botones</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-paginador">Paginador</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-tarjeta-dato">Tarjeta de dato</a></li>
+      </ul>
+    </nav>
+    <main class="vitrina__contenido" id="contenido">
+      <header class="vitrina__intro">
+        <h1 class="atomo-titulo--pagina">Moléculas</h1>
+        <p class="atomo-texto--secundario">Combinaciones de átomos con una sola tarea: campo con etiqueta y error, buscador, aviso, estados de carga, paginador, tarjeta de dato, detalle, grupo de botones y barra de progreso.</p>
+      </header>
+    <section class="vitrina__seccion" id="v-aviso" aria-labelledby="v-aviso-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-aviso-titulo">Aviso</h2>
+        <p class="atomo-texto--secundario">En las páginas está oculto (hidden) y aviso.js le pone tipo y texto.</p>
+        <p class="vitrina__archivos"><code>src/molecules/aviso/aviso.html</code> · <code>src/molecules/aviso/aviso.css</code> · <code>src/molecules/aviso/aviso.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra vitrina__muestra--columna">
+          <div class="molecula-aviso molecula-aviso--exito" role="status"><p class="molecula-aviso__texto">Usuario registrado correctamente.</p></div>
+          <div class="molecula-aviso molecula-aviso--error" role="alert"><p class="molecula-aviso__texto">El correo ya está registrado.</p></div>
+          <div class="molecula-aviso molecula-aviso--info"><p class="molecula-aviso__texto">Las notificaciones salen por Telegram.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-barra-progreso" aria-labelledby="v-barra-progreso-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-barra-progreso-titulo">Barra de progreso</h2>
+        <p class="atomo-texto--secundario">Dato.js pone value con data-progreso; nunca se usa style.</p>
+        <p class="vitrina__archivos"><code>src/molecules/barra-progreso/barra-progreso.html</code> · <code>src/molecules/barra-progreso/barra-progreso.css</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="molecula-progreso">
+          <span class="molecula-progreso__etiqueta" data-campo="etiqueta">Ocupación</span>
+          <progress class="molecula-progreso__barra" max="100" value="64" data-progreso="porcentaje">64 %</progress>
+          <span class="molecula-progreso__valor" data-campo="porcentaje" data-formato="porcentaje">64 %</span>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-buscador" aria-labelledby="v-buscador-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-buscador-titulo">Buscador</h2>
+        <p class="atomo-texto--secundario">Está dentro del formulario de filtros de cada tabla (name="q").</p>
+        <p class="vitrina__archivos"><code>src/molecules/buscador/buscador.html</code> · <code>src/molecules/buscador/buscador.css</code> · <code>src/molecules/buscador/buscador.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="molecula-buscador" role="search">
+          <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+          <label class="atomo-solo-lectores" for="vitrina-buscar">Buscar</label>
+          <input class="atomo-campo" id="vitrina-buscar" name="q" type="search" placeholder="Buscar…" autocomplete="off">
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-campo-formulario" aria-labelledby="v-campo-formulario-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-campo-formulario-titulo">Campo de formulario</h2>
+        <p class="atomo-texto--secundario">El error ya existe oculto; campo-formulario.js le pone el texto.</p>
+        <p class="vitrina__archivos"><code>src/molecules/campo-formulario/campo-formulario.html</code> · <code>src/molecules/campo-formulario/campo-formulario.css</code> · <code>src/molecules/campo-formulario/campo-formulario.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="molecula-campo">
+          <label class="atomo-etiqueta atomo-etiqueta--requerida" for="vitrina-correo">Correo</label>
+          <input class="atomo-campo" id="vitrina-correo" name="correo" type="email" required aria-describedby="vitrina-correo-ayuda vitrina-correo-error">
+          <p class="molecula-campo__ayuda" id="vitrina-correo-ayuda">Le enviaremos las confirmaciones a este correo.</p>
+          <p class="molecula-campo__error" id="vitrina-correo-error" hidden></p>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-detalle" aria-labelledby="v-detalle-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-detalle-titulo">Detalle</h2>
+        <p class="atomo-texto--secundario">Cada dd lleva data-campo y lo rellena dato.js.</p>
+        <p class="vitrina__archivos"><code>src/molecules/detalle/detalle.html</code> · <code>src/molecules/detalle/detalle.css</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <dl class="molecula-detalle">
+          <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Documento</dt><dd class="molecula-detalle__valor" data-campo="numeroDocumento">1037111222</dd></div>
+          <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Correo</dt><dd class="molecula-detalle__valor" data-campo="correo">cliente@discoteca.local</dd></div>
+          <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Estado</dt><dd class="molecula-detalle__valor"><span class="atomo-insignia atomo-insignia--ok" data-insignia="estado">Activo</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-estado-carga" aria-labelledby="v-estado-carga-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-estado-carga-titulo">Estados de carga</h2>
+        <p class="atomo-texto--secundario">Los tres bloques existen; estado-carga.js muestra uno y oculta los demás.</p>
+        <p class="vitrina__archivos"><code>src/molecules/estado-carga/estado-carga.html</code> · <code>src/molecules/estado-carga/estado-carga.css</code> · <code>src/molecules/estado-carga/estado-carga.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="molecula-estado" >
+          <div class="molecula-estado__bloque" data-bloque="cargando">
+            <span class="atomo-cargador" role="presentation"></span>
+            <p class="molecula-estado__texto">Cargando información…</p>
+          </div>
+          <div class="molecula-estado__bloque" data-bloque="vacio">
+            <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-inbox"></use></svg>
+            <p class="molecula-estado__texto" data-texto="vacio">No hay registros para mostrar.</p>
+          </div>
+          <div class="molecula-estado__bloque molecula-estado__bloque--error" data-bloque="error">
+            <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-alert"></use></svg>
+            <p class="molecula-estado__texto" data-texto="error">No se pudo cargar la información.</p>
+            <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-reintentar>Reintentar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-grupo-botones" aria-labelledby="v-grupo-botones-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-grupo-botones-titulo">Grupo de botones</h2>
+        <p class="atomo-texto--secundario">Grupo de botones (acciones de una fila o pie de formulario).</p>
+        <p class="vitrina__archivos"><code>src/molecules/grupo-botones/grupo-botones.html</code> · <code>src/molecules/grupo-botones/grupo-botones.css</code> · <code>src/molecules/grupo-botones/grupo-botones.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="molecula-grupo-botones molecula-grupo-botones--derecha">
+          <button class="atomo-boton atomo-boton--secundario" type="button">Cancelar</button>
+          <button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-paginador" aria-labelledby="v-paginador-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-paginador-titulo">Paginador</h2>
+        <p class="atomo-texto--secundario">Paginador.js le pone los textos y habilita/deshabilita los botones según meta de la API.</p>
+        <p class="vitrina__archivos"><code>src/molecules/paginador/paginador.html</code> · <code>src/molecules/paginador/paginador.css</code> · <code>src/molecules/paginador/paginador.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <nav class="molecula-paginador" aria-label="Paginación">
+          <p data-texto="resumen">Sin resultados</p>
+          <div class="molecula-paginador__controles">
+            <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-pagina="anterior" disabled>
+              <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-left"></use></svg> Anterior
+            </button>
+            <span data-texto="pagina" aria-live="polite">Página 1 de 1</span>
+            <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-pagina="siguiente" disabled>
+              Siguiente <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-tarjeta-dato" aria-labelledby="v-tarjeta-dato-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-tarjeta-dato-titulo">Tarjeta de dato</h2>
+        <p class="atomo-texto--secundario">El valor lo rellena dato.js (data-campo + data-formato).</p>
+        <p class="vitrina__archivos"><code>src/molecules/tarjeta-dato/tarjeta-dato.html</code> · <code>src/molecules/tarjeta-dato/tarjeta-dato.css</code> · <code>src/molecules/tarjeta-dato/tarjeta-dato.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <article class="molecula-tarjeta-dato">
+          <p class="molecula-tarjeta-dato__etiqueta"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg> Total vendido</p>
+          <p class="molecula-tarjeta-dato__valor" data-campo="totalVendido" data-formato="moneda">$ 286.800</p>
+          <p class="molecula-tarjeta-dato__nota">3 ventas pagadas</p>
+        </article>
+      </div>
+    </section>
+    </main>
+  </div>
+</body>
+</html>

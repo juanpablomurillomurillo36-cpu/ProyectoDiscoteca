@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Vitrina Atomic Design: generada a partir de los fragmentos .html de cada componente.
+     Es HTML estático: no llama a la API y vitrina.js solo resuelve íconos, pestañas y el QR. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrina · Átomos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <link rel="stylesheet" href="./vitrina.css">
+  <script type="module" src="./vitrina.js"></script>
+</head>
+<body class="vitrina">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <header class="vitrina__barra">
+    <span class="atomo-logo">
+      <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
+      <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">VITRINA</span></span>
+    </span>
+    <nav aria-label="Niveles de Atomic Design">
+      <ul class="vitrina__niveles">
+        <li><a class="atomo-enlace" href="atomos.html" aria-current="page">Átomos</a></li>
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="moleculas.html">Moléculas</a></li>
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="organismos.html">Organismos</a></li>
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="plantillas.html">Plantillas</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="vitrina__cuerpo">
+    <nav class="vitrina__indice" aria-label="Componentes de esta página">
+      <p class="atomo-titulo--menor">Átomos</p>
+      <ul>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-boton">Botón</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-campo">Campo</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-cargador">Cargador</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-casilla">Casilla</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-codigo-qr">Código QR</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-dato">Dato</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-enlace">Enlace</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-etiqueta">Etiqueta</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-icono">Ícono</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-insignia">Insignia</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-logo">Logo</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-titulo">Títulos y textos</a></li>
+      </ul>
+    </nav>
+    <main class="vitrina__contenido" id="contenido">
+      <header class="vitrina__intro">
+        <h1 class="atomo-titulo--pagina">Átomos</h1>
+        <p class="atomo-texto--secundario">Las piezas mínimas: botón, campo, etiqueta, ícono, insignia, enlace, logo, títulos, dato, cargador, casilla y código QR. Cada una tiene su .html, .css y .js en src/atoms/.</p>
+      </header>
+    <section class="vitrina__seccion" id="v-boton" aria-labelledby="v-boton-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-boton-titulo">Botón</h2>
+        <p class="atomo-texto--secundario">Siempre &lt;button&gt; (o &lt;a&gt; si navega). El texto va dentro del botón.</p>
+        <p class="vitrina__archivos"><code>src/atoms/boton/boton.html</code> · <code>src/atoms/boton/boton.css</code> · <code>src/atoms/boton/boton.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra">
+          <button class="atomo-boton atomo-boton--primario" type="button">Guardar</button>
+          <button class="atomo-boton atomo-boton--secundario" type="button">Cancelar</button>
+          <button class="atomo-boton atomo-boton--peligro" type="button">Desactivar</button>
+          <button class="atomo-boton atomo-boton--fantasma" type="button">Ver más</button>
+          <button class="atomo-boton atomo-boton--primario atomo-boton--chico" type="button">Chico</button>
+          <button class="atomo-boton atomo-boton--primario esta-cargando" type="button" aria-busy="true">Guardando</button>
+          <button class="atomo-boton atomo-boton--secundario" type="button" disabled>Deshabilitado</button>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-campo" aria-labelledby="v-campo-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-campo-titulo">Campo</h2>
+        <p class="atomo-texto--secundario">Las opciones que vienen de la API se clonan desde el &lt;template&gt; interno del &lt;select&gt;.</p>
+        <p class="vitrina__archivos"><code>src/atoms/campo/campo.html</code> · <code>src/atoms/campo/campo.css</code> · <code>src/atoms/campo/campo.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra vitrina__muestra--columna">
+          <input class="atomo-campo" type="text" placeholder="Texto" aria-label="Texto de ejemplo">
+          <input class="atomo-campo" type="email" placeholder="correo@dominio.com" aria-label="Correo de ejemplo">
+          <select class="atomo-campo" aria-label="Lista de ejemplo">
+            <option value="">Seleccione…</option>
+            <template><option></option></template>
+          </select>
+          <textarea class="atomo-campo atomo-campo--area" aria-label="Área de ejemplo" placeholder="Descripción"></textarea>
+          <input class="atomo-campo" type="text" aria-invalid="true" value="Valor inválido" aria-label="Campo inválido">
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-cargador" aria-labelledby="v-cargador-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-cargador-titulo">Cargador</h2>
+        <p class="atomo-texto--secundario">Se muestra u oculta (hidden); no se crea con JS.</p>
+        <p class="vitrina__archivos"><code>src/atoms/cargador/cargador.html</code> · <code>src/atoms/cargador/cargador.css</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra">
+          <span class="atomo-cargador" role="presentation"></span>
+          <span class="atomo-cargador atomo-cargador--chico" role="presentation"></span>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-casilla" aria-labelledby="v-casilla-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-casilla-titulo">Casilla</h2>
+        <p class="atomo-texto--secundario">Casilla e interruptor (el input va dentro de su label).</p>
+        <p class="vitrina__archivos"><code>src/atoms/casilla/casilla.html</code> · <code>src/atoms/casilla/casilla.css</code> · <code>src/atoms/casilla/casilla.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra">
+          <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" checked> Acepto el tratamiento de datos</label>
+          <label class="atomo-casilla atomo-casilla--interruptor"><input class="atomo-casilla__entrada" type="checkbox" role="switch" checked> Recibir promociones</label>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-codigo-qr" aria-labelledby="v-codigo-qr-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-codigo-qr-titulo">Código QR</h2>
+        <p class="atomo-texto--secundario">Se dibuja con codigo-qr.js sobre un &lt;canvas&gt; ya maquetado (tamaño fijo en el HTML).</p>
+        <p class="vitrina__archivos"><code>src/atoms/codigo-qr/codigo-qr.css</code> · <code>src/atoms/codigo-qr/codigo-qr.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra"><canvas class="atomo-qr" width="240" height="240" data-qr-vitrina="IBIZA-VITRINA" aria-label="Código QR de ejemplo"></canvas></div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-dato" aria-labelledby="v-dato-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-dato-titulo">Dato</h2>
+        <p class="atomo-texto--secundario">El texto lo pone dato.js desde la API (data-campo + data-formato); aquí se ve el formato.</p>
+        <p class="vitrina__archivos"><code>src/atoms/dato/dato.html</code> · <code>src/atoms/dato/dato.css</code> · <code>src/atoms/dato/dato.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra vitrina__muestra--columna">
+          <span class="atomo-dato atomo-dato--grande" data-campo="total" data-formato="moneda">$ 1.950.000</span>
+          <span class="atomo-dato" data-campo="fecha" data-formato="fecha">9 dic 2026</span>
+          <span class="atomo-dato atomo-dato--secundario" data-campo="inicio" data-formato="fechaHora">13 dic 2026, 9:00 p. m.</span>
+          <span class="atomo-dato atomo-dato--codigo" data-campo="codigo">R-SEED0001</span>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-enlace" aria-labelledby="v-enlace-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-enlace-titulo">Enlace</h2>
+        <p class="atomo-texto--secundario">El href de los enlaces a registros lo pone dato.js con data-href="pagina.html?id={id}".</p>
+        <p class="vitrina__archivos"><code>src/atoms/enlace/enlace.html</code> · <code>src/atoms/enlace/enlace.css</code> · <code>src/atoms/enlace/enlace.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra">
+          <a class="atomo-enlace" href="#">Ver detalle</a>
+          <a class="atomo-enlace atomo-enlace--discreto" href="#">Volver al listado</a>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-etiqueta" aria-labelledby="v-etiqueta-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-etiqueta-titulo">Etiqueta</h2>
+        <p class="atomo-texto--secundario">Siempre asociada a su campo con for/id.</p>
+        <p class="vitrina__archivos"><code>src/atoms/etiqueta/etiqueta.html</code> · <code>src/atoms/etiqueta/etiqueta.css</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra vitrina__muestra--columna">
+          <label class="atomo-etiqueta" for="vitrina-etiqueta-1">Nombre</label>
+          <label class="atomo-etiqueta atomo-etiqueta--requerida" for="vitrina-etiqueta-2">Correo (obligatorio)</label>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-icono" aria-labelledby="v-icono-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-icono-titulo">Ícono</h2>
+        <p class="atomo-texto--secundario">&lt;use data-icono="i-nombre"&gt; recibe su href desde icono.js (la ruta del sprite depende de la página).</p>
+        <p class="vitrina__archivos"><code>src/atoms/icono/icono.html</code> · <code>src/atoms/icono/icono.css</code> · <code>src/atoms/icono/icono.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra">
+          <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-home"></use></svg>
+          <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-users"></use></svg>
+          <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-calendar"></use></svg>
+          <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-telegram"></use></svg>
+          <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-qr"></use></svg>
+          <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-alert"></use></svg>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-insignia" aria-labelledby="v-insignia-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-insignia-titulo">Insignia</h2>
+        <p class="atomo-texto--secundario">Insignia.js le pone la variante y el texto según el estado que llega de la API.</p>
+        <p class="vitrina__archivos"><code>src/atoms/insignia/insignia.html</code> · <code>src/atoms/insignia/insignia.css</code> · <code>src/atoms/insignia/insignia.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra">
+          <span class="atomo-insignia atomo-insignia--ok">Activo</span>
+          <span class="atomo-insignia atomo-insignia--aviso">Pendiente</span>
+          <span class="atomo-insignia atomo-insignia--proceso">En curso</span>
+          <span class="atomo-insignia atomo-insignia--error">Cancelada</span>
+          <span class="atomo-insignia atomo-insignia--neutra">Inactivo</span>
+          <span class="atomo-insignia atomo-insignia--dorada">VIP</span>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-logo" aria-labelledby="v-logo-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-logo-titulo">Logo</h2>
+        <p class="atomo-texto--secundario">Logotipo.</p>
+        <p class="vitrina__archivos"><code>src/atoms/logo/logo.html</code> · <code>src/atoms/logo/logo.css</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <span class="atomo-logo">
+          <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
+          <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">NIGHT CLUB</span></span>
+        </span>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-titulo" aria-labelledby="v-titulo-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-titulo-titulo">Títulos y textos</h2>
+        <p class="atomo-texto--secundario">Títulos y textos.</p>
+        <p class="vitrina__archivos"><code>src/atoms/titulo/titulo.html</code> · <code>src/atoms/titulo/titulo.css</code> · <code>src/atoms/titulo/titulo.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="vitrina__muestra vitrina__muestra--columna">
+          <h1 class="atomo-titulo--pagina">Título de página</h1>
+          <h2 class="atomo-titulo--seccion">Título de sección</h2>
+          <h3 class="atomo-titulo--menor">Título menor</h3>
+          <p class="atomo-texto--secundario">Texto secundario de apoyo.</p>
+        </div>
+      </div>
+    </section>
+    </main>
+  </div>
+</body>
+</html>
