@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roles · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./roles.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Seguridad / <span aria-current="page">Roles</span></nav>
+          <h1 class="atomo-titulo--pagina">Roles</h1>
+          <p class="atomo-texto--secundario">Agrupan los permisos que recibe cada usuario. Los roles base no se pueden inactivar.</p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="roles.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo rol</button>
+        </div>
+      </div>
+
+      <section class="organismo-tabla" id="tabla-roles" aria-labelledby="tabla-roles-titulo">
+        <h2 class="atomo-solo-lectores" id="tabla-roles-titulo">Listado de roles</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador">
+            <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+            <label class="atomo-solo-lectores" for="roles-q">Buscar rol</label>
+            <input class="atomo-campo" id="roles-q" name="q" type="search" placeholder="Buscar por nombre…">
+          </div>
+          <div class="organismo-tabla__filtro">
+            <label class="atomo-etiqueta" for="roles-estado">Estado</label>
+            <select class="atomo-campo" id="roles-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select>
+          </div>
+          <div class="organismo-tabla__filtro">
+            <label class="atomo-etiqueta" for="roles-orden">Ordenar por</label>
+            <select class="atomo-campo" id="roles-orden" name="sort"><option value="nombre">Nombre (A-Z)</option><option value="-nombre">Nombre (Z-A)</option><option value="estado">Estado</option></select>
+          </div>
+        </form>
+        <div class="organismo-tabla__desplazable">
+          <table class="organismo-tabla__tabla">
+            <thead><tr><th scope="col">Rol</th><th scope="col" class="organismo-tabla__numero">Permisos</th><th scope="col" class="organismo-tabla__numero">Usuarios</th><th scope="col">Tipo</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+            <tbody data-lista>
+              <template>
+                <tr>
+                  <td><strong data-campo="nombre"></strong><span class="organismo-tabla__secundario" data-campo="descripcion"></span></td>
+                  <td class="organismo-tabla__numero" data-campo="totalPermisos" data-formato="numero"></td>
+                  <td class="organismo-tabla__numero" data-campo="totalUsuarios" data-formato="numero"></td>
+                  <td><span class="atomo-insignia atomo-insignia--dorada" data-mostrar-si="esBase">Base</span><span class="atomo-insignia atomo-insignia--neutra" data-ocultar-si="esBase">Personalizado</span></td>
+                  <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+                  <td class="organismo-tabla__acciones">
+                    <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="rol-permisos.html?id={id}" data-etiqueta="Permisos del rol {nombre}" data-permiso="roles.ver">Permisos</a>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-etiqueta="Editar el rol {nombre}" data-permiso="roles.editar">Editar</button>
+                    <span data-ocultar-si="esBase"><button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=activo" data-permiso="roles.cambiar_estado">Inactivar</button><button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=inactivo" data-permiso="roles.cambiar_estado">Activar</button></span>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+
+      <dialog class="organismo-modal" id="dialogo-rol" aria-labelledby="dialogo-rol-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera">
+            <h2 class="atomo-titulo--seccion" id="dialogo-rol-titulo" data-titulo-dialogo>Nuevo rol</h2>
+            <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button>
+          </div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="molecula-campo">
+            <label class="atomo-etiqueta atomo-etiqueta--requerida" for="rol-nombre">Nombre</label>
+            <input class="atomo-campo" id="rol-nombre" name="nombre" required minlength="3" maxlength="50">
+            <p class="molecula-campo__error" hidden></p>
+          </div>
+          <div class="molecula-campo">
+            <label class="atomo-etiqueta" for="rol-descripcion">Descripción</label>
+            <textarea class="atomo-campo atomo-campo--area" id="rol-descripcion" name="descripcion" maxlength="200" data-vacio="null"></textarea>
+            <p class="molecula-campo__error" hidden></p>
+          </div>
+          <div class="molecula-campo" data-bloque-permisos>
+            <label class="atomo-etiqueta atomo-etiqueta--requerida" for="rol-permisos">Permisos iniciales</label>
+            <select class="atomo-campo" id="rol-permisos" name="permisos" data-tipo="entero" multiple size="8" required data-solo-crear aria-describedby="rol-permisos-ayuda"><template><option></option></template></select>
+            <p class="molecula-campo__ayuda" id="rol-permisos-ayuda">Mantenga Ctrl (o Cmd) para elegir varios. Después puede ajustarlos en «Permisos».</p>
+            <p class="molecula-campo__error" hidden></p>
+          </div>
+          <div class="organismo-formulario__acciones">
+            <button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button>
+            <button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
