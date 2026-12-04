@@ -202,3 +202,11 @@ Nombres conservados: `clientes.puntos_acumulados` → `saldo`; `ventas.puntos` �
 | 2026-11-28 | 020-desempeno | Permiso `indicadores.ver` (Administrador y Empleado). `reportes.ver` sigue inactivo | FR-001..FR-006, TBD-11 |
 
 Sin tablas ni columnas nuevas: los indicadores son consultas de solo lectura sobre las tablas de 007-017.
+
+## 022-administracion-telegram
+
+| Fecha | Spec | Cambio | Justificación |
+|---|---|---|---|
+| 2026-12-04 | 022-administracion-telegram | Permiso `telegram.administrar` (módulo `telegram`, solo Administrador) | FR-009, RNF-SEG-04 |
+
+Sin tablas ni columnas nuevas: el perfil del bot vive en Telegram; los vínculos y envíos reutilizan `vinculos_telegram` y `envios` (018).

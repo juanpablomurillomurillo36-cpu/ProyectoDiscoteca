@@ -15,7 +15,7 @@ El proyecto se construyó con **Desarrollo Guiado por Especificaciones (Spec-Dri
 | | |
 |---|---|
 | **Specs implementadas** | 21 (`specs/001` … `specs/021`) |
-| **Endpoints REST** | 251 bajo `/api/v1` |
+| **Endpoints REST** | 259 bajo `/api/v1` (251 + 8 de la spec 022) |
 | **Pruebas automáticas** | 411 (Jest + Supertest), una por escenario de aceptación |
 | **Pruebas de API** | 527 peticiones y 2 099 aserciones (Postman + Newman), con éxito y error por endpoint |
 | **Documentación** | Swagger UI en `/api/v1/docs` (OpenAPI 3.0) |
@@ -129,7 +129,7 @@ La guía completa (variables de entorno, problemas comunes, arquitectura y segur
 |---|---|---|
 | Pruebas de cada escenario de las specs | `npm test` | 411 pruebas en 23 archivos: un archivo por spec y una `describe` por historia de usuario |
 | Colección Postman con **una carpeta por spec** y casos de **éxito y error** por endpoint | `npm run test:api` (Newman) o importar `BACKEND/docs/postman/` en Postman | 527 peticiones, 2 099 aserciones, 0 fallas. Reporte JUnit en `BACKEND/docs/postman/reporte-newman.xml` |
-| Swagger / OpenAPI | `/api/v1/docs` | 251 operaciones agrupadas por spec |
+| Swagger / OpenAPI | `/api/v1/docs` | 259 operaciones agrupadas por spec |
 | Prueba en vivo con Telegram | `npm run telegram:probar` | Vinculación, aviso, campaña con foto y baja por botón contra el bot real |
 
 **Probar a mano:** la guía de la sección [Cómo probar todos los endpoints](#cómo-probar-todos-los-endpoints) explica las tres formas y trae la lista de los 251 endpoints. La guía detallada de Postman (importar, obtener los tokens, el orden de las carpetas, los tokens que llegan por correo y la lista de todos los GET) está en [BACKEND/README.md, sección 3.5](BACKEND/README.md#35-ejecutar-a-mano-en-postman).
@@ -280,7 +280,7 @@ Las filas marcadas *Sin token* se envían con **Auth Type → No Auth**.
 
 ### Lista completa de endpoints
 
-Son 251 endpoints agrupados por spec. Haga clic en cada spec para desplegar sus endpoints. La carpeta de Postman tiene el mismo nombre que la spec, por si prefiere abrir allí la petición ya armada.
+Son 259 endpoints agrupados por spec (los 8 de la 022 se agregaron con el frontend). Haga clic en cada spec para desplegar sus endpoints. La carpeta de Postman tiene el mismo nombre que la spec, por si prefiere abrir allí la petición ya armada.
 
 - **Token**: con qué rol se hizo el caso de éxito. El rol Admin también tiene acceso a las rutas marcadas *Empleado*.
 - **Éxito**: código HTTP esperado si todo sale bien.
@@ -710,6 +710,22 @@ Son 251 endpoints agrupados por spec. Haga clic en cada spec para desplegar sus 
 | # | Método | Ruta | Token | Éxito | Errores probados | Cuerpo de ejemplo |
 |---|---|---|---|---|---|---|
 | 251 | `GET` | `/telegram/estado` | Admin | 200 | 403 | — |
+
+</details>
+
+<details>
+<summary><b>022 Administracion del bot de Telegram</b> · 8 endpoints</summary>
+
+| # | Método | Ruta | Token | Éxito | Errores probados | Cuerpo de ejemplo |
+|---|---|---|---|---|---|---|
+| 252 | `GET` | `/telegram/bot` | Admin | 200 | 403 | — |
+| 253 | `PUT` | `/telegram/bot` | Admin | 200 | 422 | `{"descripcionCorta":"Ibiza Night Club - Envigado. Reservas, eventos y promociones."}` |
+| 254 | `PUT` | `/telegram/bot/comandos` | Admin | 200 | 422 | `{"comandos":[{"comando":"ayuda","descripcion":"Ver los comandos"},{"comando":"baja","descripcion":"Dejar de recibir promociones"}]}` |
+| 255 | `PATCH` | `/telegram/bot/polling` | Admin | 200 | 422 | `{"activo":true}` |
+| 256 | `POST` | `/telegram/bot/mensajes` | Admin | 201 | 409 | `{"idVinculo":1,"texto":"Prueba del panel"}` (requiere un chat real) |
+| 257 | `GET` | `/telegram/vinculos` | Admin | 200 | 422 | — |
+| 258 | `PATCH` | `/telegram/vinculos/:id/estado` | Admin | 200 | 409 | `{"estado":"inactivo","motivo":"Cambio de telefono"}` |
+| 259 | `GET` | `/telegram/envios` | Admin | 200 | 422 | — |
 
 </details>
 
