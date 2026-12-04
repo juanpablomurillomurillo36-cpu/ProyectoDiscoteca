@@ -1,0 +1,2 @@
+# Variables locales del frontend (src/env.js sí se versiona con los valores por defecto)
+.env

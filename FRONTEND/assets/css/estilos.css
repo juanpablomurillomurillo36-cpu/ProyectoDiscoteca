@@ -1,0 +1,56 @@
+/* ==========================================================================
+   assets/css/estilos.css — punto de entrada único de estilos.
+   Orden Atomic Design: tokens -> base -> átomos -> moléculas -> organismos -> plantillas.
+   Cada componente tiene su propia hoja junto a su .html y su .js en src/.
+   ========================================================================== */
+@import url("variables.css");
+@import url("base.css");
+
+/* Átomos */
+@import url("../../src/atoms/boton/boton.css");
+@import url("../../src/atoms/campo/campo.css");
+@import url("../../src/atoms/etiqueta/etiqueta.css");
+@import url("../../src/atoms/icono/icono.css");
+@import url("../../src/atoms/insignia/insignia.css");
+@import url("../../src/atoms/enlace/enlace.css");
+@import url("../../src/atoms/logo/logo.css");
+@import url("../../src/atoms/titulo/titulo.css");
+@import url("../../src/atoms/dato/dato.css");
+@import url("../../src/atoms/cargador/cargador.css");
+@import url("../../src/atoms/casilla/casilla.css");
+@import url("../../src/atoms/codigo-qr/codigo-qr.css");
+
+/* Moléculas */
+@import url("../../src/molecules/campo-formulario/campo-formulario.css");
+@import url("../../src/molecules/buscador/buscador.css");
+@import url("../../src/molecules/aviso/aviso.css");
+@import url("../../src/molecules/estado-carga/estado-carga.css");
+@import url("../../src/molecules/paginador/paginador.css");
+@import url("../../src/molecules/tarjeta-dato/tarjeta-dato.css");
+@import url("../../src/molecules/detalle/detalle.css");
+@import url("../../src/molecules/grupo-botones/grupo-botones.css");
+@import url("../../src/molecules/barra-progreso/barra-progreso.css");
+
+/* Organismos */
+@import url("../../src/organisms/menu-lateral/menu-lateral.css");
+@import url("../../src/organisms/barra-superior/barra-superior.css");
+@import url("../../src/organisms/encabezado-pagina/encabezado-pagina.css");
+@import url("../../src/organisms/tabla-datos/tabla-datos.css");
+@import url("../../src/organisms/formulario/formulario.css");
+@import url("../../src/organisms/modal/modal.css");
+@import url("../../src/organisms/notificacion/notificacion.css");
+@import url("../../src/organisms/pestanas/pestanas.css");
+@import url("../../src/organisms/lista-lineas/lista-lineas.css");
+@import url("../../src/organisms/tarjeta/tarjeta.css");
+@import url("../../src/organisms/cabecera-publica/cabecera-publica.css");
+@import url("../../src/organisms/pie-publico/pie-publico.css");
+@import url("../../src/organisms/cartelera/cartelera.css");
+@import url("../../src/organisms/vinculo-telegram/vinculo-telegram.css");
+@import url("../../src/organisms/campos-cliente/campos-cliente.css");
+@import url("../../src/organisms/comprobante/comprobante.css");
+
+/* Plantillas */
+@import url("../../src/templates/plantilla-panel/plantilla-panel.css");
+@import url("../../src/templates/plantilla-autenticacion/plantilla-autenticacion.css");
+@import url("../../src/templates/plantilla-publica/plantilla-publica.css");
+@import url("../../src/templates/plantilla-contenido/plantilla-contenido.css");
