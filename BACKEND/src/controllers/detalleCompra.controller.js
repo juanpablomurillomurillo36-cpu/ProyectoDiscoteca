@@ -8,14 +8,17 @@
 const detalleCompraService = require('../services/detalleCompra.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class DetalleCompraController {
   /** GET /compras/:id/detalles (solo lectura) */
-  listar = capturarAsync(async (req, res) => {
-    const datos = await detalleCompraService.listarDeCompra(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.LISTA('lineas de la compra'), datos });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const datos = await detalleCompraService.listarDeCompra(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.LISTA('lineas de la compra'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new DetalleCompraController();

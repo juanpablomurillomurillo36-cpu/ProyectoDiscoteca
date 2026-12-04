@@ -8,7 +8,6 @@
 const usuarioService = require('../services/usuario.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 /** Datos del cliente HTTP para la bitacora de accesos (003, FR-003). */
 function contextoDe(req) {
@@ -17,65 +16,101 @@ function contextoDe(req) {
 
 class UsuarioController {
   /** GET /usuarios  (HU-11) */
-  listar = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite, busqueda } = await usuarioService.listar(req.query);
-    const sinResultados = busqueda !== null && total === 0;
-    return respuesta.listado(res, {
-      mensaje: sinResultados ? MENSAJES.USUARIO.NO_ENCONTRADO : MENSAJES.EXITO.LISTA('usuarios'),
-      datos,
-      total,
-      pagina,
-      limite
-    });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite, busqueda } = await usuarioService.listar(req.query);
+      const sinResultados = busqueda !== null && total === 0;
+      return respuesta.listado(res, {
+        mensaje: sinResultados ? MENSAJES.USUARIO.NO_ENCONTRADO : MENSAJES.EXITO.LISTA('usuarios'),
+        datos,
+        total,
+        pagina,
+        limite
+      });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   /** POST /usuarios  (HU-10) */
-  crear = capturarAsync(async (req, res) => {
-    const usuario = await usuarioService.crear(req.body, req.usuario);
-    res.set('Location', `/api/v1/usuarios/${usuario.id}`);
-    return respuesta.creado(res, { mensaje: MENSAJES.USUARIO.REGISTRADO, datos: usuario });
-  });
+  crear = async (req, res, next) => {
+    try {
+      const usuario = await usuarioService.crear(req.body, req.usuario);
+      res.set('Location', `/api/v1/usuarios/${usuario.id}`);
+      return respuesta.creado(res, { mensaje: MENSAJES.USUARIO.REGISTRADO, datos: usuario });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   /** PATCH /usuarios/estado  (HU-13 masivo) */
-  cambiarEstadoMasivo = capturarAsync(async (req, res) => {
-    const resultado = await usuarioService.cambiarEstadoMasivo(req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.USUARIO.ESTADO_MASIVO(resultado.exitosos, resultado.total), datos: resultado });
-  });
+  cambiarEstadoMasivo = async (req, res, next) => {
+    try {
+      const resultado = await usuarioService.cambiarEstadoMasivo(req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.USUARIO.ESTADO_MASIVO(resultado.exitosos, resultado.total), datos: resultado });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   /** GET /usuarios/:id  (HU-11) */
-  obtener = capturarAsync(async (req, res) => {
-    const usuario = await usuarioService.obtenerPorId(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Usuario'), datos: usuario });
-  });
+  obtener = async (req, res, next) => {
+    try {
+      const usuario = await usuarioService.obtenerPorId(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Usuario'), datos: usuario });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   /** PUT /usuarios/:id  (HU-12) */
-  actualizar = capturarAsync(async (req, res) => {
-    const usuario = await usuarioService.actualizar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.USUARIO.ACTUALIZADO, datos: usuario });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const usuario = await usuarioService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.USUARIO.ACTUALIZADO, datos: usuario });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   /** PATCH /usuarios/:id/estado  (HU-13) */
-  cambiarEstado = capturarAsync(async (req, res) => {
-    const usuario = await usuarioService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.USUARIO.ESTADO_ACTUALIZADO(usuario.estado), datos: usuario });
-  });
+  cambiarEstado = async (req, res, next) => {
+    try {
+      const usuario = await usuarioService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.USUARIO.ESTADO_ACTUALIZADO(usuario.estado), datos: usuario });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   /** POST /auth/login  (HU-15) */
-  iniciarSesion = capturarAsync(async (req, res) => {
-    const sesion = await usuarioService.iniciarSesion(req.body, contextoDe(req));
-    return respuesta.exito(res, { mensaje: MENSAJES.AUTH.LOGIN_EXITOSO, datos: sesion });
-  });
+  iniciarSesion = async (req, res, next) => {
+    try {
+      const sesion = await usuarioService.iniciarSesion(req.body, contextoDe(req));
+      return respuesta.exito(res, { mensaje: MENSAJES.AUTH.LOGIN_EXITOSO, datos: sesion });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   /** GET /auth/sesion: datos del usuario del token (lo usa el frontend para armar el menu). */
-  sesion = capturarAsync(async (req, res) => {
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Usuario'), datos: req.usuario });
-  });
+  sesion = async (req, res, next) => {
+    try {
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Usuario'), datos: req.usuario });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   /** GET /reportes/usuarios  (HU-14) */
-  reporte = capturarAsync(async (req, res) => {
-    const reporte = await usuarioService.reporte(req.query);
-    return respuesta.exito(res, { mensaje: MENSAJES.USUARIO.REPORTE, datos: reporte });
-  });
+  reporte = async (req, res, next) => {
+    try {
+      const reporte = await usuarioService.reporte(req.query);
+      return respuesta.exito(res, { mensaje: MENSAJES.USUARIO.REPORTE, datos: reporte });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new UsuarioController();

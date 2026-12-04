@@ -8,7 +8,6 @@
 const tokenRevocadoService = require('../services/tokenRevocado.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 /** Datos del cliente HTTP para la bitacora de accesos (003, FR-003). */
 function contextoDe(req) {
@@ -17,10 +16,14 @@ function contextoDe(req) {
 
 class TokenRevocadoController {
   /** POST /auth/logout  (HU-18) */
-  cerrarSesion = capturarAsync(async (req, res) => {
-    await tokenRevocadoService.cerrarSesion(req.usuario, req.sesion, contextoDe(req));
-    return respuesta.exito(res, { mensaje: MENSAJES.AUTH.LOGOUT });
-  });
+  cerrarSesion = async (req, res, next) => {
+    try {
+      await tokenRevocadoService.cerrarSesion(req.usuario, req.sesion, contextoDe(req));
+      return respuesta.exito(res, { mensaje: MENSAJES.AUTH.LOGOUT });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new TokenRevocadoController();
