@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de puntos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-puntos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Programa de puntos / <span aria-current="page">Reporte de puntos</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de puntos</h1>
+          <p class="atomo-texto--secundario">Puntos acumulados, canjeados y revertidos en el periodo, recompensas más canjeadas, actividad diaria y clientes que más acumularon.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rp-desde">Desde</label><input class="atomo-campo" id="rp-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rp-hasta">Hasta</label><input class="atomo-campo" id="rp-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Acumulados</p><p class="molecula-tarjeta-dato__valor" data-campo="puntosAcumulados" data-formato="puntos"></p><p class="molecula-tarjeta-dato__nota"><span data-campo="clientesQueAcumularon"></span> cliente(s)</p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Canjeados</p><p class="molecula-tarjeta-dato__valor" data-campo="puntosCanjeados" data-formato="puntos"></p><p class="molecula-tarjeta-dato__nota"><span data-campo="canjes"></span> canje(s)</p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Revertidos</p><p class="molecula-tarjeta-dato__valor" data-campo="puntosRevertidos" data-formato="puntos"></p><p class="molecula-tarjeta-dato__nota">Ventas anuladas</p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Ajustes</p><p class="molecula-tarjeta-dato__valor" data-campo="ajustes" data-formato="puntos"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Saldo vigente total</p><p class="molecula-tarjeta-dato__valor" data-campo="saldoVigenteTotal" data-formato="puntos"></p><p class="molecula-tarjeta-dato__nota"><span data-campo="clientesConSaldo"></span> cliente(s) con saldo</p></article>
+        </div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tabla" aria-labelledby="rp-rec-titulo"><h2 class="atomo-titulo--menor" id="rp-rec-titulo">Canjes por recompensa</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Recompensa</th><th scope="col" class="organismo-tabla__numero">Canjes</th><th scope="col" class="organismo-tabla__numero">Puntos</th></tr></thead>
+            <tbody data-lista="canjeadosPorRecompensa"><template><tr><td data-campo="recompensa"></td><td class="organismo-tabla__numero" data-campo="canjes"></td><td class="organismo-tabla__numero" data-campo="puntos" data-formato="numero"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>No hubo canjes en el periodo.</p></section>
+          <section class="organismo-tabla" aria-labelledby="rp-top-titulo"><h2 class="atomo-titulo--menor" id="rp-top-titulo">Clientes que más acumularon</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Cliente</th><th scope="col" class="organismo-tabla__numero">Puntos</th></tr></thead>
+            <tbody data-lista="clientesQueMasAcumularon"><template><tr><td><a class="atomo-enlace" data-href="puntos-clientes.html?cliente={idCliente}" data-campo="nombre"></a></td><td class="organismo-tabla__numero" data-campo="puntos" data-formato="numero"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Nadie acumuló puntos en el periodo.</p></section>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="rp-dia-titulo"><h2 class="atomo-titulo--menor" id="rp-dia-titulo">Actividad diaria</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Día</th><th scope="col" class="organismo-tabla__numero">Acumulados</th><th scope="col" class="organismo-tabla__numero">Canjeados</th></tr></thead>
+          <tbody data-lista="actividadDiaria"><template><tr><td data-campo="fecha" data-formato="fecha"></td><td class="organismo-tabla__numero" data-campo="acumulados" data-formato="numero"></td><td class="organismo-tabla__numero" data-campo="canjeados" data-formato="numero"></td></tr></template></tbody></table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin actividad en el periodo.</p></section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
