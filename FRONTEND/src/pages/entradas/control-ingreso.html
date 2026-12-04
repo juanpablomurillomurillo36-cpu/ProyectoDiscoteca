@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de ingreso · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./control-ingreso.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Puerta / <span aria-current="page">Control de ingreso</span></nav>
+          <h1 class="atomo-titulo--pagina">Control de ingreso</h1>
+          <p class="atomo-texto--secundario">Lea el QR del cliente (o busque su documento) y registre la entrada o la salida.</p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <button class="atomo-boton atomo-boton--secundario" type="button" data-abrir-modal="dialogo-registro-rapido"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Registro rápido</button>
+        </div>
+      </div>
+
+      <section class="organismo-tarjeta" id="ocupacion" aria-labelledby="ocupacion-titulo">
+        <header class="organismo-tarjeta__cabecera">
+          <h2 class="atomo-titulo--menor" id="ocupacion-titulo">Ocupación de la noche <span data-campo="noche" data-formato="fecha"></span></h2>
+          <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-actualizar-ocupacion><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Actualizar</button>
+        </header>
+        <div class="molecula-progreso molecula-progreso--amplia">
+          <span class="molecula-progreso__etiqueta"><strong data-campo="ocupacion" data-formato="numero">0</strong> de <span data-campo="aforoMaximo" data-formato="numero"></span> personas · <span data-campo="disponible" data-formato="numero"></span> cupos libres</span>
+          <progress class="molecula-progreso__barra" max="100" value="0" data-progreso="porcentaje">0 %</progress>
+          <span class="molecula-progreso__valor" data-campo="porcentaje" data-formato="porcentaje"></span>
+        </div>
+        <div class="molecula-aviso molecula-aviso--advertencia" role="alert" data-mostrar-si="alerta" hidden><p class="molecula-aviso__texto" data-campo="mensajeAlerta"></p></div>
+      </section>
+
+      <div class="plantilla-contenido__mitades">
+        <form class="organismo-tarjeta organismo-formulario" id="form-qr" novalidate>
+          <h2 class="atomo-titulo--menor"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-qr"></use></svg> Leer código QR</h2>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="qr-token">Código del QR</label><input class="atomo-campo" id="qr-token" name="token" required minlength="8" maxlength="64" autocomplete="off" autofocus aria-describedby="qr-token-ayuda"><p class="molecula-campo__ayuda" id="qr-token-ayuda">El lector escribe el código y pulsa Enter.</p><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta" for="qr-puerta">Puerta</label><select class="atomo-campo" id="qr-puerta" name="puerta" data-ignorar><option value="Principal">Principal</option><option value="VIP">VIP</option><option value="Lateral">Lateral</option></select></div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-search"></use></svg>Consultar</button></div>
+        </form>
+
+        <form class="organismo-tarjeta organismo-formulario" id="form-documento" novalidate data-permiso="clientes.ver">
+          <h2 class="atomo-titulo--menor"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-user"></use></svg> Buscar por documento</h2>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="doc-q">Documento o nombre</label><input class="atomo-campo" id="doc-q" name="q" required minlength="3" autocomplete="off"><p class="molecula-campo__error" hidden></p></div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-search"></use></svg>Buscar</button></div>
+          <ul class="molecula-detalle" data-lista hidden>
+            <template><li class="molecula-detalle__fila"><span class="molecula-detalle__valor"><strong data-campo="nombreCompleto"></strong> · <span data-campo="numeroDocumento"></span> <span class="atomo-insignia" data-insignia="estado"></span></span><button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-elegir-cliente data-campo-valor="id">Elegir</button></li></template>
+          </ul>
+        </form>
+      </div>
+
+      <section class="organismo-tarjeta" id="ficha-cliente" aria-labelledby="ficha-titulo" hidden>
+        <header class="organismo-tarjeta__cabecera">
+          <h2 class="atomo-titulo--seccion" id="ficha-titulo" data-campo="nombreCompleto"></h2>
+          <span><span class="atomo-insignia" data-insignia="estado"></span> <span class="atomo-insignia atomo-insignia--dorada" data-mostrar-si="esVip">VIP <span data-campo="nivelVip"></span></span></span>
+        </header>
+        <dl class="molecula-detalle">
+          <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Documento</dt><dd class="molecula-detalle__valor" data-campo="numeroDocumento"></dd></div>
+          <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Edad</dt><dd class="molecula-detalle__valor"><span data-campo="edad"></span> años <span class="atomo-insignia atomo-insignia--ok" data-mostrar-si="mayorDeEdad">Mayor de edad</span><span class="atomo-insignia atomo-insignia--error" data-ocultar-si="mayorDeEdad">Menor de edad</span></dd></div>
+        </dl>
+        <div class="molecula-aviso" data-resultado role="status" aria-live="assertive" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-grupo-botones molecula-grupo-botones--fila">
+          <button class="atomo-boton atomo-boton--primario" type="button" data-registrar="entrada"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-door"></use></svg>Registrar entrada</button>
+          <button class="atomo-boton atomo-boton--secundario" type="button" data-registrar="salida"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-logout"></use></svg>Registrar salida</button>
+          <button class="atomo-boton atomo-boton--fantasma" type="button" data-limpiar-ficha>Siguiente cliente</button>
+        </div>
+      </section>
+
+      <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-registro-rapido" aria-labelledby="registro-rapido-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="registro-rapido-titulo">Registro rápido en puerta</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <p class="organismo-modal__texto">Si el documento ya existe, se usa la ficha registrada.</p>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla"><div data-parcial="campos-cliente"></div></div>
+          <div class="molecula-campo"><label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="aceptaDatos" required> El cliente autoriza el tratamiento de sus datos personales</label><p class="molecula-campo__error" hidden></p></div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Registrar y continuar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

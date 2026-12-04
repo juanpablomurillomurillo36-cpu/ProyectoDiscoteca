@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aforo · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./aforo.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Puerta / <span aria-current="page">Aforo</span></nav>
+          <h1 class="atomo-titulo--pagina">Aforo</h1>
+          <p class="atomo-texto--secundario">Capacidad máxima del local y porcentaje en el que se avisa al personal de puerta.</p>
+        </div>
+      </div>
+      <div data-parcial="estado-carga"></div>
+      <form class="organismo-tarjeta organismo-formulario plantilla-publica__estrecho" id="form-aforo" novalidate data-contenido hidden>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="af-max">Aforo máximo (personas)</label><input class="atomo-campo" id="af-max" name="aforoMaximo" type="number" min="1" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="af-umbral">Umbral de alerta (%)</label><input class="atomo-campo" id="af-umbral" name="umbralAlerta" type="number" min="1" max="100" step="1" required data-tipo="entero"><p class="molecula-campo__ayuda">Al llegar a este porcentaje la pantalla de puerta muestra un aviso.</p><p class="molecula-campo__error" hidden></p></div>
+        <p class="organismo-formulario__nota">Última actualización: <span data-campo="fechaActualizacion" data-formato="fechaHora"></span></p>
+        <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+      </form>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
