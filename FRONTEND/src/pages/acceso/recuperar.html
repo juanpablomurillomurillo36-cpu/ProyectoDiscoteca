@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recuperar contraseña · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./recuperar.js"></script>
+</head>
+<body class="plantilla-autenticacion">
+  <aside class="plantilla-autenticacion__marca" aria-hidden="true">
+    <p class="plantilla-autenticacion__lema">La noche es tuya.</p>
+  </aside>
+  <main class="plantilla-autenticacion__zona" id="contenido">
+    <section class="plantilla-autenticacion__tarjeta">
+      <a class="atomo-logo" href="../publico/inicio.html" aria-label="Ibiza Night Club, ir al sitio público">
+        <span class="atomo-logo__marca"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-moon"></use></svg></span>
+        <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">NIGHT CLUB</span></span>
+      </a>
+      <h1 class="atomo-titulo--pagina">Recuperar contraseña</h1>
+      <p class="atomo-texto--secundario">Escriba su usuario o correo. Si la cuenta existe y está activa, le enviaremos un enlace para crear una contraseña nueva.</p>
+      <div class="molecula-aviso molecula-aviso--exito" role="status" data-enviado hidden><p class="molecula-aviso__texto"></p></div>
+      <form class="organismo-formulario" id="form-recuperar" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rec-usuario">Usuario o correo</label><input class="atomo-campo" id="rec-usuario" name="usuario" required maxlength="100" autocomplete="username" autofocus><p class="molecula-campo__error" hidden></p></div>
+        <button class="atomo-boton atomo-boton--primario atomo-boton--bloque" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Enviar enlace</button>
+      </form>
+      <div class="plantilla-autenticacion__pie"><a class="atomo-enlace" href="login.html">Volver a iniciar sesión</a></div>
+    </section>
+  </main>
+</body>
+</html>
