@@ -1,0 +1,14 @@
+/* Organismo: tabla de datos con filtros, estados (cargando/vacío/error) y paginador. */
+.organismo-tabla { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-3); min-width: 0; padding: var(--esp-4) var(--esp-5); background: var(--color-carbon); border: 1px solid var(--color-borde); border-radius: var(--radio-m); }
+.organismo-tabla__filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--esp-3); }
+.organismo-tabla__filtro { display: grid; gap: 0.2rem; min-width: 10rem; flex: 0 1 12rem; }
+.organismo-tabla__desplazable { position: relative; overflow-x: auto; } /* relative: los textos solo-lectores (absolutos) no se salen del recorte */
+.organismo-tabla__tabla { min-width: 40rem; font-size: 0.92rem; }
+.organismo-tabla__tabla th { padding: 0.6rem 0.7rem; text-align: left; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-gris); border-bottom: 1px solid var(--color-borde); white-space: nowrap; }
+.organismo-tabla__tabla td { padding: 0.65rem 0.7rem; border-bottom: 1px solid rgba(46, 46, 58, 0.6); vertical-align: middle; }
+.organismo-tabla__tabla tbody tr:hover { background: rgba(90, 47, 160, 0.08); }
+.organismo-tabla__tabla--compacta { min-width: 0; }
+.organismo-tabla__numero { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.organismo-tabla__acciones { white-space: nowrap; text-align: right; }
+.organismo-tabla__secundario { display: block; font-size: 0.8rem; color: var(--color-gris); }
+.organismo-tabla__miniatura { display: block; width: 3.5rem; height: 2.5rem; object-fit: cover; border-radius: var(--radio-chico, 6px); background: var(--color-carbon-2); }

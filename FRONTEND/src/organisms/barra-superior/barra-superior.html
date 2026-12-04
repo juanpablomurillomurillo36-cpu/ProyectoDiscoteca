@@ -1,0 +1,21 @@
+<!-- Organismo: barra superior del panel (parcial). barra-superior.js rellena el nombre,
+     el rol y conecta "Cerrar sesión"; el botón de menú abre el menú lateral en celulares. -->
+<header class="organismo-barra">
+  <button class="atomo-boton atomo-boton--icono atomo-boton--fantasma organismo-barra__menu" type="button" aria-controls="menu-lateral" aria-expanded="false" aria-label="Abrir o cerrar el menú" data-alternar-menu>
+    <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-menu"></use></svg>
+  </button>
+  <p class="organismo-barra__titulo" data-titulo-barra>Panel</p>
+  <div class="organismo-barra__usuario">
+    <span class="organismo-barra__avatar" aria-hidden="true"><svg class="atomo-icono"><use data-icono="i-user"></use></svg></span>
+    <span class="organismo-barra__datos">
+      <span class="organismo-barra__nombre" data-campo="nombreCompleto">Usuario</span>
+      <span class="organismo-barra__rol" data-campo="rol.nombre">Rol</span>
+    </span>
+    <a class="atomo-boton atomo-boton--icono atomo-boton--fantasma" href="../panel/mi-cuenta.html" aria-label="Mi cuenta" data-enlace-cuenta>
+      <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gear"></use></svg>
+    </a>
+    <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-cerrar-sesion>
+      <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-logout"></use></svg><span class="organismo-barra__salir">Cerrar sesión</span>
+    </button>
+  </div>
+</header>

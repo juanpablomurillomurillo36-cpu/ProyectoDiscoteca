@@ -1,0 +1,33 @@
+<!-- Organismo: tabla de datos. Filtros + tabla con <template> de fila + estados + paginador.
+     Las filas se CLONAN del <template data-fila>; tabla-datos.js solo rellena sus nodos. -->
+<section class="organismo-tabla" aria-labelledby="vitrina-tabla-titulo">
+  <h2 class="atomo-titulo--menor" id="vitrina-tabla-titulo">Proveedores</h2>
+  <form class="organismo-tabla__filtros" data-filtros>
+    <div class="molecula-buscador" role="search">
+      <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+      <label class="atomo-solo-lectores" for="vitrina-tabla-q">Buscar</label>
+      <input class="atomo-campo" id="vitrina-tabla-q" name="q" type="search" placeholder="Buscar…">
+    </div>
+    <div class="organismo-tabla__filtro">
+      <label class="atomo-etiqueta" for="vitrina-tabla-estado">Estado</label>
+      <select class="atomo-campo" id="vitrina-tabla-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select>
+    </div>
+  </form>
+  <div class="organismo-tabla__desplazable">
+    <table class="organismo-tabla__tabla">
+      <thead><tr><th scope="col">Razón social</th><th scope="col">Teléfono</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+      <tbody data-lista>
+        <template data-fila>
+          <tr>
+            <td data-campo="razonSocial"></td>
+            <td data-campo="telefono"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones"><a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="proveedor-detalle.html?id={id}">Ver</a></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+  <div data-parcial="estado-carga"></div>
+  <div data-parcial="paginador"></div>
+</section>

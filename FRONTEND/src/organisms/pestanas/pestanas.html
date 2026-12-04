@@ -1,0 +1,10 @@
+<!-- Organismo: pestañas. Los paneles existen en el HTML; pestanas.js alterna
+     aria-selected y hidden (no crea ni mueve nodos). -->
+<div class="organismo-pestanas" data-pestanas>
+  <div class="organismo-pestanas__lista" role="tablist" aria-label="Secciones">
+    <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-a" aria-controls="pan-a" aria-selected="true">Perfil</button>
+    <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-b" aria-controls="pan-b" aria-selected="false">Comandos</button>
+  </div>
+  <section class="organismo-pestanas__panel" role="tabpanel" id="pan-a" aria-labelledby="pes-a">Contenido del perfil.</section>
+  <section class="organismo-pestanas__panel" role="tabpanel" id="pan-b" aria-labelledby="pes-b" hidden>Contenido de comandos.</section>
+</div>

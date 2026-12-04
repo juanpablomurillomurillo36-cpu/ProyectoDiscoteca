@@ -1,0 +1,2 @@
+/* Organismo: campos del cliente (usa la rejilla del formulario). */
+.organismo-campos-cliente { grid-column: 1 / -1; }
