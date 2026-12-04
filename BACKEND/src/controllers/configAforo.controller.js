@@ -8,19 +8,26 @@
 const configAforoService = require('../services/configAforo.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class ConfigAforoController {
   // ---------- /configuracion/aforo ----------
-  obtener = capturarAsync(async (req, res) => {
-    const datos = await configAforoService.obtener();
-    return respuesta.exito(res, { mensaje: MENSAJES.INGRESO.AFORO, datos });
-  });
+  obtener = async (req, res, next) => {
+    try {
+      const datos = await configAforoService.obtener();
+      return respuesta.exito(res, { mensaje: MENSAJES.INGRESO.AFORO, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizar = capturarAsync(async (req, res) => {
-    const datos = await configAforoService.actualizar(req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.INGRESO.AFORO_ACTUALIZADO, datos });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const datos = await configAforoService.actualizar(req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.INGRESO.AFORO_ACTUALIZADO, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new ConfigAforoController();

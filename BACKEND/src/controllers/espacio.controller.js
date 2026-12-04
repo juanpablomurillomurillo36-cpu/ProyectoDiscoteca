@@ -8,41 +8,64 @@
 const espacioService = require('../services/espacio.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class EspacioController {
   /** GET /espacios/disponibles: tambien la consulta el cliente para reservar (013, HU-88, RN-21). */
-  disponibles = capturarAsync(async (req, res) => {
-    const datos = await espacioService.consultarDisponibles(req.query);
-    return respuesta.exito(res, { mensaje: MENSAJES.ESPACIO.DISPONIBLES, datos });
-  });
+  disponibles = async (req, res, next) => {
+    try {
+      const datos = await espacioService.consultarDisponibles(req.query);
+      return respuesta.exito(res, { mensaje: MENSAJES.ESPACIO.DISPONIBLES, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   // ---------- /espacios (HU-81) ----------
-  listar = capturarAsync(async (req, res) => {
-    const datos = await espacioService.listar(req.query);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.LISTA('espacios'), datos });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const datos = await espacioService.listar(req.query);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.LISTA('espacios'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  crear = capturarAsync(async (req, res) => {
-    const datos = await espacioService.crear(req.body, req.usuario);
-    res.set('Location', `/api/v1/espacios/${datos.id}`);
-    return respuesta.creado(res, { mensaje: MENSAJES.ESPACIO.REGISTRADO, datos });
-  });
+  crear = async (req, res, next) => {
+    try {
+      const datos = await espacioService.crear(req.body, req.usuario);
+      res.set('Location', `/api/v1/espacios/${datos.id}`);
+      return respuesta.creado(res, { mensaje: MENSAJES.ESPACIO.REGISTRADO, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  obtener = capturarAsync(async (req, res) => {
-    const datos = await espacioService.obtenerPorId(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Espacio'), datos });
-  });
+  obtener = async (req, res, next) => {
+    try {
+      const datos = await espacioService.obtenerPorId(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Espacio'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizar = capturarAsync(async (req, res) => {
-    const datos = await espacioService.actualizar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.ESPACIO.ACTUALIZADO, datos });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const datos = await espacioService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.ESPACIO.ACTUALIZADO, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  cambiarEstado = capturarAsync(async (req, res) => {
-    const datos = await espacioService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.ESPACIO.ESTADO_ACTUALIZADO(datos.espacio.estado), datos });
-  });
+  cambiarEstado = async (req, res, next) => {
+    try {
+      const datos = await espacioService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.ESPACIO.ESTADO_ACTUALIZADO(datos.espacio.estado), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new EspacioController();

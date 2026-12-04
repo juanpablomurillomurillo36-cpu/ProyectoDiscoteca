@@ -8,46 +8,73 @@
 const fichaTecnicaService = require('../services/fichaTecnica.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class FichaTecnicaController {
   // ---------- /fichas-tecnicas ----------
-  listar = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite, busqueda } = await fichaTecnicaService.listar(req.query);
-    const mensaje = busqueda !== null && total === 0 ? MENSAJES.FICHA.NO_ENCONTRADA : MENSAJES.EXITO.LISTA('fichas tecnicas');
-    return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite, busqueda } = await fichaTecnicaService.listar(req.query);
+      const mensaje = busqueda !== null && total === 0 ? MENSAJES.FICHA.NO_ENCONTRADA : MENSAJES.EXITO.LISTA('fichas tecnicas');
+      return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  crear = capturarAsync(async (req, res) => {
-    const datos = await fichaTecnicaService.crear(req.body, req.usuario);
-    res.set('Location', `/api/v1/fichas-tecnicas/${datos.id}`);
-    return respuesta.creado(res, { mensaje: MENSAJES.FICHA.REGISTRADA, datos });
-  });
+  crear = async (req, res, next) => {
+    try {
+      const datos = await fichaTecnicaService.crear(req.body, req.usuario);
+      res.set('Location', `/api/v1/fichas-tecnicas/${datos.id}`);
+      return respuesta.creado(res, { mensaje: MENSAJES.FICHA.REGISTRADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  obtener = capturarAsync(async (req, res) => {
-    const datos = await fichaTecnicaService.obtenerDetalle(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Ficha tecnica'), datos });
-  });
+  obtener = async (req, res, next) => {
+    try {
+      const datos = await fichaTecnicaService.obtenerDetalle(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Ficha tecnica'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizar = capturarAsync(async (req, res) => {
-    const datos = await fichaTecnicaService.actualizar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.FICHA.ACTUALIZADA, datos });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const datos = await fichaTecnicaService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.FICHA.ACTUALIZADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  cambiarEstado = capturarAsync(async (req, res) => {
-    const datos = await fichaTecnicaService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.FICHA.ESTADO_ACTUALIZADO(datos.estado), datos });
-  });
+  cambiarEstado = async (req, res, next) => {
+    try {
+      const datos = await fichaTecnicaService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.FICHA.ESTADO_ACTUALIZADO(datos.estado), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  cancelar = capturarAsync(async (req, res) => {
-    await fichaTecnicaService.cambiarEstado(req.idsValidados.id, { estado: 'cancelado', nota: req.body?.nota }, req.usuario);
-    return res.status(204).end();
-  });
+  cancelar = async (req, res, next) => {
+    try {
+      await fichaTecnicaService.cambiarEstado(req.idsValidados.id, { estado: 'cancelado', nota: req.body?.nota }, req.usuario);
+      return res.status(204).end();
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  reporte = capturarAsync(async (req, res) => {
-    const datos = await fichaTecnicaService.reporte(req.query);
-    return respuesta.exito(res, { mensaje: MENSAJES.FICHA.REPORTE, datos });
-  });
+  reporte = async (req, res, next) => {
+    try {
+      const datos = await fichaTecnicaService.reporte(req.query);
+      return respuesta.exito(res, { mensaje: MENSAJES.FICHA.REPORTE, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new FichaTecnicaController();
