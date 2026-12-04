@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recompensas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./recompensas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Programa de puntos / <span aria-current="page">Recompensas</span></nav>
+          <h1 class="atomo-titulo--pagina">Recompensas</h1>
+          <p class="atomo-texto--secundario">Catálogo de premios canjeables con puntos: descuentos, productos gratis y entradas gratis.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="programa_puntos.recompensas"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva recompensa</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-recompensas" aria-labelledby="re-titulo">
+        <h2 class="atomo-solo-lectores" id="re-titulo">Recompensas</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="re-q">Buscar recompensa</label><input class="atomo-campo" id="re-q" name="q" type="search" placeholder="Nombre…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="re-tipo">Tipo</label><select class="atomo-campo" id="re-tipo" name="tipo"><option value="">Todos</option><option value="descuento">Descuento</option><option value="producto_gratis">Producto gratis</option><option value="entrada_gratis">Entrada gratis</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="re-estado">Estado</label><select class="atomo-campo" id="re-estado" name="estado"><option value="">Todos</option><option value="activa">Activa</option><option value="inactiva">Inactiva</option></select></div>
+          <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="disponibles" value="true"> Solo disponibles</label>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Recompensa</th><th scope="col">Tipo</th><th scope="col" class="organismo-tabla__numero">Puntos</th><th scope="col">Premio</th><th scope="col" class="organismo-tabla__numero">Stock</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><strong data-campo="nombre"></strong><span class="organismo-tabla__secundario" data-campo="descripcion"></span></td>
+            <td data-campo="tipo" data-formato="legible"></td>
+            <td class="organismo-tabla__numero" data-campo="puntosRequeridos" data-formato="puntos"></td>
+            <td><span data-mostrar-si="producto" data-campo="producto.nombre"></span><span data-mostrar-si="valorDescuento" data-campo="valorDescuento" data-formato="moneda"></span><span data-mostrar-si="tipo=entrada_gratis">Entrada</span></td>
+            <td class="organismo-tabla__numero" data-campo="stock"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span> <span class="organismo-tabla__secundario" data-mostrar-si="estado=activa" data-ocultar-si="disponible">Sin stock</span></td>
+            <td class="organismo-tabla__acciones" data-permiso="programa_puntos.recompensas">
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar">Editar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado"><span data-mostrar-si="estado=activa">Inactivar</span><span data-mostrar-si="estado=inactiva">Activar</span></button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-recompensa" aria-labelledby="dialogo-recompensa-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-recompensa-titulo" data-titulo-dialogo>Nueva recompensa</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rf-nombre">Nombre</label><input class="atomo-campo" id="rf-nombre" name="nombre" required minlength="3" maxlength="80"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rf-tipo">Tipo</label><select class="atomo-campo" id="rf-tipo" name="tipo" required><option value="descuento">Descuento</option><option value="producto_gratis">Producto gratis</option><option value="entrada_gratis">Entrada gratis</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rf-puntos">Puntos requeridos</label><input class="atomo-campo" id="rf-puntos" name="puntosRequeridos" type="number" min="1" max="1000000" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="rf-stock">Stock</label><input class="atomo-campo" id="rf-stock" name="stock" type="number" min="0" max="1000000" step="1" data-tipo="entero" data-vacio="null"><p class="molecula-campo__ayuda">Vacío = ilimitado.</p><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo" data-solo-tipo="descuento"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rf-valor">Valor del descuento ($)</label><input class="atomo-campo" id="rf-valor" name="valorDescuento" type="number" min="1" step="1" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo" data-solo-tipo="producto_gratis" hidden><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rf-producto">Producto</label><select class="atomo-campo" id="rf-producto" name="idProducto" data-tipo="entero" data-vacio="null" disabled><option value="">Elija el producto</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="rf-desc">Descripción</label><textarea class="atomo-campo atomo-campo--area" id="rf-desc" name="descripcion" maxlength="255" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puntos de clientes · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./puntos-clientes.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Programa de puntos / <span aria-current="page">Puntos de clientes</span></nav>
+          <h1 class="atomo-titulo--pagina">Puntos de clientes</h1>
+          <p class="atomo-texto--secundario">Consulte el saldo de un cliente por nombre, documento o el código de su QR, revise sus movimientos y canjee recompensas.</p>
+        </div>
+      </div>
+      <section class="organismo-tabla" id="tabla-busqueda" aria-labelledby="pc-buscar-titulo" data-busqueda>
+        <h2 class="atomo-titulo--menor" id="pc-buscar-titulo">Buscar cliente</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="pc-q">Nombre o documento</label><input class="atomo-campo" id="pc-q" name="q" type="search" placeholder="Nombre, documento o id…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="pc-token">Código QR</label><input class="atomo-campo" id="pc-token" name="token" maxlength="64" placeholder="Token del QR"></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+          <thead><tr><th scope="col">Cliente</th><th scope="col">Documento</th><th scope="col" class="organismo-tabla__numero">Saldo</th><th scope="col">Última actualización</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><strong data-campo="nombreCompleto"></strong></td>
+            <td class="atomo-dato--codigo" data-campo="numeroDocumento"></td>
+            <td class="organismo-tabla__numero" data-campo="saldo" data-formato="puntos"></td>
+            <td data-campo="ultimaActualizacion" data-formato="fechaHora"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones"><a class="atomo-boton atomo-boton--secundario atomo-boton--chico" data-href="puntos-clientes.html?cliente={id}">Ver puntos</a></td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+      </section>
+
+      <div class="plantilla-contenido" data-ficha hidden>
+        <div data-parcial="estado-carga"></div>
+        <div class="plantilla-contenido" data-contenido hidden>
+          <div class="plantilla-contenido__indicadores">
+            <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Cliente</p><p class="molecula-tarjeta-dato__valor"><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={cliente.id}" data-campo="cliente.nombreCompleto"></a></p><p class="molecula-tarjeta-dato__nota"><span class="atomo-insignia" data-insignia="cliente.estado"></span> <span data-mostrar-si="vip.esVip">· VIP <span data-campo="vip.nivel"></span></span></p></article>
+            <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Saldo disponible</p><p class="molecula-tarjeta-dato__valor" data-campo="saldo" data-formato="puntos"></p><p class="molecula-tarjeta-dato__nota">Actualizado: <span data-campo="ultimaActualizacion" data-formato="fechaHora"></span></p></article>
+            <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Multiplicador VIP</p><p class="molecula-tarjeta-dato__valor">× <span data-campo="vip.multiplicadorPuntos"></span></p></article>
+          </div>
+          <div class="plantilla-contenido__dos-columnas">
+            <section class="organismo-tabla" id="tabla-movimientos" aria-labelledby="pc-mov-titulo">
+              <h2 class="atomo-titulo--menor" id="pc-mov-titulo">Movimientos</h2>
+              <form class="organismo-tabla__filtros" data-filtros>
+                <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="pc-tipo">Tipo</label><select class="atomo-campo" id="pc-tipo" name="tipo"><option value="">Todos</option><option value="acumulacion">Acumulación</option><option value="canje">Canje</option><option value="reversion">Reversión</option><option value="ajuste">Ajuste</option></select></div>
+                <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="pc-desde">Desde</label><input class="atomo-campo" id="pc-desde" name="desde" type="date"></div>
+                <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="pc-hasta">Hasta</label><input class="atomo-campo" id="pc-hasta" name="hasta" type="date"></div>
+              </form>
+              <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+                <thead><tr><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col">Detalle</th><th scope="col" class="organismo-tabla__numero">Puntos</th><th scope="col" class="organismo-tabla__numero">Saldo</th></tr></thead>
+                <tbody data-lista><template><tr>
+                  <td data-campo="fecha" data-formato="fechaHora"></td>
+                  <td><span class="atomo-insignia" data-insignia="tipo"></span></td>
+                  <td><span data-campo="descripcion"></span><span class="organismo-tabla__secundario" data-mostrar-si="venta"><a class="atomo-enlace" data-href="../ventas/venta-detalle.html?id={venta.id}">Venta <span data-campo="venta.numeroComprobante"></span></a></span><span class="organismo-tabla__secundario" data-mostrar-si="recompensa" data-campo="recompensa.nombre"></span></td>
+                  <td class="organismo-tabla__numero" data-campo="puntos" data-formato="signo"></td>
+                  <td class="organismo-tabla__numero" data-campo="saldoResultante"></td>
+                </tr></template></tbody>
+              </table></div>
+              <div data-parcial="estado-carga"></div>
+              <div data-parcial="paginador"></div>
+            </section>
+            <div class="plantilla-contenido__pila">
+              <section class="organismo-tarjeta" aria-labelledby="pc-canje-titulo" data-permiso="programa_puntos.canjes">
+                <h2 class="atomo-titulo--menor" id="pc-canje-titulo">Canjear recompensa</h2>
+                <form class="organismo-formulario" id="form-canje" novalidate>
+                  <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+                  <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="pc-recompensa">Recompensa</label><select class="atomo-campo" id="pc-recompensa" name="idRecompensa" required data-tipo="entero"><option value="">Elija una recompensa</option><template><option></option></template></select><p class="molecula-campo__ayuda" data-falta hidden></p><p class="molecula-campo__error" hidden></p></div>
+                  <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Canjear</button>
+                </form>
+              </section>
+              <section class="organismo-tarjeta" aria-labelledby="pc-recibo-titulo" data-recibo hidden>
+                <h2 class="atomo-titulo--menor" id="pc-recibo-titulo">Comprobante de canje</h2>
+                <article class="organismo-comprobante" aria-label="Comprobante de canje">
+                  <header class="organismo-comprobante__cabecera">
+                    <div><p class="organismo-comprobante__empresa" data-campo="empresa.nombre"></p><p class="organismo-comprobante__secundario" data-campo="empresa.direccion"></p></div>
+                    <div class="organismo-comprobante__numero"><p class="organismo-comprobante__secundario">Canje</p><p class="atomo-dato--codigo" data-campo="numeroComprobante"></p></div>
+                  </header>
+                  <dl class="organismo-comprobante__datos">
+                    <div><dt>Fecha</dt><dd data-campo="fechaHora" data-formato="fechaHora"></dd></div>
+                    <div><dt>Cliente</dt><dd data-campo="cliente.nombreCompleto"></dd></div>
+                    <div><dt>Recompensa</dt><dd data-campo="recompensa.nombre"></dd></div>
+                  </dl>
+                  <dl class="organismo-comprobante__totales">
+                    <div><dt>Saldo anterior</dt><dd data-campo="saldoAnterior" data-formato="puntos"></dd></div>
+                    <div><dt>Puntos canjeados</dt><dd data-campo="puntosCanjeados" data-formato="puntos"></dd></div>
+                    <div class="organismo-comprobante__total"><dt>Saldo nuevo</dt><dd data-campo="saldoNuevo" data-formato="puntos"></dd></div>
+                  </dl>
+                </article>
+                <button class="atomo-boton atomo-boton--secundario" type="button" data-imprimir><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Imprimir</button>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
