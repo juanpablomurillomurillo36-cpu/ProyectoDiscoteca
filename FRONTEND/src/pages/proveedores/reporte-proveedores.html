@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de proveedores · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-proveedores.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Inventario / <span aria-current="page">Reporte de proveedores</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de proveedores</h1>
+          <p class="atomo-texto--secundario">Proveedores registrados por estado y fecha de creación.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-nombre">Nombre</label><input class="atomo-campo" id="rep-nombre" name="nombre" type="search"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-estado">Estado</label><select class="atomo-campo" id="rep-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option><option value="suspendido">Suspendido</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-desde">Desde</label><input class="atomo-campo" id="rep-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-hasta">Hasta</label><input class="atomo-campo" id="rep-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Total</p><p class="molecula-tarjeta-dato__valor" data-campo="total" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Activos</p><p class="molecula-tarjeta-dato__valor" data-campo="totalesPorEstado.activo" data-formato="conteo"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Inactivos</p><p class="molecula-tarjeta-dato__valor" data-campo="totalesPorEstado.inactivo" data-formato="conteo"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Suspendidos</p><p class="molecula-tarjeta-dato__valor" data-campo="totalesPorEstado.suspendido" data-formato="conteo"></p></article>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="rep-prov-titulo">
+          <h2 class="atomo-titulo--menor" id="rep-prov-titulo">Proveedores</h2>
+          <div class="organismo-tabla__desplazable">
+            <table class="organismo-tabla__tabla">
+              <thead><tr><th scope="col">Razón social</th><th scope="col">Documento</th><th scope="col">Contacto</th><th scope="col">Registrado</th><th scope="col">Estado</th></tr></thead>
+              <tbody data-lista="proveedores">
+                <template><tr><td data-campo="razonSocial"></td><td><span data-campo="tipoDocumento"></span> <span data-campo="numeroDocumento"></span></td><td><span data-campo="nombreContacto"></span><span class="organismo-tabla__secundario" data-campo="correo"></span></td><td data-campo="fechaCreacion" data-formato="fecha"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template>
+              </tbody>
+            </table>
+          </div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin proveedores para estos filtros.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
