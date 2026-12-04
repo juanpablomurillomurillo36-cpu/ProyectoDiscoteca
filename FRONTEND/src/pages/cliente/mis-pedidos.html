@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis pedidos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./mis-pedidos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Mi espacio / <span aria-current="page">Mis pedidos</span></nav>
+          <h1 class="atomo-titulo--pagina">Mis pedidos</h1>
+          <p class="atomo-texto--secundario">Pedidos de bebidas y servicios asociados a sus reservas, con su estado de preparación.</p>
+        </div>
+      </div>
+      <section class="organismo-tabla" id="tabla-mis-pedidos" aria-labelledby="mpd-titulo">
+        <h2 class="atomo-solo-lectores" id="mpd-titulo">Mis pedidos</h2>
+        <form class="organismo-tabla__filtros" data-filtros>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="mpd-estado">Estado</label><select class="atomo-campo" id="mpd-estado" name="estado"><option value="">Todos</option><option value="pendiente_confirmacion">Pendiente de confirmación</option><option value="en_preparacion">En preparación</option><option value="entregado">Entregado</option><option value="pagado">Pagado</option><option value="cancelado">Cancelado</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Pedido</th><th scope="col">Fecha</th><th scope="col">Ubicación</th><th scope="col">Productos</th><th scope="col" class="organismo-tabla__numero">Total</th><th scope="col">Estado</th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><span class="atomo-dato--codigo" data-campo="numero"></span><span class="organismo-tabla__secundario">Pago previsto: <span data-campo="metodoPagoPrevisto" data-formato="legible"></span></span></td>
+            <td data-campo="fechaHora" data-formato="fechaHora"></td>
+            <td data-campo="ubicacion"></td>
+            <td data-campo="itemsTexto"></td>
+            <td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span><span class="organismo-tabla__secundario" data-mostrar-si="fechaEntrega">Entregado <span data-campo="fechaEntrega" data-formato="hora"></span></span></td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
