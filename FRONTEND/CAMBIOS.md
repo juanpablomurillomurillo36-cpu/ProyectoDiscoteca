@@ -2,7 +2,7 @@
 
 Formato: versión, fecha y qué cambió. Las decisiones que afectan a varias specs quedan explicadas aquí.
 
-## [1.0.0] — 2026-12-04
+## [1.0.0] — 2026-12-04 · versión 1.2.0 del proyecto
 
 Primera versión del frontend vanilla con Atomic Design. Reemplaza el prototipo anterior (páginas sueltas en `FRONTEND/pages`): de ese prototipo se conservó solo la identidad visual (paleta violeta y dorado, tipografías, logo IBIZA); el código se rehízo completo.
 
