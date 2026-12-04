@@ -1,0 +1,16 @@
+<!-- Molécula: estados de carga. Los tres bloques existen; estado-carga.js muestra uno y oculta los demás. -->
+<div class="molecula-estado" role="status" aria-live="polite">
+  <div class="molecula-estado__bloque" data-bloque="cargando">
+    <span class="atomo-cargador" role="presentation"></span>
+    <p class="molecula-estado__texto">Cargando información…</p>
+  </div>
+  <div class="molecula-estado__bloque" data-bloque="vacio" hidden>
+    <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-inbox"></use></svg>
+    <p class="molecula-estado__texto" data-texto="vacio">No hay registros para mostrar.</p>
+  </div>
+  <div class="molecula-estado__bloque molecula-estado__bloque--error" data-bloque="error" hidden>
+    <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-alert"></use></svg>
+    <p class="molecula-estado__texto" data-texto="error">No se pudo cargar la información.</p>
+    <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-reintentar>Reintentar</button>
+  </div>
+</div>

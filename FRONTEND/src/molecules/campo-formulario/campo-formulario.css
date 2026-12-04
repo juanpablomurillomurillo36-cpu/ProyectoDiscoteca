@@ -1,0 +1,9 @@
+/* Molécula: campo de formulario = etiqueta + campo + ayuda + error. */
+.molecula-campo { display: grid; gap: 0.2rem; min-width: 0; align-content: start; }
+.molecula-campo--ancho { grid-column: 1 / -1; }
+.molecula-campo__ayuda { font-size: 0.8rem; color: var(--color-gris); }
+.molecula-campo__error { font-size: 0.8rem; color: var(--estado-error); font-weight: 600; }
+.molecula-campo__error::before { content: "⚠ "; }
+/* Campo con botón al lado (p. ej. "Espacio disponible" + Buscar). */
+.molecula-campo__con-boton { display: flex; gap: var(--esp-2); align-items: stretch; }
+.molecula-campo__con-boton > .atomo-campo { flex: 1; min-width: 0; }

@@ -1,0 +1,7 @@
+/* Molécula: aviso en línea (éxito, error, información). */
+.molecula-aviso { display: flex; gap: var(--esp-3); align-items: flex-start; padding: var(--esp-3) var(--esp-4); border: 1px solid var(--color-borde); border-left-width: 4px; border-radius: var(--radio-s); background: var(--color-carbon-2); font-size: 0.92rem; }
+.molecula-aviso--info { border-left-color: var(--estado-proceso); }
+.molecula-aviso--exito { border-left-color: var(--estado-ok); }
+.molecula-aviso--error { border-left-color: var(--estado-error); }
+.molecula-aviso--advertencia { border-left-color: var(--estado-aviso); }
+.molecula-aviso__texto { margin: 0; }
