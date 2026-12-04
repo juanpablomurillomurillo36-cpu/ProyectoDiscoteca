@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de usuarios · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-usuarios.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Seguridad / <span aria-current="page">Reporte de usuarios</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de usuarios</h1>
+          <p class="atomo-texto--secundario">Usuarios creados por rol y estado en el rango elegido.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-desde">Creados desde</label><input class="atomo-campo" id="rep-desde" name="desde" type="date"><p class="molecula-campo__error" hidden></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-hasta">Hasta</label><input class="atomo-campo" id="rep-hasta" name="hasta" type="date"><p class="molecula-campo__error" hidden></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-rol">Rol</label><select class="atomo-campo" id="rep-rol" name="rol"><option value="">Todos</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-estado">Estado</label><select class="atomo-campo" id="rep-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select><p class="molecula-campo__error" hidden></p></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Total de usuarios</p><p class="molecula-tarjeta-dato__valor" data-campo="total" data-formato="numero"></p></article>
+        </div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tabla" aria-labelledby="rep-roles-titulo">
+            <h2 class="atomo-titulo--menor" id="rep-roles-titulo">Totales por rol</h2>
+            <div class="organismo-tabla__desplazable">
+              <table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+                <thead><tr><th scope="col">Rol</th><th scope="col" class="organismo-tabla__numero">Total</th><th scope="col" class="organismo-tabla__numero">Activos</th><th scope="col" class="organismo-tabla__numero">Inactivos</th></tr></thead>
+                <tbody data-lista="totalesPorRol">
+                  <template><tr><td data-campo="rol"></td><td class="organismo-tabla__numero" data-campo="total"></td><td class="organismo-tabla__numero" data-campo="activos"></td><td class="organismo-tabla__numero" data-campo="inactivos"></td></tr></template>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="organismo-tabla" aria-labelledby="rep-usuarios-titulo">
+            <h2 class="atomo-titulo--menor" id="rep-usuarios-titulo">Usuarios</h2>
+            <div class="organismo-tabla__desplazable">
+              <table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+                <thead><tr><th scope="col">Usuario</th><th scope="col">Rol</th><th scope="col">Creado</th><th scope="col">Estado</th></tr></thead>
+                <tbody data-lista="usuarios">
+                  <template><tr><td><span data-campo="nombreUsuario"></span><span class="organismo-tabla__secundario" data-campo="correo"></span></td><td data-campo="rol"></td><td data-campo="fechaCreacion" data-formato="fecha"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

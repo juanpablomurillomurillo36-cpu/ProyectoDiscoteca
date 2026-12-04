@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de usuario · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./usuario-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="usuarios.html">Usuarios</a> / <span aria-current="page">Detalle</span></nav>
+          <h1 class="atomo-titulo--pagina">Detalle de usuario</h1>
+          <p class="atomo-texto--secundario" data-campo="nombreCompleto"></p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="usuarios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-left"></use></svg>Volver</a>
+        </div>
+      </div>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido__dos-columnas" data-contenido hidden>
+        <section class="organismo-tarjeta" aria-labelledby="usuario-datos-titulo">
+          <header class="organismo-tarjeta__cabecera">
+            <h2 class="atomo-titulo--menor" id="usuario-datos-titulo">Datos de la cuenta</h2>
+            <span class="atomo-insignia" data-insignia="estado"></span>
+          </header>
+          <dl class="molecula-detalle">
+            <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Usuario</dt><dd class="molecula-detalle__valor atomo-dato--codigo" data-campo="nombreUsuario"></dd></div>
+            <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Nombre completo</dt><dd class="molecula-detalle__valor" data-campo="nombreCompleto"></dd></div>
+            <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Correo</dt><dd class="molecula-detalle__valor" data-campo="correo"></dd></div>
+            <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Teléfono</dt><dd class="molecula-detalle__valor" data-campo="telefono"></dd></div>
+            <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Rol</dt><dd class="molecula-detalle__valor" data-campo="rol.nombre"></dd></div>
+            <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Creado</dt><dd class="molecula-detalle__valor" data-campo="fechaCreacion" data-formato="fechaHora"></dd></div>
+            <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Última actualización</dt><dd class="molecula-detalle__valor" data-campo="fechaActualizacion" data-formato="fechaHora"></dd></div>
+          </dl>
+        </section>
+        <section class="organismo-tabla" id="tabla-historial" aria-labelledby="historial-titulo">
+          <h2 class="atomo-titulo--menor" id="historial-titulo">Historial de cambios</h2>
+          <div class="organismo-tabla__desplazable">
+            <table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+              <thead><tr><th scope="col">Fecha</th><th scope="col">Acción</th><th scope="col">Cambio</th><th scope="col" class="organismo-tabla__numero">Por (id)</th></tr></thead>
+              <tbody data-lista>
+                <template>
+                  <tr>
+                    <td data-campo="fechaHora" data-formato="fechaHora"></td>
+                    <td data-campo="accion" data-formato="legible"></td>
+                    <td><span class="organismo-tabla__secundario" data-campo="valorAnterior" data-formato="pares"></span><span data-campo="valorNuevo" data-formato="pares"></span></td>
+                    <td class="organismo-tabla__numero" data-campo="idUsuario"></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+          <div data-parcial="estado-carga"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
