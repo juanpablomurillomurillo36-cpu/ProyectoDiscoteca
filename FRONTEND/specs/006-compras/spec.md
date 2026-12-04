@@ -1,0 +1,102 @@
+# Especificación de interfaz: Compras
+
+**Rama**: `006-compras` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada
+**Spec del backend**: [`specs/006-compras/spec.md`](../../../specs/006-compras/spec.md) (fuente de las historias, reglas y contratos)
+**Constitución**: `.specify/memory/constitution.md` v2.2.0 (Principio V y anexo de frontend)
+
+> Esta spec describe solo la **interfaz**: qué pantallas cubren cada historia, cómo se ven los estados y cómo se muestran los errores de la API. Las reglas de negocio y los contratos viven en la spec del backend y no se repiten aquí.
+
+## Aclaraciones (Clarifications)
+
+### Sesión 2026-12-04
+
+- P: ¿La spec de interfaz reemplaza a la del backend? → R: No. Va en `FRONTEND/specs/NNN-modulo`, paralela, y enlaza la del backend para reglas y contratos.
+- P: ¿Qué puede hacer el JavaScript de la página? → R: Solo rellenar nodos ya maquetados (`textContent`, `value`, `src`, `href`, clases de estado, `hidden`, `disabled`, `checked`, `aria-*`) y clonar `<template>`; no construye componentes.
+- P: ¿Dónde vive el token de sesión? → R: En `sessionStorage`; nunca en el HTML ni en la consola. Un 401 con token lleva al login con «Su sesión expiró».
+
+## Pantallas
+
+| Pantalla | Archivo | Plantilla | Acceso |
+|---|---|---|---|
+| Compras | `src/pages/compras/compras.html` | panel | Sesión + permiso `compras.ver` |
+| Compra | `src/pages/compras/compra-formulario.html` | panel | Sesión iniciada |
+| Detalle de compra | `src/pages/compras/compra-detalle.html` | panel | Sesión + permiso `compras.ver` |
+| Reporte de compras | `src/pages/compras/reporte-compras.html` | panel | Sesión + permiso `compras.reporte` |
+
+## Historias cubiertas (User Scenarios)
+
+### HU-33 — Registrar una compra (P1)
+
+- **Pantallas**: «Compra».
+- **Dado** una sesión con el acceso indicado, **cuando** la persona usa «Compra» y confirma la acción, **entonces** la interfaz llama a la API, muestra la notificación de éxito y actualiza los datos sin recargar.
+- **Dado** que la API rechaza la acción (409/422), **entonces** el mensaje aparece junto al campo afectado o en el aviso del formulario, sin perder lo escrito.
+
+### HU-34 — Consultar compras (P1)
+
+- **Pantallas**: «Compras», «Detalle de compra».
+- **Dado** una sesión con el acceso indicado, **cuando** la persona abre «Compras», «Detalle de compra» y aplica filtros, **entonces** ve los datos de la API en tablas o tarjetas, con paginación, o el mensaje de «sin resultados» si no hay datos.
+- **Dado** un filtro inválido (p. ej. «desde» posterior a «hasta») o una falla de la API, **entonces** se muestra el error junto al filtro o el bloque de error con «Reintentar».
+
+### HU-35 — Actualizar una compra (P2)
+
+- **Pantallas**: «Compra».
+- **Dado** una sesión con el acceso indicado, **cuando** la persona usa «Compra» y confirma la acción, **entonces** la interfaz llama a la API, muestra la notificación de éxito y actualiza los datos sin recargar.
+- **Dado** que la API rechaza la acción (409/422), **entonces** el mensaje aparece junto al campo afectado o en el aviso del formulario, sin perder lo escrito.
+
+### HU-36 — Cambiar el estado de una compra (P1)
+
+- **Pantallas**: «Detalle de compra».
+- **Dado** una sesión con el acceso indicado, **cuando** la persona usa «Detalle de compra» y confirma la acción, **entonces** la interfaz llama a la API, muestra la notificación de éxito y actualiza los datos sin recargar.
+- **Dado** que la API rechaza la acción (409/422), **entonces** el mensaje aparece junto al campo afectado o en el aviso del formulario, sin perder lo escrito.
+
+### HU-37 — Generar el reporte de compras (P2)
+
+- **Pantallas**: «Reporte de compras».
+- **Dado** una sesión con el acceso indicado, **cuando** la persona abre «Reporte de compras» y aplica filtros, **entonces** ve los datos de la API en tablas o tarjetas, con paginación, o el mensaje de «sin resultados» si no hay datos.
+- **Dado** un filtro inválido (p. ej. «desde» posterior a «hasta») o una falla de la API, **entonces** se muestra el error junto al filtro o el bloque de error con «Reintentar».
+
+## Comportamiento por pantalla
+
+### Compras (`compras/compras.html`)
+
+Compras (spec 006 · HU-34): listado con filtros por proveedor, estado y rango de fechas.
+
+### Compra (`compras/compra-formulario.html`)
+
+Registrar o editar una compra (spec 006 · HU-33, HU-35). Líneas de productos con el organismo lista-lineas. ?id= edita; ?proveedor= / ?producto= precargan. Errores: 422 (sin productos, fecha futura, repetidos → productos[i].campo), 409 proveedor no activo o no editable.
+
+Errores de la API que la pantalla muestra al usuario:
+- `422` — sin productos, fecha futura, repetidos → productos[i].campo
+- `409` — proveedor no activo o no editable
+
+### Detalle de compra (`compras/compra-detalle.html`)
+
+Detalle de compra (spec 006 · HU-34, HU-36): productos, historial, adjuntos y cambio de estado según estadosSiguientes (RN-10) con comentario obligatorio. 409 transición inválida.
+
+Errores de la API que la pantalla muestra al usuario:
+- `409` — transición inválida
+
+### Reporte de compras (`compras/reporte-compras.html`)
+
+Reporte de compras (spec 006 · HU-37): GET /reportes/compras por periodo, proveedor y estado.
+
+## Estados de la interfaz (obligatorio en cada pantalla)
+
+- Carga: bloque «Cargando…» de la molécula estado-carga (y `aria-busy` en la página).
+- Vacío: mensaje propio de cada listado («No hay … para mostrar»).
+- Error: bloque de error con «Reintentar»; 403 muestra «sin permiso», 401 lleva al login, red caída muestra «No se pudo conectar…».
+
+## Requerimientos de interfaz
+
+- **UI-006-01**: Cada pantalla es HTML estático; las filas, tarjetas y opciones se clonan de un `<template>` ya escrito.
+- **UI-006-02**: El JavaScript solo rellena `textContent`, `value`, `src`, `href`, clases de estado, `hidden`, `disabled`, `checked` y `aria-*`.
+- **UI-006-03**: Solo `src/services/*.js` llama a `fetch` (a través de `api.js`); el JWT vive en `sessionStorage` y nunca se escribe en el HTML ni en la consola.
+- **UI-006-04**: Las opciones del menú y los botones se ocultan según los permisos de la sesión (`data-permiso`); el backend vuelve a verificar.
+- **UI-006-05**: Los errores 409/422 se muestran junto al campo (`error.detalles[].campo`) o en el aviso del formulario.
+- **UI-006-06**: Responsive de 360 a 1920 px, navegable con teclado y con etiquetas asociadas.
+
+## Criterios de éxito
+
+- Todas las pantallas cargan sin errores de consola ni parciales vacíos (revisión automática con Playwright).
+- Los casos de éxito y error de la lista de pruebas de interfaz (`docs/pruebas-interfaz.md`) pasan.
+- Las capturas de escritorio (1366 px) y celular (390 px) están en `docs/capturas/`.
