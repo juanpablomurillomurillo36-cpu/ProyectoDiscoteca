@@ -8,13 +8,16 @@
 const eventoServicioService = require('../services/eventoServicio.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class EventoServicioController {
-  serviciosFiesta = capturarAsync(async (req, res) => {
-    const datos = await eventoServicioService.cambiarDeFiesta(req.usuario, req.idsValidados.id, req.body);
-    return respuesta.exito(res, { mensaje: MENSAJES.FIESTA.SERVICIOS, datos });
-  });
+  serviciosFiesta = async (req, res, next) => {
+    try {
+      const datos = await eventoServicioService.cambiarDeFiesta(req.usuario, req.idsValidados.id, req.body);
+      return respuesta.exito(res, { mensaje: MENSAJES.FIESTA.SERVICIOS, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new EventoServicioController();

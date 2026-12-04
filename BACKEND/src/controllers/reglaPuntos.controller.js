@@ -8,23 +8,34 @@
 const reglaPuntosService = require('../services/reglaPuntos.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class ReglaPuntosController {
-  listar = capturarAsync(async (req, res) => {
-    const datos = await reglaPuntosService.listar(req.query);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.LISTA('reglas de puntos'), datos });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const datos = await reglaPuntosService.listar(req.query);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.LISTA('reglas de puntos'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  crear = capturarAsync(async (req, res) => {
-    const datos = await reglaPuntosService.crear(req.body, req.usuario);
-    return respuesta.creado(res, { mensaje: MENSAJES.PUNTOS.REGLA_REGISTRADA, datos });
-  });
+  crear = async (req, res, next) => {
+    try {
+      const datos = await reglaPuntosService.crear(req.body, req.usuario);
+      return respuesta.creado(res, { mensaje: MENSAJES.PUNTOS.REGLA_REGISTRADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizar = capturarAsync(async (req, res) => {
-    const datos = await reglaPuntosService.actualizar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.PUNTOS.REGLA_ACTUALIZADA, datos });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const datos = await reglaPuntosService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.PUNTOS.REGLA_ACTUALIZADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new ReglaPuntosController();
