@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de producto · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./producto-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="productos.html">Productos</a> / <span aria-current="page">Detalle</span></nav>
+          <h1 class="atomo-titulo--pagina" data-campo="nombre">Producto</h1>
+          <p class="atomo-texto--secundario"><span class="atomo-dato--codigo" data-campo="codigo"></span> · <span data-campo="tipo" data-formato="legible"></span> · <span class="atomo-insignia" data-insignia="estado"></span></p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="productos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-left"></use></svg>Volver</a>
+        </div>
+      </div>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato" data-tarjeta-existencia><p class="molecula-tarjeta-dato__etiqueta"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-box"></use></svg> Existencia</p><p class="molecula-tarjeta-dato__valor" data-campo="existencia" data-formato="numero"></p><p class="molecula-tarjeta-dato__nota"><span class="atomo-insignia" data-insignia="nivel"></span> <span data-campo="unidad"></span></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Stock mínimo / máximo</p><p class="molecula-tarjeta-dato__valor"><span data-campo="stockMinimo"></span> / <span data-campo="stockMaximo"></span></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Precio de venta</p><p class="molecula-tarjeta-dato__valor" data-campo="precioVenta" data-formato="moneda"></p><p class="molecula-tarjeta-dato__nota">Costo promedio <span data-campo="costoPromedio" data-formato="moneda"></span></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Contiene alcohol</p><p class="molecula-tarjeta-dato__valor" data-campo="contieneAlcohol" data-formato="booleano"></p></article>
+        </div>
+        <div class="plantilla-contenido__mitades">
+          <form class="organismo-tarjeta organismo-formulario" id="form-inicial" novalidate data-permiso="productos.existencias" data-mostrar-si="sinMovimientos">
+            <h2 class="atomo-titulo--menor">Existencia inicial</h2>
+            <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="ini-cantidad">Cantidad</label><input class="atomo-campo" id="ini-cantidad" name="cantidad" type="number" min="0" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="ini-fecha">Fecha</label><input class="atomo-campo" id="ini-fecha" name="fecha" type="date" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario atomo-boton--chico" type="submit">Registrar existencia inicial</button></div>
+          </form>
+          <form class="organismo-tarjeta organismo-formulario" id="form-ajuste" novalidate data-permiso="productos.existencias">
+            <h2 class="atomo-titulo--menor">Ajustar existencias</h2>
+            <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="aj-tipo">Tipo de ajuste</label><select class="atomo-campo" id="aj-tipo" name="tipo" required><option value="entrada">Entrada (suma)</option><option value="salida">Salida (resta)</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="aj-cantidad">Cantidad</label><input class="atomo-campo" id="aj-cantidad" name="cantidad" type="number" min="1" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="aj-motivo">Motivo</label><input class="atomo-campo" id="aj-motivo" name="motivo" required minlength="3" maxlength="200" placeholder="Rotura, conteo físico…"><p class="molecula-campo__error" hidden></p></div>
+            <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario atomo-boton--chico" type="submit">Registrar ajuste</button></div>
+          </form>
+          <form class="organismo-tarjeta organismo-formulario" id="form-limites" novalidate data-permiso="productos.limites">
+            <h2 class="atomo-titulo--menor">Límites de stock</h2>
+            <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="lim-min">Mínimo</label><input class="atomo-campo" id="lim-min" name="stockMinimo" type="number" min="0" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="lim-max">Máximo</label><input class="atomo-campo" id="lim-max" name="stockMaximo" type="number" min="1" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+            <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario atomo-boton--chico" type="submit">Guardar límites</button></div>
+          </form>
+        </div>
+        <section class="organismo-tabla" id="tabla-kardex" aria-labelledby="kardex-titulo">
+          <h2 class="atomo-titulo--menor" id="kardex-titulo">Movimientos (kárdex)</h2>
+          <form class="organismo-tabla__filtros" data-filtros>
+            <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="kx-desde">Desde</label><input class="atomo-campo" id="kx-desde" name="desde" type="date"></div>
+            <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="kx-hasta">Hasta</label><input class="atomo-campo" id="kx-hasta" name="hasta" type="date"></div>
+          </form>
+          <div class="organismo-tabla__desplazable">
+            <table class="organismo-tabla__tabla">
+              <thead><tr><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col" class="organismo-tabla__numero">Cantidad</th><th scope="col" class="organismo-tabla__numero">Saldo</th><th scope="col">Motivo</th><th scope="col">Usuario</th></tr></thead>
+              <tbody data-lista>
+                <template><tr><td data-campo="fecha" data-formato="fechaHora"></td><td><span class="atomo-insignia" data-insignia="tipo"></span></td><td class="organismo-tabla__numero" data-campo="cantidad" data-formato="numero"></td><td class="organismo-tabla__numero" data-campo="stockResultante" data-formato="numero"></td><td><span data-campo="motivo"></span><span class="organismo-tabla__secundario" data-campo="documentoRef"></span></td><td data-campo="nombreUsuario"></td></tr></template>
+              </tbody>
+            </table>
+          </div>
+          <div data-parcial="estado-carga"></div>
+          <div data-parcial="paginador"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
