@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<!-- Vitrina Atomic Design: generada a partir de los fragmentos .html de cada componente.
+     Es HTML estático: no llama a la API y vitrina.js solo resuelve íconos, pestañas y el QR. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrina · Organismos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <link rel="stylesheet" href="./vitrina.css">
+  <script type="module" src="./vitrina.js"></script>
+</head>
+<body class="vitrina">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <header class="vitrina__barra">
+    <span class="atomo-logo">
+      <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
+      <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">VITRINA</span></span>
+    </span>
+    <nav aria-label="Niveles de Atomic Design">
+      <ul class="vitrina__niveles">
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="atomos.html">Átomos</a></li>
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="moleculas.html">Moléculas</a></li>
+        <li><a class="atomo-enlace" href="organismos.html" aria-current="page">Organismos</a></li>
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="plantillas.html">Plantillas</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="vitrina__cuerpo">
+    <nav class="vitrina__indice" aria-label="Componentes de esta página">
+      <p class="atomo-titulo--menor">Organismos</p>
+      <ul>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-barra-superior">Barra superior</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-cabecera-publica">Cabecera pública</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-campos-cliente">Campos del cliente</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-cartelera">Cartelera</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-comprobante">Comprobante</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-encabezado-pagina">Encabezado de página</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-formulario">Formulario</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-lista-lineas">Líneas de detalle</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-menu-lateral">Menú lateral</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-modal">Modal</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-notificacion">Notificación</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-pestanas">Pestañas</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-pie-publico">Pie público</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-tabla-datos">Tabla de datos</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-tarjeta">Tarjeta</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-vinculo-telegram">Vínculo con Telegram</a></li>
+      </ul>
+    </nav>
+    <main class="vitrina__contenido" id="contenido">
+      <header class="vitrina__intro">
+        <h1 class="atomo-titulo--pagina">Organismos</h1>
+        <p class="atomo-texto--secundario">Secciones completas de la interfaz. Los que se llenan con datos de la API (tabla, cartelera, comprobante) se muestran aquí con un ejemplo estático; en las páginas sus filas se clonan de un &lt;template&gt;.</p>
+      </header>
+    <section class="vitrina__seccion" id="v-barra-superior" aria-labelledby="v-barra-superior-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-barra-superior-titulo">Barra superior</h2>
+        <p class="atomo-texto--secundario">Barra-superior.js rellena el nombre, el rol y conecta "Cerrar sesión"; el botón de menú abre el menú lateral en celulares.</p>
+        <p class="vitrina__archivos"><code>src/organisms/barra-superior/barra-superior.html</code> · <code>src/organisms/barra-superior/barra-superior.css</code> · <code>src/organisms/barra-superior/barra-superior.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <header class="organismo-barra">
+          <button class="atomo-boton atomo-boton--icono atomo-boton--fantasma organismo-barra__menu" type="button" aria-controls="menu-lateral" aria-expanded="false" aria-label="Abrir o cerrar el menú" data-alternar-menu>
+            <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-menu"></use></svg>
+          </button>
+          <a class="organismo-barra__marca" href="../panel/inicio.html" aria-label="Ibiza Night Club, ir al inicio">
+            <img src="../../../assets/img/logo.svg" alt="" width="34" height="34">
+          </a>
+          <p class="organismo-barra__titulo" data-titulo-barra>Panel</p>
+          <div class="organismo-barra__usuario">
+            <span class="organismo-barra__avatar" aria-hidden="true"><svg class="atomo-icono"><use data-icono="i-user"></use></svg></span>
+            <span class="organismo-barra__datos">
+              <span class="organismo-barra__nombre" data-campo="nombreCompleto">Usuario</span>
+              <span class="organismo-barra__rol" data-campo="rol.nombre">Rol</span>
+            </span>
+            <a class="atomo-boton atomo-boton--icono atomo-boton--fantasma" href="../panel/mi-cuenta.html" aria-label="Mi cuenta" data-enlace-cuenta>
+              <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gear"></use></svg>
+            </a>
+            <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-cerrar-sesion>
+              <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-logout"></use></svg><span class="organismo-barra__salir">Cerrar sesión</span>
+            </button>
+          </div>
+        </header>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-cabecera-publica" aria-labelledby="v-cabecera-publica-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-cabecera-publica-titulo">Cabecera pública</h2>
+        <p class="atomo-texto--secundario">Muestra "Ingresar" o "Ir a mi panel" según haya sesión; cabecera-publica.js solo alterna hidden.</p>
+        <p class="vitrina__archivos"><code>src/organisms/cabecera-publica/cabecera-publica.html</code> · <code>src/organisms/cabecera-publica/cabecera-publica.css</code> · <code>src/organisms/cabecera-publica/cabecera-publica.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <header class="organismo-cabecera-publica">
+          <a class="atomo-logo" href="../publico/inicio.html" aria-label="Ibiza Night Club, inicio">
+            <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
+            <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">NIGHT CLUB</span></span>
+          </a>
+          <nav class="organismo-cabecera-publica__nav" aria-label="Sitio">
+            <a class="atomo-enlace" href="../publico/inicio.html#cartelera">Cartelera</a>
+            <a class="atomo-enlace" href="../acceso/registro.html" data-sin-sesion>Crear cuenta</a>
+            <a class="atomo-boton atomo-boton--primario atomo-boton--chico" href="../acceso/login.html" data-sin-sesion>Ingresar</a>
+            <a class="atomo-boton atomo-boton--primario atomo-boton--chico" href="../panel/inicio.html" data-con-sesion hidden>Ir a mi panel</a>
+          </nav>
+        </header>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-campos-cliente" aria-labelledby="v-campos-cliente-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-campos-cliente-titulo">Campos del cliente</h2>
+        <p class="atomo-texto--secundario">Se reutiliza en Clientes, Registro en línea y Registro rápido en puerta. Validación nativa + mensajes de formulario.js; la API repite las reglas (mayor de edad, documento 5-15, teléfono 10 dígitos).</p>
+        <p class="vitrina__archivos"><code>src/organisms/campos-cliente/campos-cliente.html</code> · <code>src/organisms/campos-cliente/campos-cliente.css</code> · <code>src/organisms/campos-cliente/campos-cliente.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="organismo-formulario__rejilla organismo-campos-cliente">
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-tipoDocumento">Tipo de documento</label><select class="atomo-campo" id="cli-tipoDocumento" name="tipoDocumento" required><option value="CC">Cédula de ciudadanía</option><option value="CE">Cédula de extranjería</option><option value="PAS">Pasaporte</option><option value="PPT">Permiso por protección temporal</option></select><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-numeroDocumento">Número de documento</label><input class="atomo-campo" id="cli-numeroDocumento" name="numeroDocumento" required pattern="[0-9A-Za-z\-]{5,15}" data-mensaje-patron="Entre 5 y 15 letras, números o guiones." autocomplete="off"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-primerNombre">Primer nombre</label><input class="atomo-campo" id="cli-primerNombre" name="primerNombre" required minlength="2" maxlength="45" autocomplete="given-name"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta" for="cli-segundoNombre">Segundo nombre</label><input class="atomo-campo" id="cli-segundoNombre" name="segundoNombre" maxlength="45" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-primerApellido">Primer apellido</label><input class="atomo-campo" id="cli-primerApellido" name="primerApellido" required minlength="2" maxlength="45" autocomplete="family-name"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta" for="cli-segundoApellido">Segundo apellido</label><input class="atomo-campo" id="cli-segundoApellido" name="segundoApellido" maxlength="45" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-fechaNacimiento">Fecha de nacimiento</label><input class="atomo-campo" id="cli-fechaNacimiento" name="fechaNacimiento" type="date" required aria-describedby="cli-fechaNacimiento-ayuda"><p class="molecula-campo__ayuda" id="cli-fechaNacimiento-ayuda">Solo mayores de 18 años.</p><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo" data-campo-opcional="correo"><label class="atomo-etiqueta" for="cli-correo" data-etiqueta-correo>Correo</label><input class="atomo-campo" id="cli-correo" name="correo" type="email" maxlength="100" autocomplete="email" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo" data-campo-opcional="telefono"><label class="atomo-etiqueta" for="cli-telefono">Teléfono</label><input class="atomo-campo" id="cli-telefono" name="telefono" type="tel" pattern="\d{10}" data-mensaje-patron="Escriba 10 dígitos, sin espacios." autocomplete="tel" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo" data-campo-opcional="direccion"><label class="atomo-etiqueta" for="cli-direccion">Dirección</label><input class="atomo-campo" id="cli-direccion" name="direccion" maxlength="120" autocomplete="street-address" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo" data-campo-opcional="ciudad"><label class="atomo-etiqueta" for="cli-ciudad">Ciudad</label><input class="atomo-campo" id="cli-ciudad" name="ciudad" maxlength="60" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo" data-campo-opcional="genero"><label class="atomo-etiqueta" for="cli-genero">Género</label><select class="atomo-campo" id="cli-genero" name="genero" data-vacio="null"><option value="">Prefiere no decir</option><option value="femenino">Femenino</option><option value="masculino">Masculino</option><option value="otro">Otro</option></select><p class="molecula-campo__error" hidden></p></div>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-cartelera" aria-labelledby="v-cartelera-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-cartelera-titulo">Cartelera</h2>
+        <p class="atomo-texto--secundario">Cada tarjeta se CLONA del &lt;template&gt;; cartelera.js rellena textos, src y alt.</p>
+        <p class="vitrina__archivos"><code>src/organisms/cartelera/cartelera.html</code> · <code>src/organisms/cartelera/cartelera.css</code> · <code>src/organisms/cartelera/cartelera.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <section class="organismo-cartelera" aria-labelledby="vitrina-cartelera-titulo">
+          <h2 class="atomo-titulo--seccion" id="vitrina-cartelera-titulo">Próximos eventos</h2>
+          <div class="organismo-cartelera__rejilla">
+            <article class="organismo-cartelera__evento">
+              <img class="organismo-cartelera__imagen" src="../../../assets/img/evento.svg" alt="" width="400" height="225">
+              <div class="organismo-cartelera__cuerpo">
+                <span class="atomo-insignia atomo-insignia--dorada">Neón</span>
+                <h3 class="atomo-titulo--menor">Noche Neón</h3>
+                <p class="organismo-cartelera__fecha"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg><time>13 dic 2026, 9:00 p. m.</time></p>
+                <p class="organismo-cartelera__lugar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-home"></use></svg><span>Pista principal</span></p>
+                <p class="atomo-texto--secundario">Ejemplo de tarjeta clonada del &lt;template&gt;.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-comprobante" aria-labelledby="v-comprobante-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-comprobante-titulo">Comprobante</h2>
+        <p class="atomo-texto--secundario">Comprobante.js rellena sus nodos y clona las líneas del &lt;template&gt;.</p>
+        <p class="vitrina__archivos"><code>src/organisms/comprobante/comprobante.html</code> · <code>src/organisms/comprobante/comprobante.css</code> · <code>src/organisms/comprobante/comprobante.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <article class="organismo-comprobante" aria-label="Comprobante de venta de ejemplo">
+          <header class="organismo-comprobante__cabecera">
+            <div>
+              <p class="organismo-comprobante__empresa">Ibiza Night Club</p>
+              <p class="organismo-comprobante__secundario">Calle 10 # 40-20, Medellín</p>
+            </div>
+            <div class="organismo-comprobante__numero">
+              <p class="organismo-comprobante__secundario">Comprobante</p>
+              <p class="atomo-dato--codigo">V-000123</p>
+            </div>
+          </header>
+          <dl class="organismo-comprobante__datos">
+            <div><dt>Fecha</dt><dd>4 dic 2026, 11:30 p. m.</dd></div>
+            <div><dt>Cliente</dt><dd>Cliente de ejemplo</dd></div>
+            <div><dt>Pago</dt><dd>Efectivo</dd></div>
+          </dl>
+          <table class="organismo-comprobante__tabla">
+            <thead><tr><th scope="col">Descripción</th><th scope="col">Cant.</th><th scope="col">Precio</th><th scope="col">Desc.</th><th scope="col">Total</th></tr></thead>
+            <tbody><tr><td>Botella de ron</td><td>1</td><td>$ 180.000</td><td>$ 0</td><td>$ 180.000</td></tr></tbody>
+          </table>
+          <dl class="organismo-comprobante__totales">
+            <div><dt>Subtotal</dt><dd>$ 180.000</dd></div>
+            <div><dt>Descuento</dt><dd>$ 0</dd></div>
+            <div><dt>Impuesto</dt><dd>$ 0</dd></div>
+            <div class="organismo-comprobante__total"><dt>Total</dt><dd>$ 180.000</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-encabezado-pagina" aria-labelledby="v-encabezado-pagina-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-encabezado-pagina-titulo">Encabezado de página</h2>
+        <p class="atomo-texto--secundario">Va escrito en cada página (título, descripción y acciones fijas); cuando dependen del registro, el átomo dato los rellena (data-campo).</p>
+        <p class="vitrina__archivos"><code>src/organisms/encabezado-pagina/encabezado-pagina.html</code> · <code>src/organisms/encabezado-pagina/encabezado-pagina.css</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="#">Inventario</a> / <span aria-current="page">Proveedores</span></nav>
+            <h1 class="atomo-titulo--pagina" data-titulo>Proveedores</h1>
+            <p class="atomo-texto--secundario" data-descripcion>Empresas que surten la barra y el inventario.</p>
+          </div>
+          <div class="organismo-encabezado__acciones">
+            <a class="atomo-boton atomo-boton--primario" href="#"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo proveedor</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-formulario" aria-labelledby="v-formulario-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-formulario-titulo">Formulario</h2>
+        <p class="atomo-texto--secundario">Moléculas campo-formulario + aviso + grupo de botones. novalidate: la validación la hace formulario.js con mensajes en español junto a cada campo.</p>
+        <p class="vitrina__archivos"><code>src/organisms/formulario/formulario.html</code> · <code>src/organisms/formulario/formulario.css</code> · <code>src/organisms/formulario/formulario.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <form class="organismo-formulario" novalidate>
+          <div class="molecula-aviso" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo">
+              <label class="atomo-etiqueta atomo-etiqueta--requerida" for="vitrina-form-nombre">Nombre</label>
+              <input class="atomo-campo" id="vitrina-form-nombre" name="nombre" required maxlength="60">
+              <p class="molecula-campo__error" hidden></p>
+            </div>
+            <div class="molecula-campo">
+              <label class="atomo-etiqueta atomo-etiqueta--requerida" for="vitrina-form-correo">Correo</label>
+              <input class="atomo-campo" id="vitrina-form-correo" name="correo" type="email" required>
+              <p class="molecula-campo__error" hidden></p>
+            </div>
+          </div>
+          <div class="organismo-formulario__acciones">
+            <button class="atomo-boton atomo-boton--secundario" type="reset">Limpiar</button>
+            <button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-lista-lineas" aria-labelledby="v-lista-lineas-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-lista-lineas-titulo">Líneas de detalle</h2>
+        <p class="atomo-texto--secundario">Cada línea se CLONA del &lt;template&gt; y lista-lineas.js solo cambia value/textContent/disabled de sus nodos.</p>
+        <p class="vitrina__archivos"><code>src/organisms/lista-lineas/lista-lineas.html</code> · <code>src/organisms/lista-lineas/lista-lineas.css</code> · <code>src/organisms/lista-lineas/lista-lineas.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <fieldset class="organismo-lineas" data-lineas-raiz>
+          <legend class="atomo-titulo--menor">Productos</legend>
+          <div class="organismo-tabla__desplazable">
+            <table class="organismo-tabla__tabla organismo-lineas__tabla">
+              <thead><tr><th scope="col">Producto</th><th scope="col">Cantidad</th><th scope="col">Precio unitario</th><th scope="col" class="organismo-tabla__numero">Subtotal</th><th scope="col"><span class="atomo-solo-lectores">Quitar</span></th></tr></thead>
+              <tbody data-lineas>
+                  <tr class="organismo-lineas__linea">
+                    <td><select class="atomo-campo atomo-campo--chico" data-campo-linea="idProducto" data-tipo="entero" aria-label="Producto" required><option value="">Seleccione…</option><template><option></option></template></select></td>
+                    <td><input class="atomo-campo atomo-campo--chico" data-campo-linea="cantidad" data-tipo="entero" type="number" min="1" step="1" value="1" aria-label="Cantidad" required></td>
+                    <td><input class="atomo-campo atomo-campo--chico" data-campo-linea="precioUnitario" data-tipo="numero" type="number" min="0" step="0.01" aria-label="Precio unitario" required></td>
+                    <td class="organismo-tabla__numero" data-subtotal>$ 0</td>
+                    <td class="organismo-tabla__acciones"><button class="atomo-boton atomo-boton--icono atomo-boton--fantasma" type="button" data-quitar-linea aria-label="Quitar línea"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-trash"></use></svg></button></td>
+                  </tr>
+              </tbody>
+              <tfoot><tr><th scope="row" colspan="3">Total</th><td class="organismo-tabla__numero atomo-dato--fuerte" data-total>$ 0</td><td></td></tr></tfoot>
+            </table>
+          </div>
+          <p class="molecula-campo__error" data-error-lineas hidden></p>
+          <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-agregar-linea><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Agregar producto</button>
+        </fieldset>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-menu-lateral" aria-labelledby="v-menu-lateral-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-menu-lateral-titulo">Menú lateral</h2>
+        <p class="atomo-texto--secundario">Cada enlace declara su permiso (data-permiso); menu-lateral.js oculta los que el rol no tiene y los grupos que quedan vacíos. Las rutas son relativas a src/pages/&lt;modulo&gt;/.</p>
+        <p class="vitrina__archivos"><code>src/organisms/menu-lateral/menu-lateral.html</code> · <code>src/organisms/menu-lateral/menu-lateral.css</code> · <code>src/organisms/menu-lateral/menu-lateral.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <nav class="organismo-menu" id="vitrina-menu" aria-label="Menú principal">
+          <a class="atomo-logo organismo-menu__logo" href="../panel/inicio.html" aria-label="Ibiza Night Club, ir al inicio">
+            <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
+            <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">NIGHT CLUB</span></span>
+          </a>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-general">
+            <h2 class="organismo-menu__titulo" id="menu-general">General</h2>
+            <ul class="organismo-menu__lista">
+              <li><a class="organismo-menu__enlace" href="../panel/inicio.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-home"></use></svg>Inicio</a></li>
+              <li data-solo-personal><a class="organismo-menu__enlace" href="../panel/mi-cuenta.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-user"></use></svg>Mi cuenta</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-mi-espacio">
+            <h2 class="organismo-menu__titulo" id="menu-mi-espacio">Mi espacio</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="clientes.perfil"><a class="organismo-menu__enlace" href="../cliente/mi-perfil.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-user"></use></svg>Mi perfil y QR</a></li>
+              <li data-permiso="reservas.propias"><a class="organismo-menu__enlace" href="../cliente/mis-reservas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Mis reservas</a></li>
+              <li data-permiso="eventos.propios"><a class="organismo-menu__enlace" href="../cliente/mis-eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Mis fiestas privadas</a></li>
+              <li data-permiso="pedidos.propios"><a class="organismo-menu__enlace" href="../cliente/mis-pedidos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-glass"></use></svg>Mis pedidos</a></li>
+              <li data-permiso="clientes.perfil"><a class="organismo-menu__enlace" href="../cliente/mis-puntos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Mis puntos</a></li>
+              <li data-permiso="clientes.perfil"><a class="organismo-menu__enlace" href="../cliente/mis-notificaciones.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-bell"></use></svg>Mis notificaciones</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-seguridad">
+            <h2 class="organismo-menu__titulo" id="menu-seguridad">Seguridad</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="usuarios.ver"><a class="organismo-menu__enlace" href="../usuarios/usuarios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-users"></use></svg>Usuarios</a></li>
+              <li data-permiso="roles.ver"><a class="organismo-menu__enlace" href="../roles/roles.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-shield"></use></svg>Roles</a></li>
+              <li data-permiso="permisos.ver"><a class="organismo-menu__enlace" href="../roles/permisos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-lock"></use></svg>Permisos</a></li>
+              <li data-permiso="accesos.ver"><a class="organismo-menu__enlace" href="../acceso/bitacora.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-clock"></use></svg>Bitácora de accesos</a></li>
+              <li data-permiso="usuarios.reporte"><a class="organismo-menu__enlace" href="../usuarios/reporte-usuarios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de usuarios</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-clientes">
+            <h2 class="organismo-menu__titulo" id="menu-clientes">Clientes</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="clientes.ver"><a class="organismo-menu__enlace" href="../clientes/clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-users"></use></svg>Clientes</a></li>
+              <li data-permiso="categorias_clientes.ver"><a class="organismo-menu__enlace" href="../clientes/categorias-clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-grid"></use></svg>Categorías de clientes</a></li>
+              <li data-permiso="clientes_vip.ver"><a class="organismo-menu__enlace" href="../vip/clientes-vip.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Clientes VIP</a></li>
+              <li data-permiso="niveles_vip.gestionar"><a class="organismo-menu__enlace" href="../vip/niveles-vip.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Niveles VIP</a></li>
+              <li data-permiso="clientes.reporte"><a class="organismo-menu__enlace" href="../clientes/reporte-clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de clientes</a></li>
+              <li data-permiso="clientes_vip.reporte"><a class="organismo-menu__enlace" href="../vip/reporte-vip.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte VIP</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-puerta">
+            <h2 class="organismo-menu__titulo" id="menu-puerta">Puerta</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="ingresos.registrar"><a class="organismo-menu__enlace" href="../entradas/control-ingreso.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-door"></use></svg>Control de ingreso</a></li>
+              <li data-permiso="ingresos.ver"><a class="organismo-menu__enlace" href="../entradas/ingresos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-clock"></use></svg>Ingresos</a></li>
+              <li data-permiso="qr.gestionar"><a class="organismo-menu__enlace" href="../entradas/codigos-qr.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-qr"></use></svg>Códigos QR</a></li>
+              <li data-permiso="aforo.configurar"><a class="organismo-menu__enlace" href="../entradas/aforo.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gear"></use></svg>Aforo</a></li>
+              <li data-permiso="ingresos.reporte"><a class="organismo-menu__enlace" href="../entradas/reporte-ingresos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de afluencia</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-reservas">
+            <h2 class="organismo-menu__titulo" id="menu-reservas">Reservas</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="reservas.ver"><a class="organismo-menu__enlace" href="../reservas/reservas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Reservas</a></li>
+              <li data-permiso="reservas.crear"><a class="organismo-menu__enlace" href="../reservas/reserva-formulario.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva reserva</a></li>
+              <li data-permiso="espacios.ver"><a class="organismo-menu__enlace" href="../reservas/espacios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-grid"></use></svg>Espacios</a></li>
+              <li data-permiso="reservas.reporte"><a class="organismo-menu__enlace" href="../reservas/reporte-reservas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de reservas</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-eventos">
+            <h2 class="organismo-menu__titulo" id="menu-eventos">Eventos</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="eventos.ver"><a class="organismo-menu__enlace" href="../eventos/eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-music"></use></svg>Eventos</a></li>
+              <li data-permiso="fichas_tecnicas.ver"><a class="organismo-menu__enlace" href="../eventos/fichas-tecnicas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Fichas técnicas</a></li>
+              <li data-permiso="fichas_tecnicas.ver"><a class="organismo-menu__enlace" href="../eventos/tematicas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Temáticas</a></li>
+              <li data-permiso="agenda_eventos.ver"><a class="organismo-menu__enlace" href="../agenda-eventos/agenda-eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Agenda de eventos</a></li>
+              <li data-permiso="recordatorios.configurar"><a class="organismo-menu__enlace" href="../agenda-eventos/recordatorios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-bell"></use></svg>Recordatorios</a></li>
+              <li data-permiso="eventos.reporte|fichas_tecnicas.reporte"><a class="organismo-menu__enlace" href="../eventos/reporte-eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de eventos</a></li>
+              <li data-permiso="agenda_eventos.reporte"><a class="organismo-menu__enlace" href="../agenda-eventos/reporte-agenda-eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de agenda</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-barra-y-caja">
+            <h2 class="organismo-menu__titulo" id="menu-barra-y-caja">Barra y caja</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="pedidos.ver"><a class="organismo-menu__enlace" href="../pedidos/pedidos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-glass"></use></svg>Pedidos</a></li>
+              <li data-permiso="pedidos.crear"><a class="organismo-menu__enlace" href="../pedidos/pedido-formulario.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo pedido</a></li>
+              <li data-permiso="ventas.ver"><a class="organismo-menu__enlace" href="../ventas/ventas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-bag"></use></svg>Ventas</a></li>
+              <li data-permiso="ventas.crear"><a class="organismo-menu__enlace" href="../ventas/venta-nueva.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-cart"></use></svg>Nueva venta</a></li>
+              <li data-permiso="pedidos.reporte"><a class="organismo-menu__enlace" href="../pedidos/reporte-pedidos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de pedidos</a></li>
+              <li data-permiso="ventas.reporte"><a class="organismo-menu__enlace" href="../ventas/reporte-ventas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de ventas</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-inventario">
+            <h2 class="organismo-menu__titulo" id="menu-inventario">Inventario</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="productos.ver"><a class="organismo-menu__enlace" href="../productos/productos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-box"></use></svg>Productos</a></li>
+              <li data-permiso="productos.ver"><a class="organismo-menu__enlace" href="../productos/alertas-stock.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-alert"></use></svg>Alertas de stock</a></li>
+              <li data-permiso="proveedores.ver"><a class="organismo-menu__enlace" href="../proveedores/proveedores.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-truck"></use></svg>Proveedores</a></li>
+              <li data-permiso="compras.ver"><a class="organismo-menu__enlace" href="../compras/compras.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-cart"></use></svg>Compras</a></li>
+              <li data-permiso="productos.reporte"><a class="organismo-menu__enlace" href="../productos/reporte-inventario.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de inventario</a></li>
+              <li data-permiso="compras.reporte"><a class="organismo-menu__enlace" href="../compras/reporte-compras.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de compras</a></li>
+              <li data-permiso="proveedores.reporte"><a class="organismo-menu__enlace" href="../proveedores/reporte-proveedores.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de proveedores</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-personal-y-servicios">
+            <h2 class="organismo-menu__titulo" id="menu-personal-y-servicios">Personal y servicios</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="empleados.ver"><a class="organismo-menu__enlace" href="../empleados/empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-briefcase"></use></svg>Empleados</a></li>
+              <li data-permiso="categorias_empleados.ver"><a class="organismo-menu__enlace" href="../empleados/categorias-empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-grid"></use></svg>Categorías de empleados</a></li>
+              <li data-permiso="agenda_empleados.ver"><a class="organismo-menu__enlace" href="../agenda/agenda-empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Agenda de empleados</a></li>
+              <li data-permiso="servicios.ver"><a class="organismo-menu__enlace" href="../servicios/servicios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Servicios</a></li>
+              <li data-permiso="empleados.reporte"><a class="organismo-menu__enlace" href="../empleados/reporte-empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de empleados</a></li>
+              <li data-permiso="agenda_empleados.reporte"><a class="organismo-menu__enlace" href="../agenda/reporte-agenda-empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de agenda</a></li>
+              <li data-permiso="servicios.reporte"><a class="organismo-menu__enlace" href="../servicios/reporte-servicios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de servicios</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-fidelizacion">
+            <h2 class="organismo-menu__titulo" id="menu-fidelizacion">Fidelización</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="programa_puntos.consultar"><a class="organismo-menu__enlace" href="../puntos/puntos-clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Puntos de clientes</a></li>
+              <li data-permiso="programa_puntos.recompensas|programa_puntos.canjes"><a class="organismo-menu__enlace" href="../puntos/recompensas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Recompensas</a></li>
+              <li data-permiso="programa_puntos.reglas"><a class="organismo-menu__enlace" href="../puntos/reglas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gear"></use></svg>Reglas de puntos</a></li>
+              <li data-permiso="programa_puntos.reporte"><a class="organismo-menu__enlace" href="../puntos/reporte-puntos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de puntos</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-notificaciones">
+            <h2 class="organismo-menu__titulo" id="menu-notificaciones">Notificaciones</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="notificaciones.campanas|notificaciones.eventos"><a class="organismo-menu__enlace" href="../notificaciones/campanas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Campañas</a></li>
+              <li data-permiso="notificaciones.plantillas"><a class="organismo-menu__enlace" href="../notificaciones/plantillas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Plantillas</a></li>
+              <li data-permiso="notificaciones.listas"><a class="organismo-menu__enlace" href="../notificaciones/listas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-users"></use></svg>Listas de destinatarios</a></li>
+              <li data-permiso="notificaciones.metricas"><a class="organismo-menu__enlace" href="../notificaciones/metricas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Monitor de envíos</a></li>
+              <li data-permiso="notificaciones.cumpleanos"><a class="organismo-menu__enlace" href="../notificaciones/cumpleanos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Cumpleaños</a></li>
+              <li data-permiso="telegram.administrar"><a class="organismo-menu__enlace" href="../telegram/administracion-bot.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-telegram"></use></svg>Bot de Telegram</a></li>
+            </ul>
+          </section>
+          <section class="organismo-menu__grupo" aria-labelledby="menu-analisis">
+            <h2 class="organismo-menu__titulo" id="menu-analisis">Análisis</h2>
+            <ul class="organismo-menu__lista">
+              <li data-permiso="indicadores.ver"><a class="organismo-menu__enlace" href="../indicadores/indicadores.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Indicadores</a></li>
+            </ul>
+          </section>
+        </nav>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-modal" aria-labelledby="v-modal-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-modal-titulo">Modal</h2>
+        <p class="atomo-texto--secundario">El campo "motivo" existe oculto; modal.js lo muestra cuando la acción exige un motivo.</p>
+        <p class="vitrina__archivos"><code>src/organisms/modal/modal.html</code> · <code>src/organisms/modal/modal.css</code> · <code>src/organisms/modal/modal.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <dialog class="organismo-modal organismo-modal--chico" id="vitrina-modal" open aria-labelledby="vitrina-modal-titulo" aria-describedby="vitrina-modal-texto">
+          <form class="organismo-modal__caja" method="dialog" novalidate>
+            <div class="organismo-modal__cabecera">
+              <h2 class="atomo-titulo--seccion" id="vitrina-modal-titulo">¿Confirmar?</h2>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" value="cancelar" data-cerrar-modal aria-label="Cerrar">
+                <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg>
+              </button>
+            </div>
+            <p class="organismo-modal__texto" id="vitrina-modal-texto">¿Desea desactivar este registro?</p>
+            <div class="molecula-campo" data-motivo hidden>
+              <label class="atomo-etiqueta" for="vitrina-modal-motivo">Motivo</label>
+              <textarea class="atomo-campo atomo-campo--area" id="vitrina-modal-motivo" maxlength="200"></textarea>
+              <p class="molecula-campo__error" hidden></p>
+            </div>
+            <div class="molecula-grupo-botones molecula-grupo-botones--derecha">
+              <button class="atomo-boton atomo-boton--secundario" type="button" value="cancelar" data-cerrar-modal>Cancelar</button>
+              <button class="atomo-boton atomo-boton--primario" type="submit" value="confirmar" data-confirmar>Confirmar</button>
+            </div>
+          </form>
+        </dialog>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-notificacion" aria-labelledby="v-notificacion-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-notificacion-titulo">Notificación</h2>
+        <p class="atomo-texto--secundario">Existe oculta; notificacion.js le pone texto y tipo.</p>
+        <p class="vitrina__archivos"><code>src/organisms/notificacion/notificacion.html</code> · <code>src/organisms/notificacion/notificacion.css</code> · <code>src/organisms/notificacion/notificacion.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="organismo-notificacion" role="status" aria-live="polite">
+          <p data-texto>Cambios guardados.</p>
+          <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-notificacion aria-label="Cerrar notificación">
+            <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-pestanas" aria-labelledby="v-pestanas-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-pestanas-titulo">Pestañas</h2>
+        <p class="atomo-texto--secundario">Los paneles existen en el HTML; pestanas.js alterna aria-selected y hidden (no crea ni mueve nodos).</p>
+        <p class="vitrina__archivos"><code>src/organisms/pestanas/pestanas.html</code> · <code>src/organisms/pestanas/pestanas.css</code> · <code>src/organisms/pestanas/pestanas.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <div class="organismo-pestanas" data-pestanas>
+          <div class="organismo-pestanas__lista" role="tablist" aria-label="Secciones">
+            <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-a" aria-controls="pan-a" aria-selected="true">Perfil</button>
+            <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-b" aria-controls="pan-b" aria-selected="false">Comandos</button>
+          </div>
+          <section class="organismo-pestanas__panel" role="tabpanel" id="pan-a" aria-labelledby="pes-a">Contenido del perfil.</section>
+          <section class="organismo-pestanas__panel" role="tabpanel" id="pan-b" aria-labelledby="pes-b" hidden>Contenido de comandos.</section>
+        </div>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-pie-publico" aria-labelledby="v-pie-publico-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-pie-publico-titulo">Pie público</h2>
+        <p class="atomo-texto--secundario">Pie del sitio público (parcial, contenido fijo).</p>
+        <p class="vitrina__archivos"><code>src/organisms/pie-publico/pie-publico.html</code> · <code>src/organisms/pie-publico/pie-publico.css</code> · <code>src/organisms/pie-publico/pie-publico.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <footer class="organismo-pie">
+          <div class="organismo-pie__marca">
+            <p class="atomo-titulo--menor">Ibiza Night Club</p>
+            <p class="atomo-texto--secundario">Música, eventos temáticos y fiestas privadas. Mayores de 18 años.</p>
+          </div>
+          <nav class="organismo-pie__nav" aria-label="Enlaces del pie">
+            <a class="atomo-enlace atomo-enlace--discreto" href="../publico/inicio.html#cartelera">Cartelera</a>
+            <a class="atomo-enlace atomo-enlace--discreto" href="../acceso/login.html">Ingresar</a>
+            <a class="atomo-enlace atomo-enlace--discreto" href="../publico/baja.html">Dejar de recibir notificaciones</a>
+          </nav>
+          <p class="atomo-texto--chico atomo-texto--secundario organismo-pie__legal">© 2026 Ibiza Night Club · Envigado, Antioquia</p>
+        </footer>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-tabla-datos" aria-labelledby="v-tabla-datos-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-tabla-datos-titulo">Tabla de datos</h2>
+        <p class="atomo-texto--secundario">Filtros + tabla con &lt;template&gt; de fila + estados + paginador. Las filas se CLONAN del &lt;template data-fila&gt;; tabla-datos.js solo rellena sus nodos.</p>
+        <p class="vitrina__archivos"><code>src/organisms/tabla-datos/tabla-datos.html</code> · <code>src/organisms/tabla-datos/tabla-datos.css</code> · <code>src/organisms/tabla-datos/tabla-datos.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <section class="organismo-tabla" aria-labelledby="vitrina-tabla-titulo">
+          <h2 class="atomo-titulo--menor" id="vitrina-tabla-titulo">Proveedores</h2>
+          <form class="organismo-tabla__filtros">
+            <div class="molecula-buscador" role="search">
+              <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+              <label class="atomo-solo-lectores" for="vitrina-tabla-q">Buscar</label>
+              <input class="atomo-campo" id="vitrina-tabla-q" type="search" placeholder="Buscar…">
+            </div>
+            <div class="organismo-tabla__filtro">
+              <label class="atomo-etiqueta" for="vitrina-tabla-estado">Estado</label>
+              <select class="atomo-campo" id="vitrina-tabla-estado"><option value="">Todos</option><option>Activo</option><option>Inactivo</option></select>
+            </div>
+          </form>
+          <div class="organismo-tabla__desplazable">
+            <table class="organismo-tabla__tabla">
+              <thead><tr><th scope="col">Razón social</th><th scope="col">Teléfono</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+              <tbody>
+                <tr><td>Licores del Valle S.A.S.</td><td>3001234567</td><td><span class="atomo-insignia atomo-insignia--ok">Activo</span></td><td class="organismo-tabla__acciones"><a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" href="#">Ver</a></td></tr>
+                <tr><td>Hielo Express</td><td>3109876543</td><td><span class="atomo-insignia atomo-insignia--neutra">Inactivo</span></td><td class="organismo-tabla__acciones"><a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" href="#">Ver</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="molecula-paginador" aria-label="Paginación de ejemplo">
+            <p>Mostrando 1–2 de 2</p>
+            <div class="molecula-paginador__controles">
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" disabled><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-left"></use></svg> Anterior</button>
+              <span>Página 1 de 1</span>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" disabled>Siguiente <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button>
+            </div>
+          </nav>
+        </section>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-tarjeta" aria-labelledby="v-tarjeta-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-tarjeta-titulo">Tarjeta</h2>
+        <p class="atomo-texto--secundario">Agrupa detalles, formularios o tablas pequeñas dentro de una página.</p>
+        <p class="vitrina__archivos"><code>src/organisms/tarjeta/tarjeta.html</code> · <code>src/organisms/tarjeta/tarjeta.css</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <section class="organismo-tarjeta" aria-labelledby="vitrina-tarjeta-titulo">
+          <header class="organismo-tarjeta__cabecera">
+            <h2 class="atomo-titulo--menor" id="vitrina-tarjeta-titulo">Datos del proveedor</h2>
+            <span class="atomo-insignia atomo-insignia--ok">Activo</span>
+          </header>
+          <div class="organismo-tarjeta__cuerpo">
+            <p>Contenido de la tarjeta.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-vinculo-telegram" aria-labelledby="v-vinculo-telegram-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-vinculo-telegram-titulo">Vínculo con Telegram</h2>
+        <p class="atomo-texto--secundario">Muestra si la cuenta está vinculada al bot, genera el enlace de vinculación (POST /telegram/vinculos) y permite desvincularse. Todos los bloques existen; vinculo-telegram.js solo alterna hidden y rellena textos/href.</p>
+        <p class="vitrina__archivos"><code>src/organisms/vinculo-telegram/vinculo-telegram.html</code> · <code>src/organisms/vinculo-telegram/vinculo-telegram.css</code> · <code>src/organisms/vinculo-telegram/vinculo-telegram.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <section class="organismo-tarjeta organismo-vinculo" aria-labelledby="vinculo-telegram-titulo">
+          <header class="organismo-tarjeta__cabecera">
+            <h2 class="atomo-titulo--menor" id="vinculo-telegram-titulo"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-telegram"></use></svg> Notificaciones por Telegram</h2>
+            <span class="atomo-insignia atomo-insignia--neutra">Sin vincular</span>
+          </header>
+          <div class="organismo-tarjeta__cuerpo" data-vinculo-contenido>
+            <p class="atomo-texto--secundario" data-ocultar-si="vinculado">Su cuenta aún no recibe mensajes por Telegram. Genere un enlace, ábralo en Telegram y pulse <strong>Iniciar</strong>; el bot confirmará la vinculación.</p>
+            <div class="molecula-aviso molecula-aviso--info" data-enlace-generado hidden>
+              <p class="molecula-aviso__texto">Enlace válido por <strong data-campo="minutosVigencia"></strong> minutos: <a class="atomo-enlace" data-href-enlace href="#" target="_blank" rel="noopener noreferrer">abrir el bot en Telegram</a>. Luego pulse «Actualizar estado».</p>
+            </div>
+            <div class="molecula-grupo-botones molecula-grupo-botones--fila">
+              <button class="atomo-boton atomo-boton--primario atomo-boton--chico" type="button" data-generar-enlace data-ocultar-si="vinculado"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-link"></use></svg>Generar enlace</button>
+              <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-actualizar-vinculo><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Actualizar estado</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+    </main>
+  </div>
+</body>
+</html>
