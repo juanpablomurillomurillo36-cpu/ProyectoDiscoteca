@@ -19,70 +19,73 @@ const AppError = require('../utils/AppError');
 const MENSAJES = require('../utils/mensajes');
 const { ESTADO } = require('../utils/constants');
 const { UsuarioAutenticado } = require('../models/Usuario');
-const { capturarAsync } = require('./errorHandler');
 
 function leerToken(req) {
   const [tipo, token] = String(req.get('authorization') ?? '').split(' ');
   return tipo === 'Bearer' && token ? token : null;
 }
 
-const autenticar = capturarAsync(async (req, res, next) => {
-  const token = leerToken(req);
-  if (token === null) {
-    throw AppError.noAutenticado(MENSAJES.AUTH.TOKEN_REQUERIDO);
-  }
-
-  let carga;
+async function autenticar(req, res, next) {
   try {
-    carga = jwt.verify(token, config.jwt.secreto);
-  } catch {
-    throw AppError.noAutenticado(MENSAJES.AUTH.TOKEN_INVALIDO);
-  }
-
-  // 003 FR-008: un token cerrado con logout ya no sirve.
-  if (carga.jti) {
-    const revocado = await db.obtenerUno('SELECT jti FROM tokens_revocados WHERE jti = ?', [carga.jti]);
-    if (revocado !== null) {
-      throw AppError.noAutenticado(MENSAJES.AUTH.SESION_CERRADA);
+    const token = leerToken(req);
+    if (token === null) {
+      throw AppError.noAutenticado(MENSAJES.AUTH.TOKEN_REQUERIDO);
     }
+
+    let carga;
+    try {
+      carga = jwt.verify(token, config.jwt.secreto);
+    } catch {
+      throw AppError.noAutenticado(MENSAJES.AUTH.TOKEN_INVALIDO);
+    }
+
+    // 003 FR-008: un token cerrado con logout ya no sirve.
+    if (carga.jti) {
+      const revocado = await db.obtenerUno('SELECT jti FROM tokens_revocados WHERE jti = ?', [carga.jti]);
+      if (revocado !== null) {
+        throw AppError.noAutenticado(MENSAJES.AUTH.SESION_CERRADA);
+      }
+    }
+
+    const fila = await db.obtenerUno(
+      `SELECT u.id_usuario, u.email, u.estado, u.primer_nombre, u.primer_apellido,
+              r.id_rol, r.nombre_rol, r.estado AS estado_rol
+       FROM usuarios u
+       INNER JOIN roles r ON r.id_rol = u.id_rol
+       WHERE u.id_usuario = ?`,
+      [Number(carga.sub)]
+    );
+
+    if (fila === null || fila.estado !== ESTADO.ACTIVO) {
+      throw AppError.noAutenticado(MENSAJES.AUTH.USUARIO_INACTIVO);
+    }
+    // RN-01 / FR-006: un rol inactivo no da acceso a ninguna funcionalidad.
+    if (fila.estado_rol !== ESTADO.ACTIVO) {
+      throw AppError.prohibido(MENSAJES.AUTH.ACCESO_DENEGADO);
+    }
+
+    const permisos = await db.ejecutar(
+      `SELECT p.nombre_permiso
+       FROM rol_permiso rp
+       INNER JOIN permisos p ON p.id_permiso = rp.permisos_id_permisos
+       WHERE rp.roles_id_rol = ? AND p.estado = ?`,
+      [fila.id_rol, ESTADO.ACTIVO]
+    );
+
+    req.usuario = new UsuarioAutenticado(
+      fila.id_usuario,
+      fila.email,
+      `${fila.primer_nombre} ${fila.primer_apellido}`,
+      fila.id_rol,
+      fila.nombre_rol,
+      permisos.map((p) => p.nombre_permiso)
+    );
+    req.sesion = { jti: carga.jti ?? null, expiraEn: carga.exp ? new Date(carga.exp * 1000) : null };
+    next();
+  } catch (error) {
+    return next(error);
   }
-
-  const fila = await db.obtenerUno(
-    `SELECT u.id_usuario, u.email, u.estado, u.primer_nombre, u.primer_apellido,
-            r.id_rol, r.nombre_rol, r.estado AS estado_rol
-     FROM usuarios u
-     INNER JOIN roles r ON r.id_rol = u.id_rol
-     WHERE u.id_usuario = ?`,
-    [Number(carga.sub)]
-  );
-
-  if (fila === null || fila.estado !== ESTADO.ACTIVO) {
-    throw AppError.noAutenticado(MENSAJES.AUTH.USUARIO_INACTIVO);
-  }
-  // RN-01 / FR-006: un rol inactivo no da acceso a ninguna funcionalidad.
-  if (fila.estado_rol !== ESTADO.ACTIVO) {
-    throw AppError.prohibido(MENSAJES.AUTH.ACCESO_DENEGADO);
-  }
-
-  const permisos = await db.ejecutar(
-    `SELECT p.nombre_permiso
-     FROM rol_permiso rp
-     INNER JOIN permisos p ON p.id_permiso = rp.permisos_id_permisos
-     WHERE rp.roles_id_rol = ? AND p.estado = ?`,
-    [fila.id_rol, ESTADO.ACTIVO]
-  );
-
-  req.usuario = new UsuarioAutenticado(
-    fila.id_usuario,
-    fila.email,
-    `${fila.primer_nombre} ${fila.primer_apellido}`,
-    fila.id_rol,
-    fila.nombre_rol,
-    permisos.map((p) => p.nombre_permiso)
-  );
-  req.sesion = { jti: carga.jti ?? null, expiraEn: carga.exp ? new Date(carga.exp * 1000) : null };
-  next();
-});
+}
 
 /** RNF-SEG-04: cada operacion verifica en el servidor el permiso del rol. */
 function exigirPermiso(nombrePermiso) {

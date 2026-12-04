@@ -8,28 +8,43 @@
 const recompensaService = require('../services/recompensa.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class RecompensaController {
-  listar = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite } = await recompensaService.listar(req.query);
-    return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('recompensas'), datos, total, pagina, limite });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite } = await recompensaService.listar(req.query);
+      return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('recompensas'), datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  obtener = capturarAsync(async (req, res) => {
-    const datos = await recompensaService.obtenerPorId(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Recompensa'), datos });
-  });
+  obtener = async (req, res, next) => {
+    try {
+      const datos = await recompensaService.obtenerPorId(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Recompensa'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  crear = capturarAsync(async (req, res) => {
-    const datos = await recompensaService.crear(req.body, req.usuario);
-    return respuesta.creado(res, { mensaje: MENSAJES.PUNTOS.RECOMPENSA_REGISTRADA, datos });
-  });
+  crear = async (req, res, next) => {
+    try {
+      const datos = await recompensaService.crear(req.body, req.usuario);
+      return respuesta.creado(res, { mensaje: MENSAJES.PUNTOS.RECOMPENSA_REGISTRADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizar = capturarAsync(async (req, res) => {
-    const datos = await recompensaService.actualizar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.PUNTOS.RECOMPENSA_ACTUALIZADA, datos });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const datos = await recompensaService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.PUNTOS.RECOMPENSA_ACTUALIZADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new RecompensaController();

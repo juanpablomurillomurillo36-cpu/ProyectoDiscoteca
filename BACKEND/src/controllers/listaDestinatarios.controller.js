@@ -8,34 +8,53 @@
 const listaDestinatariosService = require('../services/listaDestinatarios.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class ListaDestinatariosController {
-  listar = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite } = await listaDestinatariosService.listar(req.query);
-    return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('listas'), datos, total, pagina, limite });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite } = await listaDestinatariosService.listar(req.query);
+      return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('listas'), datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  crear = capturarAsync(async (req, res) => {
-    const datos = await listaDestinatariosService.crear(req.body, req.usuario);
-    res.set('Location', `/api/v1/listas/${datos.id}`);
-    return respuesta.creado(res, { mensaje: MENSAJES.LISTA.REGISTRADA, datos });
-  });
+  crear = async (req, res, next) => {
+    try {
+      const datos = await listaDestinatariosService.crear(req.body, req.usuario);
+      res.set('Location', `/api/v1/listas/${datos.id}`);
+      return respuesta.creado(res, { mensaje: MENSAJES.LISTA.REGISTRADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  obtener = capturarAsync(async (req, res) => {
-    const datos = await listaDestinatariosService.obtenerDetalle(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Lista'), datos });
-  });
+  obtener = async (req, res, next) => {
+    try {
+      const datos = await listaDestinatariosService.obtenerDetalle(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Lista'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizar = capturarAsync(async (req, res) => {
-    const datos = await listaDestinatariosService.actualizar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.LISTA.ACTUALIZADA, datos });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const datos = await listaDestinatariosService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.LISTA.ACTUALIZADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  eliminar = capturarAsync(async (req, res) => {
-    await listaDestinatariosService.eliminar(req.idsValidados.id, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.LISTA.ELIMINADA });
-  });
+  eliminar = async (req, res, next) => {
+    try {
+      await listaDestinatariosService.eliminar(req.idsValidados.id, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.LISTA.ELIMINADA });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new ListaDestinatariosController();

@@ -2,7 +2,7 @@
  * middleware/errorHandler.js
  * ---------------------------------------------------------------------
  * Manejo centralizado de errores:
- *  - capturarAsync: envuelve controladores async y manda el error a next().
+ *  - Los controladores capturan sus errores con try/catch y los pasan a next(error).
  *  - rutaNoEncontrada: 404 para rutas inexistentes.
  *  - manejadorErrores: convierte cualquier error en el sobre { ok:false, error }.
  * Los errores 500 nunca envian trazas al cliente (constitucion, Principio II).
@@ -49,12 +49,6 @@ function traducirErrorMySQL(error) {
   }
 }
 
-function capturarAsync(funcionAsincrona) {
-  return function (req, res, next) {
-    Promise.resolve(funcionAsincrona(req, res, next)).catch(next);
-  };
-}
-
 function rutaNoEncontrada(req, res, next) {
   next(
     new AppError(
@@ -94,4 +88,4 @@ function manejadorErrores(err, req, res, next) {
   });
 }
 
-module.exports = { capturarAsync, rutaNoEncontrada, manejadorErrores, traducirErrorMySQL };
+module.exports = { rutaNoEncontrada, manejadorErrores, traducirErrorMySQL };

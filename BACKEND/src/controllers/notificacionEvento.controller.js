@@ -8,13 +8,16 @@
 const notificacionEventoService = require('../services/notificacionEvento.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class NotificacionEventoController {
-  listar = capturarAsync(async (req, res) => {
-    const datos = await notificacionEventoService.listarDeActividad(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.AGENDA_EVENTO.NOTIFICACIONES, datos });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const datos = await notificacionEventoService.listarDeActividad(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.AGENDA_EVENTO.NOTIFICACIONES, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new NotificacionEventoController();
