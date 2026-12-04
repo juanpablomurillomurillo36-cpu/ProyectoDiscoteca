@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indicadores · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./indicadores.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Desempeño / <span aria-current="page">Indicadores</span></nav>
+          <h1 class="atomo-titulo--pagina">Indicadores de desempeño</h1>
+          <p class="atomo-texto--secundario">Ventas mes a mes, mejores clientes, servicios más y menos solicitados, programación del personal y desempeño de los eventos.</p>
+        </div>
+      </div>
+      <div class="organismo-pestanas" data-pestanas>
+        <div class="organismo-pestanas__lista" role="tablist" aria-label="Indicadores">
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-ventas" aria-controls="pan-ventas" aria-selected="true">Ventas mes a mes</button>
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-clientes" aria-controls="pan-clientes" aria-selected="false">Top clientes</button>
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-servicios" aria-controls="pan-servicios" aria-selected="false">Servicios solicitados</button>
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-programacion" aria-controls="pan-programacion" aria-selected="false">Programación de servicios</button>
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-tematicas" aria-controls="pan-tematicas" aria-selected="false">Top temáticas</button>
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-comparativo" aria-controls="pan-comparativo" aria-selected="false">Temáticos vs. privadas</button>
+        </div>
+        <section class="organismo-pestanas__panel plantilla-contenido__pila" role="tabpanel" id="pan-ventas" aria-labelledby="pes-ventas">
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-ventas" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="ventas-anio">Año</label><input class="atomo-campo" id="ventas-anio" name="anio" type="number" min="2000" max="2100" step="1" data-tipo="entero" placeholder="AAAA"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Consultar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <p class="atomo-texto--secundario">Periodo: <span data-campo="desde" data-formato="fecha"></span> – <span data-campo="hasta" data-formato="fecha"></span></p>
+        <div class="molecula-aviso molecula-aviso--info" role="status" data-mostrar-si="sinDatos"><p class="molecula-aviso__texto">Sin datos para el periodo.</p></div>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Total vendido</p><p class="molecula-tarjeta-dato__valor" data-campo="totalVendido" data-formato="moneda"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Ventas</p><p class="molecula-tarjeta-dato__valor" data-campo="cantidadVentas" data-formato="numero"></p></article>
+        </div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tarjeta" aria-labelledby="ind-ven-barras" data-seccion><h2 class="atomo-titulo--menor" id="ind-ven-barras">Total por mes</h2>
+            <ul class="plantilla-contenido__pila" data-lista="meses"><template><li class="molecula-progreso"><span class="molecula-progreso__etiqueta" data-campo="nombre" data-formato="legible"></span><progress class="molecula-progreso__barra" max="100" data-progreso="relativo"></progress><span class="molecula-progreso__valor" data-campo="total" data-formato="moneda"></span></li></template></ul>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin ventas en el año.</p></section>
+          <section class="organismo-tabla" aria-labelledby="ind-ven-tabla"><h2 class="atomo-titulo--menor" id="ind-ven-tabla">Detalle mensual</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Mes</th><th scope="col" class="organismo-tabla__numero">Ventas</th><th scope="col" class="organismo-tabla__numero">Mayor</th><th scope="col" class="organismo-tabla__numero">Menor</th><th scope="col" class="organismo-tabla__numero">Descuentos</th></tr></thead>
+            <tbody data-lista="meses"><template><tr><td data-campo="nombre" data-formato="legible"></td><td class="organismo-tabla__numero" data-campo="ventas"></td><td class="organismo-tabla__numero" data-campo="ventaMayor" data-formato="moneda"></td><td class="organismo-tabla__numero" data-campo="ventaMenor" data-formato="moneda"></td><td class="organismo-tabla__numero" data-campo="descuentos" data-formato="moneda"></td></tr></template></tbody></table></div></section>
+        </div>
+      </div>
+        </section>
+        <section class="organismo-pestanas__panel plantilla-contenido__pila" role="tabpanel" id="pan-clientes" aria-labelledby="pes-clientes" hidden>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-clientes" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="clientes-desde">Desde</label><input class="atomo-campo" id="clientes-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="clientes-hasta">Hasta</label><input class="atomo-campo" id="clientes-hasta" name="hasta" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="clientes-orden">Orden</label><select class="atomo-campo" id="clientes-orden" name="orden"><option value="desc">De mayor a menor</option><option value="asc">De menor a mayor</option></select></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Consultar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <p class="atomo-texto--secundario">Periodo: <span data-campo="desde" data-formato="fecha"></span> – <span data-campo="hasta" data-formato="fecha"></span></p>
+        <div class="molecula-aviso molecula-aviso--info" role="status" data-mostrar-si="sinDatos"><p class="molecula-aviso__texto">Sin datos para el periodo.</p></div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tabla" aria-labelledby="ind-cli-vip"><h2 class="atomo-titulo--menor" id="ind-cli-vip">Top 10 clientes VIP</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Cliente</th><th scope="col" class="organismo-tabla__numero">Gasto total</th><th scope="col" class="organismo-tabla__numero">Compras</th><th scope="col" class="organismo-tabla__numero">Visitas</th></tr></thead>
+            <tbody data-lista="vip"><template><tr><td><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={idCliente}" data-campo="nombre"></a></td><td class="organismo-tabla__numero" data-campo="gastoTotal" data-formato="moneda"></td><td class="organismo-tabla__numero" data-campo="compras"></td><td class="organismo-tabla__numero" data-campo="visitas"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin clientes en el periodo.</p></section>
+          <section class="organismo-tabla" aria-labelledby="ind-cli-gen"><h2 class="atomo-titulo--menor" id="ind-cli-gen">Top 10 clientes generales</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Cliente</th><th scope="col" class="organismo-tabla__numero">Gasto total</th><th scope="col" class="organismo-tabla__numero">Compras</th><th scope="col" class="organismo-tabla__numero">Visitas</th></tr></thead>
+            <tbody data-lista="generales"><template><tr><td><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={idCliente}" data-campo="nombre"></a></td><td class="organismo-tabla__numero" data-campo="gastoTotal" data-formato="moneda"></td><td class="organismo-tabla__numero" data-campo="compras"></td><td class="organismo-tabla__numero" data-campo="visitas"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin clientes en el periodo.</p></section>
+        </div>
+      </div>
+        </section>
+        <section class="organismo-pestanas__panel plantilla-contenido__pila" role="tabpanel" id="pan-servicios" aria-labelledby="pes-servicios" hidden>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-servicios" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="servicios-desde">Desde</label><input class="atomo-campo" id="servicios-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="servicios-hasta">Hasta</label><input class="atomo-campo" id="servicios-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Consultar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <p class="atomo-texto--secundario">Periodo: <span data-campo="desde" data-formato="fecha"></span> – <span data-campo="hasta" data-formato="fecha"></span></p>
+        <div class="molecula-aviso molecula-aviso--info" role="status" data-mostrar-si="sinDatos"><p class="molecula-aviso__texto">Sin datos para el periodo.</p></div>
+        <div class="plantilla-contenido__indicadores"><article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Solicitudes</p><p class="molecula-tarjeta-dato__valor" data-campo="totalSolicitudes" data-formato="numero"></p></article></div>
+        <section class="organismo-tarjeta" aria-labelledby="ind-ser-barras" data-seccion><h2 class="atomo-titulo--menor" id="ind-ser-barras">Participación de los más solicitados</h2>
+            <ul class="plantilla-contenido__pila" data-lista="masSolicitados"><template><li class="molecula-progreso"><span class="molecula-progreso__etiqueta" data-campo="servicio"></span><progress class="molecula-progreso__barra" max="100" data-progreso="relativo"></progress><span class="molecula-progreso__valor" data-campo="porcentaje" data-formato="porcentaje"></span></li></template></ul>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin solicitudes en el periodo.</p></section>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tabla" aria-labelledby="ind-ser-mas"><h2 class="atomo-titulo--menor" id="ind-ser-mas">Más solicitados</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Servicio</th><th scope="col" class="organismo-tabla__numero">Solicitudes</th><th scope="col" class="organismo-tabla__numero">Reservas</th><th scope="col" class="organismo-tabla__numero">Fichas</th><th scope="col" class="organismo-tabla__numero">Ventas</th></tr></thead>
+            <tbody data-lista="masSolicitados"><template><tr><td><span data-campo="servicio"></span><span class="organismo-tabla__secundario" data-campo="categoria" data-formato="legible"></span></td><td class="organismo-tabla__numero" data-campo="solicitudes"></td><td class="organismo-tabla__numero" data-campo="porOrigen.reservas"></td><td class="organismo-tabla__numero" data-campo="porOrigen.fichasTecnicas"></td><td class="organismo-tabla__numero" data-campo="porOrigen.ventas"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin servicios.</p></section>
+          <section class="organismo-tabla" aria-labelledby="ind-ser-menos"><h2 class="atomo-titulo--menor" id="ind-ser-menos">Menos solicitados</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Servicio</th><th scope="col" class="organismo-tabla__numero">Solicitudes</th><th scope="col" class="organismo-tabla__numero">Reservas</th><th scope="col" class="organismo-tabla__numero">Fichas</th><th scope="col" class="organismo-tabla__numero">Ventas</th></tr></thead>
+            <tbody data-lista="menosSolicitados"><template><tr><td><span data-campo="servicio"></span><span class="organismo-tabla__secundario" data-campo="categoria" data-formato="legible"></span></td><td class="organismo-tabla__numero" data-campo="solicitudes"></td><td class="organismo-tabla__numero" data-campo="porOrigen.reservas"></td><td class="organismo-tabla__numero" data-campo="porOrigen.fichasTecnicas"></td><td class="organismo-tabla__numero" data-campo="porOrigen.ventas"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin servicios.</p></section>
+        </div>
+      </div>
+        </section>
+        <section class="organismo-pestanas__panel plantilla-contenido__pila" role="tabpanel" id="pan-programacion" aria-labelledby="pes-programacion" hidden>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-programacion" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="programacion-periodo">Periodo</label><select class="atomo-campo" id="programacion-periodo" name="periodo"><option value="semana">Semana</option><option value="dia">Día</option><option value="mes">Mes</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="programacion-fecha">Fecha</label><input class="atomo-campo" id="programacion-fecha" name="fecha" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="programacion-empleado">Empleado</label><select class="atomo-campo" id="programacion-empleado" name="empleado"><option value="">Todos</option><template><option></option></template></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="programacion-servicio">Servicio</label><select class="atomo-campo" id="programacion-servicio" name="servicio"><option value="">Todos</option><template><option></option></template></select></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Consultar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <p class="atomo-texto--secundario">Periodo: <span data-campo="desde" data-formato="fecha"></span> – <span data-campo="hasta" data-formato="fecha"></span></p>
+        <div class="molecula-aviso molecula-aviso--info" role="status" data-mostrar-si="sinDatos"><p class="molecula-aviso__texto">Sin datos para el periodo.</p></div>
+        <section class="organismo-tabla" aria-labelledby="ind-pro-lista"><h2 class="atomo-titulo--menor" id="ind-pro-lista">Actividades programadas</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Fecha</th><th scope="col">Horario</th><th scope="col">Actividad</th><th scope="col">Servicio</th><th scope="col">Empleado</th><th scope="col">Estado</th></tr></thead>
+          <tbody data-lista="lista"><template><tr><td data-campo="fecha" data-formato="fecha"></td><td><span data-campo="horaInicio" data-formato="hora"></span> – <span data-campo="horaFin" data-formato="hora"></span></td><td data-campo="titulo"></td><td data-campo="servicio"></td><td data-campo="empleado"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody></table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>No hay actividades programadas en el periodo.</p></section>
+        <section class="organismo-tabla" aria-labelledby="ind-pro-serv"><h2 class="atomo-titulo--menor" id="ind-pro-serv">Personal por servicio</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Servicio</th><th scope="col">Empleados</th></tr></thead>
+          <tbody data-lista="porServicio"><template><tr><td data-campo="servicio"></td><td data-campo="empleados" data-formato="lista"></td></tr></template></tbody></table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin servicios asignados.</p></section>
+      </div>
+        </section>
+        <section class="organismo-pestanas__panel plantilla-contenido__pila" role="tabpanel" id="pan-tematicas" aria-labelledby="pes-tematicas" hidden>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-tematicas" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="tematicas-desde">Desde</label><input class="atomo-campo" id="tematicas-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="tematicas-hasta">Hasta</label><input class="atomo-campo" id="tematicas-hasta" name="hasta" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="tematicas-orden">Orden</label><select class="atomo-campo" id="tematicas-orden" name="orden"><option value="desc">De mayor a menor</option><option value="asc">De menor a mayor</option></select></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Consultar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <p class="atomo-texto--secundario">Periodo: <span data-campo="desde" data-formato="fecha"></span> – <span data-campo="hasta" data-formato="fecha"></span></p>
+        <div class="molecula-aviso molecula-aviso--info" role="status" data-mostrar-si="sinDatos"><p class="molecula-aviso__texto">Sin datos para el periodo.</p></div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tarjeta" aria-labelledby="ind-tem-barras" data-seccion><h2 class="atomo-titulo--menor" id="ind-tem-barras">Eventos por temática</h2>
+            <ul class="plantilla-contenido__pila" data-lista="tematicas"><template><li class="molecula-progreso"><span class="molecula-progreso__etiqueta" data-campo="tematica"></span><progress class="molecula-progreso__barra" max="100" data-progreso="relativo"></progress><span class="molecula-progreso__valor" data-campo="eventos" data-formato="numero"></span></li></template></ul>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin eventos temáticos en el periodo.</p></section>
+          <section class="organismo-tabla" aria-labelledby="ind-tem-tabla"><h2 class="atomo-titulo--menor" id="ind-tem-tabla">Top 10 temáticas</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Temática</th><th scope="col" class="organismo-tabla__numero">Eventos</th><th scope="col" class="organismo-tabla__numero">Asistencia</th></tr></thead>
+            <tbody data-lista="tematicas"><template><tr><td data-campo="tematica"></td><td class="organismo-tabla__numero" data-campo="eventos"></td><td class="organismo-tabla__numero" data-campo="asistencia"></td></tr></template></tbody></table></div></section>
+        </div>
+      </div>
+        </section>
+        <section class="organismo-pestanas__panel plantilla-contenido__pila" role="tabpanel" id="pan-comparativo" aria-labelledby="pes-comparativo" hidden>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-comparativo" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="comparativo-desde">Desde</label><input class="atomo-campo" id="comparativo-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="comparativo-hasta">Hasta</label><input class="atomo-campo" id="comparativo-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Consultar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <p class="atomo-texto--secundario">Periodo: <span data-campo="desde" data-formato="fecha"></span> – <span data-campo="hasta" data-formato="fecha"></span></p>
+        <div class="molecula-aviso molecula-aviso--info" role="status" data-mostrar-si="sinDatos"><p class="molecula-aviso__texto">Sin datos para el periodo.</p></div>
+        <div class="plantilla-contenido__indicadores"><article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Eventos</p><p class="molecula-tarjeta-dato__valor" data-campo="totalEventos" data-formato="numero"></p></article></div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tarjeta" aria-labelledby="ind-com-barras" data-seccion><h2 class="atomo-titulo--menor" id="ind-com-barras">Participación por tipo</h2>
+            <ul class="plantilla-contenido__pila" data-lista="tabla"><template><li class="molecula-progreso"><span class="molecula-progreso__etiqueta" data-campo="etiqueta"></span><progress class="molecula-progreso__barra" max="100" data-progreso="relativo"></progress><span class="molecula-progreso__valor" data-campo="porcentajeEventos" data-formato="porcentaje"></span></li></template></ul>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin eventos en el periodo.</p></section>
+          <section class="organismo-tabla" aria-labelledby="ind-com-tabla"><h2 class="atomo-titulo--menor" id="ind-com-tabla">Comparativo</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Tipo</th><th scope="col" class="organismo-tabla__numero">Eventos</th><th scope="col" class="organismo-tabla__numero">Asistentes</th><th scope="col" class="organismo-tabla__numero">Ingresos</th></tr></thead>
+            <tbody data-lista="tabla"><template><tr><td data-campo="etiqueta"></td><td class="organismo-tabla__numero" data-campo="eventos"></td><td class="organismo-tabla__numero" data-campo="asistentes"></td><td class="organismo-tabla__numero" data-campo="ingresos" data-formato="moneda"></td></tr></template></tbody></table></div></section>
+        </div>
+      </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
