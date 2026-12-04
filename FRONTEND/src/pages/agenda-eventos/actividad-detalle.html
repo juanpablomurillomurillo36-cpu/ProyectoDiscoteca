@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actividad del evento · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./actividad-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="agenda-eventos.html">Agenda de eventos</a> / <span aria-current="page" data-campo="titulo"></span></nav>
+            <h1 class="atomo-titulo--pagina" data-campo="titulo"></h1>
+            <p class="atomo-texto--secundario"><span class="atomo-insignia" data-insignia="estado"></span> · <span data-campo="tipo" data-formato="legible"></span> · <a class="atomo-enlace" data-href="../eventos/evento-detalle.html?id={evento.id}" data-campo="evento.nombre"></a></p>
+          </div>
+          <div class="organismo-encabezado__acciones molecula-grupo-botones molecula-grupo-botones--fila" data-transiciones data-permiso="agenda_eventos.programar">
+            <button class="atomo-boton atomo-boton--primario" type="button" data-estado="en_progreso" data-mostrar-si="estado=programada">Iniciar</button>
+            <button class="atomo-boton atomo-boton--primario" type="button" data-estado="completada" data-mostrar-si="estado=en_progreso">Completar</button>
+            <button class="atomo-boton atomo-boton--peligro" type="button" data-estado="cancelada" data-mostrar-si="estado=programada|en_progreso">Cancelar</button>
+          </div>
+        </div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tarjeta" aria-labelledby="ad-datos-titulo">
+            <h2 class="atomo-titulo--menor" id="ad-datos-titulo">Datos</h2>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Inicio</dt><dd class="molecula-detalle__valor" data-campo="inicio" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Fin</dt><dd class="molecula-detalle__valor" data-campo="fin" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Ubicación</dt><dd class="molecula-detalle__valor" data-campo="ubicacion"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Actualizada</dt><dd class="molecula-detalle__valor" data-campo="fechaActualizacion" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila molecula-detalle__fila--ancha"><dt class="molecula-detalle__termino">Descripción</dt><dd class="molecula-detalle__valor" data-campo="descripcion"></dd></div>
+            </dl>
+          </section>
+          <section class="organismo-tarjeta" aria-labelledby="ad-asig-titulo">
+            <h2 class="atomo-titulo--menor" id="ad-asig-titulo">Asignados</h2>
+            <p class="atomo-etiqueta">Personal</p>
+            <ul class="molecula-grupo-botones" data-lista="empleados"><template><li><a class="atomo-enlace" data-href="../empleados/empleado-detalle.html?id={idEmpleado}" data-campo="nombreCompleto"></a></li></template></ul>
+            <p class="atomo-etiqueta">Servicios</p>
+            <ul class="molecula-grupo-botones" data-lista="servicios"><template><li data-campo="nombre"></li></template></ul>
+          </section>
+        </div>
+        <form class="organismo-tarjeta organismo-formulario" id="form-asignaciones" novalidate data-permiso="agenda_eventos.asignar">
+          <h2 class="atomo-titulo--menor">Asignar personal y servicios</h2>
+          <p class="atomo-texto--secundario">Se crea un turno en la agenda de cada empleado elegido. Un empleado con otro turno a esa hora produce un cruce (409).</p>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="plantilla-contenido__mitades">
+            <fieldset class="organismo-formulario__grupo" data-campo-api="empleados"><legend class="atomo-etiqueta">Empleados activos</legend>
+              <div class="molecula-grupo-botones" data-lista="opcionesEmpleados"><template><label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="empleados" data-tipo="lista" data-campo-valor="id"> <span data-campo="nombreCompleto"></span> <span class="organismo-tabla__secundario" data-campo="categoria.nombre"></span></label></template></div>
+            </fieldset>
+            <fieldset class="organismo-formulario__grupo" data-campo-api="servicios"><legend class="atomo-etiqueta">Servicios activos</legend>
+              <div class="molecula-grupo-botones" data-lista="opcionesServicios"><template><label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="servicios" data-tipo="lista" data-campo-valor="id"> <span data-campo="nombre"></span></label></template></div>
+            </fieldset>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario" type="submit">Guardar asignaciones</button></div>
+        </form>
+        <section class="organismo-tabla" aria-labelledby="ad-notif-titulo">
+          <h2 class="atomo-titulo--menor" id="ad-notif-titulo">Recordatorios programados</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+            <thead><tr><th scope="col">Destinatario</th><th scope="col">Canal</th><th scope="col">Programado para</th><th scope="col">Enviado</th><th scope="col">Estado</th></tr></thead>
+            <tbody data-lista="notificaciones"><template><tr><td data-campo="destinatario"></td><td data-campo="canal" data-formato="legible"></td><td data-campo="programadaPara" data-formato="fechaHora"></td><td data-campo="enviadaEn" data-formato="fechaHora"></td><td><span class="atomo-insignia" data-insignia="estado"></span><span class="organismo-tabla__secundario" data-campo="error"></span></td></tr></template></tbody>
+          </table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin recordatorios: se programan al asignar personal.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
