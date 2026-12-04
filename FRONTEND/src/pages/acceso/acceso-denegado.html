@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso denegado · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./acceso-denegado.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <section class="organismo-tarjeta plantilla-publica__estrecho" aria-labelledby="denegado-titulo">
+        <svg class="atomo-icono atomo-icono--grande" aria-hidden="true"><use data-icono="i-lock"></use></svg>
+        <h1 class="atomo-titulo--pagina" id="denegado-titulo">Acceso denegado</h1>
+        <p>Su rol no tiene permiso para abrir esta pantalla <span class="atomo-dato--codigo" data-pagina-denegada></span>.</p>
+        <p class="atomo-texto--secundario">Si cree que es un error, pida al administrador que revise los permisos de su rol (403).</p>
+        <div class="molecula-grupo-botones molecula-grupo-botones--fila">
+          <a class="atomo-boton atomo-boton--primario" href="../panel/inicio.html" data-enlace-inicio>Ir al inicio</a>
+          <button class="atomo-boton atomo-boton--secundario" type="button" data-volver>Volver</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

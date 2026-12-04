@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitácora de accesos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./bitacora.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Seguridad / <span aria-current="page">Bitácora de accesos</span></nav>
+          <h1 class="atomo-titulo--pagina">Bitácora de accesos</h1>
+          <p class="atomo-texto--secundario">Inicios y cierres de sesión, recuperaciones de contraseña e intentos fallidos.</p>
+        </div>
+      </div>
+      <section class="organismo-tabla" id="tabla-accesos" aria-labelledby="tabla-accesos-titulo">
+        <h2 class="atomo-solo-lectores" id="tabla-accesos-titulo">Registros de acceso</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="acc-usuario">Usuario (id)</label><input class="atomo-campo" id="acc-usuario" name="usuario" type="number" min="1" step="1"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="acc-desde">Desde</label><input class="atomo-campo" id="acc-desde" name="desde" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="acc-hasta">Hasta</label><input class="atomo-campo" id="acc-hasta" name="hasta" type="date"></div>
+          <div class="organismo-tabla__filtro">
+            <label class="atomo-etiqueta" for="acc-tipo">Acción</label>
+            <select class="atomo-campo" id="acc-tipo" name="tipo"><option value="">Todas</option><option value="login">Inicio de sesión</option><option value="logout">Cierre de sesión</option><option value="recuperar_password">Recuperar contraseña</option><option value="restablecer_password">Restablecer contraseña</option></select>
+          </div>
+          <div class="organismo-tabla__filtro">
+            <label class="atomo-etiqueta" for="acc-exitoso">Resultado</label>
+            <select class="atomo-campo" id="acc-exitoso" name="exitoso"><option value="">Todos</option><option value="true">Exitoso</option><option value="false">Fallido</option></select>
+          </div>
+        </form>
+        <div class="organismo-tabla__desplazable">
+          <table class="organismo-tabla__tabla">
+            <thead><tr><th scope="col">Fecha y hora</th><th scope="col">Usuario</th><th scope="col">Acción</th><th scope="col">Resultado</th><th scope="col">IP</th><th scope="col">Dispositivo</th></tr></thead>
+            <tbody data-lista>
+              <template>
+                <tr>
+                  <td data-campo="fechaHora" data-formato="fechaHora"></td>
+                  <td><strong data-campo="nombreUsuario"></strong><span class="organismo-tabla__secundario">Escribió: <span data-campo="usuarioIngresado"></span></span></td>
+                  <td data-campo="tipoAccion" data-formato="legible"></td>
+                  <td><span class="atomo-insignia atomo-insignia--ok" data-mostrar-si="exitoso">Exitoso</span><span class="atomo-insignia atomo-insignia--error" data-ocultar-si="exitoso">Fallido</span></td>
+                  <td class="atomo-dato--codigo" data-campo="ip"></td>
+                  <td data-campo="tipoDispositivo" data-formato="legible"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
