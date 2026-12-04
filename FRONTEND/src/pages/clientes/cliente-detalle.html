@@ -36,7 +36,8 @@
               <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Fecha de nacimiento</dt><dd class="molecula-detalle__valor" data-campo="fechaNacimiento" data-formato="fecha"></dd></div>
               <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Correo</dt><dd class="molecula-detalle__valor" data-campo="correo"></dd></div>
               <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Teléfono</dt><dd class="molecula-detalle__valor" data-campo="telefono"></dd></div>
-              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Dirección</dt><dd class="molecula-detalle__valor"><span data-campo="direccion"></span> · <span data-campo="ciudad"></span></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Dirección</dt><dd class="molecula-detalle__valor" data-campo="direccion"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Ciudad</dt><dd class="molecula-detalle__valor" data-campo="ciudad"></dd></div>
               <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Género</dt><dd class="molecula-detalle__valor" data-campo="genero" data-formato="legible"></dd></div>
               <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Cuenta en línea</dt><dd class="molecula-detalle__valor" data-campo="tieneCuenta" data-formato="booleano"></dd></div>
               <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Acepta promociones</dt><dd class="molecula-detalle__valor" data-campo="aceptaPromociones" data-formato="booleano"></dd></div>
@@ -62,7 +63,7 @@
               <span class="atomo-insignia" data-insignia="qr.estado"></span>
             </header>
             <p class="atomo-dato--codigo" data-campo="qr.token"></p>
-            <p class="atomo-texto--secundario">Generado <span data-campo="qr.generadoEn" data-formato="fechaHora"></span>. El portero lo lee o escribe este código en Control de ingreso.</p>
+            <p class="atomo-texto--secundario">Generado el <span data-campo="qr.generadoEn" data-formato="fechaHora"></span> · el portero lo lee o escribe este código en Control de ingreso.</p>
             <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-generar-qr data-permiso="qr.gestionar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar QR nuevo</button>
           </section>
           <section class="organismo-tarjeta" aria-labelledby="cli-tg-titulo" data-permiso="telegram.vincular_clientes">

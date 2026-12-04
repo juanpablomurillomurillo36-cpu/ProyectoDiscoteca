@@ -1,5 +1,5 @@
 /** services/puntos.service.js — spec 019 Programa de puntos. */
-import { peticion, recurso } from './api.js';
+import { peticion } from './api.js';
 
 export const puntos = Object.freeze({
   misPuntos: () => peticion('GET', '/clientes/me/puntos'),

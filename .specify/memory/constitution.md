@@ -68,7 +68,7 @@ Esta constitución fija los principios no negociables con los que se especifica,
 ### V. Frontend vanilla, accesible y responsive
 
 - HTML5 + CSS3 + JavaScript ES2020 con módulos ES. **Sin frameworks, sin librerías, sin npm ni bundlers** en el frontend.
-- Estructura Atomic Design: `FRONTEND/src/{atoms,molecules,organisms,templates,pages,services}` + `assets/`; cada componente con su `.html`, `.css` y `.js`. Un único cliente `fetch` en `src/services/api.js` agrega el token, interpreta el sobre de respuesta y redirige al inicio de sesión ante 401; solo `src/services/*.js` lo usa.
+- Estructura Atomic Design: `FRONTEND/src/{atoms,molecules,organisms,templates,pages,services}` + `assets/`; cada componente con su `.html` y su `.css`, y un `.js` solo si tiene comportamiento (sin código muerto). Un único cliente `fetch` en `src/services/api.js` agrega el token, interpreta el sobre de respuesta y redirige al inicio de sesión ante 401; solo `src/services/*.js` lo usa.
 - El JavaScript **no construye componentes**: solo rellena nodos ya maquetados y clona `<template>` escritos en el HTML (o incluye parciales `.html` fijos). Ver el anexo «Reglas del JavaScript del frontend».
 - El JWT vive en `sessionStorage`; nunca se escribe en el HTML ni en la consola. Sin datos simulados: solo la API propia.
 - Datos del usuario siempre con `textContent` (nunca `innerHTML` con datos externos). Confirmaciones con `<dialog>`. Validación en línea con mensajes junto al campo y mapeo de errores 409/422 del backend a los campos.

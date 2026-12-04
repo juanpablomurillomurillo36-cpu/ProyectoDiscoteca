@@ -8,7 +8,3 @@ export function resolverIconos(raiz = document) {
   raiz.querySelectorAll('use[data-icono]').forEach((uso) => uso.setAttribute('href', `${SPRITE}#${uso.dataset.icono}`));
 }
 
-/** Cambia el ícono de un <svg class="atomo-icono"> ya maquetado. */
-export function cambiarIcono(svg, nombre) {
-  svg?.querySelector('use')?.setAttribute('href', `${SPRITE}#${nombre}`);
-}

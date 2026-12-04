@@ -1,0 +1,139 @@
+/* ==========================================================================
+   assets/css/responsive.css — adaptación a cada tamaño de pantalla.
+   Se importa después de los componentes para ajustar el diseño base (escritorio
+   de 1200 a 1599 px) a cada rango. Cada componente conserva además sus propias
+   reglas pequeñas junto a su hoja.
+
+   Rangos (ancho del viewport):
+     XXL  ≥ 1600 px   monitores grandes y 1920 px
+     XL   1200–1599   escritorio (diseño base)
+     L     900–1199   portátil pequeño y tableta horizontal
+     M     600–899    tableta vertical (el menú lateral pasa a ser deslizable)
+     S     360–599    celular
+     XS    < 360      celular pequeño
+   Además: pantallas táctiles, celulares en horizontal e impresión.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- XXL ≥ 1600 */
+@media (min-width: 1600px) {
+  :root { --ancho-menu: 280px; }
+  html { font-size: 17px; }
+  .plantilla-panel__contenido { max-width: 1480px; }
+  .plantilla-publica__contenido { width: min(100%, 1360px); }
+}
+@media (min-width: 1920px) {
+  html { font-size: 18px; }
+  .plantilla-panel__contenido { max-width: 1640px; }
+}
+
+/* ---------------------------------------------------------------- L 900–1199 */
+@media (max-width: 1199px) {
+  :root { --ancho-menu: 236px; }
+  .plantilla-contenido__dos-columnas { grid-template-columns: minmax(0, 1fr); }
+  .plantilla-contenido__indicadores { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+  .organismo-tabla { padding: var(--esp-4); }
+}
+
+/* ---------------------------------------------------------------- M 600–899 */
+@media (max-width: 899px) {
+  /* Menú deslizable: oscurece el resto de la pantalla mientras está abierto. */
+  .organismo-menu { width: min(82vw, 300px); }
+  .organismo-menu.esta-abierto { box-shadow: 0 0 0 100vmax rgba(5, 3, 10, 0.6); }
+
+  .organismo-encabezado { align-items: flex-start; }
+  .organismo-encabezado__acciones { width: 100%; }
+
+  /* Pestañas: se desplazan con el dedo y se ajustan a cada pestaña. */
+  .organismo-pestanas__lista { scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .organismo-pestanas__pestana { scroll-snap-align: start; }
+
+  .organismo-formulario__rejilla { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+  .organismo-cabecera-publica { padding-block: var(--esp-2); }
+  .plantilla-publica__contenido { gap: var(--esp-6); }
+}
+
+/* ---------------------------------------------------------------- S 360–599 */
+@media (max-width: 599px) {
+  .plantilla-panel__contenido { gap: var(--esp-4); padding: var(--esp-4) var(--esp-3) var(--esp-6); }
+  .plantilla-publica__contenido { padding: var(--esp-4) var(--esp-3); }
+  .atomo-titulo--pagina { font-size: 1.6rem; }
+
+  /* Acciones a lo ancho: fáciles de tocar con el pulgar. */
+  .organismo-encabezado__acciones > *,
+  .molecula-grupo-botones--derecha > * { flex: 1 1 auto; }
+  .organismo-formulario__acciones { flex-direction: column-reverse; }
+  .organismo-formulario__acciones > * { width: 100%; }
+
+  /* Filtros de las tablas uno debajo del otro. */
+  .organismo-tabla { padding: var(--esp-3); }
+  .organismo-tabla__filtros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-2) var(--esp-3); }
+  .organismo-tabla__filtros > .molecula-buscador { grid-column: 1 / -1; }
+  .organismo-tabla__filtro, .organismo-tabla__filtros .atomo-campo { min-width: 0; width: 100%; }
+  .organismo-tabla__tabla { font-size: 0.88rem; }
+  .molecula-paginador { justify-content: center; text-align: center; }
+
+  .organismo-tarjeta, .molecula-tarjeta-dato { padding: var(--esp-4); }
+  .organismo-formulario__rejilla { grid-template-columns: minmax(0, 1fr); }
+
+  /* Diálogos como hoja inferior: se abren desde abajo y ocupan el ancho. */
+  .organismo-modal, .organismo-modal--ancho, .organismo-modal--chico {
+    width: 100%; max-width: 100%; max-height: 92vh; margin: auto 0 0; border-radius: var(--radio-l) var(--radio-l) 0 0;
+  }
+  .organismo-modal__caja { padding: var(--esp-4); }
+  /* En formularios largos, el título (con su ×) y los botones quedan siempre a mano. */
+  .organismo-modal__cabecera { position: sticky; top: calc(-1 * var(--esp-4)); z-index: 2; margin: calc(-1 * var(--esp-4)) calc(-1 * var(--esp-4)) 0; padding: var(--esp-4); background: var(--color-carbon); border-bottom: 1px solid var(--color-borde); }
+  .organismo-modal .organismo-formulario__acciones { position: sticky; bottom: calc(-1 * var(--esp-4)); z-index: 2; margin: 0 calc(-1 * var(--esp-4)) calc(-1 * var(--esp-4)); padding: var(--esp-3) var(--esp-4); background: var(--color-carbon); border-top: 1px solid var(--color-borde); flex-direction: row; }
+  .organismo-modal .organismo-formulario__acciones > * { width: auto; flex: 1 1 0; }
+
+  .organismo-notificacion { right: var(--esp-3); left: var(--esp-3); bottom: var(--esp-3); max-width: none; }
+
+  .organismo-cabecera-publica__nav { gap: var(--esp-3); font-size: 0.92rem; }
+  .organismo-pie { flex-direction: column; gap: var(--esp-4); }
+  .organismo-pie__legal { flex-basis: auto; }
+
+  /* Textos largos (códigos de permisos, comprobantes) se ajustan al ancho. */
+  .atomo-insignia { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .organismo-comprobante { padding: var(--esp-4) var(--esp-3); }
+  .plantilla-autenticacion__tarjeta { padding: var(--esp-5) var(--esp-4); }
+}
+
+/* ---------------------------------------------------------------- XS < 360 */
+@media (max-width: 359px) {
+  .atomo-logo__subtitulo { display: none; }
+  .atomo-boton { padding-inline: 0.75rem; }
+  .organismo-barra { gap: var(--esp-2); }
+  .organismo-barra__marca { display: none; }
+  .organismo-tabla__filtros { grid-template-columns: minmax(0, 1fr); }
+  .organismo-cabecera-publica__nav { width: 100%; justify-content: space-between; }
+  .organismo-comprobante { font-size: 0.78rem; }
+  .organismo-comprobante__tabla :is(th, td) { padding-inline: 0.2rem; }
+}
+
+/* ---------------------------------------------------------------- táctil */
+/* Objetivos de toque de 44 px y campos de 16 px (evita el zoom automático en iOS). */
+@media (pointer: coarse) {
+  .atomo-boton { min-height: 44px; }
+  .atomo-boton--chico { min-height: 38px; }
+  .atomo-boton--icono { min-width: 44px; }
+  .atomo-campo { min-height: 44px; font-size: 16px; }
+  .atomo-casilla { min-height: 44px; }
+  .organismo-menu__enlace { padding-block: 0.7rem; }
+  .organismo-pestanas__pestana { min-height: 44px; }
+  .atomo-boton:hover, .molecula-tarjeta-dato:hover, .organismo-cartelera__evento:hover { transform: none; }
+}
+
+/* ---------------------------------------------------------------- celular horizontal */
+@media (max-height: 500px) and (orientation: landscape) {
+  .organismo-barra, .organismo-cabecera-publica { position: static; }
+  .organismo-modal { max-height: 96vh; }
+  .organismo-menu { gap: var(--esp-2); padding-block: var(--esp-3); }
+  .plantilla-autenticacion__zona { padding-block: var(--esp-4); }
+}
+
+/* ---------------------------------------------------------------- impresión */
+@media print {
+  .organismo-menu, .organismo-barra, .organismo-encabezado__acciones, .organismo-tabla__filtros,
+  .molecula-paginador, .organismo-notificacion, .organismo-cabecera-publica, .organismo-pie { display: none !important; }
+  .plantilla-panel__principal { margin: 0; }
+  body { background: #fff; color: #111; }
+}

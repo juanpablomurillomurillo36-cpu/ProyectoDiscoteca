@@ -6,7 +6,7 @@
 .molecula-progreso__barra::-moz-progress-bar { background: linear-gradient(90deg, var(--color-violeta-2), var(--color-dorado)); border-radius: 999px; }
 .molecula-progreso__etiqueta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .molecula-progreso__valor { font-variant-numeric: tabular-nums; color: var(--color-gris); }
-@media (max-width: 600px) { .molecula-progreso { grid-template-columns: 1fr auto; } .molecula-progreso__barra { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 599px) { .molecula-progreso { grid-template-columns: 1fr auto; } .molecula-progreso__barra { grid-column: 1 / -1; grid-row: 2; } }
 /* Variante amplia: la etiqueta ocupa su propia fila (texto largo, p. ej. ocupación de la noche). */
 .molecula-progreso--amplia { grid-template-columns: 1fr auto; }
 .molecula-progreso--amplia .molecula-progreso__etiqueta { grid-column: 1 / -1; white-space: normal; }

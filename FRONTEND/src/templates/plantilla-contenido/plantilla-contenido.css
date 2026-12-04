@@ -7,6 +7,3 @@
 .plantilla-contenido__rango { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--esp-3); }
 /* Mensajes de varias líneas (cuerpo de campañas y plantillas): respeta los saltos de línea. */
 .plantilla-contenido__texto-largo { white-space: pre-line; overflow-wrap: anywhere; margin: 0; }
-@media (max-width: 1000px) {
-  .plantilla-contenido__dos-columnas { grid-template-columns: 1fr; }
-}
