@@ -8,29 +8,44 @@
 const codigoQRService = require('../services/codigoQR.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class CodigoQRController {
   // ---------- QR ----------
-  regenerar = capturarAsync(async (req, res) => {
-    const qr = await codigoQRService.regenerar(req.idsValidados.id, req.usuario);
-    return respuesta.creado(res, { mensaje: MENSAJES.INGRESO.QR_GENERADO, datos: qr });
-  });
+  regenerar = async (req, res, next) => {
+    try {
+      const qr = await codigoQRService.regenerar(req.idsValidados.id, req.usuario);
+      return respuesta.creado(res, { mensaje: MENSAJES.INGRESO.QR_GENERADO, datos: qr });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  listar = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite } = await codigoQRService.listar(req.query);
-    return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('codigos QR'), datos, total, pagina, limite });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite } = await codigoQRService.listar(req.query);
+      return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('codigos QR'), datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  cambiarEstado = capturarAsync(async (req, res) => {
-    const qr = await codigoQRService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.INGRESO.QR_DESACTIVADO, datos: qr });
-  });
+  cambiarEstado = async (req, res, next) => {
+    try {
+      const qr = await codigoQRService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.INGRESO.QR_DESACTIVADO, datos: qr });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  consultarPorToken = capturarAsync(async (req, res) => {
-    const datos = await codigoQRService.consultarPorToken(req.params.token);
-    return respuesta.exito(res, { mensaje: MENSAJES.INGRESO.CONSULTA_QR, datos });
-  });
+  consultarPorToken = async (req, res, next) => {
+    try {
+      const datos = await codigoQRService.consultarPorToken(req.params.token);
+      return respuesta.exito(res, { mensaje: MENSAJES.INGRESO.CONSULTA_QR, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new CodigoQRController();

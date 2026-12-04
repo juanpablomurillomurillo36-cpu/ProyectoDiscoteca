@@ -8,24 +8,35 @@
 const suscripcionClienteService = require('../services/suscripcionCliente.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class SuscripcionClienteController {
-  misSuscripciones = capturarAsync(async (req, res) => {
-    const datos = await suscripcionClienteService.misSuscripciones(req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.SUSCRIPCION.PREFERENCIAS, datos });
-  });
+  misSuscripciones = async (req, res, next) => {
+    try {
+      const datos = await suscripcionClienteService.misSuscripciones(req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.SUSCRIPCION.PREFERENCIAS, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizarMisSuscripciones = capturarAsync(async (req, res) => {
-    const datos = await suscripcionClienteService.actualizarMias(req.usuario, req.body);
-    return respuesta.exito(res, { mensaje: MENSAJES.SUSCRIPCION.ACTUALIZADAS, datos });
-  });
+  actualizarMisSuscripciones = async (req, res, next) => {
+    try {
+      const datos = await suscripcionClienteService.actualizarMias(req.usuario, req.body);
+      return respuesta.exito(res, { mensaje: MENSAJES.SUSCRIPCION.ACTUALIZADAS, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   /** POST /suscripciones/baja?token (publico, RNF-PRI-04) */
-  bajaPorToken = capturarAsync(async (req, res) => {
-    const datos = await suscripcionClienteService.bajaPorToken(req.query.token ?? req.body?.token);
-    return respuesta.exito(res, { mensaje: MENSAJES.SUSCRIPCION.BAJA_OK(datos.tipo), datos });
-  });
+  bajaPorToken = async (req, res, next) => {
+    try {
+      const datos = await suscripcionClienteService.bajaPorToken(req.query.token ?? req.body?.token);
+      return respuesta.exito(res, { mensaje: MENSAJES.SUSCRIPCION.BAJA_OK(datos.tipo), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new SuscripcionClienteController();

@@ -8,14 +8,17 @@
 const documentoProveedorService = require('../services/documentoProveedor.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class DocumentoProveedorController {
   /** POST /proveedores/:id/documentos  (HU-20 esc. 2) */
-  agregar = capturarAsync(async (req, res) => {
-    const documento = await documentoProveedorService.agregar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.creado(res, { mensaje: MENSAJES.PROVEEDOR.DOCUMENTO_REGISTRADO, datos: documento });
-  });
+  agregar = async (req, res, next) => {
+    try {
+      const documento = await documentoProveedorService.agregar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.creado(res, { mensaje: MENSAJES.PROVEEDOR.DOCUMENTO_REGISTRADO, datos: documento });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new DocumentoProveedorController();

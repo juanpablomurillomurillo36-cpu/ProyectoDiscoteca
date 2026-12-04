@@ -8,13 +8,16 @@
 const adjuntoCompraService = require('../services/adjuntoCompra.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class AdjuntoCompraController {
-  agregar = capturarAsync(async (req, res) => {
-    const adjunto = await adjuntoCompraService.agregar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.creado(res, { mensaje: MENSAJES.COMPRA.ADJUNTO_REGISTRADO, datos: adjunto });
-  });
+  agregar = async (req, res, next) => {
+    try {
+      const adjunto = await adjuntoCompraService.agregar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.creado(res, { mensaje: MENSAJES.COMPRA.ADJUNTO_REGISTRADO, datos: adjunto });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new AdjuntoCompraController();

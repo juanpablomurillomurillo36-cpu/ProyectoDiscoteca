@@ -22,7 +22,9 @@ const CacheTTL = require('../utils/CacheTTL');
 const fechas = require('../utils/fechas');
 const AppError = require('../utils/AppError');
 const MENSAJES = require('../utils/mensajes');
-const { REGLAS_NOTIFICACION: R, BITACORA } = require('../utils/constants');
+const { REGLAS_NOTIFICACION: R, REGLAS_BOT_TELEGRAM: RB, BITACORA } = require('../utils/constants');
+const { ColectorErrores } = require('../utils/validadores');
+const { FiltroSQL, listarPaginado, patronLike } = require('../utils/consulta');
 const codigoVinculacionService = require('./codigoVinculacion.service');
 
 const hash = (codigo) => crypto.createHash('sha256').update(String(codigo)).digest('hex');
@@ -110,6 +112,74 @@ class VinculoTelegramService {
     });
     notificador.invalidarChats();
     return this.miVinculo(usuario);
+  }
+
+  // ---------------------------------------------------------------- spec 022: administracion de vinculos
+  /** Nombre del titular: usuario con cuenta o cliente sin cuenta. */
+  static #SELECT_ADMIN = `v.*, CASE WHEN v.tipo_titular = 'usuario' THEN CONCAT(u.primer_nombre, ' ', u.primer_apellido)
+      ELSE CONCAT(c.primer_nombre, ' ', c.primer_apellido) END AS nombre_titular`;
+
+  static #DESDE_ADMIN = `vinculos_telegram v
+      LEFT JOIN usuarios u ON v.tipo_titular = 'usuario' AND u.id_usuario = v.id_titular
+      LEFT JOIN clientes c ON v.tipo_titular = 'cliente' AND c.id_cliente = v.id_titular`;
+
+  /** GET /telegram/vinculos · 022 HU-151: ?estado&tipoTitular&q (titular o @usuario) &page&limit */
+  async listar(filtros = {}) {
+    const e = new ColectorErrores();
+    e.exigirValorDeLista('estado', filtros.estado, RB.ESTADOS_VINCULO, { requerido: false });
+    e.exigirValorDeLista('tipoTitular', filtros.tipoTitular, RB.TIPOS_TITULAR, { requerido: false });
+    e.lanzarSiHay();
+    const filtro = new FiltroSQL();
+    filtro.siHay(filtros.estado, 'v.estado = ?');
+    filtro.siHay(filtros.tipoTitular, 'v.tipo_titular = ?');
+    if (filtros.q) {
+      const patron = patronLike(filtros.q);
+      filtro.agregar("(v.usuario_telegram LIKE ? OR CONCAT(COALESCE(u.primer_nombre, c.primer_nombre), ' ', COALESCE(u.primer_apellido, c.primer_apellido)) LIKE ?)", patron, patron);
+    }
+    const pagina = await listarPaginado({
+      select: VinculoTelegramService.#SELECT_ADMIN,
+      desde: VinculoTelegramService.#DESDE_ADMIN,
+      filtro,
+      orden: "v.estado = 'activo' DESC, v.vinculado_en DESC, v.id_vinculo DESC",
+      query: filtros
+    });
+    return { ...pagina, datos: pagina.filas.map((fila) => VinculoTelegram.desdeFila(fila).aResumenAdmin()) };
+  }
+
+  /** Vinculo por id (con el nombre del titular) o 404. Lo usa tambien botTelegram.service. */
+  async obtener(id) {
+    const fila = await db.obtenerUno(`SELECT ${VinculoTelegramService.#SELECT_ADMIN} FROM ${VinculoTelegramService.#DESDE_ADMIN} WHERE v.id_vinculo = ?`, [Number(id)]);
+    const vinculo = VinculoTelegram.desdeFila(fila);
+    if (vinculo === null) throw AppError.noEncontrado(MENSAJES.BOT_TELEGRAM.VINCULO_NO_EXISTE(id));
+    return vinculo;
+  }
+
+  /** PATCH /telegram/vinculos/:id/estado · 022 HU-151 esc. 2: el Administrador desactiva un vinculo. */
+  async cambiarEstado(id, cuerpo = {}, usuario) {
+    const e = new ColectorErrores();
+    e.exigirValorDeLista('estado', cuerpo.estado, RB.ESTADOS_VINCULO);
+    e.exigirTexto('motivo', cuerpo.motivo, { requerido: false, maximo: 120 });
+    e.lanzarSiHay();
+    if (cuerpo.estado !== 'inactivo') throw AppError.validacion(MENSAJES.BOT_TELEGRAM.SOLO_DESVINCULAR, [{ campo: 'estado', mensaje: MENSAJES.BOT_TELEGRAM.SOLO_DESVINCULAR }]);
+    const vinculo = await this.obtener(id);
+    if (!vinculo.estaActivo()) throw AppError.reglaNegocio(MENSAJES.BOT_TELEGRAM.VINCULO_YA_INACTIVO);
+    const motivo = cuerpo.motivo?.trim() || MENSAJES.BOT_TELEGRAM.MOTIVO_ADMIN;
+    await db.conTransaccion(async (conexion) => {
+      vinculo.desvincular(motivo);
+      await this.#guardarDesvinculo(conexion, vinculo);
+      await this.#bitacora(conexion, usuario.id, BITACORA.DESVINCULAR, vinculo.id, { motivo, por: 'administrador' });
+    });
+    notificador.invalidarChats();
+    return (await this.obtener(id)).aResumenAdmin();
+  }
+
+  /** 022: el panel de administracion lee y cambia el estado del long polling. */
+  get pollingActivo() {
+    return this.#sondeando;
+  }
+
+  get ultimoPolling() {
+    return this.#ultimoPolling;
   }
 
   // ---------------------------------------------------------------- actualizaciones del bot (FR-014)
