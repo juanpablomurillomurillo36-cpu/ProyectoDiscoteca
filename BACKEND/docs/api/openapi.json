@@ -103,6 +103,10 @@
     {
       "name": "021 Integracion API externa Telegram",
       "description": "specs/021-integracion-telegram"
+    },
+    {
+      "name": "022 Administracion del bot de Telegram",
+      "description": "specs/022-administracion-telegram"
     }
   ],
   "components": {
@@ -1051,6 +1055,238 @@
           },
           "403": {
             "description": "Sin permiso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telegram/envios": {
+      "get": {
+        "tags": [
+          "022 Administracion del bot de Telegram"
+        ],
+        "summary": "GET /api/v1/telegram/envios",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validacion de campos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telegram/bot": {
+      "get": {
+        "tags": [
+          "022 Administracion del bot de Telegram"
+        ],
+        "summary": "GET /api/v1/telegram/bot",
+        "responses": {
+          "200": {
+            "description": "OK: Perfil del bot en vivo (nombre, descripciones y comandos)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin permiso: Sin telegram.administrar -> 403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "022 Administracion del bot de Telegram"
+        ],
+        "summary": "PUT /api/v1/telegram/bot",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "descripcionCorta": "Ibiza Night Club - Envigado. Reservas, eventos y promociones."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validacion de campos: Nombre de mas de 64 caracteres -> 422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telegram/bot/comandos": {
+      "put": {
+        "tags": [
+          "022 Administracion del bot de Telegram"
+        ],
+        "summary": "PUT /api/v1/telegram/bot/comandos",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "comandos": [
+                  {
+                    "comando": "start",
+                    "descripcion": "Iniciar o vincular la cuenta"
+                  },
+                  {
+                    "comando": "ayuda",
+                    "descripcion": "Ver los comandos"
+                  },
+                  {
+                    "comando": "baja",
+                    "descripcion": "Dejar de recibir promociones"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validacion de campos: Comando invalido y sin descripcion -> 422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telegram/bot/polling": {
+      "patch": {
+        "tags": [
+          "022 Administracion del bot de Telegram"
+        ],
+        "summary": "PATCH /api/v1/telegram/bot/polling",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "activo": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK: Activar el long polling (idempotente)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validacion de campos: activo no booleano -> 422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telegram/bot/mensajes": {
+      "post": {
+        "tags": [
+          "022 Administracion del bot de Telegram"
+        ],
+        "summary": "POST /api/v1/telegram/bot/mensajes",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "idVinculo": 1,
+                "texto": "Prueba del panel de administracion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado: Mensaje de prueba (requiere un chat real; ver la descripcion)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto (duplicado o regla de negocio): Vinculo inactivo -> 409",
             "content": {
               "application/json": {
                 "schema": {
@@ -2631,6 +2867,34 @@
           },
           "401": {
             "description": "Sin token o token invalido: Sin token -> 401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "022 Administracion del bot de Telegram"
+        ],
+        "summary": "GET /api/v1/telegram/vinculos",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validacion de campos",
             "content": {
               "application/json": {
                 "schema": {
@@ -10086,6 +10350,57 @@
           },
           "404": {
             "description": "No encontrado: Sin vinculo activo -> 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telegram/vinculos/{id}/estado": {
+      "patch": {
+        "tags": [
+          "022 Administracion del bot de Telegram"
+        ],
+        "summary": "PATCH /api/v1/telegram/vinculos/:id/estado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "estado": "inactivo",
+                "motivo": "Prueba de la coleccion Postman"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto (duplicado o regla de negocio): Ya inactivo -> 409",
             "content": {
               "application/json": {
                 "schema": {

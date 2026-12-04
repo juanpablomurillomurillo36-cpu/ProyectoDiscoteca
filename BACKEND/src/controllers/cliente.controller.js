@@ -8,7 +8,6 @@
 const clienteService = require('../services/cliente.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 const { ESTADO } = require('../utils/constants');
 const { mensajeIndicador } = require('../utils/indicadores');
 
@@ -19,69 +18,117 @@ function contextoDe(req) {
 
 class ClienteController {
   // ---------- registro en linea y perfil (HU-47, HU-48) ----------
-  registrarEnLinea = capturarAsync(async (req, res) => {
-    const resultado = await clienteService.registrarEnLinea(req.body, { ip: req.ip });
-    return respuesta.creado(res, { mensaje: MENSAJES.CLIENTE.REGISTRO_EXITOSO, datos: resultado });
-  });
+  registrarEnLinea = async (req, res, next) => {
+    try {
+      const resultado = await clienteService.registrarEnLinea(req.body, { ip: req.ip });
+      return respuesta.creado(res, { mensaje: MENSAJES.CLIENTE.REGISTRO_EXITOSO, datos: resultado });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  miPerfil = capturarAsync(async (req, res) => {
-    const perfil = await clienteService.miPerfil(req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.PERFIL, datos: perfil });
-  });
+  miPerfil = async (req, res, next) => {
+    try {
+      const perfil = await clienteService.miPerfil(req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.PERFIL, datos: perfil });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizarMiPerfil = capturarAsync(async (req, res) => {
-    const cliente = await clienteService.actualizarMiPerfil(req.usuario, req.body);
-    return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.PERFIL_ACTUALIZADO, datos: cliente });
-  });
+  actualizarMiPerfil = async (req, res, next) => {
+    try {
+      const cliente = await clienteService.actualizarMiPerfil(req.usuario, req.body);
+      return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.PERFIL_ACTUALIZADO, datos: cliente });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  miQr = capturarAsync(async (req, res) => {
-    const datos = await clienteService.miQr(req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.QR, datos });
-  });
+  miQr = async (req, res, next) => {
+    try {
+      const datos = await clienteService.miQr(req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.QR, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   // ---------- /clientes (HU-42..HU-46) ----------
-  listar = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite, busqueda } = await clienteService.listar(req.query);
-    const mensaje = busqueda !== null && total === 0 ? MENSAJES.CLIENTE.NO_ENCONTRADO : MENSAJES.EXITO.LISTA('clientes');
-    return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite, busqueda } = await clienteService.listar(req.query);
+      const mensaje = busqueda !== null && total === 0 ? MENSAJES.CLIENTE.NO_ENCONTRADO : MENSAJES.EXITO.LISTA('clientes');
+      return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  crear = capturarAsync(async (req, res) => {
-    const cliente = await clienteService.crear(req.body, req.usuario);
-    res.set('Location', `/api/v1/clientes/${cliente.id}`);
-    return respuesta.creado(res, { mensaje: MENSAJES.CLIENTE.REGISTRADO, datos: cliente });
-  });
+  crear = async (req, res, next) => {
+    try {
+      const cliente = await clienteService.crear(req.body, req.usuario);
+      res.set('Location', `/api/v1/clientes/${cliente.id}`);
+      return respuesta.creado(res, { mensaje: MENSAJES.CLIENTE.REGISTRADO, datos: cliente });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  obtener = capturarAsync(async (req, res) => {
-    const detalle = await clienteService.obtenerDetalle(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Cliente'), datos: detalle });
-  });
+  obtener = async (req, res, next) => {
+    try {
+      const detalle = await clienteService.obtenerDetalle(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Cliente'), datos: detalle });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizar = capturarAsync(async (req, res) => {
-    const cliente = await clienteService.actualizar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.ACTUALIZADO, datos: cliente });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const cliente = await clienteService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.ACTUALIZADO, datos: cliente });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  cambiarEstado = capturarAsync(async (req, res) => {
-    const cliente = await clienteService.cambiarEstado(req.idsValidados.id, req.body?.estado, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.ESTADO_ACTUALIZADO(cliente.estado), datos: cliente });
-  });
+  cambiarEstado = async (req, res, next) => {
+    try {
+      const cliente = await clienteService.cambiarEstado(req.idsValidados.id, req.body?.estado, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.ESTADO_ACTUALIZADO(cliente.estado), datos: cliente });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  eliminar = capturarAsync(async (req, res) => {
-    await clienteService.cambiarEstado(req.idsValidados.id, ESTADO.INACTIVO, req.usuario);
-    return res.status(204).end();
-  });
+  eliminar = async (req, res, next) => {
+    try {
+      await clienteService.cambiarEstado(req.idsValidados.id, ESTADO.INACTIVO, req.usuario);
+      return res.status(204).end();
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  reporte = capturarAsync(async (req, res) => {
-    const reporte = await clienteService.reporte(req.query);
-    return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.REPORTE, datos: reporte });
-  });
+  reporte = async (req, res, next) => {
+    try {
+      const reporte = await clienteService.reporte(req.query);
+      return respuesta.exito(res, { mensaje: MENSAJES.CLIENTE.REPORTE, datos: reporte });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   /** HU-140 (spec 020): indicador de desempeno. */
-  topClientes = capturarAsync(async (req, res) => {
-    const datos = await clienteService.topClientes(req.query);
-    return respuesta.exito(res, { mensaje: mensajeIndicador(datos, MENSAJES.INDICADOR.TOP_CLIENTES), datos });
-  });
+  topClientes = async (req, res, next) => {
+    try {
+      const datos = await clienteService.topClientes(req.query);
+      return respuesta.exito(res, { mensaje: mensajeIndicador(datos, MENSAJES.INDICADOR.TOP_CLIENTES), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new ClienteController();

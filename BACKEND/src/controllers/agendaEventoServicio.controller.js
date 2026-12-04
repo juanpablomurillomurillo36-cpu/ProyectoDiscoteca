@@ -8,14 +8,17 @@
 const agendaEventoServicioService = require('../services/agendaEventoServicio.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class AgendaEventoServicioController {
   /** GET /agenda-eventos/:id/servicios (solo lectura) */
-  listar = capturarAsync(async (req, res) => {
-    const datos = await agendaEventoServicioService.listarDeActividad(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.LISTA('servicios de la actividad'), datos });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const datos = await agendaEventoServicioService.listarDeActividad(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.LISTA('servicios de la actividad'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new AgendaEventoServicioController();

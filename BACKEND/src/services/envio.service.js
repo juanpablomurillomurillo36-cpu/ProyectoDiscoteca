@@ -10,7 +10,7 @@ const { Envio } = require('../models/Envio');
 const notificador = require('../utils/notificador');
 const MENSAJES = require('../utils/mensajes');
 const { ColectorErrores } = require('../utils/validadores');
-const { FiltroSQL } = require('../utils/consulta');
+const { FiltroSQL, listarPaginado } = require('../utils/consulta');
 const { REGLAS_NOTIFICACION: R } = require('../utils/constants');
 
 const { ESTADO_ENVIO } = R;
@@ -34,6 +34,34 @@ class EnvioService {
       console.error('[ENVIOS] No se pudo registrar el envio:', error.message);
       return null;
     }
+  }
+
+  /**
+   * GET /telegram/envios · 022 HU-154: historial de entregas, por defecto solo del canal Telegram.
+   * ?canal (telegram | correo) &estado &tipo &desde &hasta &page &limit
+   */
+  async listar(filtros = {}) {
+    const canal = filtros.canal ?? R.CANAL.TELEGRAM;
+    const e = new ColectorErrores();
+    e.exigirValorDeLista('canal', canal, Object.values(R.CANAL));
+    e.exigirValorDeLista('estado', filtros.estado, Object.values(ESTADO_ENVIO), { requerido: false });
+    e.exigirValorDeLista('tipo', filtros.tipo, R.TIPOS_ENVIO, { requerido: false });
+    e.exigirRangoFechas(filtros.desde, filtros.hasta);
+    e.lanzarSiHay();
+    const filtro = new FiltroSQL();
+    filtro.agregar('e.canal = ?', canal);
+    filtro.siHay(filtros.estado, 'e.estado = ?');
+    filtro.siHay(filtros.tipo, 'e.tipo = ?');
+    filtro.siHay(filtros.desde, 'DATE(e.fecha) >= ?');
+    filtro.siHay(filtros.hasta, 'DATE(e.fecha) <= ?');
+    const pagina = await listarPaginado({
+      select: "e.*, CONCAT(c.primer_nombre, ' ', c.primer_apellido) AS nombre_cliente",
+      desde: 'envios e LEFT JOIN clientes c ON c.id_cliente = e.id_cliente',
+      filtro,
+      orden: 'e.fecha DESC, e.id_envio DESC',
+      query: filtros
+    });
+    return { ...pagina, datos: pagina.filas.map((fila) => Envio.desdeFila(fila)) };
   }
 
   /** HU-130 · FR-009: ?tipo&desde&hasta (fecha del envio). */

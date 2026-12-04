@@ -8,14 +8,17 @@
 const detallePedidoService = require('../services/detallePedido.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class DetallePedidoController {
   /** GET /pedidos/:id/detalles (solo lectura) */
-  listar = capturarAsync(async (req, res) => {
-    const datos = await detallePedidoService.listarDePedido(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.LISTA('lineas del pedido'), datos });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const datos = await detallePedidoService.listarDePedido(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.LISTA('lineas del pedido'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new DetallePedidoController();

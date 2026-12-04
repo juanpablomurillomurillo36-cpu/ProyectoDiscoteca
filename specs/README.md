@@ -36,4 +36,6 @@ El orden sigue las dependencias: primero seguridad y datos maestros, luego opera
 | [`018-notificaciones`](018-notificaciones/spec.md) | Notificaciones | Media | 7 | 0 / 6 / 1 | 20 | 007-clientes, 014-eventos |
 | [`019-programa-puntos`](019-programa-puntos/spec.md) | Programa de puntos | Media | 7 | 2 / 4 / 1 | 18 | 007-clientes, 017-ventas, 009-control-entradas |
 | [`020-desempeno`](020-desempeno/spec.md) | Medición y desempeño | Media | 6 | 1 / 5 / 0 | 16 | 017-ventas, 013-reservas, 014-eventos, 012-agenda-empleados |
+| [`021-integracion-telegram`](021-integracion-telegram/spec.md) | Integración API externa Telegram | Alta | 3 | 2 / 1 / 0 | — | 018-notificaciones |
+| [`022-administracion-telegram`](022-administracion-telegram/spec.md) | Administración del bot de Telegram | Media | 6 | 3 / 3 / 0 | — | 021-integracion-telegram |
 

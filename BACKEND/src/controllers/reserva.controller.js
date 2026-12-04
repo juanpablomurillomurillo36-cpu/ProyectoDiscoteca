@@ -8,62 +8,101 @@
 const reservaService = require('../services/reserva.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class ReservaController {
   // ---------- /clientes/me/reservas (HU-88) ----------
-  misReservas = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite } = await reservaService.misReservas(req.usuario, req.query);
-    return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('reservas'), datos, total, pagina, limite });
-  });
+  misReservas = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite } = await reservaService.misReservas(req.usuario, req.query);
+      return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('reservas'), datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  reservarComoCliente = capturarAsync(async (req, res) => {
-    const datos = await reservaService.reservarComoCliente(req.usuario, req.body);
-    return respuesta.creado(res, { mensaje: MENSAJES.RESERVA.REGISTRADA, datos });
-  });
+  reservarComoCliente = async (req, res, next) => {
+    try {
+      const datos = await reservaService.reservarComoCliente(req.usuario, req.body);
+      return respuesta.creado(res, { mensaje: MENSAJES.RESERVA.REGISTRADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  cancelarComoCliente = capturarAsync(async (req, res) => {
-    const datos = await reservaService.cancelarComoCliente(req.usuario, req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.RESERVA.ESTADO_ACTUALIZADO(datos.estado), datos });
-  });
+  cancelarComoCliente = async (req, res, next) => {
+    try {
+      const datos = await reservaService.cancelarComoCliente(req.usuario, req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.RESERVA.ESTADO_ACTUALIZADO(datos.estado), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
   // ---------- /reservas (HU-82..HU-87) ----------
-  listar = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite, hayFiltros } = await reservaService.listar(req.query);
-    const mensaje = hayFiltros && total === 0 ? MENSAJES.RESERVA.NO_ENCONTRADA : MENSAJES.EXITO.LISTA('reservas');
-    return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite, hayFiltros } = await reservaService.listar(req.query);
+      const mensaje = hayFiltros && total === 0 ? MENSAJES.RESERVA.NO_ENCONTRADA : MENSAJES.EXITO.LISTA('reservas');
+      return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  crear = capturarAsync(async (req, res) => {
-    const datos = await reservaService.crear(req.body, req.usuario);
-    res.set('Location', `/api/v1/reservas/${datos.id}`);
-    return respuesta.creado(res, { mensaje: MENSAJES.RESERVA.REGISTRADA, datos });
-  });
+  crear = async (req, res, next) => {
+    try {
+      const datos = await reservaService.crear(req.body, req.usuario);
+      res.set('Location', `/api/v1/reservas/${datos.id}`);
+      return respuesta.creado(res, { mensaje: MENSAJES.RESERVA.REGISTRADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  obtener = capturarAsync(async (req, res) => {
-    const datos = await reservaService.obtenerPorId(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Reserva'), datos });
-  });
+  obtener = async (req, res, next) => {
+    try {
+      const datos = await reservaService.obtenerPorId(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Reserva'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizar = capturarAsync(async (req, res) => {
-    const datos = await reservaService.actualizar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.RESERVA.ACTUALIZADA, datos });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const datos = await reservaService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.RESERVA.ACTUALIZADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  cambiarEstado = capturarAsync(async (req, res) => {
-    const datos = await reservaService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.RESERVA.ESTADO_ACTUALIZADO(datos.estado), datos });
-  });
+  cambiarEstado = async (req, res, next) => {
+    try {
+      const datos = await reservaService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.RESERVA.ESTADO_ACTUALIZADO(datos.estado), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  eliminar = capturarAsync(async (req, res) => {
-    await reservaService.eliminar(req.idsValidados.id, req.usuario);
-    return res.status(204).end();
-  });
+  eliminar = async (req, res, next) => {
+    try {
+      await reservaService.eliminar(req.idsValidados.id, req.usuario);
+      return res.status(204).end();
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  reporte = capturarAsync(async (req, res) => {
-    const datos = await reservaService.reporte(req.query);
-    return respuesta.exito(res, { mensaje: MENSAJES.RESERVA.REPORTE, datos });
-  });
+  reporte = async (req, res, next) => {
+    try {
+      const datos = await reservaService.reporte(req.query);
+      return respuesta.exito(res, { mensaje: MENSAJES.RESERVA.REPORTE, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new ReservaController();

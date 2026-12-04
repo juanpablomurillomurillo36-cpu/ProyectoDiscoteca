@@ -8,13 +8,16 @@
 const movimientoInventarioService = require('../services/movimientoInventario.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class MovimientoInventarioController {
-  kardex = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite } = await movimientoInventarioService.kardex(req.idsValidados.id, req.query);
-    return respuesta.listado(res, { mensaje: MENSAJES.PRODUCTO.KARDEX, datos, total, pagina, limite });
-  });
+  kardex = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite } = await movimientoInventarioService.kardex(req.idsValidados.id, req.query);
+      return respuesta.listado(res, { mensaje: MENSAJES.PRODUCTO.KARDEX, datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new MovimientoInventarioController();

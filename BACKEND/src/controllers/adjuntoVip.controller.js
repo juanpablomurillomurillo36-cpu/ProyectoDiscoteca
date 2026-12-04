@@ -8,13 +8,16 @@
 const adjuntoVipService = require('../services/adjuntoVip.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class AdjuntoVipController {
-  agregar = capturarAsync(async (req, res) => {
-    const adjunto = await adjuntoVipService.agregar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.creado(res, { mensaje: MENSAJES.CLIENTE_VIP.ADJUNTO, datos: adjunto });
-  });
+  agregar = async (req, res, next) => {
+    try {
+      const adjunto = await adjuntoVipService.agregar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.creado(res, { mensaje: MENSAJES.CLIENTE_VIP.ADJUNTO, datos: adjunto });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new AdjuntoVipController();

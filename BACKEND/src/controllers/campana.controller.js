@@ -8,39 +8,62 @@
 const campanaService = require('../services/campana.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class CampanaController {
-  listar = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite } = await campanaService.listar(req.query);
-    return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('campanas'), datos, total, pagina, limite });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite } = await campanaService.listar(req.query);
+      return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('campanas'), datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  crear = capturarAsync(async (req, res) => {
-    const datos = await campanaService.crear(req.body, req.usuario);
-    res.set('Location', `/api/v1/campanas/${datos.id}`);
-    return respuesta.creado(res, { mensaje: MENSAJES.CAMPANA.REGISTRADA, datos });
-  });
+  crear = async (req, res, next) => {
+    try {
+      const datos = await campanaService.crear(req.body, req.usuario);
+      res.set('Location', `/api/v1/campanas/${datos.id}`);
+      return respuesta.creado(res, { mensaje: MENSAJES.CAMPANA.REGISTRADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  obtener = capturarAsync(async (req, res) => {
-    const datos = await campanaService.obtenerDetalle(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Campana'), datos });
-  });
+  obtener = async (req, res, next) => {
+    try {
+      const datos = await campanaService.obtenerDetalle(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Campana'), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizar = capturarAsync(async (req, res) => {
-    const datos = await campanaService.actualizar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.CAMPANA.ACTUALIZADA, datos });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const datos = await campanaService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.CAMPANA.ACTUALIZADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  cambiarEstado = capturarAsync(async (req, res) => {
-    const datos = await campanaService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.CAMPANA.ESTADO_ACTUALIZADO(datos.estado), datos });
-  });
+  cambiarEstado = async (req, res, next) => {
+    try {
+      const datos = await campanaService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.CAMPANA.ESTADO_ACTUALIZADO(datos.estado), datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  enviarAhora = capturarAsync(async (req, res) => {
-    const datos = await campanaService.enviarAhora(req.idsValidados.id, req.usuario);
-    return respuesta.exito(res, { mensaje: datos.aviso ?? MENSAJES.CAMPANA.ENVIADA, datos });
-  });
+  enviarAhora = async (req, res, next) => {
+    try {
+      const datos = await campanaService.enviarAhora(req.idsValidados.id, req.usuario);
+      return respuesta.exito(res, { mensaje: datos.aviso ?? MENSAJES.CAMPANA.ENVIADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new CampanaController();

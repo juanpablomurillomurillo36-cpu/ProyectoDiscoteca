@@ -138,6 +138,8 @@ INSERT INTO permisos (nombre_permiso, descripcion, estado, modulo, fecha_creacio
   ('notificaciones.metricas',    'Monitorear los envios',                  'activo', 'notificaciones', @ahora),
   ('notificaciones.cumpleanos',  'Configurar la felicitacion de cumpleanos', 'activo', 'notificaciones', @ahora),
   ('telegram.vincular_clientes', 'Generar el enlace de Telegram de clientes sin cuenta', 'activo', 'telegram', @ahora),
+  -- [022-administracion-telegram]
+  ('telegram.administrar',       'Administrar el bot de Telegram (perfil, comandos, polling, vinculos)', 'activo', 'telegram', @ahora),
   -- [019-programa-puntos] (modulo programa_puntos: "puntos.canjear" lo crea la prueba HU-06 de la 001)
   ('programa_puntos.reglas',      'Configurar las reglas de acumulacion de puntos', 'activo', 'programa_puntos', @ahora),
   ('programa_puntos.recompensas', 'Configurar las recompensas',               'activo', 'programa_puntos', @ahora),

@@ -681,5 +681,33 @@ module.exports = [
       ok('GET', '/telegram/estado', { nombre: 'Estado desde la cache (meta.cache.enCache = true)', pruebaExtra: "pm.test('sale de la cache', () => pm.expect(pm.response.json().meta.cache.enCache).to.eql(true));" }),
       err('GET', '/telegram/estado', 403, { token: 'empleado', nombre: 'Solo Administrador -> 403' })
     ]
+  },
+  {
+    carpeta: '022 Administracion del bot de Telegram',
+    spec: '022-administracion-telegram',
+    descripcion:
+      'Perfil y comandos del bot en vivo (Bot API), long polling, vinculos de todos los titulares, mensaje de prueba e historial de envios. ' +
+      'El exito de POST /telegram/bot/mensajes exige un vinculo con un chat REAL: los chats de la semilla son ficticios y Telegram responde 502 (chat not found). ' +
+      'Vincule su cuenta con POST /telegram/vinculos y use el id de GET /telegram/vinculos.',
+    casos: [
+      ok('GET', '/telegram/bot', { nombre: 'Perfil del bot en vivo (nombre, descripciones y comandos)' }),
+      err('GET', '/telegram/bot', 403, { token: 'empleado', nombre: 'Sin telegram.administrar -> 403' }),
+      ok('PUT', '/telegram/bot', { cuerpo: { descripcionCorta: 'Ibiza Night Club - Envigado. Reservas, eventos y promociones.' } }),
+      err('PUT', '/telegram/bot', 422, { cuerpo: { nombre: 'x'.repeat(65) }, nombre: 'Nombre de mas de 64 caracteres -> 422' }),
+      ok('PUT', '/telegram/bot/comandos', {
+        cuerpo: { comandos: [{ comando: 'start', descripcion: 'Iniciar o vincular la cuenta' }, { comando: 'ayuda', descripcion: 'Ver los comandos' }, { comando: 'baja', descripcion: 'Dejar de recibir promociones' }] }
+      }),
+      err('PUT', '/telegram/bot/comandos', 422, { cuerpo: { comandos: [{ comando: 'Con Espacio', descripcion: '' }] }, nombre: 'Comando invalido y sin descripcion -> 422' }),
+      ok('PATCH', '/telegram/bot/polling', { cuerpo: { activo: true }, nombre: 'Activar el long polling (idempotente)' }),
+      err('PATCH', '/telegram/bot/polling', 422, { cuerpo: { activo: 'si' }, nombre: 'activo no booleano -> 422' }),
+      ok('GET', '/telegram/vinculos', { ruta: '/telegram/vinculos?estado=activo' }),
+      err('GET', '/telegram/vinculos', 422, { ruta: '/telegram/vinculos?estado=borrado' }),
+      ok('POST', '/telegram/bot/mensajes', { cuerpo: { idVinculo: 1, texto: 'Prueba del panel de administracion' }, nombre: 'Mensaje de prueba (requiere un chat real; ver la descripcion)' }),
+      err('POST', '/telegram/bot/mensajes', 409, { cuerpo: { idVinculo: 2, texto: 'Prueba' }, nombre: 'Vinculo inactivo -> 409' }),
+      ok('PATCH', '/telegram/vinculos/:id/estado', { ruta: '/telegram/vinculos/1/estado', cuerpo: { estado: 'inactivo', motivo: 'Prueba de la coleccion Postman' } }),
+      err('PATCH', '/telegram/vinculos/:id/estado', 409, { ruta: '/telegram/vinculos/1/estado', cuerpo: { estado: 'inactivo' }, nombre: 'Ya inactivo -> 409' }),
+      ok('GET', '/telegram/envios', { ruta: '/telegram/envios?estado=enviado' }),
+      err('GET', '/telegram/envios', 422, { ruta: '/telegram/envios?canal=fax' })
+    ]
   }
 ];

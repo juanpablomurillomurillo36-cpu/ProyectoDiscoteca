@@ -529,6 +529,25 @@ const MENSAJES = Object.freeze({
     LISTO: 'Listo'
   }),
 
+  /** Spec 022: administracion del bot desde la aplicacion. */
+  BOT_TELEGRAM: Object.freeze({
+    PERFIL: 'Perfil del bot de Telegram consultado en vivo.',
+    PERFIL_ACTUALIZADO: 'Perfil del bot actualizado en Telegram.',
+    COMANDOS_ACTUALIZADOS: 'Comandos del bot actualizados en Telegram.',
+    SIN_CAMBIOS: 'Envie al menos uno de los campos: nombre, descripcion o descripcionCorta.',
+    POLLING_ACTIVO: 'Recepcion de mensajes (long polling) activada.',
+    POLLING_DETENIDO: 'Recepcion de mensajes (long polling) detenida. Los avisos siguen saliendo; el bot no responde comandos.',
+    MENSAJE_ENVIADO: 'Mensaje de prueba entregado por Telegram.',
+    TITULO_PRUEBA: 'Mensaje de prueba',
+    VINCULO_NO_EXISTE: (id) => `No existe un vinculo de Telegram con id ${id}.`,
+    VINCULO_INACTIVO: 'El vinculo esta inactivo: el chat ya no recibe mensajes.',
+    VINCULO_YA_INACTIVO: 'El vinculo ya esta inactivo.',
+    SOLO_DESVINCULAR: 'Solo se puede desvincular (estado "inactivo"): para reactivar, el titular genera un enlace nuevo.',
+    MOTIVO_ADMIN: 'Desvinculado por el administrador',
+    VINCULO_DESVINCULADO: 'Vinculo desactivado: el titular recibira sus avisos por correo.',
+    CHAT_BLOQUEADO: 'El titular bloqueo el bot: el vinculo quedo inactivo.'
+  }),
+
   SUSCRIPCION: Object.freeze({
     PREFERENCIAS: 'Preferencias de notificacion obtenidas correctamente.',
     ACTUALIZADAS: 'Preferencias de notificacion actualizadas',

@@ -22,7 +22,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const config = require('./env');
 const { registrarPeticion } = require('../middleware/logger');
-const { rutaNoEncontrada, manejadorErrores, capturarAsync } = require('../middleware/errorHandler');
+const { rutaNoEncontrada, manejadorErrores } = require('../middleware/errorHandler');
 const db = require('./database');
 const { ahoraISO } = require('../utils/fechas');
 
@@ -35,6 +35,7 @@ const agendaEmpleadoRoutes = require('../routes/agendaEmpleado.routes');
 const agendaEventoRoutes = require('../routes/agendaEvento.routes');
 const agendaEventoServicioRoutes = require('../routes/agendaEventoServicio.routes');
 const bitacoraRoutes = require('../routes/bitacora.routes');
+const botTelegramRoutes = require('../routes/botTelegram.routes');
 const envioRoutes = require('../routes/envio.routes');
 const campanaRoutes = require('../routes/campana.routes');
 const categoriaClienteRoutes = require('../routes/categoriaCliente.routes');
@@ -119,14 +120,18 @@ function crearAplicacion() {
   });
   app.get(
     '/api/v1/salud',
-    capturarAsync(async (req, res) => {
-      await db.verificarConexion();
-      res.json({
-        ok: true,
-        mensaje: 'La API y la base de datos estan operativas.',
-        datos: { api: 'activa', baseDatos: db.estaConectada ? 'conectada' : 'desconectada', tiempoActivoSegundos: Math.floor(process.uptime()), marcaTiempo: ahoraISO() }
-      });
-    })
+    async (req, res, next) => {
+      try {
+        await db.verificarConexion();
+        res.json({
+          ok: true,
+          mensaje: 'La API y la base de datos estan operativas.',
+          datos: { api: 'activa', baseDatos: db.estaConectada ? 'conectada' : 'desconectada', tiempoActivoSegundos: Math.floor(process.uptime()), marcaTiempo: ahoraISO() }
+        });
+      } catch (error) {
+        return next(error);
+      }
+    }
   );
 
   // ---------------------------------------------------------------- rutas: una por tabla (58)
@@ -142,7 +147,9 @@ function crearAplicacion() {
   app.use('/api/v1/reportes/agenda-eventos', agendaEventoRoutes.reportes);
   app.use('/api/v1/agenda-eventos', agendaEventoServicioRoutes);
   app.use('/api/v1/usuarios', bitacoraRoutes);
-  app.use('/api/v1/campanas', envioRoutes);
+  app.use('/api/v1/campanas', envioRoutes.campanas);
+  app.use('/api/v1/telegram/envios', envioRoutes.telegram);
+  app.use('/api/v1/telegram/bot', botTelegramRoutes);
   app.use('/api/v1/campanas', campanaRoutes);
   app.use('/api/v1/categorias-clientes', categoriaClienteRoutes);
   app.use('/api/v1/categorias-empleados', categoriaEmpleadoRoutes);
