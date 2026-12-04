@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de empleado · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./empleado-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Personal / <a class="atomo-enlace" href="empleados.html">Empleados</a> / <span aria-current="page" data-campo="nombreCompleto"></span></nav>
+            <h1 class="atomo-titulo--pagina" data-campo="nombreCompleto"></h1>
+            <p class="atomo-texto--secundario"><span data-campo="categoria.nombre"></span> · <span class="atomo-insignia" data-insignia="estado"></span></p>
+          </div>
+          <div class="organismo-encabezado__acciones"><a class="atomo-boton atomo-boton--secundario" data-href="../agenda/agenda-empleados.html?empleado={id}" data-permiso="agenda_empleados.ver"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Ver agenda</a></div>
+        </div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tarjeta" aria-labelledby="emp-datos-titulo">
+            <h2 class="atomo-titulo--menor" id="emp-datos-titulo">Datos personales</h2>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Documento</dt><dd class="molecula-detalle__valor"><span data-campo="tipoDocumento"></span> <span data-campo="numeroDocumento"></span></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Fecha de nacimiento</dt><dd class="molecula-detalle__valor" data-campo="fechaNacimiento" data-formato="fecha"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Teléfono</dt><dd class="molecula-detalle__valor" data-campo="telefono"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Correo</dt><dd class="molecula-detalle__valor" data-campo="correo"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Dirección</dt><dd class="molecula-detalle__valor" data-campo="direccion"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Autoriza datos</dt><dd class="molecula-detalle__valor" data-campo="aceptaDatos" data-formato="booleano"></dd></div>
+            </dl>
+          </section>
+          <section class="organismo-tarjeta" aria-labelledby="emp-lab-titulo">
+            <h2 class="atomo-titulo--menor" id="emp-lab-titulo">Datos laborales</h2>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Categoría</dt><dd class="molecula-detalle__valor" data-campo="categoria.nombre"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Fecha de ingreso</dt><dd class="molecula-detalle__valor" data-campo="fechaIngreso" data-formato="fecha"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Usuario de acceso</dt><dd class="molecula-detalle__valor"><a class="atomo-enlace" data-href="../usuarios/usuario-detalle.html?id={usuario.id}" data-mostrar-si="usuario" data-permiso="usuarios.ver"><span data-campo="usuario.nombreUsuario"></span></a><span data-ocultar-si="usuario">Sin usuario</span></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Registrado</dt><dd class="molecula-detalle__valor" data-campo="fechaCreacion" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Última actualización</dt><dd class="molecula-detalle__valor" data-campo="fechaActualizacion" data-formato="fechaHora"></dd></div>
+            </dl>
+          </section>
+        </div>
+        <section class="organismo-tabla" id="tabla-turnos" aria-labelledby="emp-turnos-titulo" data-permiso="agenda_empleados.ver">
+          <h2 class="atomo-titulo--menor" id="emp-turnos-titulo">Próximas actividades</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+            <thead><tr><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col">Actividad</th><th scope="col">Servicio</th><th scope="col">Estado</th></tr></thead>
+            <tbody data-lista><template><tr><td data-campo="inicio" data-formato="fechaHora"></td><td data-campo="fin" data-formato="fechaHora"></td><td data-campo="titulo"></td><td data-campo="servicio.nombre"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody>
+          </table></div>
+          <div data-parcial="estado-carga"></div>
+          <div data-parcial="paginador"></div>
+        </section>
+        <section class="organismo-tabla" aria-labelledby="emp-hist-titulo">
+          <h2 class="atomo-titulo--menor" id="emp-hist-titulo">Historial de cambios</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Acción</th><th scope="col">Cambio</th><th scope="col" class="organismo-tabla__numero">Por (id)</th></tr></thead>
+            <tbody data-lista="historial"><template><tr><td data-campo="fechaHora" data-formato="fechaHora"></td><td data-campo="accion" data-formato="legible"></td><td><span class="organismo-tabla__secundario" data-campo="valorAnterior" data-formato="pares"></span><span data-campo="valorNuevo" data-formato="pares"></span></td><td class="organismo-tabla__numero" data-campo="idUsuario"></td></tr></template></tbody>
+          </table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin cambios registrados.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
