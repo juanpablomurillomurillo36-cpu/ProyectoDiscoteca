@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reservas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Operación / <span aria-current="page">Reservas</span></nav>
+          <h1 class="atomo-titulo--pagina">Reservas</h1>
+          <p class="atomo-texto--secundario">Mesas y salas VIP. Al registrar la entrada del cliente la reserva confirmada pasa a cumplida.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><a class="atomo-boton atomo-boton--primario" href="reserva-formulario.html" data-permiso="reservas.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva reserva</a></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-reservas" aria-labelledby="res-titulo">
+        <h2 class="atomo-solo-lectores" id="res-titulo">Reservas</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="res-q">Buscar reserva</label><input class="atomo-campo" id="res-q" name="q" type="search" placeholder="Cliente o código…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="res-tipo">Tipo</label><select class="atomo-campo" id="res-tipo" name="tipo"><option value="">Todos</option><option value="mesa">Mesa</option><option value="sala_vip">Sala VIP</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="res-estado">Estado</label><select class="atomo-campo" id="res-estado" name="estado"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="confirmada">Confirmada</option><option value="cumplida">Cumplida</option><option value="cancelada">Cancelada</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="res-desde">Desde</label><input class="atomo-campo" id="res-desde" name="desde" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="res-hasta">Hasta</label><input class="atomo-campo" id="res-hasta" name="hasta" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="res-orden">Ordenar por</label><select class="atomo-campo" id="res-orden" name="sort"><option value="fecha">Fecha (próximas primero)</option><option value="-fecha">Fecha (recientes primero)</option><option value="cliente">Cliente</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Código</th><th scope="col">Fecha y hora</th><th scope="col">Cliente</th><th scope="col">Espacio</th><th scope="col" class="organismo-tabla__numero">Personas</th><th scope="col" class="organismo-tabla__numero">Servicios</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><a class="atomo-enlace atomo-dato--codigo" data-href="reserva-detalle.html?id={id}" data-campo="codigo"></a><span class="organismo-tabla__secundario" data-mostrar-si="origen=cliente">Hecha por el cliente</span></td>
+            <td><span data-campo="inicio" data-formato="fechaHora"></span><span class="organismo-tabla__secundario">hasta <span data-campo="fin" data-formato="hora"></span></span></td>
+            <td><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={cliente.id}" data-campo="cliente.nombreCompleto"></a></td>
+            <td><span data-campo="espacio.nombre"></span><span class="organismo-tabla__secundario" data-campo="tipo" data-formato="legible"></span></td>
+            <td class="organismo-tabla__numero" data-campo="numeroPersonas"></td>
+            <td class="organismo-tabla__numero" data-campo="totalServicios" data-formato="moneda"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones">
+              <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="reserva-formulario.html?id={id}" data-mostrar-si="estado=pendiente|confirmada" data-permiso="reservas.editar">Editar</a>
+              <span data-permiso="reservas.cambiar_estado">
+                <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="confirmar" data-mostrar-si="estadosSiguientes=confirmada">Confirmar</button>
+                <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="cancelar" data-mostrar-si="estadosSiguientes=cancelada">Cancelar</button>
+              </span>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="eliminar" data-mostrar-si="estado=pendiente|cancelada" data-permiso="reservas.eliminar">Eliminar</button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espacios · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./espacios.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Operación / <span aria-current="page">Espacios</span></nav>
+          <h1 class="atomo-titulo--pagina">Espacios</h1>
+          <p class="atomo-texto--secundario">Mesas y salas VIP que se pueden reservar, con su capacidad y consumo mínimo.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="espacios.gestionar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo espacio</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-espacios" aria-labelledby="esp-titulo">
+        <h2 class="atomo-solo-lectores" id="esp-titulo">Espacios</h2>
+        <form class="organismo-tabla__filtros" data-filtros>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="esp-tipo">Tipo</label><select class="atomo-campo" id="esp-tipo" name="tipo"><option value="">Todos</option><option value="mesa">Mesa</option><option value="sala_vip">Sala VIP</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="esp-estado">Estado</label><select class="atomo-campo" id="esp-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Espacio</th><th scope="col">Tipo</th><th scope="col">Zona</th><th scope="col" class="organismo-tabla__numero">Capacidad</th><th scope="col" class="organismo-tabla__numero">Consumo mínimo</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><strong data-campo="nombre"></strong></td>
+            <td data-campo="tipo" data-formato="legible"></td>
+            <td data-campo="zona"></td>
+            <td class="organismo-tabla__numero" data-campo="capacidad"></td>
+            <td class="organismo-tabla__numero" data-campo="consumoMinimo" data-formato="moneda"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones" data-permiso="espacios.gestionar">
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar">Editar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=activo">Inactivar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=inactivo">Activar</button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-espacio" aria-labelledby="dialogo-espacio-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-espacio-titulo" data-titulo-dialogo>Nuevo espacio</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="es-nombre">Nombre</label><input class="atomo-campo" id="es-nombre" name="nombre" required minlength="2" maxlength="60"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="es-tipo">Tipo</label><select class="atomo-campo" id="es-tipo" name="tipo" required><option value="">Seleccione…</option><option value="mesa">Mesa</option><option value="sala_vip">Sala VIP</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="es-zona">Zona</label><input class="atomo-campo" id="es-zona" name="zona" maxlength="60" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="es-cap">Capacidad (personas)</label><input class="atomo-campo" id="es-cap" name="capacidad" type="number" min="1" max="200" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="es-cm">Consumo mínimo (COP)</label><input class="atomo-campo" id="es-cm" name="consumoMinimo" type="number" min="0" step="1000" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

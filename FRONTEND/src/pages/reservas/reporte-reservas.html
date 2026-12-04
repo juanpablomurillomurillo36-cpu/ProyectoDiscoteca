@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de reservas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-reservas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Operación / <span aria-current="page">Reporte de reservas</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de reservas</h1>
+          <p class="atomo-texto--secundario">Reservas por estado y periodo, ocupación por espacio e ingresos por servicios adicionales.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-periodo">Agrupar por</label><select class="atomo-campo" id="rep-periodo" name="periodo"><option value="diario">Día</option><option value="semanal">Semana</option><option value="mensual" selected>Mes</option><option value="anual">Año</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-tipo">Tipo</label><select class="atomo-campo" id="rep-tipo" name="tipo"><option value="">Todos</option><option value="mesa">Mesa</option><option value="sala_vip">Sala VIP</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-desde">Desde</label><input class="atomo-campo" id="rep-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-hasta">Hasta</label><input class="atomo-campo" id="rep-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Reservas</p><p class="molecula-tarjeta-dato__valor" data-campo="totalReservas" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Pendientes</p><p class="molecula-tarjeta-dato__valor" data-campo="porEstado.pendiente" data-formato="conteo"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Confirmadas</p><p class="molecula-tarjeta-dato__valor" data-campo="porEstado.confirmada" data-formato="conteo"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Cumplidas</p><p class="molecula-tarjeta-dato__valor" data-campo="porEstado.cumplida" data-formato="conteo"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Canceladas</p><p class="molecula-tarjeta-dato__valor" data-campo="porEstado.cancelada" data-formato="conteo"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Ingresos por servicios</p><p class="molecula-tarjeta-dato__valor" data-campo="ingresosServiciosAdicionales" data-formato="moneda"></p></article>
+        </div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tabla" aria-labelledby="rep-per-titulo"><h2 class="atomo-titulo--menor" id="rep-per-titulo">Por periodo</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Periodo</th><th scope="col" class="organismo-tabla__numero">Reservas</th></tr></thead>
+            <tbody data-lista="porPeriodo"><template><tr><td data-campo="periodo"></td><td class="organismo-tabla__numero" data-campo="reservas"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin datos.</p></section>
+          <section class="organismo-tabla" aria-labelledby="rep-esp-titulo"><h2 class="atomo-titulo--menor" id="rep-esp-titulo">Ocupación por espacio</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Espacio</th><th scope="col" class="organismo-tabla__numero">Reservas</th><th scope="col" class="organismo-tabla__numero">Personas</th></tr></thead>
+            <tbody data-lista="ocupacionPorEspacio"><template><tr><td data-campo="espacio"></td><td class="organismo-tabla__numero" data-campo="reservas"></td><td class="organismo-tabla__numero" data-campo="personas"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin datos.</p></section>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="rep-res-titulo"><h2 class="atomo-titulo--menor" id="rep-res-titulo">Reservas</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla"><thead><tr><th scope="col">Código</th><th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col">Espacio</th><th scope="col" class="organismo-tabla__numero">Personas</th><th scope="col" class="organismo-tabla__numero">Servicios</th><th scope="col">Estado</th></tr></thead>
+          <tbody data-lista="reservas"><template><tr><td><a class="atomo-enlace atomo-dato--codigo" data-href="reserva-detalle.html?id={id}" data-campo="codigo"></a></td><td data-campo="inicio" data-formato="fechaHora"></td><td data-campo="cliente.nombreCompleto"></td><td data-campo="espacio.nombre"></td><td class="organismo-tabla__numero" data-campo="numeroPersonas"></td><td class="organismo-tabla__numero" data-campo="totalServicios" data-formato="moneda"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody></table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin reservas para estos filtros.</p></section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
