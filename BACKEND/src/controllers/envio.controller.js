@@ -8,13 +8,26 @@
 const envioService = require('../services/envio.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class EnvioController {
-  metricas = capturarAsync(async (req, res) => {
-    const datos = await envioService.metricas(req.query);
-    return respuesta.exito(res, { mensaje: MENSAJES.CAMPANA.METRICAS, datos });
-  });
+  /** 022 HU-154: GET /telegram/envios */
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite } = await envioService.listar(req.query);
+      return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('envios'), datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  metricas = async (req, res, next) => {
+    try {
+      const datos = await envioService.metricas(req.query);
+      return respuesta.exito(res, { mensaje: MENSAJES.CAMPANA.METRICAS, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new EnvioController();
