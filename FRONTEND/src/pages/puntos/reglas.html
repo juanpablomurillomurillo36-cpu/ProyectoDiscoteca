@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reglas de puntos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reglas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Programa de puntos / <span aria-current="page">Reglas</span></nav>
+          <h1 class="atomo-titulo--pagina">Reglas de puntos</h1>
+          <p class="atomo-texto--secundario">Cómo se acumulan puntos: por valor de consumo, por producto o servicio comprado, o por ingreso al local. Solo puede haber una regla activa de cada tipo (y por producto o servicio). Los clientes VIP multiplican sus puntos.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva regla</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-reglas" aria-labelledby="rg-titulo">
+        <h2 class="atomo-solo-lectores" id="rg-titulo">Reglas</h2>
+        <form class="organismo-tabla__filtros" data-filtros>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="rg-tipo">Tipo</label><select class="atomo-campo" id="rg-tipo" name="tipo"><option value="">Todos</option><option value="por_valor">Por valor de consumo</option><option value="por_producto">Por producto</option><option value="por_servicio">Por servicio</option><option value="por_ingreso">Por ingreso</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="rg-estado">Estado</label><select class="atomo-campo" id="rg-estado" name="estado"><option value="">Todos</option><option value="activa">Activa</option><option value="inactiva">Inactiva</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Regla</th><th scope="col">Tipo</th><th scope="col">Aplica a</th><th scope="col" class="organismo-tabla__numero">Puntos</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><strong data-campo="descripcion"></strong></td>
+            <td data-campo="tipo" data-formato="legible"></td>
+            <td><span data-mostrar-si="producto" data-campo="producto.nombre"></span><span data-mostrar-si="servicio" data-campo="servicio.nombre"></span><span data-mostrar-si="tipo=por_valor">Cada <span data-campo="valorBase" data-formato="moneda"></span></span><span data-mostrar-si="tipo=por_ingreso">Una vez por noche</span></td>
+            <td class="organismo-tabla__numero" data-campo="puntos" data-formato="puntos"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones">
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar">Editar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado"><span data-mostrar-si="estado=activa">Inactivar</span><span data-mostrar-si="estado=inactiva">Activar</span></button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-regla" aria-labelledby="dialogo-regla-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-regla-titulo" data-titulo-dialogo>Nueva regla</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <p class="molecula-campo__ayuda" data-aviso-edicion hidden>Al editar solo se cambian el valor base, los puntos y el estado; el tipo y el producto o servicio quedan fijos.</p>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rgf-tipo">Tipo</label><select class="atomo-campo" id="rgf-tipo" name="tipo" required data-solo-crear><option value="por_valor">Por valor de consumo</option><option value="por_producto">Por producto</option><option value="por_servicio">Por servicio</option><option value="por_ingreso">Por ingreso</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rgf-puntos">Puntos</label><input class="atomo-campo" id="rgf-puntos" name="puntos" type="number" min="1" max="100000" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo" data-solo-tipo="por_valor"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rgf-base">Por cada ($)</label><input class="atomo-campo" id="rgf-base" name="valorBase" type="number" min="1" step="1"><p class="molecula-campo__ayuda">Ej.: 1 punto por cada $ 1.000 de consumo.</p><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo" data-solo-tipo="por_producto" hidden><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rgf-producto">Producto</label><select class="atomo-campo" id="rgf-producto" name="idProducto" data-tipo="entero" disabled><option value="">Elija el producto</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo" data-solo-tipo="por_servicio" hidden><label class="atomo-etiqueta atomo-etiqueta--requerida" for="rgf-servicio">Servicio</label><select class="atomo-campo" id="rgf-servicio" name="idServicio" data-tipo="entero" disabled><option value="">Elija el servicio</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
