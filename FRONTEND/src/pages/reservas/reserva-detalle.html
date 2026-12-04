@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de reserva · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reserva-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="reservas.html">Reservas</a> / <span aria-current="page" data-campo="codigo"></span></nav>
+            <h1 class="atomo-titulo--pagina">Reserva <span data-campo="codigo"></span></h1>
+            <p class="atomo-texto--secundario"><span class="atomo-insignia" data-insignia="estado"></span> · <span data-campo="inicio" data-formato="fechaHora"></span> a <span data-campo="fin" data-formato="hora"></span></p>
+          </div>
+          <div class="organismo-encabezado__acciones molecula-grupo-botones molecula-grupo-botones--fila" data-acciones-reserva>
+            <a class="atomo-boton atomo-boton--secundario" data-href="reserva-formulario.html?id={id}" data-mostrar-si="estado=pendiente|confirmada" data-permiso="reservas.editar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-edit"></use></svg>Editar</a>
+            <span data-permiso="reservas.cambiar_estado">
+              <button class="atomo-boton atomo-boton--primario" type="button" data-accion="confirmar" data-mostrar-si="estadosSiguientes=confirmada">Confirmar</button>
+              <button class="atomo-boton atomo-boton--secundario" type="button" data-accion="cancelar" data-mostrar-si="estadosSiguientes=cancelada">Cancelar reserva</button>
+            </span>
+            <button class="atomo-boton atomo-boton--peligro" type="button" data-accion="eliminar" data-mostrar-si="estado=pendiente|cancelada" data-permiso="reservas.eliminar">Eliminar</button>
+          </div>
+        </div>
+        <div class="molecula-aviso molecula-aviso--exito" data-aviso-guardada role="status" hidden><p class="molecula-aviso__texto">Reserva guardada correctamente.</p></div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tarjeta" aria-labelledby="res-datos-titulo">
+            <h2 class="atomo-titulo--menor" id="res-datos-titulo">Datos de la reserva</h2>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Cliente</dt><dd class="molecula-detalle__valor"><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={cliente.id}" data-campo="cliente.nombreCompleto"></a></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Espacio</dt><dd class="molecula-detalle__valor"><span data-campo="espacio.nombre"></span> · <span data-campo="tipo" data-formato="legible"></span></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Personas</dt><dd class="molecula-detalle__valor" data-campo="numeroPersonas"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Origen</dt><dd class="molecula-detalle__valor" data-campo="origen" data-formato="legible"></dd></div>
+              <div class="molecula-detalle__fila molecula-detalle__fila--ancha"><dt class="molecula-detalle__termino">Observaciones</dt><dd class="molecula-detalle__valor" data-campo="observaciones"></dd></div>
+            </dl>
+          </section>
+          <section class="organismo-tarjeta" aria-labelledby="res-tot-titulo">
+            <h2 class="atomo-titulo--menor" id="res-tot-titulo">Totales</h2>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Servicios</dt><dd class="molecula-detalle__valor atomo-dato--fuerte" data-campo="totalServicios" data-formato="moneda"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Descuento VIP</dt><dd class="molecula-detalle__valor" data-campo="descuentoTotal" data-formato="moneda"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Registrada</dt><dd class="molecula-detalle__valor" data-campo="fechaCreacion" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Actualizada</dt><dd class="molecula-detalle__valor" data-campo="fechaActualizacion" data-formato="fechaHora"></dd></div>
+            </dl>
+          </section>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="res-serv-titulo">
+          <h2 class="atomo-titulo--menor" id="res-serv-titulo">Servicios adicionales</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+            <thead><tr><th scope="col">Servicio</th><th scope="col" class="organismo-tabla__numero">Cantidad</th><th scope="col" class="organismo-tabla__numero">Precio</th><th scope="col" class="organismo-tabla__numero">Descuento</th><th scope="col" class="organismo-tabla__numero">Total</th></tr></thead>
+            <tbody data-lista="servicios"><template><tr><td data-campo="servicio"></td><td class="organismo-tabla__numero" data-campo="cantidad"></td><td class="organismo-tabla__numero" data-campo="precioUnitario" data-formato="moneda"></td><td class="organismo-tabla__numero"><span data-campo="descuento" data-formato="moneda"></span><span class="organismo-tabla__secundario" data-campo="descuentoPorcentaje" data-formato="porcentaje"></span></td><td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td></tr></template></tbody>
+          </table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>La reserva no incluye servicios adicionales.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
