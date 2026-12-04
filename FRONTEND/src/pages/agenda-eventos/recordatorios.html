@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recordatorios de eventos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./recordatorios.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Eventos / <span aria-current="page">Recordatorios</span></nav>
+          <h1 class="atomo-titulo--pagina">Recordatorios de eventos</h1>
+          <p class="atomo-texto--secundario">Con cuántas horas de antelación se avisa al personal asignado, según el tipo de actividad. Variables: {{titulo}}, {{fecha}}, {{hora}}, {{ubicacion}}, {{descripcion}}.</p>
+        </div>
+      </div>
+      <div data-parcial="estado-carga"></div>
+      <form class="organismo-tarjeta organismo-formulario" id="form-recordatorios" novalidate data-contenido hidden>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Tipo de actividad</th><th scope="col">Horas de antelación</th><th scope="col">Plantilla del mensaje</th></tr></thead>
+          <tbody><tr><th scope="row">Reunión</th><td><input class="atomo-campo atomo-campo--chico" id="rec-reunion-h" name="reunion.horasAntelacion" type="number" min="1" max="720" step="1" required data-tipo="entero" data-campo-api="tipos[0].horasAntelacion" aria-label="Horas de antelación para Reunión"><p class="molecula-campo__error" hidden></p></td><td><textarea class="atomo-campo atomo-campo--area" id="rec-reunion-p" name="reunion.plantilla" maxlength="500" rows="2" data-campo-api="tipos[0].plantilla" aria-label="Plantilla del mensaje para Reunión"></textarea><p class="molecula-campo__error" hidden></p></td></tr><tr><th scope="row">Montaje</th><td><input class="atomo-campo atomo-campo--chico" id="rec-montaje-h" name="montaje.horasAntelacion" type="number" min="1" max="720" step="1" required data-tipo="entero" data-campo-api="tipos[1].horasAntelacion" aria-label="Horas de antelación para Montaje"><p class="molecula-campo__error" hidden></p></td><td><textarea class="atomo-campo atomo-campo--area" id="rec-montaje-p" name="montaje.plantilla" maxlength="500" rows="2" data-campo-api="tipos[1].plantilla" aria-label="Plantilla del mensaje para Montaje"></textarea><p class="molecula-campo__error" hidden></p></td></tr><tr><th scope="row">Plazo</th><td><input class="atomo-campo atomo-campo--chico" id="rec-plazo-h" name="plazo.horasAntelacion" type="number" min="1" max="720" step="1" required data-tipo="entero" data-campo-api="tipos[2].horasAntelacion" aria-label="Horas de antelación para Plazo"><p class="molecula-campo__error" hidden></p></td><td><textarea class="atomo-campo atomo-campo--area" id="rec-plazo-p" name="plazo.plantilla" maxlength="500" rows="2" data-campo-api="tipos[2].plantilla" aria-label="Plantilla del mensaje para Plazo"></textarea><p class="molecula-campo__error" hidden></p></td></tr><tr><th scope="row">Presentación</th><td><input class="atomo-campo atomo-campo--chico" id="rec-presentacion-h" name="presentacion.horasAntelacion" type="number" min="1" max="720" step="1" required data-tipo="entero" data-campo-api="tipos[3].horasAntelacion" aria-label="Horas de antelación para Presentación"><p class="molecula-campo__error" hidden></p></td><td><textarea class="atomo-campo atomo-campo--area" id="rec-presentacion-p" name="presentacion.plantilla" maxlength="500" rows="2" data-campo-api="tipos[3].plantilla" aria-label="Plantilla del mensaje para Presentación"></textarea><p class="molecula-campo__error" hidden></p></td></tr><tr><th scope="row">Otro</th><td><input class="atomo-campo atomo-campo--chico" id="rec-otro-h" name="otro.horasAntelacion" type="number" min="1" max="720" step="1" required data-tipo="entero" data-campo-api="tipos[4].horasAntelacion" aria-label="Horas de antelación para Otro"><p class="molecula-campo__error" hidden></p></td><td><textarea class="atomo-campo atomo-campo--area" id="rec-otro-p" name="otro.plantilla" maxlength="500" rows="2" data-campo-api="tipos[4].plantilla" aria-label="Plantilla del mensaje para Otro"></textarea><p class="molecula-campo__error" hidden></p></td></tr></tbody>
+        </table></div>
+        <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+      </form>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
