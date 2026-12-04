@@ -7,10 +7,11 @@
   transition: background var(--transicion), border-color var(--transicion), transform var(--transicion), box-shadow var(--transicion);
 }
 .atomo-boton:hover { transform: translateY(-1px); }
+.atomo-boton:active { transform: translateY(0) scale(0.98); }
 .atomo-boton:focus-visible { outline: none; box-shadow: var(--sombra-dorada); }
 .atomo-boton:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .atomo-boton--primario { background: linear-gradient(135deg, var(--color-dorado), #b8912a); color: #14100a; }
-.atomo-boton--primario:hover { background: linear-gradient(135deg, var(--color-dorado-claro), var(--color-dorado)); }
+.atomo-boton--primario:hover { background: linear-gradient(135deg, var(--color-dorado-claro), var(--color-dorado)); box-shadow: 0 8px 22px -10px rgba(212, 175, 55, 0.7); }
 .atomo-boton--secundario { background: transparent; border-color: var(--color-violeta-2); }
 .atomo-boton--secundario:hover { background: rgba(90, 47, 160, 0.25); }
 .atomo-boton--peligro { background: transparent; border-color: var(--estado-error); color: var(--estado-error); }

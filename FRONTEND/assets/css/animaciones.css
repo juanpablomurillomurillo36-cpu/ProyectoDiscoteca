@@ -1,0 +1,50 @@
+/* ==========================================================================
+   assets/css/animaciones.css — movimiento de la interfaz.
+   Animaciones cortas que acompañan la carga de cada pantalla, los diálogos,
+   las notificaciones y el contenido que llega de la API. Todo se desactiva con
+   prefers-reduced-motion (ver base.css).
+   ========================================================================== */
+:root {
+  --curva-salida: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duracion-entrada: 420ms;
+}
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes desvanecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes emerger { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes flotar { 50% { transform: translateY(-8px); } }
+@keyframes brillo {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.25)); }
+  50% { filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.6)); }
+}
+@keyframes deriva { 50% { transform: translate(2.5rem, -1.5rem) scale(1.12); } }
+
+/* Entrada escalonada del contenido (el panel espera a verificar la sesión). */
+body:not([aria-busy="true"]) .plantilla-panel__contenido > *,
+.plantilla-publica__contenido > *,
+.plantilla-autenticacion__tarjeta {
+  animation: aparecer var(--duracion-entrada) var(--curva-salida) backwards;
+}
+.plantilla-panel__contenido > :nth-child(2), .plantilla-publica__contenido > :nth-child(2) { animation-delay: 60ms; }
+.plantilla-panel__contenido > :nth-child(3), .plantilla-publica__contenido > :nth-child(3) { animation-delay: 120ms; }
+.plantilla-panel__contenido > :nth-child(4), .plantilla-publica__contenido > :nth-child(4) { animation-delay: 180ms; }
+.plantilla-panel__contenido > :nth-child(n + 5) { animation-delay: 240ms; }
+
+/* Datos que llegan de la API: filas, tarjetas y avisos aparecen suavemente. */
+.organismo-tabla__tabla tbody tr,
+.organismo-pestanas__panel:not([hidden]),
+.molecula-estado__bloque:not([hidden]) { animation: desvanecer 300ms ease backwards; }
+.molecula-tarjeta-dato,
+.organismo-cartelera__evento,
+.molecula-aviso:not([hidden]) { animation: aparecer 360ms var(--curva-salida) backwards; }
+
+/* Diálogos y notificaciones. */
+.organismo-modal[open] { animation: emerger 240ms var(--curva-salida); }
+.organismo-modal[open]::backdrop { animation: desvanecer 240ms ease; }
+.organismo-notificacion:not([hidden]) { animation: emerger 280ms var(--curva-salida); }
+
+/* Marca: el emblema del menú brilla despacio. */
+.organismo-menu__logo .atomo-logo__marca { animation: brillo 5s ease-in-out infinite; }
+
+/* Barras de progreso: el relleno crece. */
+progress::-webkit-progress-value { transition: width 700ms var(--curva-salida); }
