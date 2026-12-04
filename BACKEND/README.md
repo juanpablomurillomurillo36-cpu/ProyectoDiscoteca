@@ -3,8 +3,8 @@
 API REST del **Sistema de Gestión Integral para Discoteca** (Envigado). Cubre usuarios y permisos, inventario, compras, clientes y VIP, control de entradas con QR, reservas, eventos, pedidos, ventas, notificaciones por Telegram, programa de puntos e indicadores.
 
 - **Tecnología**: Node.js 20+, Express 5 y MySQL 8, programada con POO y encapsulamiento.
-- **Método**: *Spec-Driven Development* con GitHub spec-kit. Las reglas del proyecto están en [`../.specify/memory/constitution.md`](../.specify/memory/constitution.md) (v2.1.0) y las 21 specs en [`../specs/`](../specs/).
-- **Alcance**: este repositorio es solo el backend; el frontend (`../FRONTEND`) está diferido.
+- **Método**: *Spec-Driven Development* con GitHub spec-kit. Las reglas del proyecto están en [`../.specify/memory/constitution.md`](../.specify/memory/constitution.md) (v2.2.0) y las 22 specs en [`../specs/`](../specs/).
+- **Alcance**: esta carpeta es el backend; el frontend vanilla (Atomic Design) está en [`../FRONTEND`](../FRONTEND/README.md) y consume esta API.
 
 ---
 

@@ -6,19 +6,21 @@
 ![Jest](https://img.shields.io/badge/Jest-411%20pruebas-C21325?logo=jest&logoColor=white)
 ![Postman](https://img.shields.io/badge/Newman-2099%20aserciones-FF6C37?logo=postman&logoColor=white)
 ![Telegram](https://img.shields.io/badge/API%20externa-Telegram%20Bot%20API-26A5E4?logo=telegram&logoColor=white)
+![Frontend](https://img.shields.io/badge/Frontend-HTML%20%2B%20CSS%20%2B%20JS%20vanilla-E34F26?logo=html5&logoColor=white)
 ![spec-kit](https://img.shields.io/badge/SDD-GitHub%20spec--kit-181717?logo=github)
 
-API REST para administrar una discoteca de Envigado (Antioquia): personal y permisos, inventario y compras, clientes y VIP, control de la puerta con código QR, reservas, eventos, pedidos, ventas, notificaciones por **Telegram**, programa de puntos e indicadores de desempeño.
+Sistema web para administrar una discoteca de Envigado (Antioquia): personal y permisos, inventario y compras, clientes y VIP, control de la puerta con código QR, reservas, eventos, pedidos, ventas, notificaciones por **Telegram**, programa de puntos e indicadores de desempeño. Lo forman una **API REST** (Node.js + Express + MySQL) y una **interfaz web** en HTML, CSS y JavaScript vanilla organizada con Atomic Design.
 
 El proyecto se construyó con **Desarrollo Guiado por Especificaciones (Spec-Driven Development)** usando **GitHub spec-kit**: cada módulo nace como una especificación, se aclara, se planifica, se divide en tareas y solo entonces se programa y se prueba.
 
 | | |
 |---|---|
-| **Specs implementadas** | 21 (`specs/001` … `specs/021`) |
+| **Specs implementadas** | 22 (`specs/001` … `specs/022`) |
 | **Endpoints REST** | 259 bajo `/api/v1` (251 + 8 de la spec 022) |
 | **Pruebas automáticas** | 411 (Jest + Supertest), una por escenario de aceptación |
 | **Pruebas de API** | 527 peticiones y 2 099 aserciones (Postman + Newman), con éxito y error por endpoint |
 | **Documentación** | Swagger UI en `/api/v1/docs` (OpenAPI 3.0) |
+| **Interfaz web** | 90 pantallas (panel, portal del cliente, acceso y sitio público), adaptadas de 320 a 1920 px |
 | **API externa** | Telegram Bot API (bot `@IbizaNightClubBot`) |
 
 ---
@@ -29,6 +31,8 @@ El proyecto se construyó con **Desarrollo Guiado por Especificaciones (Spec-Dri
 2. [Tecnologías](#tecnologías)
 3. [Estructura del repositorio](#estructura-del-repositorio)
 4. [Inicio rápido](#inicio-rápido)
+   - [Claves de inicio de sesión](#claves-de-inicio-de-sesión)
+   - [Interfaz web](#interfaz-web)
 5. [Documentación de la API y pruebas](#documentación-de-la-api-y-pruebas)
 6. [Cómo probar todos los endpoints](#cómo-probar-todos-los-endpoints)
    - [Lista completa de endpoints](#lista-completa-de-endpoints)
@@ -91,7 +95,11 @@ Cada módulo tiene además su **reporte** (`/api/v1/reportes/...`).
 │   ├── docs/               openapi.json, casos de prueba y colección Postman
 │   ├── scripts/            base de datos, Newman, prueba en vivo de Telegram
 │   └── tests/              pruebas Jest (un archivo por spec)
-├── FRONTEND/               interfaz web (pendiente)
+├── FRONTEND/               interfaz web (HTML + CSS + JS vanilla, Atomic Design) → ver FRONTEND/README.md
+│   ├── assets/             estilos globales (tokens, responsive, animaciones), logo e íconos
+│   ├── src/                atoms, molecules, organisms, templates, pages (90 pantallas) y services
+│   ├── specs/              specs de interfaz 000–022 (paralelas a specs/)
+│   └── docs/               pruebas de interfaz, 10 escenarios de error y capturas
 ├── specs/                  una carpeta por spec: spec, plan, research, data-model, contracts, quickstart, tasks
 ├── .specify/               spec-kit: constitución del proyecto, plantillas y scripts
 ├── .github/skills/         comandos de spec-kit (specify, clarify, plan, tasks, implement, analyze…)
@@ -119,9 +127,32 @@ npm run dev                 # http://localhost:3000/api/v1
 | Documentación interactiva | <http://localhost:3000/api/v1/docs> |
 | Iniciar sesión | `POST /api/v1/auth/login` con `{ "usuario": "admin", "contrasena": "Discoteca2026*" }` |
 
-Usuarios de prueba (clave `Discoteca2026*`): `admin`, `empleado`, `cliente`, `portero` y `supervisor`.
+### Claves de inicio de sesión
 
-La guía completa (variables de entorno, problemas comunes, arquitectura y seguridad) está en **[BACKEND/README.md](BACKEND/README.md)**.
+Una cuenta por perfil, creadas por `npm run db:reset`. Sirven igual en la API y en la interfaz web.
+
+| Perfil | Usuario | Correo | Contraseña |
+|---|---|---|---|
+| Administrador | `admin` | `admin@discoteca.local` | `Discoteca2026*` |
+| Supervisor | `supervisor` | `supervisor@discoteca.local` | `Discoteca2026*` |
+| Empleado | `empleado` | `empleado@discoteca.local` | `Discoteca2026*` |
+| Personal de ingreso | `portero` | `portero@discoteca.local` | `Discoteca2026*` |
+| Cliente | `cliente` | `cliente@discoteca.local` | `Discoteca2026*` |
+
+Son cuentas de prueba: cambie las contraseñas antes de usar el sistema con datos reales.
+
+### Interfaz web
+
+Con el backend en marcha, sirva la carpeta `FRONTEND/` en el **puerto 5500** (es el origen que acepta el backend):
+
+```bash
+cd FRONTEND
+python -m http.server 5500   # o Live Server de VS Code
+```
+
+Abra <http://localhost:5500/> y entre con una de las claves de arriba. Cada perfil ve solo los módulos de sus permisos; el cliente entra a su propio portal (perfil con QR de ingreso, reservas, fiestas privadas, pedidos, puntos y notificaciones).
+
+La guía completa (variables de entorno, problemas comunes, arquitectura y seguridad) está en **[BACKEND/README.md](BACKEND/README.md)**, y la del frontend (Atomic Design, reglas del JavaScript, diseño por tamaño de pantalla y pruebas) en **[FRONTEND/README.md](FRONTEND/README.md)**.
 
 ## Documentación de la API y pruebas
 
@@ -274,7 +305,7 @@ Las filas marcadas *Sin token* se envían con **Auth Type → No Auth**.
 | `422` | Enviar el cuerpo sin un campo obligatorio o con un valor inválido |
 | `502` / `503` / `504` | Solo en Telegram (specs 018 y 021): el bot no está configurado o Telegram no se alcanza (`503`), Telegram respondió con error (`502`) o no respondió a tiempo (`504`) |
 
-**Orden recomendado.** Siga las specs en orden (`001` → `021`) y, dentro de cada una, primero el `POST` que crea el registro y luego sus `GET`, `PUT`, `PATCH` y `DELETE`. Así siempre tiene un id para usar. Antes de repetir la prueba completa, ejecute de nuevo `npm run db:reset`.
+**Orden recomendado.** Siga las specs en orden (`001` → `022`) y, dentro de cada una, primero el `POST` que crea el registro y luego sus `GET`, `PUT`, `PATCH` y `DELETE`. Así siempre tiene un id para usar. Antes de repetir la prueba completa, ejecute de nuevo `npm run db:reset`.
 
 **Alternativa sin Postman: Swagger.** Abra <http://localhost:3000/api/v1/docs>, pulse **Authorize**, pegue el token y use **Try it out** en cualquier endpoint. Cada operación ya trae su cuerpo de ejemplo.
 
@@ -786,9 +817,9 @@ Los asuntos pendientes del SRS se resolvieron con valores por defecto **configur
 | Domicilios (TBD-09) | No hay: los pedidos se consumen en el local |
 | Cócteles (TBD-10) | Se venden por unidad, como productos, sin recetas |
 | Reportes del «cliente» (TBD-11) | Son para el dueño: los ven el Administrador y el Empleado con permiso |
-| Exportaciones | La API entrega JSON; el frontend generará PDF, CSV y Excel |
+| Exportaciones | La API entrega JSON; la interfaz muestra listados y comprobantes listos para imprimir |
 | Canal de notificaciones | **Telegram Bot API**, con el correo como respaldo, para todos los avisos y todos los roles |
-| Alcance de esta entrega | Solo el backend; el frontend queda pendiente |
+| Alcance de esta entrega | Backend (specs 001–022) e interfaz web con una pantalla por historia de usuario |
 
 ### 5. Justificación de la API elegida: Telegram Bot API
 
@@ -808,7 +839,7 @@ Open-Meteo no requiere autenticación. Telegram exige un **token del bot** (obte
 
 #### Caso de uso real y demostrable
 El bot puede probarse desde cualquier celular en tiempo real, lo que facilita la
-demostración del proyecto sin necesidad de desplegar un frontend.
+demostración del proyecto incluso sin abrir la interfaz web. Desde la spec 022, el administrador también gestiona el bot (perfil, comandos, vínculos y pausa de la recepción) desde el frontend.
 El bot `@IbizaNightClubBot` vincula la cuenta del cliente con `/start <código>` (el código sale de un enlace de un solo uso válido 30 minutos), responde `/ayuda`, da de baja las notificaciones con `/baja` o con el botón «Darme de baja», y envía avisos, campañas con foto y felicitaciones de cumpleaños. Si el cliente bloquea el bot, el vínculo se desactiva automáticamente.
 
 #### Extensibilidad
@@ -841,17 +872,18 @@ Se consideró que estas desventajas eran aceptables frente al mayor valor de apr
 
 - **GitHub spec-kit**: comandos en [`.github/skills/`](.github/skills/), plantillas y scripts en [`.specify/`](.specify/).
 - **Claude Code** (asistente de programación con IA) para redactar specs, planes y tareas, escribir pruebas y código y verificar, siguiendo el ciclo de spec-kit. Las decisiones de alcance y de negocio las tomó el equipo; cada cambio se validó con la suite de pruebas antes de darlo por terminado.
-- **Git y GitHub** para el control de versiones (se trabajó sobre la rama `main`).
+- **Git y GitHub** con Gitflow: `main` (versiones publicadas), `develop`, una rama `feature/` por spec con su pull request, y ramas `release/` con etiqueta de versión.
 - **MySQL** para la base de datos, y **Postman y Newman** para probar la API.
 
 ---
 
 ## Estado del proyecto
 
-- ✅ **Backend completo**: 21 specs implementadas, con sus pruebas y documentación.
+- ✅ **Backend completo**: 22 specs implementadas, con sus pruebas y documentación.
 - ✅ Pruebas en verde: 411 de Jest y 2 099 aserciones de Newman.
 - ✅ Integración con Telegram probada en vivo.
-- ⏳ **Frontend** (`FRONTEND/`): pendiente. Las pantallas, gráficas y exportaciones a PDF/CSV quedaron marcadas como tareas `[ ]` en cada `tasks.md`.
+- ✅ **Frontend completo** (`FRONTEND/`): 90 pantallas de las specs 001–022, specs de interfaz 000–022, adaptado a celular, tableta y escritorio (320 a 1920 px), con animaciones y respeto por `prefers-reduced-motion`.
+- ✅ Interfaz verificada con navegador automatizado: todas las pantallas sin errores de consola ni desborde, y los 10 escenarios de error superados (`FRONTEND/docs/escenarios-error.md`).
 
 ---
 
