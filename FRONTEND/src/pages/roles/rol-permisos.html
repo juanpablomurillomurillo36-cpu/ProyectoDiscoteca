@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permisos del rol · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./rol-permisos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="roles.html">Roles</a> / <span aria-current="page">Permisos del rol</span></nav>
+          <h1 class="atomo-titulo--pagina">Permisos de <span data-campo="rol.nombre">…</span></h1>
+          <p class="atomo-texto--secundario"><span data-campo="totalAsignados" data-formato="numero">0</span> permisos asignados · <span class="atomo-insignia" data-insignia="rol.estado"></span></p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="roles.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-left"></use></svg>Volver</a>
+        </div>
+      </div>
+
+      <form class="organismo-formulario" id="form-matriz" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="organismo-tabla__filtros">
+          <div class="molecula-buscador">
+            <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+            <label class="atomo-solo-lectores" for="matriz-filtro">Filtrar módulos</label>
+            <input class="atomo-campo" id="matriz-filtro" type="search" placeholder="Filtrar por módulo…" data-ignorar>
+          </div>
+        </div>
+        <div data-parcial="estado-carga"></div>
+        <div class="plantilla-contenido__mitades" data-lista>
+          <template>
+            <fieldset class="organismo-formulario__grupo" data-modulo>
+              <legend class="organismo-formulario__leyenda" data-campo="modulo"></legend>
+              <div class="molecula-grupo-botones molecula-grupo-botones--fila">
+                <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-marcar="todos">Todos</button>
+                <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-marcar="ninguno">Ninguno</button>
+              </div>
+              <div class="molecula-grupo-botones" data-lista>
+                <template>
+                  <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="permisos" data-tipo="lista" data-campo-valor="id" data-permiso-casilla> <span><span data-campo="nombre"></span><span class="organismo-tabla__secundario" data-campo="descripcion"></span></span></label>
+                </template>
+              </div>
+            </fieldset>
+          </template>
+        </div>
+        <div class="organismo-formulario__acciones" data-permiso="roles.asignar_permisos">
+          <button class="atomo-boton atomo-boton--secundario" type="button" data-restaurar>Deshacer cambios</button>
+          <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-check"></use></svg>Guardar permisos</button>
+        </div>
+      </form>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
