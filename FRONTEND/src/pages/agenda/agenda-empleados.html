@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda de empleados · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./agenda-empleados.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Personal / <span aria-current="page">Agenda</span></nav>
+          <h1 class="atomo-titulo--pagina">Agenda de empleados</h1>
+          <p class="atomo-texto--secundario">Turnos y actividades del personal. Un turno puede cruzar la medianoche, pero no durar más de 24 horas ni cruzarse con otro.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="agenda_empleados.programar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Programar actividad</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-agenda" aria-labelledby="ag-titulo">
+        <h2 class="atomo-solo-lectores" id="ag-titulo">Actividades</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="ag-q">Buscar actividad</label><input class="atomo-campo" id="ag-q" name="q" type="search" placeholder="Título de la actividad…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ag-vista">Vista</label><select class="atomo-campo" id="ag-vista" name="vista"><option value="semana">Semana</option><option value="dia">Día</option><option value="mes">Mes</option><option value="lista">Todas</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ag-fecha">Fecha</label><input class="atomo-campo" id="ag-fecha" name="fecha" type="date"></div>
+          <div class="organismo-tabla__filtro" data-permiso="agenda_empleados.todas"><label class="atomo-etiqueta" for="ag-emp">Empleado</label><select class="atomo-campo" id="ag-emp" name="empleado"><option value="">Todos</option><template><option></option></template></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ag-estado">Estado</label><select class="atomo-campo" id="ag-estado" name="estado"><option value="">Todos</option><option value="programada">Programada</option><option value="completada">Completada</option><option value="cancelada">Cancelada</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col" class="organismo-tabla__numero">Horas</th><th scope="col">Empleado</th><th scope="col">Actividad</th><th scope="col">Servicio</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td data-campo="inicio" data-formato="fechaHora"></td>
+            <td><span data-campo="fin" data-formato="fechaHora"></span><span class="organismo-tabla__secundario" data-mostrar-si="cruzaMedianoche">Cruza la medianoche</span></td>
+            <td class="organismo-tabla__numero" data-campo="horas" data-formato="numero"></td>
+            <td><a class="atomo-enlace" data-href="../empleados/empleado-detalle.html?id={empleado.id}" data-campo="empleado.nombreCompleto"></a></td>
+            <td><strong data-campo="titulo"></strong><span class="organismo-tabla__secundario" data-campo="descripcion"></span></td>
+            <td data-campo="servicio.nombre"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones"><span data-mostrar-si="estado=programada" data-permiso="agenda_empleados.programar">
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar">Editar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="completar">Completar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="cancelar">Cancelar</button>
+            </span></td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-actividad" aria-labelledby="dialogo-actividad-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-actividad-titulo" data-titulo-dialogo>Programar actividad</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo" data-permiso="agenda_empleados.todas"><label class="atomo-etiqueta" for="act-emp">Empleado (activo)</label><select class="atomo-campo" id="act-emp" name="idEmpleado" data-tipo="entero" data-origen="empleado.id" data-solo-crear><option value="">Yo mismo</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="act-serv">Servicio</label><select class="atomo-campo" id="act-serv" name="idServicio" data-tipo="entero" data-origen="servicio.id" data-vacio="null"><option value="">Ninguno</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="act-tit">Título</label><input class="atomo-campo" id="act-tit" name="titulo" required maxlength="100"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="act-ini">Inicio</label><input class="atomo-campo" id="act-ini" name="inicio" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="act-fin">Fin</label><input class="atomo-campo" id="act-fin" name="fin" type="datetime-local" required><p class="molecula-campo__ayuda">Puede ser del día siguiente (turno nocturno).</p><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="act-desc">Descripción</label><textarea class="atomo-campo atomo-campo--area" id="act-desc" name="descripcion" maxlength="255" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

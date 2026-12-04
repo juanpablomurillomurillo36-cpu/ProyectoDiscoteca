@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de agenda · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-agenda-empleados.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Personal / <span aria-current="page">Reporte de agenda</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de agenda</h1>
+          <p class="atomo-texto--secundario">Actividades y horas programadas por empleado en un periodo.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo" data-permiso="agenda_empleados.todas"><label class="atomo-etiqueta" for="rep-emp">Empleado</label><select class="atomo-campo" id="rep-emp" name="empleado"><option value="">Todos</option><template><option></option></template></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-estado">Estado</label><select class="atomo-campo" id="rep-estado" name="estado"><option value="">Todos</option><option value="programada">Programada</option><option value="completada">Completada</option><option value="cancelada">Cancelada</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-desde">Desde</label><input class="atomo-campo" id="rep-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-hasta">Hasta</label><input class="atomo-campo" id="rep-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Actividades</p><p class="molecula-tarjeta-dato__valor" data-campo="total" data-formato="numero"></p></article>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="rep-horas-titulo"><h2 class="atomo-titulo--menor" id="rep-horas-titulo">Horas por empleado</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Empleado</th><th scope="col" class="organismo-tabla__numero">Actividades</th><th scope="col" class="organismo-tabla__numero">Horas programadas</th></tr></thead>
+          <tbody data-lista="horasPorEmpleado"><template><tr><td data-campo="empleado"></td><td class="organismo-tabla__numero" data-campo="actividades"></td><td class="organismo-tabla__numero" data-campo="horasProgramadas" data-formato="numero"></td></tr></template></tbody></table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin datos.</p></section>
+        <section class="organismo-tabla" aria-labelledby="rep-act-titulo"><h2 class="atomo-titulo--menor" id="rep-act-titulo">Actividades</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla"><thead><tr><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col">Empleado</th><th scope="col">Actividad</th><th scope="col">Servicio</th><th scope="col" class="organismo-tabla__numero">Horas</th><th scope="col">Estado</th></tr></thead>
+          <tbody data-lista="actividades"><template><tr><td data-campo="inicio" data-formato="fechaHora"></td><td data-campo="fin" data-formato="fechaHora"></td><td data-campo="empleado.nombreCompleto"></td><td data-campo="titulo"></td><td data-campo="servicio.nombre"></td><td class="organismo-tabla__numero" data-campo="horas" data-formato="numero"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody></table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin actividades para estos filtros.</p></section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
