@@ -1,0 +1,21 @@
+<!-- Organismo: formulario. Moléculas campo-formulario + aviso + grupo de botones.
+     novalidate: la validación la hace formulario.js con mensajes en español junto a cada campo. -->
+<form class="organismo-formulario" novalidate>
+  <div class="molecula-aviso" hidden><p class="molecula-aviso__texto"></p></div>
+  <div class="organismo-formulario__rejilla">
+    <div class="molecula-campo">
+      <label class="atomo-etiqueta atomo-etiqueta--requerida" for="vitrina-form-nombre">Nombre</label>
+      <input class="atomo-campo" id="vitrina-form-nombre" name="nombre" required maxlength="60">
+      <p class="molecula-campo__error" hidden></p>
+    </div>
+    <div class="molecula-campo">
+      <label class="atomo-etiqueta atomo-etiqueta--requerida" for="vitrina-form-correo">Correo</label>
+      <input class="atomo-campo" id="vitrina-form-correo" name="correo" type="email" required>
+      <p class="molecula-campo__error" hidden></p>
+    </div>
+  </div>
+  <div class="organismo-formulario__acciones">
+    <button class="atomo-boton atomo-boton--secundario" type="reset">Limpiar</button>
+    <button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button>
+  </div>
+</form>

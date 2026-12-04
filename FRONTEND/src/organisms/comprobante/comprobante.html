@@ -1,0 +1,29 @@
+<article class="organismo-comprobante" aria-label="Comprobante de venta">
+  <header class="organismo-comprobante__cabecera">
+    <div>
+      <p class="organismo-comprobante__empresa" data-campo="empresa.nombre"></p>
+      <p class="organismo-comprobante__secundario" data-campo="empresa.direccion"></p>
+    </div>
+    <div class="organismo-comprobante__numero">
+      <p class="organismo-comprobante__secundario">Comprobante</p>
+      <p class="atomo-dato--codigo" data-campo="numeroComprobante"></p>
+    </div>
+  </header>
+  <dl class="organismo-comprobante__datos">
+    <div><dt>Fecha</dt><dd data-campo="fechaHora" data-formato="fechaHora"></dd></div>
+    <div><dt>Cliente</dt><dd data-campo="cliente.nombreCompleto"></dd></div>
+    <div><dt>Pago</dt><dd data-campo="metodoPago" data-formato="legible"></dd></div>
+  </dl>
+  <table class="organismo-comprobante__tabla">
+    <thead><tr><th scope="col">Descripción</th><th scope="col">Cant.</th><th scope="col">Precio</th><th scope="col">Desc.</th><th scope="col">Total</th></tr></thead>
+    <tbody data-lista="items"><template><tr><td data-campo="descripcion"></td><td data-campo="cantidad"></td><td data-campo="precioUnitario" data-formato="moneda"></td><td data-campo="descuento" data-formato="moneda"></td><td data-campo="total" data-formato="moneda"></td></tr></template></tbody>
+  </table>
+  <dl class="organismo-comprobante__totales">
+    <div><dt>Subtotal</dt><dd data-campo="subtotal" data-formato="moneda"></dd></div>
+    <div><dt>Descuento</dt><dd data-campo="descuento" data-formato="moneda"></dd></div>
+    <div><dt>Impuesto</dt><dd data-campo="impuesto" data-formato="moneda"></dd></div>
+    <div class="organismo-comprobante__total"><dt>Total</dt><dd data-campo="total" data-formato="moneda"></dd></div>
+  </dl>
+  <p class="organismo-comprobante__secundario" data-mostrar-si="puntosOtorgados">Puntos otorgados: <span data-campo="puntosOtorgados"></span> · Saldo: <span data-campo="saldoPuntos"></span></p>
+  <p class="organismo-comprobante__nota" data-campo="nota"></p>
+</article>

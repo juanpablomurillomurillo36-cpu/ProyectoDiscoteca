@@ -1,0 +1,14 @@
+<!-- Organismo: cabecera del sitio público (parcial). Muestra "Ingresar" o "Ir a mi panel"
+     según haya sesión; cabecera-publica.js solo alterna hidden. -->
+<header class="organismo-cabecera-publica">
+  <a class="atomo-logo" href="../publico/inicio.html" aria-label="Ibiza Night Club, inicio">
+    <span class="atomo-logo__marca"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-moon"></use></svg></span>
+    <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">NIGHT CLUB</span></span>
+  </a>
+  <nav class="organismo-cabecera-publica__nav" aria-label="Sitio">
+    <a class="atomo-enlace" href="../publico/inicio.html#cartelera">Cartelera</a>
+    <a class="atomo-enlace" href="../acceso/registro.html" data-sin-sesion>Crear cuenta</a>
+    <a class="atomo-boton atomo-boton--primario atomo-boton--chico" href="../acceso/login.html" data-sin-sesion>Ingresar</a>
+    <a class="atomo-boton atomo-boton--primario atomo-boton--chico" href="../panel/inicio.html" data-con-sesion hidden>Ir a mi panel</a>
+  </nav>
+</header>

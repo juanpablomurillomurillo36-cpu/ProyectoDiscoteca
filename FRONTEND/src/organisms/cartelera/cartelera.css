@@ -1,0 +1,9 @@
+/* Organismo: cartelera pública de eventos. */
+.organismo-cartelera { display: grid; gap: var(--esp-5); }
+.organismo-cartelera__rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--esp-5); }
+.organismo-cartelera__evento { display: grid; grid-template-rows: auto 1fr; overflow: hidden; background: var(--color-carbon); border: 1px solid var(--color-borde); border-radius: var(--radio-m); transition: transform var(--transicion), border-color var(--transicion); }
+.organismo-cartelera__evento:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.45); }
+.organismo-cartelera__imagen { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-violeta); }
+.organismo-cartelera__cuerpo { display: grid; align-content: start; gap: var(--esp-2); padding: var(--esp-4); }
+.organismo-cartelera__fecha, .organismo-cartelera__lugar { display: flex; align-items: center; gap: var(--esp-2); font-size: 0.9rem; color: var(--color-dorado-claro); }
+.organismo-cartelera__lugar { color: var(--color-gris); }

@@ -1,0 +1,5 @@
+/* Organismo: pie público. */
+.organismo-pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-5); padding: var(--esp-6) clamp(var(--esp-4), 5vw, var(--esp-7)); border-top: 1px solid var(--color-borde); background: var(--color-negro); }
+.organismo-pie__marca { display: grid; gap: var(--esp-1); max-width: 28rem; }
+.organismo-pie__nav { display: flex; flex-wrap: wrap; gap: var(--esp-4); align-items: center; }
+.organismo-pie__legal { flex-basis: 100%; }
