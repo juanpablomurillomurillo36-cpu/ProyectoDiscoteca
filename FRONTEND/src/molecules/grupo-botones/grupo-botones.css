@@ -2,3 +2,4 @@
 .molecula-grupo-botones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
 .molecula-grupo-botones--derecha { justify-content: flex-end; }
 .molecula-grupo-botones--fila { justify-content: flex-start; }
+.molecula-grupo-botones--rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); align-items: stretch; }

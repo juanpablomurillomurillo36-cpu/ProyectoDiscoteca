@@ -1,6 +1,7 @@
 /* Plantilla pública. */
 .plantilla-publica { display: flex; flex-direction: column; min-height: 100vh; }
 .plantilla-publica__contenido { flex: 1; display: grid; gap: var(--esp-7); align-content: start; width: min(100%, 1200px); margin: 0 auto; padding: var(--esp-6) clamp(var(--esp-4), 5vw, var(--esp-7)); }
-.plantilla-publica__portada { display: grid; gap: var(--esp-4); justify-items: start; padding: clamp(var(--esp-6), 8vw, 6rem) clamp(var(--esp-4), 5vw, var(--esp-7)); border-radius: var(--radio-l); background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.25), transparent 40%), linear-gradient(135deg, var(--color-violeta), var(--color-negro)); }
+.plantilla-publica__portada { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: var(--esp-4); justify-items: start; padding: clamp(var(--esp-6), 8vw, 6rem) clamp(var(--esp-4), 5vw, var(--esp-7)); border-radius: var(--radio-l); background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.25), transparent 40%), linear-gradient(135deg, var(--color-violeta), var(--color-negro)); }
+.plantilla-publica__portada::after { content: ""; position: absolute; z-index: -1; top: -30%; right: -10%; width: 28rem; height: 28rem; border-radius: 50%; background: rgba(212, 175, 55, 0.22); filter: blur(70px); animation: deriva 16s ease-in-out infinite; }
 .plantilla-publica__portada h1 { font-size: clamp(2.2rem, 6vw, 4rem); color: var(--color-dorado-claro); }
 .plantilla-publica__estrecho { width: min(100%, 34rem); margin: 0 auto; }

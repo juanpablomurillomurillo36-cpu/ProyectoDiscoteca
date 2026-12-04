@@ -1,6 +1,6 @@
 /* ==========================================================================
    assets/css/estilos.css — punto de entrada único de estilos.
-   Orden Atomic Design: tokens -> base -> átomos -> moléculas -> organismos -> plantillas.
+   Orden Atomic Design: tokens -> base -> átomos -> moléculas -> organismos -> plantillas -> responsive -> animaciones.
    Cada componente tiene su propia hoja junto a su .html y su .js en src/.
    ========================================================================== */
 @import url("variables.css");
@@ -54,3 +54,7 @@
 @import url("../../src/templates/plantilla-autenticacion/plantilla-autenticacion.css");
 @import url("../../src/templates/plantilla-publica/plantilla-publica.css");
 @import url("../../src/templates/plantilla-contenido/plantilla-contenido.css");
+
+/* Adaptación a cada tamaño de pantalla y movimiento (al final: ajustan todos los niveles) */
+@import url("responsive.css");
+@import url("animaciones.css");
