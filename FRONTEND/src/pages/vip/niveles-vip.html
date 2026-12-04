@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Niveles VIP · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./niveles-vip.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Clientes / <span aria-current="page">Niveles VIP</span></nav>
+          <h1 class="atomo-titulo--pagina">Niveles VIP</h1>
+          <p class="atomo-texto--secundario">Beneficios de cada nivel: descuentos, multiplicador de puntos y acceso prioritario.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="niveles_vip.gestionar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo nivel</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-niveles" aria-labelledby="niveles-titulo">
+        <h2 class="atomo-solo-lectores" id="niveles-titulo">Niveles</h2>
+        <form class="organismo-tabla__filtros" data-filtros><div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="niv-estado">Estado</label><select class="atomo-campo" id="niv-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select></div></form>
+        <div class="organismo-tabla__desplazable">
+          <table class="organismo-tabla__tabla">
+            <thead><tr><th scope="col">Nivel</th><th scope="col" class="organismo-tabla__numero">Desc. reservas</th><th scope="col" class="organismo-tabla__numero">Desc. consumo</th><th scope="col" class="organismo-tabla__numero">× Puntos</th><th scope="col">Prioritario</th><th scope="col" class="organismo-tabla__numero">VIP activos</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+            <tbody data-lista>
+              <template>
+                <tr>
+                  <td><strong data-campo="nombre"></strong><span class="organismo-tabla__secundario" data-campo="beneficios"></span></td>
+                  <td class="organismo-tabla__numero" data-campo="descuentoReservas" data-formato="porcentaje"></td>
+                  <td class="organismo-tabla__numero" data-campo="descuentoConsumo" data-formato="porcentaje"></td>
+                  <td class="organismo-tabla__numero" data-campo="multiplicadorPuntos" data-formato="numero"></td>
+                  <td data-campo="accesoPrioritario" data-formato="booleano"></td>
+                  <td class="organismo-tabla__numero" data-campo="vipActivos"></td>
+                  <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+                  <td class="organismo-tabla__acciones">
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-permiso="niveles_vip.gestionar">Editar</button>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=activo" data-permiso="niveles_vip.gestionar">Inactivar</button>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=inactivo" data-permiso="niveles_vip.gestionar">Activar</button>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-nivel" aria-labelledby="dialogo-nivel-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-nivel-titulo" data-titulo-dialogo>Nuevo nivel</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="niv-nombre">Nombre</label><input class="atomo-campo" id="niv-nombre" name="nombre" required minlength="2" maxlength="40"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="niv-dr">Descuento en reservas (%)</label><input class="atomo-campo" id="niv-dr" name="descuentoReservas" type="number" min="0" max="100" step="0.01" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="niv-dc">Descuento en consumo (%)</label><input class="atomo-campo" id="niv-dc" name="descuentoConsumo" type="number" min="0" max="100" step="0.01" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="niv-mp">Multiplicador de puntos</label><input class="atomo-campo" id="niv-mp" name="multiplicadorPuntos" type="number" min="1" max="10" step="0.1" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="niv-ben">Otros beneficios</label><textarea class="atomo-campo atomo-campo--area" id="niv-ben" name="beneficios" maxlength="255" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="accesoPrioritario"> Acceso prioritario en puerta</label>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
