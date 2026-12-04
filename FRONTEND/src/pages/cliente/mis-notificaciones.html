@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis notificaciones · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./mis-notificaciones.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Mi espacio / <span aria-current="page">Mis notificaciones</span></nav>
+          <h1 class="atomo-titulo--pagina">Mis notificaciones</h1>
+          <p class="atomo-texto--secundario">Elija qué mensajes quiere recibir. Llegan por Telegram si lo tiene vinculado; si no, por correo. Cada mensaje trae la opción de darse de baja.</p>
+        </div>
+      </div>
+      <div class="plantilla-contenido__dos-columnas">
+        <div class="plantilla-contenido__pila">
+          <div data-parcial="estado-carga"></div>
+          <form class="organismo-tarjeta organismo-formulario" id="form-suscripciones" novalidate data-contenido hidden>
+            <h2 class="atomo-titulo--menor">Quiero recibir</h2>
+            <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+            <div class="molecula-aviso molecula-aviso--advertencia" role="status" data-ocultar-si="aceptaPromociones"><p class="molecula-aviso__texto">No ha autorizado el envío de promociones. Puede autorizarlo en «Mi perfil».</p></div>
+            <label class="atomo-casilla atomo-casilla--interruptor"><input class="atomo-casilla__entrada" type="checkbox" name="promocion" role="switch"> Promociones y descuentos</label>
+            <label class="atomo-casilla atomo-casilla--interruptor"><input class="atomo-casilla__entrada" type="checkbox" name="evento" role="switch"> Eventos especiales y noches temáticas</label>
+            <label class="atomo-casilla atomo-casilla--interruptor"><input class="atomo-casilla__entrada" type="checkbox" name="cumpleanos" role="switch"> Felicitación y regalo de cumpleaños</label>
+            <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario" type="submit">Guardar preferencias</button></div>
+          </form>
+        </div>
+        <div data-parcial="vinculo-telegram"></div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
