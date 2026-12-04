@@ -18,6 +18,7 @@ class VinculoTelegram {
   #motivoEstado;
   #vinculadoEn;
   #desvinculadoEn;
+  #nombreTitular;
 
   constructor(d = {}) {
     this.#id = d.id ?? null;
@@ -29,6 +30,7 @@ class VinculoTelegram {
     this.#motivoEstado = d.motivoEstado ?? null;
     this.#vinculadoEn = d.vinculadoEn ?? new Date();
     this.#desvinculadoEn = d.desvinculadoEn ?? null;
+    this.#nombreTitular = d.nombreTitular ?? null;
   }
 
   get id() {
@@ -69,7 +71,8 @@ class VinculoTelegram {
       estado: fila.estado,
       motivoEstado: fila.motivo_estado,
       vinculadoEn: fila.vinculado_en,
-      desvinculadoEn: fila.desvinculado_en
+      desvinculadoEn: fila.desvinculado_en,
+      nombreTitular: fila.nombre_titular ?? null
     });
   }
 
@@ -86,6 +89,14 @@ class VinculoTelegram {
     };
   }
 
+  /**
+   * Spec 022: vista del Administrador. Agrega el id y el titular; el chat sigue enmascarado
+   * (RNF-SEG-08: el chat_id completo nunca sale de la API).
+   */
+  aResumenAdmin() {
+    return { id: this.#id, titular: { tipo: this.#tipoTitular, id: this.#idTitular, nombre: this.#nombreTitular }, ...this.toJSON() };
+  }
+
   toJSON() {
     return {
       vinculado: this.estaActivo(),
@@ -98,5 +109,6 @@ class VinculoTelegram {
     };
   }
 }
+
 
 module.exports = { VinculoTelegram };
