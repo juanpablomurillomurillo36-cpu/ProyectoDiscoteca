@@ -7,11 +7,6 @@ export function parametroUrl(nombre) {
   return new URLSearchParams(location.search).get(nombre);
 }
 
-/** Pone el href de un enlace ya maquetado. */
-export function apuntar(enlace, href) {
-  if (enlace) enlace.setAttribute('href', href);
-}
-
 /**
  * Descarga un texto (p. ej. CSV) usando un <a download hidden> ya maquetado en la página:
  * solo se le asigna el href (URL temporal del archivo) y se hace clic.
