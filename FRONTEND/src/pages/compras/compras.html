@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compras · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./compras.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Inventario / <span aria-current="page">Compras</span></nav>
+          <h1 class="atomo-titulo--pagina">Compras</h1>
+          <p class="atomo-texto--secundario">Flujo: pendiente → aprobada → pagada → recibida (al recibir se suman las existencias).</p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="reporte-compras.html" data-permiso="compras.reporte"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte</a>
+          <a class="atomo-boton atomo-boton--primario" href="compra-formulario.html" data-permiso="compras.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva compra</a>
+        </div>
+      </div>
+      <section class="organismo-tabla" id="tabla-compras" aria-labelledby="tabla-compras-titulo">
+        <h2 class="atomo-solo-lectores" id="tabla-compras-titulo">Listado de compras</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador">
+            <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+            <label class="atomo-solo-lectores" for="com-q">Buscar compra</label>
+            <input class="atomo-campo" id="com-q" name="q" type="search" placeholder="Número o descripción…">
+          </div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="com-proveedor">Proveedor</label><input class="atomo-campo" id="com-proveedor" name="proveedor" type="search" placeholder="Id o nombre"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="com-estado">Estado</label><select class="atomo-campo" id="com-estado" name="estado"><option value="">Todos</option><option value="pendiente">Pendiente</option><option value="aprobada">Aprobada</option><option value="pagada">Pagada</option><option value="recibida">Recibida</option><option value="anulada">Anulada</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="com-desde">Desde</label><input class="atomo-campo" id="com-desde" name="desde" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="com-hasta">Hasta</label><input class="atomo-campo" id="com-hasta" name="hasta" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="com-orden">Ordenar</label><select class="atomo-campo" id="com-orden" name="sort"><option value="-fecha">Más recientes</option><option value="fecha">Más antiguas</option><option value="-total">Mayor total</option><option value="numero">Número</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable">
+          <table class="organismo-tabla__tabla">
+            <thead><tr><th scope="col">Número</th><th scope="col">Fecha</th><th scope="col">Proveedor</th><th scope="col">Descripción</th><th scope="col" class="organismo-tabla__numero">Total</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+            <tbody data-lista>
+              <template>
+                <tr>
+                  <td class="atomo-dato--codigo" data-campo="numero"></td>
+                  <td data-campo="fechaCompra" data-formato="fecha"></td>
+                  <td data-campo="proveedor.razonSocial"></td>
+                  <td data-campo="descripcion"></td>
+                  <td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td>
+                  <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+                  <td class="organismo-tabla__acciones">
+                    <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="compra-detalle.html?id={id}" data-etiqueta="Ver compra {numero}">Ver</a>
+                    <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="compra-formulario.html?id={id}" data-mostrar-si="editable" data-permiso="compras.editar" data-etiqueta="Editar compra {numero}">Editar</a>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
