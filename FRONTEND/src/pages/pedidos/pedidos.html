@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./pedidos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Ventas / <span aria-current="page">Pedidos</span></nav>
+          <h1 class="atomo-titulo--pagina">Pedidos</h1>
+          <p class="atomo-texto--secundario">Pedidos de mesa y de clientes con reserva. Al entregarse se cobran y generan la venta.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><a class="atomo-boton atomo-boton--primario" href="pedido-formulario.html" data-permiso="pedidos.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo pedido</a></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-pedidos" aria-labelledby="pe-titulo">
+        <h2 class="atomo-solo-lectores" id="pe-titulo">Pedidos</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="pe-q">Buscar pedido</label><input class="atomo-campo" id="pe-q" name="q" type="search" placeholder="Número o cliente…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="pe-estado">Estado</label><select class="atomo-campo" id="pe-estado" name="estado"><option value="">Todos</option><option value="pendiente_confirmacion">Pendiente de confirmación</option><option value="en_preparacion">En preparación</option><option value="entregado">Entregado</option><option value="pagado">Pagado</option><option value="cancelado">Cancelado</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="pe-ubic">Ubicación</label><input class="atomo-campo" id="pe-ubic" name="ubicacion" type="search" placeholder="Mesa 1…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="pe-desde">Desde</label><input class="atomo-campo" id="pe-desde" name="desde" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="pe-hasta">Hasta</label><input class="atomo-campo" id="pe-hasta" name="hasta" type="date"></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Número</th><th scope="col">Fecha</th><th scope="col">Ubicación</th><th scope="col">Cliente</th><th scope="col">Mesero</th><th scope="col" class="organismo-tabla__numero">Total</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><a class="atomo-enlace atomo-dato--codigo" data-href="pedido-detalle.html?id={id}" data-campo="numero"></a><span class="organismo-tabla__secundario" data-mostrar-si="origen=cliente">Hecho por el cliente</span></td>
+            <td data-campo="fechaHora" data-formato="fechaHora"></td>
+            <td data-campo="ubicacion"></td>
+            <td data-campo="cliente.nombreCompleto"></td>
+            <td data-campo="mesero.nombreCompleto"></td>
+            <td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones">
+              <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="pedido-detalle.html?id={id}">Ver</a>
+              <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="pedido-formulario.html?id={id}" data-mostrar-si="estado=pendiente_confirmacion|en_preparacion" data-permiso="pedidos.editar">Editar</a>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
