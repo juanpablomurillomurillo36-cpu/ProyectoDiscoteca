@@ -8,13 +8,16 @@
 const fichaServicioService = require('../services/fichaServicio.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class FichaServicioController {
-  registrar = capturarAsync(async (req, res) => {
-    const datos = await fichaServicioService.registrar(req.idsValidados.id, req.idsValidados.idServicio, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.FICHA.SERVICIO_REGISTRADO, datos });
-  });
+  registrar = async (req, res, next) => {
+    try {
+      const datos = await fichaServicioService.registrar(req.idsValidados.id, req.idsValidados.idServicio, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.FICHA.SERVICIO_REGISTRADO, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new FichaServicioController();
