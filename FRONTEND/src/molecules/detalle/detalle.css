@@ -1,0 +1,5 @@
+/* Molécula: lista de detalle término/valor. */
+.molecula-detalle { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--esp-3) var(--esp-5); }
+.molecula-detalle__fila { display: grid; gap: 0.1rem; min-width: 0; }
+.molecula-detalle__termino { font-size: 0.78rem; color: var(--color-gris); text-transform: uppercase; letter-spacing: 0.05em; }
+.molecula-detalle__valor { overflow-wrap: anywhere; }

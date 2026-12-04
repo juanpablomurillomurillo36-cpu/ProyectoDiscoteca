@@ -1,0 +1,5 @@
+/* Molécula: estados de una consulta (cargando, vacío, error). */
+.molecula-estado { padding: var(--esp-6) var(--esp-4); text-align: center; color: var(--color-gris); }
+.molecula-estado__bloque { display: grid; justify-items: center; gap: var(--esp-3); }
+.molecula-estado__bloque--error { color: var(--estado-error); }
+.molecula-estado__texto { max-width: 36rem; }
