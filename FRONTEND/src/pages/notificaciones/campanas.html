@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campañas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./campanas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Notificaciones / <span aria-current="page">Campañas</span></nav>
+          <h1 class="atomo-titulo--pagina">Campañas</h1>
+          <p class="atomo-texto--secundario">Promociones y eventos especiales programados. Se envían por Telegram y, si el cliente no tiene Telegram, por correo, siempre con la opción de darse de baja.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva campaña</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-campanas" aria-labelledby="cam-titulo">
+        <h2 class="atomo-solo-lectores" id="cam-titulo">Campañas</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="cam-q">Buscar campaña</label><input class="atomo-campo" id="cam-q" name="q" type="search" placeholder="Título…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="cam-tipo">Tipo</label><select class="atomo-campo" id="cam-tipo" name="tipo"><option value="">Todos</option><option value="promocion">Promoción</option><option value="evento">Evento especial</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="cam-estado">Estado</label><select class="atomo-campo" id="cam-estado" name="estado"><option value="">Todos</option><option value="programada">Programada</option><option value="pausada">Pausada</option><option value="enviando">Enviando</option><option value="enviada">Enviada</option><option value="cancelada">Cancelada</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="cam-desde">Desde</label><input class="atomo-campo" id="cam-desde" name="desde" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="cam-hasta">Hasta</label><input class="atomo-campo" id="cam-hasta" name="hasta" type="date"></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Campaña</th><th scope="col">Programada para</th><th scope="col">Lista</th><th scope="col">Recurrencia</th><th scope="col" class="organismo-tabla__numero">Envíos</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><a class="atomo-enlace" data-href="campana-detalle.html?id={id}"><strong data-campo="titulo"></strong></a><span class="organismo-tabla__secundario" data-campo="tipo" data-formato="legible"></span></td>
+            <td data-campo="programadaPara" data-formato="fechaHora"></td>
+            <td data-campo="lista.nombre"></td>
+            <td data-campo="recurrencia" data-formato="legible"></td>
+            <td class="organismo-tabla__numero" data-campo="enviosRealizados"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones">
+              <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="campana-detalle.html?id={id}">Ver</a>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-mostrar-si="estado=programada|pausada">Editar</button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-campana" aria-labelledby="dialogo-campana-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-campana-titulo" data-titulo-dialogo>Nueva campaña</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cf-tipo">Tipo</label><select class="atomo-campo" id="cf-tipo" name="tipo" required data-solo-crear><option value="promocion">Promoción</option><option value="evento" data-permiso="notificaciones.eventos">Evento especial</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="cf-plantilla">Plantilla</label><select class="atomo-campo" id="cf-plantilla" name="idPlantilla" data-tipo="entero" data-vacio="null"><option value="">Sin plantilla (escribir el mensaje)</option><template><option></option></template></select><p class="molecula-campo__ayuda">Si elige una plantilla, el título y el mensaje vacíos se toman de ella.</p><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="cf-titulo">Título</label><input class="atomo-campo" id="cf-titulo" name="titulo" minlength="3" maxlength="120"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="cf-cuerpo">Mensaje</label><textarea class="atomo-campo atomo-campo--area" id="cf-cuerpo" name="cuerpo" minlength="5" maxlength="3000"></textarea><p class="molecula-campo__ayuda">Variables: {{nombre}}, {{fecha}}, {{hora}}, {{evento}}, {{cupon}}, {{beneficio}}.</p><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="cf-lista">Destinatarios</label><select class="atomo-campo" id="cf-lista" name="idLista" data-tipo="entero" data-vacio="null"><option value="">Todos los suscritos</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo" data-campo-evento hidden><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cf-evento">Evento</label><select class="atomo-campo" id="cf-evento" name="idEvento" data-tipo="entero" data-vacio="null"><option value="">Elija el evento</option><template><option></option></template></select><p class="molecula-campo__ayuda">El mensaje incluirá el nombre, la fecha y la hora del evento.</p><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cf-fecha">Programada para</label><input class="atomo-campo" id="cf-fecha" name="programadaPara" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="cf-rec">Recurrencia</label><select class="atomo-campo" id="cf-rec" name="recurrencia"><option value="ninguna">Única vez</option><option value="diaria">Diaria</option><option value="semanal">Semanal</option><option value="mensual">Mensual</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="cf-img">URL de la imagen</label><input class="atomo-campo" id="cf-img" name="imagenUrl" type="url" maxlength="500" placeholder="https://…" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="cf-video">URL del video</label><input class="atomo-campo" id="cf-video" name="videoUrl" type="url" maxlength="500" placeholder="https://…" data-vacio="null"><p class="molecula-campo__ayuda">En Telegram se muestra como un botón «Ver video».</p><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listas de destinatarios · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./listas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Notificaciones / <span aria-current="page">Listas de destinatarios</span></nav>
+          <h1 class="atomo-titulo--pagina">Listas de destinatarios</h1>
+          <p class="atomo-texto--secundario">Segmentos de clientes por criterios (categoría, nivel VIP, ciudad, género) más miembros agregados a mano. Solo reciben quienes siguen suscritos.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="notificaciones.listas"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva lista</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-listas" aria-labelledby="li-titulo">
+        <h2 class="atomo-solo-lectores" id="li-titulo">Listas</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="li-q">Buscar lista</label><input class="atomo-campo" id="li-q" name="q" type="search" placeholder="Nombre…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="li-tipo">Tipo</label><select class="atomo-campo" id="li-tipo" name="tipo"><option value="">Todos</option><option value="promocion">Promoción</option><option value="evento">Evento</option><option value="cumpleanos">Cumpleaños</option><option value="general">General</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Lista</th><th scope="col">Tipo</th><th scope="col">Criterios</th><th scope="col" class="organismo-tabla__numero">Miembros</th><th scope="col" class="organismo-tabla__numero">Elegibles</th><th scope="col" class="organismo-tabla__numero">Con Telegram</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><a class="atomo-enlace" data-href="lista-detalle.html?id={id}"><strong data-campo="nombre"></strong></a></td>
+            <td data-campo="tipoNotificacion" data-formato="legible"></td>
+            <td data-campo="criteriosTexto"></td>
+            <td class="organismo-tabla__numero" data-campo="conteo.miembros"></td>
+            <td class="organismo-tabla__numero" data-campo="conteo.elegibles"></td>
+            <td class="organismo-tabla__numero" data-campo="conteo.conTelegram"></td>
+            <td class="organismo-tabla__acciones" data-permiso="notificaciones.listas">
+              <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="lista-detalle.html?id={id}">Miembros</a>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar">Editar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico atomo-boton--icono" type="button" data-accion="eliminar" data-etiqueta="Eliminar {nombre}"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-trash"></use></svg></button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-lista" aria-labelledby="dialogo-lista-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-lista-titulo" data-titulo-dialogo>Nueva lista</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="lf-nombre">Nombre</label><input class="atomo-campo" id="lf-nombre" name="nombre" required minlength="3" maxlength="80"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="lf-tipo">Tipo de notificación</label><select class="atomo-campo" id="lf-tipo" name="tipoNotificacion" required><option value="promocion">Promoción</option><option value="evento">Evento</option><option value="cumpleanos">Cumpleaños</option><option value="general">General</option></select><p class="molecula-campo__ayuda">Define qué suscripción se revisa para saber si el cliente es elegible.</p><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <fieldset class="organismo-formulario__grupo">
+            <legend class="organismo-formulario__leyenda">Criterios (se deben cumplir todos)</legend>
+            <div class="organismo-formulario__rejilla">
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="lf-cat">Categoría de cliente</label><select class="atomo-campo" id="lf-cat" name="criterios.categoria" data-tipo="entero" data-vacio="null"><option value="">Cualquiera</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="lf-nivel">Nivel VIP</label><select class="atomo-campo" id="lf-nivel" name="criterios.nivelVip" data-tipo="entero" data-vacio="null"><option value="">Cualquiera</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="lf-ciudad">Ciudad</label><input class="atomo-campo" id="lf-ciudad" name="criterios.ciudad" maxlength="60" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="lf-genero">Género</label><input class="atomo-campo" id="lf-genero" name="criterios.genero" maxlength="20" list="lf-generos" data-vacio="null"><datalist id="lf-generos"><option value="Femenino"></option><option value="Masculino"></option><option value="Otro"></option></datalist><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo molecula-campo--ancho"><label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="criterios.soloVip"> Solo clientes VIP</label></div>
+            </div>
+            <p class="molecula-campo__ayuda">Sin criterios, la lista solo contiene los miembros que agregue a mano desde su detalle.</p>
+          </fieldset>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
