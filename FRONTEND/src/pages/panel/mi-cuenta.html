@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./mi-cuenta.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <h1 class="atomo-titulo--pagina">Mi cuenta</h1>
+          <p class="atomo-texto--secundario">Datos de su sesión, permisos de su rol y canal de notificaciones.</p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="../acceso/recuperar.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-lock"></use></svg>Cambiar contraseña</a>
+        </div>
+      </div>
+      <div class="plantilla-contenido__dos-columnas">
+        <div class="plantilla-contenido__pila">
+          <section class="organismo-tarjeta" id="mi-sesion" aria-labelledby="mi-sesion-titulo">
+            <header class="organismo-tarjeta__cabecera">
+              <h2 class="atomo-titulo--menor" id="mi-sesion-titulo">Sesión actual</h2>
+              <span class="atomo-insignia atomo-insignia--dorada" data-campo="rol.nombre"></span>
+            </header>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Nombre</dt><dd class="molecula-detalle__valor" data-campo="nombreCompleto"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Correo</dt><dd class="molecula-detalle__valor" data-campo="email"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Identificador</dt><dd class="molecula-detalle__valor atomo-dato--codigo" data-campo="id"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Permisos del rol</dt><dd class="molecula-detalle__valor" data-campo="permisos" data-formato="conteo"></dd></div>
+            </dl>
+          </section>
+          <section class="organismo-tarjeta" aria-labelledby="mis-permisos-titulo">
+            <h2 class="atomo-titulo--menor" id="mis-permisos-titulo">Lo que puede hacer</h2>
+            <ul class="molecula-grupo-botones molecula-grupo-botones--fila" data-lista>
+              <template><li class="atomo-insignia atomo-insignia--neutra atomo-dato--codigo" data-campo="nombre"></li></template>
+            </ul>
+          </section>
+        </div>
+        <div data-parcial="vinculo-telegram"></div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
