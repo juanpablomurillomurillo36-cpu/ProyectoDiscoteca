@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ibiza Night Club: cartelera de eventos temáticos, reservas y fiestas privadas.">
+  <title>Ibiza Night Club · Cartelera</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./inicio.js"></script>
+</head>
+<body class="plantilla-publica">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="cabecera-publica"></div>
+  <main class="plantilla-publica__contenido" id="contenido">
+    <section class="plantilla-publica__portada" aria-labelledby="portada-titulo">
+      <p class="atomo-insignia atomo-insignia--dorada">Medellín · Jueves a sábado</p>
+      <h1 id="portada-titulo">La noche es tuya</h1>
+      <p class="atomo-texto--secundario">Eventos temáticos, mesas y salas VIP, y fiestas privadas a tu medida. Crea tu cuenta para reservar, acumular puntos y recibir tu QR de ingreso.</p>
+      <div class="molecula-grupo-botones molecula-grupo-botones--fila">
+        <a class="atomo-boton atomo-boton--primario" href="../acceso/registro.html">Crear mi cuenta</a>
+        <a class="atomo-boton atomo-boton--secundario" href="#cartelera">Ver cartelera</a>
+      </div>
+    </section>
+
+    <section class="organismo-cartelera" id="cartelera" aria-labelledby="cartelera-titulo">
+      <h2 class="atomo-titulo--seccion" id="cartelera-titulo">Próximos eventos</h2>
+      <form class="organismo-tabla__filtros" data-filtros aria-label="Filtrar cartelera">
+        <div class="organismo-tabla__filtro">
+          <label class="atomo-etiqueta" for="cartelera-desde">Desde</label>
+          <input class="atomo-campo" id="cartelera-desde" name="desde" type="date">
+        </div>
+        <div class="organismo-tabla__filtro">
+          <label class="atomo-etiqueta" for="cartelera-hasta">Hasta</label>
+          <input class="atomo-campo" id="cartelera-hasta" name="hasta" type="date">
+        </div>
+      </form>
+      <div class="organismo-cartelera__rejilla" data-lista>
+        <template>
+          <article class="organismo-cartelera__evento">
+            <img class="organismo-cartelera__imagen" data-src="imagenUrl" alt="" width="400" height="225" loading="lazy" hidden>
+            <img class="organismo-cartelera__imagen" data-ocultar-si="imagenUrl" src="../../../assets/img/evento.svg" alt="" width="400" height="225">
+            <div class="organismo-cartelera__cuerpo">
+              <span class="atomo-insignia atomo-insignia--dorada" data-campo="tematica"></span>
+              <h3 class="atomo-titulo--menor" data-campo="nombre"></h3>
+              <p class="organismo-cartelera__fecha"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg><span data-campo="inicio" data-formato="fechaHora"></span></p>
+              <p class="organismo-cartelera__lugar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-home"></use></svg><span data-campo="ubicacion"></span></p>
+              <p class="atomo-texto--secundario" data-campo="descripcion"></p>
+            </div>
+          </article>
+        </template>
+      </div>
+      <div data-parcial="estado-carga"></div>
+    </section>
+  </main>
+  <div data-parcial="pie-publico"></div>
+</body>
+</html>

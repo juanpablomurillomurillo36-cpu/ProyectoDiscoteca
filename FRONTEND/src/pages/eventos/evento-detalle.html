@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de evento · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./evento-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="eventos.html">Eventos</a> / <span aria-current="page" data-campo="codigo"></span></nav>
+            <h1 class="atomo-titulo--pagina" data-campo="nombre"></h1>
+            <p class="atomo-texto--secundario"><span class="atomo-insignia" data-insignia="estado"></span> · <span data-campo="tipo" data-formato="legible"></span> · <span data-campo="inicio" data-formato="fechaHora"></span></p>
+          </div>
+          <div class="organismo-encabezado__acciones molecula-grupo-botones molecula-grupo-botones--fila" data-transiciones data-permiso="eventos.cambiar_estado">
+            <button class="atomo-boton atomo-boton--primario" type="button" data-estado="programado" data-mostrar-si="estadosSiguientes=programado">Aprobar y programar</button>
+            <button class="atomo-boton atomo-boton--primario" type="button" data-estado="en_curso" data-mostrar-si="estadosSiguientes=en_curso">Iniciar</button>
+            <button class="atomo-boton atomo-boton--primario" type="button" data-estado="finalizado" data-mostrar-si="estadosSiguientes=finalizado">Finalizar</button>
+            <button class="atomo-boton atomo-boton--peligro" type="button" data-estado="cancelado" data-mostrar-si="estadosSiguientes=cancelado">Cancelar evento</button>
+          </div>
+        </div>
+        <div class="molecula-aviso molecula-aviso--error" role="status" data-mostrar-si="estado=cancelado"><p class="molecula-aviso__texto">Cancelado: <span data-campo="motivoCancelacion"></span></p></div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tarjeta" aria-labelledby="evd-datos-titulo">
+            <h2 class="atomo-titulo--menor" id="evd-datos-titulo">Datos del evento</h2>
+            <img class="organismo-cartelera__imagen" data-src="imagenUrl" alt="" width="400" height="225" loading="lazy" hidden>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Inicio</dt><dd class="molecula-detalle__valor" data-campo="inicio" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Fin</dt><dd class="molecula-detalle__valor" data-campo="fin" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Aforo máximo</dt><dd class="molecula-detalle__valor" data-campo="capacidadMaxima"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Ubicación</dt><dd class="molecula-detalle__valor" data-campo="ubicacion"></dd></div>
+              <div class="molecula-detalle__fila" data-mostrar-si="cliente"><dt class="molecula-detalle__termino">Cliente</dt><dd class="molecula-detalle__valor"><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={cliente.id}" data-campo="cliente.nombreCompleto"></a></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Temática</dt><dd class="molecula-detalle__valor" data-campo="tematica"></dd></div>
+              <div class="molecula-detalle__fila molecula-detalle__fila--ancha"><dt class="molecula-detalle__termino">Descripción</dt><dd class="molecula-detalle__valor" data-campo="descripcion"></dd></div>
+            </dl>
+          </section>
+          <div class="plantilla-contenido__pila">
+            <section class="organismo-tarjeta" aria-labelledby="evd-ficha-titulo">
+              <h2 class="atomo-titulo--menor" id="evd-ficha-titulo">Ficha técnica</h2>
+              <div data-mostrar-si="fichaTecnica">
+                <dl class="molecula-detalle">
+                  <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Temática</dt><dd class="molecula-detalle__valor" data-campo="fichaTecnica.tematica.nombre"></dd></div>
+                  <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Franja</dt><dd class="molecula-detalle__valor" data-campo="fichaTecnica.franjaHoraria"></dd></div>
+                  <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Invitados</dt><dd class="molecula-detalle__valor" data-campo="fichaTecnica.cantidadInvitados"></dd></div>
+                  <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Estado</dt><dd class="molecula-detalle__valor"><span class="atomo-insignia" data-insignia="fichaTecnica.estado"></span></dd></div>
+                </dl>
+                <a class="atomo-boton atomo-boton--secundario atomo-boton--chico" data-href="ficha-detalle.html?id={fichaTecnica.id}" data-permiso="fichas_tecnicas.ver">Ver ficha técnica</a>
+              </div>
+              <div data-ocultar-si="fichaTecnica">
+                <p class="atomo-texto--secundario">El evento aún no tiene ficha técnica.</p>
+                <a class="atomo-boton atomo-boton--secundario atomo-boton--chico" data-href="fichas-tecnicas.html?evento={id}" data-mostrar-si="estado=solicitado|programado" data-permiso="fichas_tecnicas.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Crear ficha técnica</a>
+              </div>
+            </section>
+            <section class="organismo-tarjeta" aria-labelledby="evd-adj-titulo">
+              <h2 class="atomo-titulo--menor" id="evd-adj-titulo">Adjuntos</h2>
+              <ul class="molecula-grupo-botones" data-lista="adjuntos">
+                <template><li><a class="atomo-enlace" data-href="{url}" target="_blank" rel="noopener noreferrer"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg><span data-campo="nombreArchivo"></span></a> <span class="organismo-tabla__secundario" data-campo="tamanoBytes" data-formato="bytes"></span></li></template>
+              </ul>
+              <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin adjuntos.</p>
+              <form class="organismo-formulario" id="form-adjunto" novalidate data-permiso="eventos.crear">
+                <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta" for="adj-archivo">Archivo (PDF, PPTX, JPG o PNG; máx. 10 MB)</label><input class="atomo-campo" id="adj-archivo" type="file" accept=".pdf,.pptx,.jpg,.png" data-ignorar></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="adj-url">URL del archivo</label><input class="atomo-campo" id="adj-url" name="url" type="url" required placeholder="https://…"><p class="molecula-campo__error" hidden></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="adj-nombre">Nombre</label><input class="atomo-campo" id="adj-nombre" name="nombreArchivo" required maxlength="150"><p class="molecula-campo__error" hidden></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="adj-tamano">Tamaño (bytes)</label><input class="atomo-campo" id="adj-tamano" name="tamanoBytes" type="number" min="1" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+                <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario atomo-boton--chico" type="submit">Adjuntar</button></div>
+              </form>
+            </section>
+          </div>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="evd-asis-titulo">
+          <h2 class="atomo-titulo--menor" id="evd-asis-titulo">Asistentes registrados (<span data-campo="asistentes.total"></span>)</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+            <thead><tr><th scope="col">Cliente</th><th scope="col">Documento</th><th scope="col">Hora de ingreso</th></tr></thead>
+            <tbody data-lista="asistentes.clientes"><template><tr><td><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={idCliente}" data-campo="nombreCompleto"></a></td><td data-campo="numeroDocumento"></td><td data-campo="horaIngreso" data-formato="fechaHora"></td></tr></template></tbody>
+          </table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Aún no hay ingresos registrados durante el evento.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
