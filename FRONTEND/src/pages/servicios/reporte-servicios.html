@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de servicios · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-servicios.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Operación / <span aria-current="page">Reporte de servicios</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de servicios</h1>
+          <p class="atomo-texto--secundario">Solicitudes por servicio en reservas, eventos y ventas, e ingresos generados.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-cat">Categoría</label><select class="atomo-campo" id="rep-cat" name="categoria"><option value="">Todas</option><option value="alquiler_espacio">Alquiler de espacio</option><option value="servicio_adicional">Servicio adicional</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-estado">Estado</label><select class="atomo-campo" id="rep-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-desde">Desde</label><input class="atomo-campo" id="rep-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-hasta">Hasta</label><input class="atomo-campo" id="rep-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Solicitudes</p><p class="molecula-tarjeta-dato__valor" data-campo="totalSolicitudes" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Ingresos generados</p><p class="molecula-tarjeta-dato__valor" data-campo="totalIngresos" data-formato="moneda"></p></article>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="rep-serv-titulo">
+          <h2 class="atomo-titulo--menor" id="rep-serv-titulo">Servicios</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+            <thead><tr><th scope="col">Servicio</th><th scope="col">Categoría</th><th scope="col" class="organismo-tabla__numero">Precio</th><th scope="col" class="organismo-tabla__numero">Reservas</th><th scope="col" class="organismo-tabla__numero">Eventos</th><th scope="col" class="organismo-tabla__numero">Ventas</th><th scope="col" class="organismo-tabla__numero">Total</th><th scope="col" class="organismo-tabla__numero">Ingresos</th><th scope="col">Estado</th></tr></thead>
+            <tbody data-lista="servicios"><template><tr><td data-campo="nombre"></td><td data-campo="categoria" data-formato="legible"></td><td class="organismo-tabla__numero" data-campo="precio" data-formato="moneda"></td><td class="organismo-tabla__numero" data-campo="solicitudes.reservas"></td><td class="organismo-tabla__numero" data-campo="solicitudes.eventos"></td><td class="organismo-tabla__numero" data-campo="solicitudes.ventas"></td><td class="organismo-tabla__numero"><strong data-campo="solicitudes.total"></strong></td><td class="organismo-tabla__numero" data-campo="ingresosGenerados" data-formato="moneda"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody>
+          </table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin servicios para estos filtros.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
