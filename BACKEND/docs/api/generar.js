@@ -210,7 +210,7 @@ function openapi(rutas) {
     openapi: '3.0.3',
     info: {
       title: 'Discoteca API (Ibiza Night Club)',
-      version: '1.0.0',
+      version: '1.1.0',
       description: 'API REST del sistema de gestion de la discoteca (specs 001-021, SDD con spec-kit). Sobre: {ok, mensaje, datos, meta} / {ok:false, error}. Generado por docs/api/generar.js desde las rutas reales de Express.'
     },
     servers: [{ url: 'http://localhost:3000' }],
