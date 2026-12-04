@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de lista · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./lista-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="listas.html">Listas de destinatarios</a> / <span aria-current="page">Detalle</span></nav>
+            <h1 class="atomo-titulo--pagina" data-campo="nombre"></h1>
+            <p class="atomo-texto--secundario">Notificaciones de <span data-campo="tipoNotificacion" data-formato="legible"></span> · <span data-campo="criteriosTexto"></span></p>
+          </div>
+          <div class="organismo-encabezado__acciones">
+            <button class="atomo-boton atomo-boton--secundario" type="button" data-exportar><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Exportar CSV</button>
+            <a class="atomo-solo-lectores" data-descarga download="lista-destinatarios.csv" hidden>Descargar</a>
+          </div>
+        </div>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Miembros</p><p class="molecula-tarjeta-dato__valor" data-campo="conteo.miembros" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Elegibles (suscritos)</p><p class="molecula-tarjeta-dato__valor" data-campo="conteo.elegibles" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Con Telegram</p><p class="molecula-tarjeta-dato__valor" data-campo="conteo.conTelegram" data-formato="numero"></p></article>
+        </div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tabla" aria-labelledby="ld-miembros-titulo" data-miembros>
+            <h2 class="atomo-titulo--menor" id="ld-miembros-titulo">Miembros</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+              <thead><tr><th scope="col">Cliente</th><th scope="col">Origen</th><th scope="col">Canales</th><th scope="col">Recibe</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+              <tbody data-lista="miembros"><template><tr>
+                <td><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={id}" data-campo="nombreCompleto"></a><span class="organismo-tabla__secundario" data-campo="ciudad"></span></td>
+                <td><span data-mostrar-si="manual">Manual</span><span data-ocultar-si="manual">Por criterios</span></td>
+                <td data-campo="canales"></td>
+                <td><span class="atomo-insignia" data-insignia="elegible"></span><span class="organismo-tabla__secundario" data-campo="motivo" data-mostrar-si="motivo"></span></td>
+                <td class="organismo-tabla__acciones"><button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="quitar" data-mostrar-si="manual" data-etiqueta="Quitar a {nombreCompleto} de la lista">Quitar</button></td>
+              </tr></template></tbody>
+            </table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>La lista no tiene miembros.</p>
+          </section>
+          <div class="plantilla-contenido__pila">
+            <section class="organismo-tarjeta" aria-labelledby="ld-agregar-titulo">
+              <h2 class="atomo-titulo--menor" id="ld-agregar-titulo">Agregar cliente</h2>
+              <form class="organismo-formulario" id="form-agregar" novalidate>
+                <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="ld-cliente">Cliente</label><select class="atomo-campo" id="ld-cliente" name="idCliente" required data-tipo="entero"><option value="">Elija un cliente</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+                <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Agregar</button>
+              </form>
+            </section>
+            <section class="organismo-tarjeta" aria-labelledby="ld-importar-titulo">
+              <h2 class="atomo-titulo--menor" id="ld-importar-titulo">Importar por documento</h2>
+              <form class="organismo-formulario" id="form-importar" novalidate>
+                <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="ld-docs">Números de documento (uno por línea)</label><textarea class="atomo-campo atomo-campo--area" id="ld-docs" name="documentos" required data-tipo="lineas" placeholder="1020304050&#10;43123456"></textarea><p class="molecula-campo__ayuda">Puede pegar una columna copiada de Excel.</p><p class="molecula-campo__error" hidden></p></div>
+                <button class="atomo-boton atomo-boton--secundario" type="submit">Importar</button>
+              </form>
+              <div class="molecula-aviso molecula-aviso--info" role="status" data-resultado-importacion hidden><p class="molecula-aviso__texto"></p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

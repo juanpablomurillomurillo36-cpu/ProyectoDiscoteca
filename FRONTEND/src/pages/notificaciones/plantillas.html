@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plantillas de mensaje · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./plantillas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Notificaciones / <span aria-current="page">Plantillas</span></nav>
+          <h1 class="atomo-titulo--pagina">Plantillas de mensaje</h1>
+          <p class="atomo-texto--secundario">Textos reutilizables para campañas y felicitaciones. Use variables entre llaves dobles: {{nombre}}, {{fecha}}, {{hora}}, {{evento}}, {{cupon}}, {{beneficio}}.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="notificaciones.plantillas"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva plantilla</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-plantillas" aria-labelledby="pl-titulo">
+        <h2 class="atomo-solo-lectores" id="pl-titulo">Plantillas</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="pl-q">Buscar plantilla</label><input class="atomo-campo" id="pl-q" name="q" type="search" placeholder="Nombre…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="pl-tipo">Tipo</label><select class="atomo-campo" id="pl-tipo" name="tipo"><option value="">Todos</option><option value="promocion">Promoción</option><option value="evento">Evento</option><option value="cumpleanos">Cumpleaños</option><option value="general">General</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="pl-estado">Estado</label><select class="atomo-campo" id="pl-estado" name="estado"><option value="">Todos</option><option value="activo">Activa</option><option value="inactivo">Inactiva</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Plantilla</th><th scope="col">Tipo</th><th scope="col">Variables</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><strong data-campo="nombre"></strong><span class="organismo-tabla__secundario" data-campo="titulo"></span></td>
+            <td data-campo="tipo" data-formato="legible"></td>
+            <td data-campo="variables" data-formato="lista"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones" data-permiso="notificaciones.plantillas">
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar">Editar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="prueba" data-mostrar-si="estado=activo" data-etiqueta="Enviarme una prueba de {nombre}"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Prueba</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="duplicar">Duplicar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado"><span data-mostrar-si="estado=activo">Inactivar</span><span data-mostrar-si="estado=inactivo">Activar</span></button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico atomo-boton--icono" type="button" data-accion="eliminar" data-etiqueta="Eliminar {nombre}"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-trash"></use></svg></button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-plantilla" aria-labelledby="dialogo-plantilla-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-plantilla-titulo" data-titulo-dialogo>Nueva plantilla</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="plf-nombre">Nombre</label><input class="atomo-campo" id="plf-nombre" name="nombre" required minlength="3" maxlength="80"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="plf-tipo">Tipo</label><select class="atomo-campo" id="plf-tipo" name="tipo" required><option value="promocion">Promoción</option><option value="evento">Evento</option><option value="cumpleanos">Cumpleaños</option><option value="general">General</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="plf-titulo">Título</label><input class="atomo-campo" id="plf-titulo" name="titulo" required minlength="3" maxlength="120"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="plf-cuerpo">Mensaje</label><textarea class="atomo-campo atomo-campo--area" id="plf-cuerpo" name="cuerpo" required minlength="5" maxlength="3000"></textarea><p class="molecula-campo__ayuda">Ejemplo: «Hola {{nombre}}, te esperamos en {{evento}} el {{fecha}} a las {{hora}}».</p><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
