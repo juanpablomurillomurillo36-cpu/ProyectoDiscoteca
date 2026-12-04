@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bot de Telegram · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./administracion-bot.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Notificaciones / <span aria-current="page">Bot de Telegram</span></nav>
+          <h1 class="atomo-titulo--pagina">Bot de Telegram</h1>
+          <p class="atomo-texto--secundario">Perfil y comandos del bot, recepción de mensajes, vínculos con usuarios y clientes, y bitácora de envíos. El token del bot solo lo conoce la API.</p>
+        </div>
+      </div>
+      <div class="organismo-pestanas" data-pestanas>
+        <div class="organismo-pestanas__lista" role="tablist" aria-label="Administración del bot">
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-perfil" aria-controls="pan-perfil" aria-selected="true">Perfil</button>
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-comandos" aria-controls="pan-comandos" aria-selected="false">Comandos</button>
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-vinculos" aria-controls="pan-vinculos" aria-selected="false">Vínculos</button>
+          <button class="organismo-pestanas__pestana" type="button" role="tab" id="pes-envios" aria-controls="pan-envios" aria-selected="false">Envíos</button>
+        </div>
+
+        <section class="organismo-pestanas__panel plantilla-contenido__pila" role="tabpanel" id="pan-perfil" aria-labelledby="pes-perfil">
+          <div data-parcial="estado-carga"></div>
+          <div class="plantilla-contenido" data-contenido hidden>
+            <div class="plantilla-contenido__indicadores">
+              <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Bot</p><p class="molecula-tarjeta-dato__valor"><a class="atomo-enlace" data-href="{enlace}" target="_blank" rel="noopener noreferrer" data-campo="bot.usuario"></a></p><p class="molecula-tarjeta-dato__nota">Id <span data-campo="bot.id"></span></p></article>
+              <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Recepción de mensajes</p><p class="molecula-tarjeta-dato__valor"><span class="atomo-insignia atomo-insignia--ok" data-mostrar-si="polling.activo">Activa</span><span class="atomo-insignia atomo-insignia--aviso" data-ocultar-si="polling.activo">Pausada</span></p><p class="molecula-tarjeta-dato__nota">Última consulta: <span data-campo="polling.ultimaConsulta" data-formato="fechaHora"></span></p></article>
+              <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Latencia con Telegram</p><p class="molecula-tarjeta-dato__valor"><span data-campo="latenciaMs" data-formato="numero"></span> ms</p></article>
+            </div>
+            <div class="molecula-grupo-botones molecula-grupo-botones--fila">
+              <button class="atomo-boton atomo-boton--secundario" type="button" data-refrescar><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Consultar en vivo</button>
+              <button class="atomo-boton atomo-boton--secundario" type="button" data-polling="false" data-mostrar-si="polling.activo"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-power"></use></svg>Pausar recepción</button>
+              <button class="atomo-boton atomo-boton--primario" type="button" data-polling="true" data-ocultar-si="polling.activo"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-power"></use></svg>Reanudar recepción</button>
+            </div>
+            <form class="organismo-tarjeta organismo-formulario" id="form-perfil" novalidate>
+              <h2 class="atomo-titulo--menor">Perfil público</h2>
+              <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="bot-nombre">Nombre</label><input class="atomo-campo" id="bot-nombre" name="nombre" required maxlength="64"><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="bot-corta">Descripción corta</label><input class="atomo-campo" id="bot-corta" name="descripcionCorta" maxlength="120"><p class="molecula-campo__ayuda">Se ve en el perfil del bot y al compartirlo (máx. 120).</p><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="bot-desc">Descripción</label><textarea class="atomo-campo atomo-campo--area" id="bot-desc" name="descripcion" maxlength="512"></textarea><p class="molecula-campo__ayuda">Se muestra en el chat vacío, antes de pulsar «Iniciar» (máx. 512).</p><p class="molecula-campo__error" hidden></p></div>
+              <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario" type="submit">Guardar en Telegram</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="organismo-pestanas__panel plantilla-contenido__pila" role="tabpanel" id="pan-comandos" aria-labelledby="pes-comandos" hidden>
+          <form class="organismo-tarjeta organismo-formulario" id="form-comandos" novalidate>
+            <h2 class="atomo-titulo--menor">Menú de comandos</h2>
+            <p class="atomo-texto--secundario">Lo que el cliente ve al escribir «/» en el chat. Comando: de 1 a 32 letras minúsculas, números o guion bajo (sin la barra).</p>
+            <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+            <ul class="organismo-formulario__filas" data-comandos>
+              <template><li class="organismo-formulario__fila">
+                <div class="molecula-campo"><input class="atomo-campo" name="comando" aria-label="Comando" required maxlength="32" pattern="[a-z0-9_]{1,32}" data-mensaje-patron="Solo minúsculas, números y guion bajo (p. ej. ayuda)." placeholder="ayuda" data-ignorar><p class="molecula-campo__error" hidden></p></div>
+                <div class="molecula-campo"><input class="atomo-campo" name="descripcionComando" aria-label="Descripción del comando" required maxlength="256" placeholder="Qué hace el comando" data-ignorar><p class="molecula-campo__error" hidden></p></div>
+                <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-quitar aria-label="Quitar comando"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-trash"></use></svg></button>
+              </li></template>
+            </ul>
+            <p class="atomo-texto--secundario" data-sin-comandos hidden>El bot no tiene comandos. Agregue al menos uno o guarde la lista vacía para borrar el menú.</p>
+            <div class="organismo-formulario__acciones">
+              <button class="atomo-boton atomo-boton--secundario" type="button" data-agregar-comando><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Agregar comando</button>
+              <button class="atomo-boton atomo-boton--primario" type="submit">Guardar comandos</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="organismo-pestanas__panel" role="tabpanel" id="pan-vinculos" aria-labelledby="pes-vinculos" hidden>
+          <div class="organismo-tabla" id="tabla-vinculos">
+            <form class="organismo-tabla__filtros" data-filtros role="search">
+              <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="vin-q">Buscar vínculo</label><input class="atomo-campo" id="vin-q" name="q" type="search" placeholder="Nombre o usuario de Telegram…"></div>
+              <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="vin-estado">Estado</label><select class="atomo-campo" id="vin-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select></div>
+              <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="vin-tipo">Titular</label><select class="atomo-campo" id="vin-tipo" name="tipoTitular"><option value="">Todos</option><option value="usuario">Usuario</option><option value="cliente">Cliente sin cuenta</option></select></div>
+            </form>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+              <thead><tr><th scope="col">Titular</th><th scope="col">Telegram</th><th scope="col">Chat</th><th scope="col">Vinculado</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+              <tbody data-lista><template><tr>
+                <td><strong data-campo="titular.nombre"></strong><span class="organismo-tabla__secundario" data-campo="titular.tipo" data-formato="legible"></span></td>
+                <td data-campo="usuarioTelegram"></td>
+                <td class="atomo-dato--codigo" data-campo="chat"></td>
+                <td><span data-campo="vinculadoEn" data-formato="fechaHora"></span><span class="organismo-tabla__secundario" data-mostrar-si="desvinculadoEn">Hasta <span data-campo="desvinculadoEn" data-formato="fechaHora"></span></span></td>
+                <td><span class="atomo-insignia" data-insignia="estado"></span><span class="organismo-tabla__secundario" data-campo="motivo" data-mostrar-si="motivo"></span></td>
+                <td class="organismo-tabla__acciones" data-mostrar-si="estado=activo">
+                  <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="mensaje" data-etiqueta="Enviar un mensaje de prueba a {titular.nombre}"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Probar</button>
+                  <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="desactivar">Desvincular</button>
+                </td>
+              </tr></template></tbody>
+            </table></div>
+            <div data-parcial="estado-carga"></div>
+            <div data-parcial="paginador"></div>
+          </div>
+        </section>
+
+        <section class="organismo-pestanas__panel" role="tabpanel" id="pan-envios" aria-labelledby="pes-envios" hidden>
+          <div class="organismo-tabla" id="tabla-envios">
+            <form class="organismo-tabla__filtros" data-filtros>
+              <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="env-canal">Canal</label><select class="atomo-campo" id="env-canal" name="canal"><option value="telegram">Telegram</option><option value="correo">Correo</option></select></div>
+              <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="env-estado">Estado</label><select class="atomo-campo" id="env-estado" name="estado"><option value="">Todos</option><option value="enviado">Enviado</option><option value="fallido">Fallido</option><option value="omitido">Omitido</option><option value="pendiente">Pendiente</option></select></div>
+              <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="env-tipo">Tipo</label><select class="atomo-campo" id="env-tipo" name="tipo"><option value="">Todos</option><option value="promocion">Promoción</option><option value="evento">Evento</option><option value="cumpleanos">Cumpleaños</option><option value="sistema">Sistema</option><option value="prueba">Prueba</option></select></div>
+              <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="env-desde">Desde</label><input class="atomo-campo" id="env-desde" name="desde" type="date"></div>
+              <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="env-hasta">Hasta</label><input class="atomo-campo" id="env-hasta" name="hasta" type="date"></div>
+            </form>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+              <thead><tr><th scope="col">Fecha</th><th scope="col">Asunto</th><th scope="col">Destinatario</th><th scope="col">Canal</th><th scope="col">Estado</th><th scope="col">Motivo</th></tr></thead>
+              <tbody data-lista><template><tr>
+                <td data-campo="fecha" data-formato="fechaHora"></td>
+                <td><span data-campo="asunto"></span><span class="organismo-tabla__secundario" data-campo="tipo" data-formato="legible"></span></td>
+                <td><span data-campo="cliente.nombreCompleto"></span><span class="organismo-tabla__secundario" data-campo="destino"></span></td>
+                <td data-campo="canal" data-formato="legible"></td>
+                <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+                <td data-campo="motivo"></td>
+              </tr></template></tbody>
+            </table></div>
+            <div data-parcial="estado-carga"></div>
+            <div data-parcial="paginador"></div>
+          </div>
+        </section>
+      </div>
+      <dialog class="organismo-modal" id="dialogo-mensaje" aria-labelledby="dialogo-mensaje-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-mensaje-titulo">Mensaje de prueba</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <p class="atomo-texto--secundario">Para: <strong data-destinatario></strong></p>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="msg-texto">Texto</label><textarea class="atomo-campo atomo-campo--area" id="msg-texto" name="texto" required maxlength="1000"></textarea><p class="molecula-campo__error" hidden></p></div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Enviar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

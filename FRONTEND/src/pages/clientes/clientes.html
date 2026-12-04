@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clientes · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./clientes.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Clientes / <span aria-current="page">Clientes</span></nav>
+          <h1 class="atomo-titulo--pagina">Clientes</h1>
+          <p class="atomo-texto--secundario">Fichas de clientes mayores de edad con su categoría, QR de ingreso y puntos.</p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="reporte-clientes.html" data-permiso="clientes.reporte"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte</a>
+          <button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="clientes.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo cliente</button>
+        </div>
+      </div>
+      <section class="organismo-tabla" id="tabla-clientes" aria-labelledby="tabla-clientes-titulo">
+        <h2 class="atomo-solo-lectores" id="tabla-clientes-titulo">Listado de clientes</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador">
+            <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+            <label class="atomo-solo-lectores" for="cli-q">Buscar cliente</label>
+            <input class="atomo-campo" id="cli-q" name="q" type="search" placeholder="Nombre, documento, correo o id…">
+          </div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="cli-f-categoria">Categoría</label><select class="atomo-campo" id="cli-f-categoria" name="categoria"><option value="">Todas</option><template><option></option></template></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="cli-f-vip">VIP</label><select class="atomo-campo" id="cli-f-vip" name="vip"><option value="">Todos</option><option value="true">Solo VIP</option><option value="false">No VIP</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="cli-f-estado">Estado</label><select class="atomo-campo" id="cli-f-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="cli-f-orden">Ordenar</label><select class="atomo-campo" id="cli-f-orden" name="sort"><option value="nombre">Nombre (A-Z)</option><option value="-nombre">Nombre (Z-A)</option><option value="-fechaCreacion">Más recientes</option><option value="documento">Documento</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable">
+          <table class="organismo-tabla__tabla">
+            <thead><tr><th scope="col">Cliente</th><th scope="col">Documento</th><th scope="col">Contacto</th><th scope="col">Categoría</th><th scope="col" class="organismo-tabla__numero">Puntos</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+            <tbody data-lista>
+              <template>
+                <tr>
+                  <td><strong data-campo="nombreCompleto"></strong> <span class="atomo-insignia atomo-insignia--dorada" data-mostrar-si="esVip">VIP</span><span class="organismo-tabla__secundario" data-mostrar-si="tieneCuenta">Con cuenta en línea</span></td>
+                  <td><span data-campo="tipoDocumento"></span> <span data-campo="numeroDocumento"></span></td>
+                  <td><span data-campo="telefono"></span><span class="organismo-tabla__secundario" data-campo="correo"></span></td>
+                  <td data-campo="categoria.nombre"></td>
+                  <td class="organismo-tabla__numero" data-campo="saldoPuntos" data-formato="numero"></td>
+                  <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+                  <td class="organismo-tabla__acciones">
+                    <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="cliente-detalle.html?id={id}" data-etiqueta="Ver a {nombreCompleto}">Ver</a>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-etiqueta="Editar a {nombreCompleto}" data-permiso="clientes.editar">Editar</button>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=activo" data-permiso="clientes.cambiar_estado">Inactivar</button>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=inactivo" data-permiso="clientes.cambiar_estado">Activar</button>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+
+      <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-cliente" aria-labelledby="dialogo-cliente-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera">
+            <h2 class="atomo-titulo--seccion" id="dialogo-cliente-titulo" data-titulo-dialogo>Nuevo cliente</h2>
+            <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button>
+          </div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div data-parcial="campos-cliente"></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-idCategoria">Categoría</label><select class="atomo-campo" id="cli-idCategoria" name="idCategoria" data-tipo="entero" data-origen="categoria.id" required><option value="">Seleccione…</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="aceptaPromociones"> Acepta recibir promociones</label>
+          <div class="molecula-campo">
+            <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="aceptaDatos" required data-solo-crear> Autoriza el tratamiento de sus datos personales (Ley 1581 de 2012)</label>
+            <p class="molecula-campo__error" hidden></p>
+          </div>
+          <div class="organismo-formulario__acciones">
+            <button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button>
+            <button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

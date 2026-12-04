@@ -1,0 +1,27 @@
+/* Vitrina Atomic Design: solo maqueta la página de muestras (no afecta al resto del sitio). */
+.vitrina { min-height: 100vh; background: var(--color-negro); }
+.vitrina__barra { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-3); padding: var(--esp-3) var(--esp-5); background: var(--color-carbon); border-bottom: 1px solid var(--color-borde); }
+.vitrina__niveles { display: flex; flex-wrap: wrap; gap: var(--esp-4); margin: 0; padding: 0; list-style: none; }
+.vitrina__niveles [aria-current="page"] { color: var(--color-dorado); font-weight: 700; }
+.vitrina__cuerpo { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--esp-5); padding: var(--esp-5); }
+.vitrina__indice { position: sticky; top: 5rem; align-self: start; }
+.vitrina__indice ul { display: grid; gap: var(--esp-2); margin: var(--esp-3) 0 0; padding: 0; list-style: none; }
+.vitrina__contenido { display: grid; gap: var(--esp-6); min-width: 0; }
+.vitrina__intro { display: grid; gap: var(--esp-2); }
+.vitrina__seccion { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-4); padding: var(--esp-5); background: var(--color-carbon); border: 1px solid var(--color-borde); border-radius: var(--radio-l); scroll-margin-top: 5rem; }
+.vitrina__cabecera { display: grid; gap: var(--esp-2); }
+.vitrina__archivos { margin: 0; color: var(--color-gris); font-size: 0.8rem; overflow-wrap: anywhere; }
+.vitrina__lienzo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-4); min-width: 0; padding: var(--esp-4); background: var(--color-negro); border: 1px dashed var(--color-borde); border-radius: var(--radio-m); }
+.vitrina__muestra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); }
+.vitrina__muestra--columna { flex-direction: column; align-items: stretch; }
+.vitrina__marco { width: 100%; height: 32rem; border: 1px solid var(--color-borde); border-radius: var(--radio-m); background: var(--color-negro); }
+/* El diálogo, el menú y la notificación se muestran en su lugar, no flotando sobre la página. */
+.vitrina__lienzo .organismo-modal[open] { position: static; max-width: 100%; margin: 0 auto; }
+.vitrina__lienzo .organismo-notificacion { position: static; }
+.vitrina__lienzo .organismo-menu { position: static; transform: none; height: auto; max-height: 30rem; overflow: auto; }
+
+@media (max-width: 899px) {
+  .vitrina__cuerpo { grid-template-columns: 1fr; padding: var(--esp-3); }
+  .vitrina__indice { position: static; }
+  .vitrina__seccion { padding: var(--esp-3); }
+}

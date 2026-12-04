@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./inicio.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <h1 class="atomo-titulo--pagina">Inicio</h1>
+          <p class="atomo-texto--secundario">Bienvenido, <strong data-campo="nombreCompleto"></strong> · <span data-campo="rol.nombre"></span></p>
+        </div>
+      </div>
+
+      <section class="plantilla-contenido__indicadores" aria-label="Resumen de la operación">
+        <article class="molecula-tarjeta-dato" data-permiso="ingresos.registrar" data-tarjeta="ocupacion">
+          <p class="molecula-tarjeta-dato__etiqueta"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-door"></use></svg> Ocupación de la noche</p>
+          <p class="molecula-tarjeta-dato__valor"><span data-campo="ocupacion" data-formato="numero">…</span> / <span data-campo="aforoMaximo" data-formato="numero"></span></p>
+          <p class="molecula-tarjeta-dato__nota"><span data-campo="porcentaje" data-formato="porcentaje"></span> del aforo · <span data-campo="disponible" data-formato="numero"></span> cupos</p>
+        </article>
+        <article class="molecula-tarjeta-dato" data-permiso="reservas.ver" data-tarjeta="reservas">
+          <p class="molecula-tarjeta-dato__etiqueta"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg> Reservas pendientes</p>
+          <p class="molecula-tarjeta-dato__valor" data-campo="total" data-formato="numero">…</p>
+          <p class="molecula-tarjeta-dato__nota">por confirmar</p>
+        </article>
+        <article class="molecula-tarjeta-dato" data-permiso="productos.ver" data-tarjeta="alertas">
+          <p class="molecula-tarjeta-dato__etiqueta"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-alert"></use></svg> Productos en alerta</p>
+          <p class="molecula-tarjeta-dato__valor" data-campo="total" data-formato="numero">…</p>
+          <p class="molecula-tarjeta-dato__nota">bajo el stock mínimo</p>
+        </article>
+        <article class="molecula-tarjeta-dato" data-permiso="indicadores.ver" data-tarjeta="ventas">
+          <p class="molecula-tarjeta-dato__etiqueta"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-bag"></use></svg> Ventas del año</p>
+          <p class="molecula-tarjeta-dato__valor" data-campo="totalVendido" data-formato="moneda">…</p>
+          <p class="molecula-tarjeta-dato__nota"><span data-campo="cantidadVentas" data-formato="numero"></span> ventas pagadas</p>
+        </article>
+      </section>
+
+      <div class="plantilla-contenido__dos-columnas">
+        <section class="organismo-tabla" data-permiso="reservas.ver" id="proximas-reservas" aria-labelledby="proximas-titulo">
+          <h2 class="atomo-titulo--menor" id="proximas-titulo">Reservas por confirmar</h2>
+          <div class="organismo-tabla__desplazable">
+            <table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+              <thead><tr><th scope="col">Código</th><th scope="col">Cliente</th><th scope="col">Espacio</th><th scope="col">Inicio</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+              <tbody data-lista>
+                <template>
+                  <tr>
+                    <td class="atomo-dato--codigo" data-campo="codigo"></td>
+                    <td data-campo="cliente.nombreCompleto"></td>
+                    <td data-campo="espacio.nombre"></td>
+                    <td data-campo="inicio" data-formato="fechaHora"></td>
+                    <td class="organismo-tabla__acciones"><a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="../reservas/reserva-detalle.html?id={id}" data-etiqueta="Ver reserva {codigo}">Ver</a></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+          <div data-parcial="estado-carga"></div>
+        </section>
+
+        <nav class="organismo-tarjeta" aria-labelledby="accesos-titulo">
+          <h2 class="atomo-titulo--menor" id="accesos-titulo">Accesos rápidos</h2>
+          <ul class="molecula-grupo-botones molecula-grupo-botones--rejilla">
+            <li data-permiso="ingresos.registrar"><a class="atomo-boton atomo-boton--secundario atomo-boton--bloque" href="../entradas/control-ingreso.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-qr"></use></svg>Control de ingreso</a></li>
+            <li data-permiso="reservas.crear"><a class="atomo-boton atomo-boton--secundario atomo-boton--bloque" href="../reservas/reserva-formulario.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva reserva</a></li>
+            <li data-permiso="pedidos.crear"><a class="atomo-boton atomo-boton--secundario atomo-boton--bloque" href="../pedidos/pedido-formulario.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-glass"></use></svg>Nuevo pedido</a></li>
+            <li data-permiso="ventas.crear"><a class="atomo-boton atomo-boton--secundario atomo-boton--bloque" href="../ventas/venta-nueva.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-cart"></use></svg>Nueva venta</a></li>
+            <li data-permiso="clientes.crear"><a class="atomo-boton atomo-boton--secundario atomo-boton--bloque" href="../clientes/clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-users"></use></svg>Clientes</a></li>
+            <li data-permiso="indicadores.ver"><a class="atomo-boton atomo-boton--secundario atomo-boton--bloque" href="../indicadores/indicadores.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Indicadores</a></li>
+            <li data-permiso="telegram.administrar"><a class="atomo-boton atomo-boton--secundario atomo-boton--bloque" href="../telegram/administracion-bot.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-telegram"></use></svg>Bot de Telegram</a></li>
+            <li><a class="atomo-boton atomo-boton--fantasma atomo-boton--bloque" href="mi-cuenta.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-user"></use></svg>Mi cuenta</a></li>
+          </ul>
+        </nav>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

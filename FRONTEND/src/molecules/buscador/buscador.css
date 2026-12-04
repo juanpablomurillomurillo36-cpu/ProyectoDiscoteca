@@ -1,0 +1,4 @@
+/* Molécula: barra de búsqueda (ícono + campo). */
+.molecula-buscador { position: relative; display: flex; align-items: center; min-width: min(18rem, 100%); flex: 1 1 16rem; }
+.molecula-buscador__icono { position: absolute; left: 0.75rem; color: var(--color-gris); pointer-events: none; }
+.molecula-buscador .atomo-campo { padding-left: 2.3rem; }

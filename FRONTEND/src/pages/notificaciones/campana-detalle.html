@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de campaña · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./campana-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="campanas.html">Campañas</a> / <span aria-current="page">Detalle</span></nav>
+            <h1 class="atomo-titulo--pagina" data-campo="titulo"></h1>
+            <p class="atomo-texto--secundario"><span class="atomo-insignia" data-insignia="estado"></span> · <span data-campo="tipo" data-formato="legible"></span> · <span data-campo="programadaPara" data-formato="fechaHora"></span></p>
+          </div>
+          <div class="organismo-encabezado__acciones molecula-grupo-botones molecula-grupo-botones--fila" data-transiciones>
+            <button class="atomo-boton atomo-boton--primario" type="button" data-enviar-ahora data-mostrar-si="estado=programada"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Enviar ahora</button>
+            <button class="atomo-boton atomo-boton--secundario" type="button" data-estado="pausada" data-mostrar-si="estadosSiguientes=pausada">Pausar</button>
+            <button class="atomo-boton atomo-boton--secundario" type="button" data-estado="programada" data-mostrar-si="estadosSiguientes=programada">Reanudar</button>
+            <button class="atomo-boton atomo-boton--peligro" type="button" data-estado="cancelada" data-mostrar-si="estadosSiguientes=cancelada">Cancelar campaña</button>
+          </div>
+        </div>
+        <div class="molecula-aviso molecula-aviso--exito" role="status" data-aviso-guardada hidden><p class="molecula-aviso__texto">La campaña quedó programada. Se enviará automáticamente en la fecha indicada.</p></div>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Enviados por Telegram</p><p class="molecula-tarjeta-dato__valor" data-campo="resumenEnvios.enviadosTelegram" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Enviados por correo</p><p class="molecula-tarjeta-dato__valor" data-campo="resumenEnvios.enviadosCorreo" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Fallidos</p><p class="molecula-tarjeta-dato__valor" data-campo="resumenEnvios.fallidos" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Omitidos (sin suscripción)</p><p class="molecula-tarjeta-dato__valor" data-campo="resumenEnvios.omitidos" data-formato="numero"></p></article>
+        </div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tarjeta" aria-labelledby="cd-datos-titulo">
+            <h2 class="atomo-titulo--menor" id="cd-datos-titulo">Mensaje</h2>
+            <img class="organismo-cartelera__imagen" data-src="imagenUrl" alt="" width="400" height="225" loading="lazy" hidden>
+            <p class="plantilla-contenido__texto-largo" data-campo="cuerpo"></p>
+            <a class="atomo-enlace" data-href="{videoUrl}" data-mostrar-si="videoUrl" target="_blank" rel="noopener noreferrer"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-link"></use></svg>Ver video</a>
+          </section>
+          <section class="organismo-tarjeta" aria-labelledby="cd-prog-titulo">
+            <h2 class="atomo-titulo--menor" id="cd-prog-titulo">Programación</h2>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Destinatarios</dt><dd class="molecula-detalle__valor"><a class="atomo-enlace" data-href="lista-detalle.html?id={lista.id}" data-mostrar-si="lista.id" data-campo="lista.nombre"></a><span data-ocultar-si="lista.id">Todos los suscritos</span></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Programada para</dt><dd class="molecula-detalle__valor" data-campo="programadaPara" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Recurrencia</dt><dd class="molecula-detalle__valor" data-campo="recurrencia" data-formato="legible"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Envíos realizados</dt><dd class="molecula-detalle__valor" data-campo="enviosRealizados"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Último envío</dt><dd class="molecula-detalle__valor" data-campo="ultimoEnvio" data-formato="fechaHora"></dd></div>
+              <div class="molecula-detalle__fila" data-mostrar-si="idEvento"><dt class="molecula-detalle__termino">Evento</dt><dd class="molecula-detalle__valor"><a class="atomo-enlace" data-href="../eventos/evento-detalle.html?id={idEvento}">Ver evento</a></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Creada</dt><dd class="molecula-detalle__valor" data-campo="fechaCreacion" data-formato="fechaHora"></dd></div>
+            </dl>
+          </section>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="cd-env-titulo">
+          <h2 class="atomo-titulo--menor" id="cd-env-titulo">Últimos envíos</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col">Canal</th><th scope="col">Destino</th><th scope="col">Estado</th><th scope="col">Motivo</th></tr></thead>
+            <tbody data-lista="envios"><template><tr>
+              <td data-campo="fecha" data-formato="fechaHora"></td>
+              <td data-campo="cliente.nombreCompleto"></td>
+              <td data-campo="canal" data-formato="legible"></td>
+              <td data-campo="destino"></td>
+              <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+              <td data-campo="motivo"></td>
+            </tr></template></tbody>
+          </table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Todavía no hay envíos de esta campaña.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

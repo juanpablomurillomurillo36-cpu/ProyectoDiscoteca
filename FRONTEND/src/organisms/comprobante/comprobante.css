@@ -1,0 +1,20 @@
+/* Organismo: comprobante interno de venta (spec 017 · HU-124). Se ve igual en pantalla y al imprimir. */
+.organismo-comprobante { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-3); max-width: 40rem; padding: var(--esp-5); background: #fff; color: #111; border-radius: var(--radio-m); font-size: 0.9rem; }
+.organismo-comprobante__cabecera { display: flex; justify-content: space-between; gap: var(--esp-3); border-bottom: 2px solid #111; padding-bottom: var(--esp-2); }
+.organismo-comprobante__empresa { font-family: var(--fuente-titulos); font-size: 1.2rem; font-weight: 700; }
+.organismo-comprobante__numero { text-align: right; }
+.organismo-comprobante__secundario { color: #555; font-size: 0.8rem; }
+.organismo-comprobante__datos { display: flex; flex-wrap: wrap; gap: var(--esp-4); }
+.organismo-comprobante__datos dt, .organismo-comprobante__totales dt { color: #555; font-size: 0.75rem; text-transform: uppercase; }
+.organismo-comprobante__tabla { width: 100%; border-collapse: collapse; }
+.organismo-comprobante__tabla th, .organismo-comprobante__tabla td { padding: 0.3rem 0.4rem; border-bottom: 1px solid #ddd; text-align: right; }
+.organismo-comprobante__tabla th:first-child, .organismo-comprobante__tabla td:first-child { text-align: left; }
+.organismo-comprobante__totales { display: grid; justify-content: end; gap: 0.2rem; }
+.organismo-comprobante__totales > div { display: flex; justify-content: space-between; gap: var(--esp-5); }
+.organismo-comprobante__total { font-weight: 700; font-size: 1.05rem; border-top: 2px solid #111; padding-top: 0.2rem; }
+.organismo-comprobante__nota { font-size: 0.75rem; color: #555; font-style: italic; }
+@media print {
+  body * { visibility: hidden; }
+  .organismo-comprobante, .organismo-comprobante * { visibility: visible; }
+  .organismo-comprobante { break-inside: avoid; margin: 0 auto var(--esp-5); box-shadow: none; }
+}

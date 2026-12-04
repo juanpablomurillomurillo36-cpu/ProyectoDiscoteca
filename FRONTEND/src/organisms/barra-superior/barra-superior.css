@@ -1,0 +1,19 @@
+/* Organismo: barra superior del panel. */
+.organismo-barra { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--esp-3); min-height: var(--alto-barra); padding: var(--esp-2) var(--esp-5); background: rgba(7, 6, 11, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-borde); }
+.organismo-barra__menu { display: none; }
+.organismo-barra__marca { display: none; flex-shrink: 0; }
+.organismo-barra__marca img { width: 2.1rem; height: 2.1rem; filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35)); }
+.organismo-barra__titulo { flex: 1; min-width: 0; overflow: hidden; font-family: var(--fuente-titulos); font-size: 1.1rem; color: var(--color-dorado-claro); white-space: nowrap; text-overflow: ellipsis; }
+.organismo-barra__usuario { display: flex; align-items: center; gap: var(--esp-3); }
+.organismo-barra__avatar { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--color-violeta); color: var(--color-dorado); }
+.organismo-barra__datos { display: grid; line-height: 1.2; }
+.organismo-barra__nombre { font-weight: 600; font-size: 0.9rem; }
+.organismo-barra__rol { font-size: 0.75rem; color: var(--color-gris); }
+@media (max-width: 899px) {
+  .organismo-barra { padding: var(--esp-2) var(--esp-3); }
+  .organismo-barra__menu { display: inline-flex; }
+  .organismo-barra__marca { display: inline-flex; }
+}
+@media (max-width: 599px) {
+  .organismo-barra__datos, .organismo-barra__avatar, .organismo-barra__salir { display: none; }
+}

@@ -1,0 +1,6 @@
+/* Átomo: logotipo de Ibiza Night Club (emblema SVG + nombre). */
+.atomo-logo { display: inline-flex; align-items: center; gap: var(--esp-3); font-family: var(--fuente-titulos); font-weight: 700; letter-spacing: 0.14em; color: var(--color-blanco); }
+.atomo-logo__marca { flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: 50%; filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.35)); transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.atomo-logo:hover .atomo-logo__marca { transform: rotate(-14deg) scale(1.06); }
+.atomo-logo__nombre { font-size: 1.12rem; line-height: 1.1; }
+.atomo-logo__subtitulo { display: block; margin-top: 2px; font-family: var(--fuente-texto); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.34em; color: var(--color-dorado-claro); }

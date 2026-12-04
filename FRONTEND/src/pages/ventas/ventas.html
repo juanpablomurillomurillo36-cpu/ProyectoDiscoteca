@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ventas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./ventas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Ventas / <span aria-current="page">Ventas</span></nav>
+          <h1 class="atomo-titulo--pagina">Ventas</h1>
+          <p class="atomo-texto--secundario">Ventas directas y cobros de pedidos. Seleccione ventas pagadas para imprimir sus comprobantes juntos.</p>
+        </div>
+        <div class="organismo-encabezado__acciones molecula-grupo-botones molecula-grupo-botones--fila">
+          <button class="atomo-boton atomo-boton--secundario" type="button" data-imprimir-seleccion disabled><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Comprobantes (<span data-cantidad-seleccion>0</span>)</button>
+          <a class="atomo-boton atomo-boton--primario" href="venta-nueva.html" data-permiso="ventas.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva venta</a>
+        </div>
+      </div>
+      <section class="organismo-tabla" id="tabla-ventas" aria-labelledby="ve-titulo">
+        <h2 class="atomo-solo-lectores" id="ve-titulo">Ventas</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="ve-q">Buscar venta</label><input class="atomo-campo" id="ve-q" name="q" type="search" placeholder="Número o cliente…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ve-estado">Estado</label><select class="atomo-campo" id="ve-estado" name="estado"><option value="">Todos</option><option value="pagada">Pagada</option><option value="pendiente">Pendiente</option><option value="anulada">Anulada</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ve-metodo">Método</label><select class="atomo-campo" id="ve-metodo" name="metodo"><option value="">Todos</option><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option><option value="mixto">Mixto</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ve-desde">Desde</label><input class="atomo-campo" id="ve-desde" name="desde" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ve-hasta">Hasta</label><input class="atomo-campo" id="ve-hasta" name="hasta" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ve-orden">Ordenar por</label><select class="atomo-campo" id="ve-orden" name="sort"><option value="-fecha">Más recientes</option><option value="fecha">Más antiguas</option><option value="-total">Mayor total</option><option value="total">Menor total</option><option value="numero">Número</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col"><span class="atomo-solo-lectores">Seleccionar</span></th><th scope="col">Comprobante</th><th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col">Método</th><th scope="col" class="organismo-tabla__numero">Total</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista data-seleccion><template><tr>
+            <td><label class="atomo-casilla" data-mostrar-si="estado=pagada"><input class="atomo-casilla__entrada" type="checkbox" data-seleccionar data-campo-valor="id"><span class="atomo-solo-lectores">Seleccionar <span data-campo="numeroComprobante"></span></span></label></td>
+            <td><a class="atomo-enlace atomo-dato--codigo" data-href="venta-detalle.html?id={id}" data-campo="numeroComprobante"></a><span class="organismo-tabla__secundario" data-mostrar-si="idPedido">Cobro de pedido</span></td>
+            <td data-campo="fechaHora" data-formato="fechaHora"></td>
+            <td data-campo="cliente.nombreCompleto"></td>
+            <td data-campo="metodoPago" data-formato="legible"></td>
+            <td class="organismo-tabla__numero"><strong data-campo="total" data-formato="moneda"></strong><span class="organismo-tabla__secundario" data-mostrar-si="descuento">desc. <span data-campo="descuento" data-formato="moneda"></span></span></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones"><a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="venta-detalle.html?id={id}">Ver</a></td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-comprobantes" aria-labelledby="dialogo-comprobantes-titulo">
+        <div class="organismo-modal__caja">
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-comprobantes-titulo">Comprobantes seleccionados</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso molecula-aviso--error" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="plantilla-contenido__pila" data-comprobantes><template><div data-parcial="comprobante"></div></template></div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cerrar</button><button class="atomo-boton atomo-boton--primario" type="button" data-imprimir><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Imprimir</button></div>
+        </div>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

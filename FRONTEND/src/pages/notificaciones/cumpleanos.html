@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Felicitación de cumpleaños · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./cumpleanos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Notificaciones / <span aria-current="page">Cumpleaños</span></nav>
+          <h1 class="atomo-titulo--pagina">Felicitación de cumpleaños</h1>
+          <p class="atomo-texto--secundario">Cada día, a la hora indicada, se felicita a los clientes que cumplen años y siguen suscritos, con el cupón y el beneficio configurados.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-ejecutar><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Enviar las felicitaciones de hoy</button></div>
+      </div>
+      <div class="molecula-aviso" role="status" data-resultado-ejecucion hidden><p class="molecula-aviso__texto"></p></div>
+      <div data-parcial="estado-carga"></div>
+      <form class="organismo-tarjeta organismo-formulario plantilla-publica__estrecho" id="form-cumpleanos" novalidate data-contenido hidden>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <label class="atomo-casilla atomo-casilla--interruptor"><input class="atomo-casilla__entrada" type="checkbox" name="activo" role="switch"> Felicitación automática activa</label>
+        <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cu-hora">Hora de envío</label><input class="atomo-campo" id="cu-hora" name="hora" type="time" required><p class="molecula-campo__error" hidden></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="cu-plantilla">Plantilla</label><select class="atomo-campo" id="cu-plantilla" name="idPlantilla" data-tipo="entero" data-vacio="null"><option value="">Mensaje predeterminado</option><template><option></option></template></select><p class="molecula-campo__ayuda">Solo plantillas activas de tipo «Cumpleaños».</p><p class="molecula-campo__error" hidden></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="cu-cupon">Cupón</label><input class="atomo-campo" id="cu-cupon" name="cupon" minlength="3" maxlength="40" pattern="[A-Za-z0-9_\-]+" data-mensaje-patron="Solo letras, números, guion y guion bajo (p. ej. CUMPLE15)." data-vacio="null"><p class="molecula-campo__ayuda">Reemplaza la variable {{cupon}} del mensaje.</p><p class="molecula-campo__error" hidden></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="cu-beneficio">Beneficio</label><input class="atomo-campo" id="cu-beneficio" name="beneficio" minlength="3" maxlength="120" data-vacio="null"><p class="molecula-campo__ayuda">Reemplaza la variable {{beneficio}}, p. ej. «15 % de descuento en tu consumo».</p><p class="molecula-campo__error" hidden></p></div>
+        <p class="organismo-formulario__nota">Último proceso: <span data-campo="ultimoProceso" data-formato="fecha"></span></p>
+        <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+      </form>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

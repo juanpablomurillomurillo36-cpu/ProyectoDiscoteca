@@ -1,0 +1,9 @@
+/* Plantilla de contenido: regiones de las páginas internas. */
+.plantilla-contenido { display: grid; gap: var(--esp-5); min-width: 0; }
+.plantilla-contenido__indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--esp-4); }
+.plantilla-contenido__dos-columnas { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--esp-5); align-items: start; }
+.plantilla-contenido__mitades { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--esp-5); align-items: start; }
+.plantilla-contenido__pila { display: grid; gap: var(--esp-5); align-content: start; min-width: 0; }
+.plantilla-contenido__rango { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--esp-3); }
+/* Mensajes de varias líneas (cuerpo de campañas y plantillas): respeta los saltos de línea. */
+.plantilla-contenido__texto-largo { white-space: pre-line; overflow-wrap: anywhere; margin: 0; }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- Vitrina Atomic Design: generada a partir de los fragmentos .html de cada componente.
+     Es HTML estático: no llama a la API y vitrina.js solo resuelve íconos, pestañas y el QR. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrina · Plantillas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <link rel="stylesheet" href="./vitrina.css">
+  <script type="module" src="./vitrina.js"></script>
+</head>
+<body class="vitrina">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <header class="vitrina__barra">
+    <span class="atomo-logo">
+      <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
+      <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">VITRINA</span></span>
+    </span>
+    <nav aria-label="Niveles de Atomic Design">
+      <ul class="vitrina__niveles">
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="atomos.html">Átomos</a></li>
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="moleculas.html">Moléculas</a></li>
+        <li><a class="atomo-enlace atomo-enlace--discreto" href="organismos.html">Organismos</a></li>
+        <li><a class="atomo-enlace" href="plantillas.html" aria-current="page">Plantillas</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="vitrina__cuerpo">
+    <nav class="vitrina__indice" aria-label="Componentes de esta página">
+      <p class="atomo-titulo--menor">Plantillas</p>
+      <ul>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-plantilla-panel">Plantilla del panel</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-plantilla-autenticacion">Plantilla de autenticación</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-plantilla-publica">Plantilla pública</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-plantilla-contenido">Plantilla de contenido</a></li>
+      </ul>
+    </nav>
+    <main class="vitrina__contenido" id="contenido">
+      <header class="vitrina__intro">
+        <h1 class="atomo-titulo--pagina">Plantillas</h1>
+        <p class="atomo-texto--secundario">Esqueletos de página. Cada pantalla del sistema copia una de estas plantillas y solo escribe su contenido propio en &lt;main&gt;.</p>
+      </header>
+    <section class="vitrina__seccion" id="v-plantilla-panel" aria-labelledby="v-plantilla-panel-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-plantilla-panel-titulo">Plantilla del panel</h2>
+        <p class="atomo-texto--secundario">Panel administrativo: menú lateral + barra superior + contenido + modal y notificación (parciales). Verifica la sesión y los permisos antes de mostrar el contenido.</p>
+        <p class="vitrina__archivos"><code>src/templates/plantilla-panel/plantilla-panel.html</code> · <code>src/templates/plantilla-panel/plantilla-panel.css</code> · <code>src/templates/plantilla-panel/plantilla-panel.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <iframe class="vitrina__marco" src="../panel/inicio.html" title="Página de ejemplo con plantilla-panel" loading="lazy"></iframe>
+        <p class="atomo-texto--chico"><a class="atomo-enlace" href="../panel/inicio.html">Abrir la página de ejemplo</a>. Requiere iniciar sesión.</p>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-plantilla-autenticacion" aria-labelledby="v-plantilla-autenticacion-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-plantilla-autenticacion-titulo">Plantilla de autenticación</h2>
+        <p class="atomo-texto--secundario">Pantallas de acceso: marca a un lado y tarjeta centrada con el formulario.</p>
+        <p class="vitrina__archivos"><code>src/templates/plantilla-autenticacion/plantilla-autenticacion.html</code> · <code>src/templates/plantilla-autenticacion/plantilla-autenticacion.css</code> · <code>src/templates/plantilla-autenticacion/plantilla-autenticacion.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <iframe class="vitrina__marco" src="../acceso/recuperar.html" title="Página de ejemplo con plantilla-autenticacion" loading="lazy"></iframe>
+        <p class="atomo-texto--chico"><a class="atomo-enlace" href="../acceso/recuperar.html">Abrir la página de ejemplo</a>.</p>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-plantilla-publica" aria-labelledby="v-plantilla-publica-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-plantilla-publica-titulo">Plantilla pública</h2>
+        <p class="atomo-texto--secundario">Sitio público: cabecera, contenido y pie. No pide sesión.</p>
+        <p class="vitrina__archivos"><code>src/templates/plantilla-publica/plantilla-publica.html</code> · <code>src/templates/plantilla-publica/plantilla-publica.css</code> · <code>src/templates/plantilla-publica/plantilla-publica.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <iframe class="vitrina__marco" src="../publico/inicio.html" title="Página de ejemplo con plantilla-publica" loading="lazy"></iframe>
+        <p class="atomo-texto--chico"><a class="atomo-enlace" href="../publico/inicio.html">Abrir la página de ejemplo</a>.</p>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-plantilla-contenido" aria-labelledby="v-plantilla-contenido-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-plantilla-contenido-titulo">Plantilla de contenido</h2>
+        <p class="atomo-texto--secundario">Zona interna de contenido del panel: encabezado de página, indicadores y bloques (listado, detalle, reporte).</p>
+        <p class="vitrina__archivos"><code>src/templates/plantilla-contenido/plantilla-contenido.html</code> · <code>src/templates/plantilla-contenido/plantilla-contenido.css</code> · <code>src/templates/plantilla-contenido/plantilla-contenido.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <iframe class="vitrina__marco" src="../clientes/clientes.html" title="Página de ejemplo con plantilla-contenido" loading="lazy"></iframe>
+        <p class="atomo-texto--chico"><a class="atomo-enlace" href="../clientes/clientes.html">Abrir la página de ejemplo</a>. Requiere iniciar sesión.</p>
+      </div>
+    </section>
+    </main>
+  </div>
+</body>
+</html>

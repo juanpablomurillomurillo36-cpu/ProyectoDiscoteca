@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor de envíos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./metricas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Notificaciones / <span aria-current="page">Monitor de envíos</span></nav>
+          <h1 class="atomo-titulo--pagina">Monitor de envíos</h1>
+          <p class="atomo-texto--secundario">Envíos por canal (Telegram y correo), fallidos con su motivo y omitidos por falta de suscripción, por campaña.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="me-tipo">Tipo</label><select class="atomo-campo" id="me-tipo" name="tipo"><option value="">Todos</option><option value="promocion">Promoción</option><option value="evento">Evento</option><option value="cumpleanos">Cumpleaños</option><option value="sistema">Sistema</option><option value="prueba">Prueba</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="me-desde">Desde</label><input class="atomo-campo" id="me-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="me-hasta">Hasta</label><input class="atomo-campo" id="me-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Consultar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="molecula-aviso molecula-aviso--advertencia" role="status" data-mostrar-si="aviso"><p class="molecula-aviso__texto" data-campo="aviso"></p></div>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Enviados por Telegram</p><p class="molecula-tarjeta-dato__valor" data-campo="totales.enviadosTelegram" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Enviados por correo</p><p class="molecula-tarjeta-dato__valor" data-campo="totales.enviadosCorreo" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Fallidos</p><p class="molecula-tarjeta-dato__valor" data-campo="totales.fallidos" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Omitidos</p><p class="molecula-tarjeta-dato__valor" data-campo="totales.omitidos" data-formato="numero"></p></article>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="me-camp-titulo">
+          <h2 class="atomo-titulo--menor" id="me-camp-titulo">Por campaña</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+            <thead><tr><th scope="col">Campaña</th><th scope="col">Tipo</th><th scope="col" class="organismo-tabla__numero">Telegram</th><th scope="col" class="organismo-tabla__numero">Correo</th><th scope="col" class="organismo-tabla__numero">Fallidos</th><th scope="col" class="organismo-tabla__numero">Omitidos</th><th scope="col">Motivos de fallo</th></tr></thead>
+            <tbody data-lista="porCampana"><template><tr>
+              <td><a class="atomo-enlace" data-href="campana-detalle.html?id={idCampana}" data-mostrar-si="idCampana" data-campo="titulo"></a><span data-ocultar-si="idCampana" data-campo="titulo"></span></td>
+              <td data-campo="tipo" data-formato="legible"></td>
+              <td class="organismo-tabla__numero" data-campo="enviadosTelegram"></td>
+              <td class="organismo-tabla__numero" data-campo="enviadosCorreo"></td>
+              <td class="organismo-tabla__numero" data-campo="fallidos"></td>
+              <td class="organismo-tabla__numero" data-campo="omitidos"></td>
+              <td data-campo="motivosFallo" data-formato="lista"></td>
+            </tr></template></tbody>
+          </table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>No hubo envíos en el periodo.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

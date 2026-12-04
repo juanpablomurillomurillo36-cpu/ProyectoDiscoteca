@@ -1,0 +1,43 @@
+/* ==========================================================================
+   assets/css/variables.css — tokens de diseño (marca Ibiza Night Club)
+   Paleta nocturna violeta y dorado heredada del prototipo. Todo componente
+   consume estas variables: un cambio de marca se hace solo aquí.
+   ========================================================================== */
+:root {
+  --color-negro: #07060b;
+  --color-carbon: #17171d;
+  --color-carbon-2: #20202a;
+  --color-violeta: #3b1d6b;
+  --color-violeta-2: #5a2fa0;
+  --color-dorado: #d4af37;
+  --color-dorado-claro: #ecd27a;
+  --color-blanco: #f6f3ec;
+  --color-gris: #b4b1bf;
+  --color-borde: #2e2e3a;
+
+  --estado-ok: #4cc38a;
+  --estado-aviso: #e8b04a;
+  --estado-proceso: #7aa2ff;
+  --estado-error: #f0707a;
+
+  --fuente-titulos: "Playfair Display", Georgia, "Times New Roman", serif;
+  --fuente-texto: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+
+  --radio-s: 6px;
+  --radio-m: 12px;
+  --radio-l: 18px;
+  --sombra-suave: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --sombra-dorada: 0 0 0 3px rgba(212, 175, 55, 0.28);
+
+  --ancho-menu: 264px;
+  --alto-barra: 64px;
+  --transicion: 180ms ease;
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle VIP · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./cliente-vip-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="clientes-vip.html">Clientes VIP</a> / <span aria-current="page">Detalle</span></nav>
+          <h1 class="atomo-titulo--pagina" data-campo="cliente.nombreCompleto">Cliente VIP</h1>
+          <p class="atomo-texto--secundario"><span class="atomo-insignia atomo-insignia--dorada" data-campo="nivel.nombre"></span> · <span class="atomo-insignia" data-insignia="estado"></span> · desde <span data-campo="fechaInicio" data-formato="fecha"></span></p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="clientes-vip.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-left"></use></svg>Volver</a>
+          <a class="atomo-boton atomo-boton--secundario" data-href="../clientes/cliente-detalle.html?id={idCliente}" data-permiso="clientes.ver">Ficha del cliente</a>
+        </div>
+      </div>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Descuento en reservas</p><p class="molecula-tarjeta-dato__valor" data-campo="beneficios.descuentoReservas" data-formato="porcentaje"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Descuento en consumo</p><p class="molecula-tarjeta-dato__valor" data-campo="beneficios.descuentoConsumo" data-formato="porcentaje"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Multiplicador de puntos</p><p class="molecula-tarjeta-dato__valor">× <span data-campo="beneficios.multiplicadorPuntos"></span></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Acceso prioritario</p><p class="molecula-tarjeta-dato__valor" data-campo="beneficios.accesoPrioritario" data-formato="booleano"></p><p class="molecula-tarjeta-dato__nota" data-campo="beneficios.descripcion"></p></article>
+        </div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tabla" aria-labelledby="vip-ing-titulo"><h2 class="atomo-titulo--menor" id="vip-ing-titulo">Ingresos</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Fecha</th><th scope="col">Hora</th><th scope="col">Puerta</th></tr></thead><tbody data-lista="interacciones.ingresos"><template><tr><td data-campo="fecha" data-formato="fecha"></td><td data-campo="hora"></td><td data-campo="puerta"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin ingresos.</p></section>
+          <section class="organismo-tabla" aria-labelledby="vip-res-titulo"><h2 class="atomo-titulo--menor" id="vip-res-titulo">Reservas</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Fecha</th><th scope="col">Hora</th><th scope="col">Espacio</th><th scope="col">Estado</th></tr></thead><tbody data-lista="interacciones.reservas"><template><tr><td data-campo="fecha" data-formato="fecha"></td><td data-campo="hora"></td><td data-campo="tipoEspacio" data-formato="legible"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin reservas.</p></section>
+          <section class="organismo-tabla" aria-labelledby="vip-com-titulo"><h2 class="atomo-titulo--menor" id="vip-com-titulo">Consumos</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Fecha</th><th scope="col" class="organismo-tabla__numero">Total</th><th scope="col">Estado</th></tr></thead><tbody data-lista="interacciones.compras"><template><tr><td data-campo="fecha" data-formato="fechaHora"></td><td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin consumos.</p></section>
+          <section class="organismo-tarjeta" aria-labelledby="vip-adj-titulo">
+            <h2 class="atomo-titulo--menor" id="vip-adj-titulo">Soportes</h2>
+            <p class="atomo-texto--secundario" data-campo="observaciones"></p>
+            <ul class="molecula-grupo-botones" data-lista="adjuntos"><template><li><a class="atomo-enlace" data-href="{url}" target="_blank" rel="noopener noreferrer"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg><span data-campo="nombreArchivo"></span></a></li></template></ul>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin soportes.</p>
+            <form class="organismo-formulario" id="form-adjunto" novalidate data-permiso="clientes_vip.crear">
+              <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="adj-archivo">Archivo</label><input class="atomo-campo" id="adj-archivo" type="file" accept=".pdf,.jpg,.png" data-ignorar></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="adj-url">URL</label><input class="atomo-campo" id="adj-url" name="url" type="url" required placeholder="https://…"><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="adj-nombre">Nombre</label><input class="atomo-campo" id="adj-nombre" name="nombreArchivo" required maxlength="150"><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="adj-tamano">Tamaño (bytes)</label><input class="atomo-campo" id="adj-tamano" name="tamanoBytes" type="number" min="1" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+              <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario atomo-boton--chico" type="submit">Adjuntar</button></div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

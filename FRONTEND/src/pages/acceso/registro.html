@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./registro.js"></script>
+</head>
+<body class="plantilla-autenticacion">
+  <aside class="plantilla-autenticacion__marca" aria-hidden="true">
+    <span class="plantilla-autenticacion__luz plantilla-autenticacion__luz--dorada"></span>
+    <span class="plantilla-autenticacion__luz plantilla-autenticacion__luz--violeta"></span>
+    <div class="plantilla-autenticacion__emblema">
+      <img class="plantilla-autenticacion__logo" src="../../../assets/img/logo.svg" alt="" width="160" height="160">
+      <p class="plantilla-autenticacion__nombre">IBIZA<span>NIGHT CLUB</span></p>
+    </div>
+    <p class="plantilla-autenticacion__lema">La noche es tuya.</p>
+  </aside>
+  <main class="plantilla-autenticacion__zona" id="contenido">
+    <section class="plantilla-autenticacion__tarjeta">
+      <a class="atomo-logo" href="../publico/inicio.html" aria-label="Ibiza Night Club, ir al sitio público">
+        <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
+        <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">NIGHT CLUB</span></span>
+      </a>
+      <h1 class="atomo-titulo--pagina">Crear cuenta de cliente</h1>
+      <p class="atomo-texto--secundario">Con su cuenta podrá reservar, ver sus puntos y su código QR de ingreso. Debe ser mayor de edad.</p>
+      <form class="organismo-formulario" id="form-registro" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="organismo-formulario__rejilla">
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="reg-tipo">Tipo de documento</label><select class="atomo-campo" id="reg-tipo" name="tipoDocumento" required><option value="CC">Cédula de ciudadanía</option><option value="CE">Cédula de extranjería</option><option value="PAS">Pasaporte</option><option value="PPT">Permiso por protección temporal</option></select><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="reg-doc">Número de documento</label><input class="atomo-campo" id="reg-doc" name="numeroDocumento" required minlength="5" maxlength="15" pattern="[0-9A-Za-z\-]{5,15}" data-mensaje-patron="De 5 a 15 letras, números o guiones." autocomplete="off"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="reg-n1">Primer nombre</label><input class="atomo-campo" id="reg-n1" name="primerNombre" required minlength="2" maxlength="45" autocomplete="given-name"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta" for="reg-n2">Segundo nombre</label><input class="atomo-campo" id="reg-n2" name="segundoNombre" maxlength="45" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="reg-a1">Primer apellido</label><input class="atomo-campo" id="reg-a1" name="primerApellido" required minlength="2" maxlength="45" autocomplete="family-name"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta" for="reg-a2">Segundo apellido</label><input class="atomo-campo" id="reg-a2" name="segundoApellido" maxlength="45" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="reg-nac">Fecha de nacimiento</label><input class="atomo-campo" id="reg-nac" name="fechaNacimiento" type="date" required autocomplete="bday"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta" for="reg-tel">Teléfono</label><input class="atomo-campo" id="reg-tel" name="telefono" type="tel" pattern="[0-9]{10}" data-mensaje-patron="Escriba 10 dígitos, sin espacios." autocomplete="tel" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="reg-correo">Correo</label><input class="atomo-campo" id="reg-correo" name="correo" type="email" required maxlength="100" autocomplete="email"><p class="molecula-campo__ayuda">Será su usuario para ingresar.</p><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="reg-clave">Contraseña</label><input class="atomo-campo" id="reg-clave" name="contrasena" type="password" required minlength="8" maxlength="72" autocomplete="new-password"><input class="atomo-campo" id="reg-clave-visible" type="text" autocomplete="off" maxlength="72" aria-label="Contraseña (visible)" data-ignorar hidden><p class="molecula-campo__ayuda">Mínimo 8 caracteres con mayúscula, minúscula, número y símbolo.</p><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="reg-clave2">Confirmar contraseña</label><input class="atomo-campo" id="reg-clave2" type="password" required maxlength="72" autocomplete="new-password" data-igual-a="contrasena" data-ignorar><p class="molecula-campo__error" hidden></p></div>
+        </div>
+        <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" data-ignorar data-mostrar-contrasena aria-controls="reg-clave reg-clave-visible"> Mostrar contraseña</label>
+        <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="aceptaDatos" required> Autorizo el tratamiento de mis datos personales (Ley 1581 de 2012).</label>
+        <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="aceptaPromociones"> Quiero recibir promociones y novedades.</label>
+        <button class="atomo-boton atomo-boton--primario atomo-boton--bloque" type="submit">Crear cuenta</button>
+      </form>
+      <div class="plantilla-autenticacion__pie"><a class="atomo-enlace" href="login.html">Ya tengo cuenta: iniciar sesión</a></div>
+    </section>
+  </main>
+</body>
+</html>

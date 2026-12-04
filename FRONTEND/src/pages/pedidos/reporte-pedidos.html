@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de pedidos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-pedidos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Ventas / <span aria-current="page">Reporte de pedidos</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de pedidos</h1>
+          <p class="atomo-texto--secundario">Pedidos por estado, total vendido, productos más pedidos y tiempo promedio de entrega.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rp-estado">Estado</label><select class="atomo-campo" id="rp-estado" name="estado"><option value="">Todos</option><option value="pendiente_confirmacion">Pendiente de confirmación</option><option value="en_preparacion">En preparación</option><option value="entregado">Entregado</option><option value="pagado">Pagado</option><option value="cancelado">Cancelado</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rp-desde">Desde</label><input class="atomo-campo" id="rp-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rp-hasta">Hasta</label><input class="atomo-campo" id="rp-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Pedidos</p><p class="molecula-tarjeta-dato__valor" data-campo="totalPedidos" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Total vendido</p><p class="molecula-tarjeta-dato__valor" data-campo="totalVendido" data-formato="moneda"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Entrega promedio</p><p class="molecula-tarjeta-dato__valor"><span data-campo="tiempoPromedioEntregaMinutos" data-formato="numero"></span> min</p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Por estado</p><p class="molecula-tarjeta-dato__nota" data-campo="porEstado" data-formato="pares"></p></article>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="rp-prod-titulo"><h2 class="atomo-titulo--menor" id="rp-prod-titulo">Productos más pedidos</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Producto</th><th scope="col" class="organismo-tabla__numero">Cantidad</th></tr></thead>
+          <tbody data-lista="productosMasPedidos"><template><tr><td><a class="atomo-enlace" data-href="../productos/producto-detalle.html?id={idProducto}" data-campo="producto"></a></td><td class="organismo-tabla__numero" data-campo="cantidad"></td></tr></template></tbody></table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin pedidos en el periodo.</p></section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

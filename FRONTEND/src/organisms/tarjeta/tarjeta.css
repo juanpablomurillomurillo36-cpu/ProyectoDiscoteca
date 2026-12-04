@@ -1,0 +1,5 @@
+/* Organismo: tarjeta de contenido. */
+.organismo-tarjeta { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-4); align-content: start; min-width: 0; padding: var(--esp-4) var(--esp-5); background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%), var(--color-carbon); border: 1px solid var(--color-borde); border-radius: var(--radio-m); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8); }
+.organismo-tarjeta__cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2); }
+.organismo-tarjeta__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-3); min-width: 0; }
+.organismo-tarjeta--destacada { border-color: rgba(212, 175, 55, 0.45); background: linear-gradient(160deg, rgba(59, 29, 107, 0.35), var(--color-carbon) 60%); }

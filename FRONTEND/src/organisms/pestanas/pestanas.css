@@ -1,0 +1,8 @@
+/* Organismo: pestañas. */
+.organismo-pestanas { display: grid; gap: var(--esp-4); }
+.organismo-pestanas__lista { display: flex; gap: var(--esp-1); overflow-x: auto; border-bottom: 1px solid var(--color-borde); }
+.organismo-pestanas__pestana { padding: 0.6rem 1rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--color-gris); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.organismo-pestanas__pestana:hover { color: var(--color-blanco); }
+.organismo-pestanas__pestana[aria-selected="true"] { border-bottom-color: var(--color-dorado); color: var(--color-dorado-claro); }
+.organismo-pestanas__pestana:focus-visible { outline: none; box-shadow: var(--sombra-dorada); }
+.organismo-pestanas__panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-4); }

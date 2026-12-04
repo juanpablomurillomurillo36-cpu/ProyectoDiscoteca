@@ -1,0 +1,30 @@
+/* Átomo: botón. Variantes: primario, secundario, peligro, fantasma; tamaños: chico, bloque. */
+.atomo-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+  padding: 0.62rem 1.05rem; border: 1px solid transparent; border-radius: var(--radio-s);
+  background: var(--color-carbon-2); color: var(--color-blanco);
+  font-weight: 600; font-size: 0.93rem; line-height: 1.2; white-space: nowrap;
+  transition: background var(--transicion), border-color var(--transicion), transform var(--transicion), box-shadow var(--transicion);
+}
+.atomo-boton:hover { transform: translateY(-1px); }
+.atomo-boton:active { transform: translateY(0) scale(0.98); }
+.atomo-boton:focus-visible { outline: none; box-shadow: var(--sombra-dorada); }
+.atomo-boton:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.atomo-boton--primario { background: linear-gradient(135deg, var(--color-dorado), #b8912a); color: #14100a; }
+.atomo-boton--primario:hover { background: linear-gradient(135deg, var(--color-dorado-claro), var(--color-dorado)); box-shadow: 0 8px 22px -10px rgba(212, 175, 55, 0.7); }
+.atomo-boton--secundario { background: transparent; border-color: var(--color-violeta-2); }
+.atomo-boton--secundario:hover { background: rgba(90, 47, 160, 0.25); }
+.atomo-boton--peligro { background: transparent; border-color: var(--estado-error); color: var(--estado-error); }
+.atomo-boton--peligro:hover { background: rgba(240, 112, 122, 0.12); }
+.atomo-boton--fantasma { background: transparent; color: var(--color-gris); }
+.atomo-boton--fantasma:hover { background: rgba(255, 255, 255, 0.06); color: var(--color-blanco); }
+.atomo-boton--chico { padding: 0.35rem 0.65rem; font-size: 0.82rem; }
+.atomo-boton--bloque { width: 100%; }
+.atomo-boton--icono { padding: 0.45rem; }
+.atomo-boton.esta-cargando { position: relative; color: transparent; pointer-events: none; }
+.atomo-boton.esta-cargando::after {
+  content: ""; position: absolute; width: 1rem; height: 1rem; border-radius: 50%;
+  border: 2px solid #14100a; border-right-color: transparent; animation: girar 700ms linear infinite;
+}
+.atomo-boton--secundario.esta-cargando::after, .atomo-boton--peligro.esta-cargando::after { border-color: var(--color-blanco); border-right-color: transparent; }
+@keyframes girar { to { transform: rotate(360deg); } }

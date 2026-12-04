@@ -1,0 +1,8 @@
+/* Molécula: tarjeta de dato (indicador). */
+.molecula-tarjeta-dato { display: grid; gap: var(--esp-1); align-content: start; min-width: 0; padding: var(--esp-4) var(--esp-5); background: linear-gradient(160deg, rgba(90, 47, 160, 0.16), transparent 55%), var(--color-carbon); border: 1px solid var(--color-borde); border-radius: var(--radio-m); transition: transform var(--transicion), border-color var(--transicion), box-shadow var(--transicion); }
+.molecula-tarjeta-dato:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.4); box-shadow: 0 14px 30px -16px rgba(212, 175, 55, 0.35); }
+.molecula-tarjeta-dato__etiqueta { display: flex; align-items: center; gap: var(--esp-2); font-size: 0.82rem; color: var(--color-gris); text-transform: uppercase; letter-spacing: 0.06em; }
+.molecula-tarjeta-dato__etiqueta .atomo-icono { color: var(--color-dorado); }
+.molecula-tarjeta-dato__valor { font-family: var(--fuente-titulos); font-size: 1.75rem; line-height: 1.15; overflow-wrap: anywhere; }
+.molecula-tarjeta-dato__nota { font-size: 0.82rem; color: var(--color-gris); }
+.molecula-tarjeta-dato--alerta { border-color: var(--estado-aviso); }

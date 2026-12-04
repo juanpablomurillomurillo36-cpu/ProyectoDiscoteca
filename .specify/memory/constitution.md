@@ -1,5 +1,11 @@
 <!--
 Sync Impact Report
+- Versión: 2.1.0 → 2.2.0 (MENOR, 2026-12-04): el Principio V adopta Atomic Design para el frontend
+  (src/{atoms,molecules,organisms,templates,pages,services}) y se agrega el anexo «Reglas del JavaScript
+  del frontend»: el JS solo rellena nodos ya maquetados (textContent, value, src, href, clases de estado,
+  hidden, disabled, checked, aria-*), no construye componentes (solo <template> + cloneNode o parciales
+  .html fijos), solo services/*.js llama a fetch, sin datos simulados y sin mostrar ni registrar el JWT.
+  Specs de interfaz en FRONTEND/specs/NNN-modulo, paralelas a las del backend. Estructura del repositorio actualizada.
 - Versión: 2.0.0 → 2.1.0 (MENOR, 2026-11-28): códigos 502/503/504 para fallas de la API externa (spec 021);
   el sobre conserva `datos` como traducción de `data` del sobre estándar {ok, data, meta, error};
   documentación de pruebas por spec en Postman (carpeta por spec, éxito + error) ejecutada con Newman
@@ -62,7 +68,9 @@ Esta constitución fija los principios no negociables con los que se especifica,
 ### V. Frontend vanilla, accesible y responsive
 
 - HTML5 + CSS3 + JavaScript ES2020 con módulos ES. **Sin frameworks, sin librerías, sin npm ni bundlers** en el frontend.
-- Estructura `index.html`, `css/`, `js/{config,api,services,views,components,utils}`, `assets/`. Un único cliente `fetch` en `js/api/` agrega el token, interpreta el sobre de respuesta y redirige al inicio de sesión ante 401.
+- Estructura Atomic Design: `FRONTEND/src/{atoms,molecules,organisms,templates,pages,services}` + `assets/`; cada componente con su `.html` y su `.css`, y un `.js` solo si tiene comportamiento (sin código muerto). Un único cliente `fetch` en `src/services/api.js` agrega el token, interpreta el sobre de respuesta y redirige al inicio de sesión ante 401; solo `src/services/*.js` lo usa.
+- El JavaScript **no construye componentes**: solo rellena nodos ya maquetados y clona `<template>` escritos en el HTML (o incluye parciales `.html` fijos). Ver el anexo «Reglas del JavaScript del frontend».
+- El JWT vive en `sessionStorage`; nunca se escribe en el HTML ni en la consola. Sin datos simulados: solo la API propia.
 - Datos del usuario siempre con `textContent` (nunca `innerHTML` con datos externos). Confirmaciones con `<dialog>`. Validación en línea con mensajes junto al campo y mapeo de errores 409/422 del backend a los campos.
 - Responsive de 360 a 1920 px, navegable con teclado, etiquetas `<label>` asociadas, foco visible y contraste mínimo 4.5:1 (WCAG 2.1 AA básico).
 - Menú y rutas según los permisos del usuario autenticado; ocultar una opción no reemplaza la verificación del backend.
@@ -78,6 +86,16 @@ Esta constitución fija los principios no negociables con los que se especifica,
 
 - Cada spec se entrega como una rebanada vertical (base de datos + API + pantalla) desplegable y demostrable en la Sprint Review; primero las historias P1, luego P2 y P3.
 - Sin abstracciones prematuras ni dependencias innecesarias. Dependencias de backend permitidas: `express`, `mysql2`, `dotenv`, `bcrypt`/`bcryptjs`, `jsonwebtoken`, `helmet`, `cors`, una librería de validación y, opcionalmente, `morgan` y `nodemailer`. Cualquier otra se justifica en `plan.md` (*Complexity Tracking*).
+
+### Anexo — Reglas del JavaScript del frontend
+
+| Permitido | Prohibido |
+|---|---|
+| `textContent`, `value`, `src`, `href` | `innerHTML` con HTML armado o datos externos |
+| Clases de estado con `classList` (`esta-cargando`, variantes de insignia) | Asignar `className` completo, `style` o `dataset`/`data-*` |
+| `hidden`, `disabled`, `checked`, `setCustomValidity`, `aria-*` | Cambiar `type`, `required`, `min`, `max` o `role` desde JS |
+| `<template>` + `cloneNode`, parciales `.html` fijos | `document.createElement` para armar componentes; frameworks |
+| `fetch` solo en `src/services/*.js` | Datos simulados, otro backend, JWT en el HTML o en la consola |
 
 ## Restricciones tecnológicas
 
@@ -112,7 +130,13 @@ Estructura sugerida del repositorio:
 │   ├── tests/                # Jest + Supertest
 │   ├── .env.example
 │   └── README.md
-└── FRONTEND/{index.html, css/, js/, assets/}
+└── FRONTEND/
+    ├── index.html, restablecer.html, baja.html   # entrada y reenvío de enlaces de correo
+    ├── assets/{css,img,js}
+    ├── scripts/generar-env.mjs                  # .env → src/env.js
+    ├── src/{config.js, atoms, molecules, organisms, templates, pages, services}
+    ├── specs/NNN-modulo/{spec.md, plan.md, tasks.md}   # specs de interfaz
+    └── docs/{pruebas-interfaz.md, escenarios-error.md, capturas/}
 ```
 
 ## Contexto del dominio — Discoteca (Envigado)
@@ -164,4 +188,4 @@ Reglas transversales del dominio:
 - Las enmiendas se hacen por Pull Request que actualice este archivo, el *Sync Impact Report* y la versión: MAYOR si se elimina o redefine un principio, MENOR si se agrega uno, PARCHE para aclaraciones.
 - `/speckit.analyze` y la revisión de código verifican el cumplimiento en cada spec.
 
-**Version**: 2.1.0 | **Ratified**: 2026-11-21 | **Last Amended**: 2026-11-28
+**Version**: 2.2.0 | **Ratified**: 2026-11-21 | **Last Amended**: 2026-12-04

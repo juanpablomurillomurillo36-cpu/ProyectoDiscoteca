@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de afluencia · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-ingresos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Puerta / <span aria-current="page">Reporte de afluencia</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de afluencia</h1>
+          <p class="atomo-texto--secundario">Ingresos por noche y por hora, clientes únicos e intentos denegados.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-desde">Desde</label><input class="atomo-campo" id="rep-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-hasta">Hasta</label><input class="atomo-campo" id="rep-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Ingresos</p><p class="molecula-tarjeta-dato__valor" data-campo="totalIngresos" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Clientes únicos</p><p class="molecula-tarjeta-dato__valor" data-campo="clientesUnicos" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Prioritarios (VIP)</p><p class="molecula-tarjeta-dato__valor" data-campo="prioritarios" data-formato="numero"></p></article>
+        </div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tabla" aria-labelledby="rep-noche-titulo"><h2 class="atomo-titulo--menor" id="rep-noche-titulo">Por noche</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Noche</th><th scope="col" class="organismo-tabla__numero">Ingresos</th></tr></thead><tbody data-lista="porNoche"><template><tr><td data-campo="noche" data-formato="fecha"></td><td class="organismo-tabla__numero" data-campo="ingresos"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin datos.</p></section>
+          <section class="organismo-tabla" aria-labelledby="rep-hora-titulo"><h2 class="atomo-titulo--menor" id="rep-hora-titulo">Por hora</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Hora</th><th scope="col" class="organismo-tabla__numero">Ingresos</th></tr></thead><tbody data-lista="porHora"><template><tr><td><span data-campo="hora"></span>:00</td><td class="organismo-tabla__numero" data-campo="ingresos"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin datos.</p></section>
+          <section class="organismo-tabla" aria-labelledby="rep-int-titulo"><h2 class="atomo-titulo--menor" id="rep-int-titulo">Intentos denegados por motivo</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Motivo</th><th scope="col" class="organismo-tabla__numero">Intentos</th></tr></thead><tbody data-lista="intentosFallidosPorMotivo"><template><tr><td data-campo="motivo" data-formato="legible"></td><td class="organismo-tabla__numero" data-campo="total"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>No hubo intentos denegados.</p></section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi perfil · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./mi-perfil.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Mi espacio / <span aria-current="page">Mi perfil</span></nav>
+            <h1 class="atomo-titulo--pagina">Hola, <span data-campo="primerNombre"></span></h1>
+            <p class="atomo-texto--secundario"><span class="atomo-insignia" data-insignia="categoria.nombre" data-insignia-texto="categoria.nombre"></span> <span class="atomo-insignia atomo-insignia--dorada" data-mostrar-si="esVip">VIP</span> · <span data-campo="saldoPuntos" data-formato="puntos"></span></p>
+          </div>
+        </div>
+        <div class="plantilla-contenido__dos-columnas">
+          <div class="plantilla-contenido__pila">
+            <form class="organismo-tarjeta organismo-formulario" id="form-perfil" novalidate>
+              <h2 class="atomo-titulo--menor">Mis datos de contacto</h2>
+              <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+              <dl class="molecula-detalle">
+                <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Nombre</dt><dd class="molecula-detalle__valor" data-campo="nombreCompleto"></dd></div>
+                <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Documento</dt><dd class="molecula-detalle__valor"><span data-campo="tipoDocumento"></span> <span data-campo="numeroDocumento"></span></dd></div>
+                <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Nacimiento</dt><dd class="molecula-detalle__valor" data-campo="fechaNacimiento" data-formato="fecha"></dd></div>
+              </dl>
+              <p class="molecula-campo__ayuda">Para corregir el nombre, el documento o la fecha de nacimiento, acérquese a la taquilla.</p>
+              <div class="organismo-formulario__rejilla">
+                <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="mp-correo">Correo</label><input class="atomo-campo" id="mp-correo" name="correo" type="email" required maxlength="100" autocomplete="email"><p class="molecula-campo__error" hidden></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta" for="mp-tel">Teléfono</label><input class="atomo-campo" id="mp-tel" name="telefono" type="tel" pattern="[0-9]{10}" data-mensaje-patron="Escriba 10 dígitos, sin espacios." autocomplete="tel" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta" for="mp-dir">Dirección</label><input class="atomo-campo" id="mp-dir" name="direccion" maxlength="120" autocomplete="street-address" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta" for="mp-ciudad">Ciudad</label><input class="atomo-campo" id="mp-ciudad" name="ciudad" maxlength="60" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta" for="mp-genero">Género</label><select class="atomo-campo" id="mp-genero" name="genero" data-vacio="null"><option value="">Prefiero no decirlo</option><option value="femenino">Femenino</option><option value="masculino">Masculino</option><option value="otro">Otro</option></select><p class="molecula-campo__error" hidden></p></div>
+              </div>
+              <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="aceptaPromociones"> Acepto recibir promociones y novedades</label>
+              <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+            </form>
+            <section class="organismo-tabla" aria-labelledby="mp-ing-titulo">
+              <h2 class="atomo-titulo--menor" id="mp-ing-titulo">Mis últimos ingresos</h2>
+              <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+                <thead><tr><th scope="col">Fecha</th><th scope="col">Hora</th><th scope="col">Puerta</th><th scope="col">Estado</th></tr></thead>
+                <tbody data-lista="ultimosIngresos"><template><tr><td data-campo="fecha" data-formato="fecha"></td><td data-campo="hora" data-formato="hora"></td><td data-campo="puerta"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody>
+              </table></div>
+              <p class="atomo-texto--secundario" data-vacio-lista hidden>Aún no registra ingresos.</p>
+            </section>
+          </div>
+          <div class="plantilla-contenido__pila">
+            <section class="organismo-tarjeta" aria-labelledby="mp-qr-titulo">
+              <h2 class="atomo-titulo--menor" id="mp-qr-titulo">Mi código QR de ingreso</h2>
+              <div data-mostrar-si="qr">
+                <canvas class="atomo-qr" width="300" height="300" role="img" aria-label="Código QR de ingreso" data-qr></canvas>
+                <p class="atomo-texto--secundario">Muéstrelo en la puerta. Es personal: no lo comparta.</p>
+                <p class="organismo-tabla__secundario">Generado: <span data-campo="qr.generadoEn" data-formato="fechaHora"></span></p>
+              </div>
+              <p class="atomo-texto--secundario" data-ocultar-si="qr">Aún no tiene código QR. Pídalo en la taquilla.</p>
+            </section>
+            <div data-parcial="vinculo-telegram"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

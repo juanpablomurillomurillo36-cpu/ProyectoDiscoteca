@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de pedido · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./pedido-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="pedidos.html">Pedidos</a> / <span aria-current="page" data-campo="numero"></span></nav>
+            <h1 class="atomo-titulo--pagina">Pedido <span data-campo="numero"></span></h1>
+            <p class="atomo-texto--secundario"><span class="atomo-insignia" data-insignia="estado"></span> · <span data-campo="ubicacion"></span> · <span data-campo="fechaHora" data-formato="fechaHora"></span></p>
+          </div>
+          <div class="organismo-encabezado__acciones molecula-grupo-botones molecula-grupo-botones--fila" data-transiciones>
+            <a class="atomo-boton atomo-boton--secundario" data-href="pedido-formulario.html?id={id}" data-mostrar-si="estado=pendiente_confirmacion|en_preparacion" data-permiso="pedidos.editar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-edit"></use></svg>Editar</a>
+            <span data-permiso="pedidos.cambiar_estado">
+              <button class="atomo-boton atomo-boton--primario" type="button" data-estado="en_preparacion" data-mostrar-si="estadosSiguientes=en_preparacion">Confirmar y preparar</button>
+              <button class="atomo-boton atomo-boton--primario" type="button" data-estado="entregado" data-mostrar-si="estadosSiguientes=entregado">Marcar entregado</button>
+              <button class="atomo-boton atomo-boton--peligro" type="button" data-estado="cancelado" data-mostrar-si="estadosSiguientes=cancelado">Cancelar pedido</button>
+            </span>
+          </div>
+        </div>
+        <div class="molecula-aviso molecula-aviso--exito" data-aviso-guardada role="status" hidden><p class="molecula-aviso__texto">Pedido guardado correctamente.</p></div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tabla" aria-labelledby="pd-items-titulo">
+            <h2 class="atomo-titulo--menor" id="pd-items-titulo">Ítems</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+              <thead><tr><th scope="col">Ítem</th><th scope="col">Tipo</th><th scope="col" class="organismo-tabla__numero">Cantidad</th><th scope="col" class="organismo-tabla__numero">Precio</th><th scope="col" class="organismo-tabla__numero">Subtotal</th></tr></thead>
+              <tbody data-lista="items"><template><tr><td data-campo="nombre"></td><td data-campo="tipo" data-formato="legible"></td><td class="organismo-tabla__numero" data-campo="cantidad"></td><td class="organismo-tabla__numero" data-campo="precioUnitario" data-formato="moneda"></td><td class="organismo-tabla__numero" data-campo="subtotal" data-formato="moneda"></td></tr></template></tbody>
+              <tfoot><tr><th scope="row" colspan="4">Total</th><td class="organismo-tabla__numero atomo-dato--fuerte" data-campo="total" data-formato="moneda"></td></tr></tfoot>
+            </table></div>
+          </section>
+          <div class="plantilla-contenido__pila">
+            <section class="organismo-tarjeta" aria-labelledby="pd-datos-titulo">
+              <h2 class="atomo-titulo--menor" id="pd-datos-titulo">Datos</h2>
+              <dl class="molecula-detalle">
+                <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Cliente</dt><dd class="molecula-detalle__valor"><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={cliente.id}" data-campo="cliente.nombreCompleto" data-mostrar-si="cliente"></a><span data-ocultar-si="cliente">Sin cliente</span></dd></div>
+                <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Mesero</dt><dd class="molecula-detalle__valor" data-campo="mesero.nombreCompleto"></dd></div>
+                <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Pago previsto</dt><dd class="molecula-detalle__valor" data-campo="metodoPagoPrevisto" data-formato="legible"></dd></div>
+                <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Origen</dt><dd class="molecula-detalle__valor" data-campo="origen" data-formato="legible"></dd></div>
+                <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Entregado</dt><dd class="molecula-detalle__valor" data-campo="fechaEntrega" data-formato="fechaHora"></dd></div>
+              </dl>
+            </section>
+            <form class="organismo-tarjeta organismo-formulario" id="form-cliente" novalidate data-permiso="pedidos.editar" data-mostrar-si="estado=pendiente_confirmacion|en_preparacion|entregado">
+              <h2 class="atomo-titulo--menor">Asociar cliente</h2>
+              <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="pc-cliente">Cliente activo</label><select class="atomo-campo" id="pc-cliente" name="idCliente" data-tipo="entero"><option value="">Seleccione…</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="pc-token">…o código del QR</label><input class="atomo-campo" id="pc-token" name="token" autocomplete="off" maxlength="100"><p class="molecula-campo__error" hidden></p></div>
+              <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="submit">Asociar</button></div>
+            </form>
+            <form class="organismo-tarjeta organismo-formulario" id="form-cobro" novalidate data-permiso="ventas.crear" data-mostrar-si="estado=entregado">
+              <h2 class="atomo-titulo--menor">Cobrar pedido</h2>
+              <p class="atomo-texto--secundario">Genera la venta pagada y otorga los puntos al cliente.</p>
+              <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="pco-metodo">Método de pago</label><select class="atomo-campo" id="pco-metodo" name="metodoPago" data-campo-valor="metodoPagoPrevisto" required><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option><option value="mixto">Mixto</option></select><p class="molecula-campo__error" hidden></p></div>
+              <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario" type="submit">Cobrar</button></div>
+            </form>
+          </div>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="pd-hist-titulo">
+          <h2 class="atomo-titulo--menor" id="pd-hist-titulo">Historial de estados</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Acción</th><th scope="col">Cambio</th><th scope="col" class="organismo-tabla__numero">Por (id)</th></tr></thead>
+            <tbody data-lista="historial"><template><tr><td data-campo="fechaHora" data-formato="fechaHora"></td><td data-campo="accion" data-formato="legible"></td><td><span class="organismo-tabla__secundario" data-campo="valorAnterior" data-formato="pares"></span><span data-campo="valorNuevo" data-formato="pares"></span></td><td class="organismo-tabla__numero" data-campo="idUsuario"></td></tr></template></tbody>
+          </table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin cambios registrados.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
