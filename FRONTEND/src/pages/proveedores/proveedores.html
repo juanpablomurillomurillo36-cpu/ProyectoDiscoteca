@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proveedores · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./proveedores.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Inventario / <span aria-current="page">Proveedores</span></nav>
+          <h1 class="atomo-titulo--pagina">Proveedores</h1>
+          <p class="atomo-texto--secundario">Empresas que surten la barra. Solo los activos pueden recibir compras.</p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="reporte-proveedores.html" data-permiso="proveedores.reporte"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte</a>
+          <button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="proveedores.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo proveedor</button>
+        </div>
+      </div>
+      <section class="organismo-tabla" id="tabla-proveedores" aria-labelledby="tabla-proveedores-titulo">
+        <h2 class="atomo-solo-lectores" id="tabla-proveedores-titulo">Listado de proveedores</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador">
+            <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+            <label class="atomo-solo-lectores" for="prov-q">Buscar proveedor</label>
+            <input class="atomo-campo" id="prov-q" name="q" type="search" placeholder="Nombre, documento o id…">
+          </div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="prov-estado">Estado</label><select class="atomo-campo" id="prov-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option><option value="suspendido">Suspendido</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="prov-tipo">Tipo de producto</label><input class="atomo-campo" id="prov-tipo" name="tipo" type="search" placeholder="licores, snacks…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="prov-orden">Ordenar por</label><select class="atomo-campo" id="prov-orden" name="sort"><option value="razonSocial">Razón social (A-Z)</option><option value="-razonSocial">Razón social (Z-A)</option><option value="-fechaCreacion">Más recientes</option><option value="estado">Estado</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable">
+          <table class="organismo-tabla__tabla">
+            <thead><tr><th scope="col">Razón social</th><th scope="col">Documento</th><th scope="col">Contacto</th><th scope="col">Productos</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+            <tbody data-lista>
+              <template>
+                <tr>
+                  <td><strong data-campo="razonSocial"></strong><span class="organismo-tabla__secundario" data-campo="correo"></span></td>
+                  <td><span data-campo="tipoDocumento"></span> <span data-campo="numeroDocumento"></span></td>
+                  <td><span data-campo="nombreContacto"></span><span class="organismo-tabla__secundario" data-campo="telefono"></span></td>
+                  <td data-campo="tipoProducto" data-formato="legible"></td>
+                  <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+                  <td class="organismo-tabla__acciones">
+                    <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="proveedor-detalle.html?id={id}" data-etiqueta="Ver {razonSocial}">Ver</a>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-etiqueta="Editar {razonSocial}" data-permiso="proveedores.editar">Editar</button>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-permiso="proveedores.cambiar_estado" data-etiqueta="Cambiar estado de {razonSocial}">Estado</button>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+
+      <dialog class="organismo-modal" id="dialogo-proveedor" aria-labelledby="dialogo-proveedor-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera">
+            <h2 class="atomo-titulo--seccion" id="dialogo-proveedor-titulo" data-titulo-dialogo>Nuevo proveedor</h2>
+            <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button>
+          </div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="prov-tipoDocumento">Tipo de documento</label><select class="atomo-campo" id="prov-tipoDocumento" name="tipoDocumento" required><option value="NIT">NIT</option><option value="CC">Cédula de ciudadanía</option><option value="CE">Cédula de extranjería</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="prov-numeroDocumento">Número de documento</label><input class="atomo-campo" id="prov-numeroDocumento" name="numeroDocumento" required pattern="[0-9A-Za-z\-]{5,15}" data-mensaje-patron="Entre 5 y 15 letras, números o guiones (p. ej. 900123456-1)."><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="prov-razonSocial">Razón social</label><input class="atomo-campo" id="prov-razonSocial" name="razonSocial" required minlength="3" maxlength="120"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="prov-direccion">Dirección</label><input class="atomo-campo" id="prov-direccion" name="direccion" required maxlength="150"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="prov-nombreContacto">Nombre de contacto</label><input class="atomo-campo" id="prov-nombreContacto" name="nombreContacto" required maxlength="100"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="prov-telefono">Teléfono</label><input class="atomo-campo" id="prov-telefono" name="telefono" type="tel" required pattern="\d{10}" data-mensaje-patron="Escriba 10 dígitos, sin espacios."><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="prov-correo">Correo</label><input class="atomo-campo" id="prov-correo" name="correo" type="email" required maxlength="100"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="prov-tipoProducto">Tipo de producto</label><input class="atomo-campo" id="prov-tipoProducto" name="tipoProducto" required maxlength="60" placeholder="licores, cerveza, snacks…"><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones">
+            <button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button>
+            <button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="organismo-modal organismo-modal--chico" id="dialogo-estado-proveedor" aria-labelledby="dialogo-estado-prov-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera">
+            <h2 class="atomo-titulo--seccion" id="dialogo-estado-prov-titulo">Cambiar estado</h2>
+            <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button>
+          </div>
+          <p class="organismo-modal__texto">Proveedor: <strong data-campo="razonSocial"></strong> · estado actual <span class="atomo-insignia" data-insignia="estado"></span></p>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="prov-estado-nuevo">Nuevo estado</label><select class="atomo-campo" id="prov-estado-nuevo" name="estado" required><option value="activo">Activo</option><option value="inactivo">Inactivo</option><option value="suspendido">Suspendido</option></select><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="prov-nota">Nota (motivo del cambio)</label><textarea class="atomo-campo atomo-campo--area" id="prov-nota" name="nota" required minlength="3" maxlength="200"></textarea><p class="molecula-campo__error" hidden></p></div>
+          <div class="organismo-formulario__acciones">
+            <button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button>
+            <button class="atomo-boton atomo-boton--primario" type="submit">Cambiar estado</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
