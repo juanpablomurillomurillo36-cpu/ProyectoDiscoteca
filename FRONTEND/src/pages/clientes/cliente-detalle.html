@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de cliente · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./cliente-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="clientes.html">Clientes</a> / <span aria-current="page">Detalle</span></nav>
+          <h1 class="atomo-titulo--pagina" data-campo="nombreCompleto">Cliente</h1>
+          <p class="atomo-texto--secundario"><span data-campo="tipoDocumento"></span> <span data-campo="numeroDocumento"></span> · <span data-campo="categoria.nombre"></span> · <span class="atomo-insignia" data-insignia="estado"></span> <span class="atomo-insignia atomo-insignia--dorada" data-mostrar-si="esVip">VIP</span></p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-left"></use></svg>Volver</a>
+          <a class="atomo-boton atomo-boton--secundario" data-href="../puntos/puntos-clientes.html?cliente={id}" data-permiso="programa_puntos.consultar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Puntos</a>
+          <a class="atomo-boton atomo-boton--secundario" data-href="../reservas/reserva-formulario.html?cliente={id}" data-permiso="reservas.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Reservar</a>
+        </div>
+      </div>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido__dos-columnas" data-contenido hidden>
+        <div class="plantilla-contenido__pila">
+          <section class="organismo-tarjeta" aria-labelledby="cli-datos-titulo">
+            <h2 class="atomo-titulo--menor" id="cli-datos-titulo">Datos personales</h2>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Fecha de nacimiento</dt><dd class="molecula-detalle__valor" data-campo="fechaNacimiento" data-formato="fecha"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Correo</dt><dd class="molecula-detalle__valor" data-campo="correo"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Teléfono</dt><dd class="molecula-detalle__valor" data-campo="telefono"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Dirección</dt><dd class="molecula-detalle__valor"><span data-campo="direccion"></span> · <span data-campo="ciudad"></span></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Género</dt><dd class="molecula-detalle__valor" data-campo="genero" data-formato="legible"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Cuenta en línea</dt><dd class="molecula-detalle__valor" data-campo="tieneCuenta" data-formato="booleano"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Acepta promociones</dt><dd class="molecula-detalle__valor" data-campo="aceptaPromociones" data-formato="booleano"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Saldo de puntos</dt><dd class="molecula-detalle__valor" data-campo="saldoPuntos" data-formato="puntos"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Registrado</dt><dd class="molecula-detalle__valor" data-campo="fechaCreacion" data-formato="fechaHora"></dd></div>
+            </dl>
+          </section>
+          <section class="organismo-tabla" aria-labelledby="cli-ing-titulo">
+            <h2 class="atomo-titulo--menor" id="cli-ing-titulo">Últimos ingresos</h2>
+            <div class="organismo-tabla__desplazable">
+              <table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+                <thead><tr><th scope="col">Fecha</th><th scope="col">Hora</th><th scope="col">Puerta</th><th scope="col">Estado</th></tr></thead>
+                <tbody data-lista="ultimosIngresos"><template><tr><td data-campo="fecha" data-formato="fecha"></td><td data-campo="hora"></td><td data-campo="puerta"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody>
+              </table>
+            </div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Aún no registra ingresos.</p>
+          </section>
+        </div>
+        <div class="plantilla-contenido__pila">
+          <section class="organismo-tarjeta organismo-tarjeta--destacada" aria-labelledby="cli-qr-titulo">
+            <header class="organismo-tarjeta__cabecera">
+              <h2 class="atomo-titulo--menor" id="cli-qr-titulo"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-qr"></use></svg> Código QR de ingreso</h2>
+              <span class="atomo-insignia" data-insignia="qr.estado"></span>
+            </header>
+            <p class="atomo-dato--codigo" data-campo="qr.token"></p>
+            <p class="atomo-texto--secundario">Generado <span data-campo="qr.generadoEn" data-formato="fechaHora"></span>. El portero lo lee o escribe este código en Control de ingreso.</p>
+            <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-generar-qr data-permiso="qr.gestionar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar QR nuevo</button>
+          </section>
+          <section class="organismo-tarjeta" aria-labelledby="cli-tg-titulo" data-permiso="telegram.vincular_clientes">
+            <h2 class="atomo-titulo--menor" id="cli-tg-titulo"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-telegram"></use></svg> Vincular Telegram</h2>
+            <p class="atomo-texto--secundario">Genera un enlace para que el cliente reciba sus notificaciones por Telegram.</p>
+            <div class="molecula-aviso molecula-aviso--info" data-enlace-cliente hidden><p class="molecula-aviso__texto">Comparta este enlace (vence en <span data-campo="minutosVigencia"></span> min): <a class="atomo-enlace" href="#" data-href-enlace target="_blank" rel="noopener noreferrer">abrir el bot</a></p></div>
+            <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-enlace-telegram><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-link"></use></svg>Generar enlace</button>
+          </section>
+          <section class="organismo-tarjeta" aria-labelledby="cli-hist-titulo">
+            <h2 class="atomo-titulo--menor" id="cli-hist-titulo">Historial de cambios</h2>
+            <ol class="molecula-detalle" data-lista="historial"><template><li class="molecula-detalle__fila"><span class="molecula-detalle__termino"><span data-campo="fechaHora" data-formato="fechaHora"></span> · <span data-campo="accion" data-formato="legible"></span></span><span class="molecula-detalle__valor" data-campo="valorNuevo" data-formato="pares"></span></li></template></ol>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin cambios registrados.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
