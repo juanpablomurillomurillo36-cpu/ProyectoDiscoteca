@@ -115,7 +115,7 @@ function crearAplicacion() {
     res.json({
       ok: true,
       mensaje: 'API REST Discoteca. Estos son los recursos disponibles.',
-      datos: { nombre: 'discoteca-api', version: '1.0.0', recursos: 58, documentacion: '/api/v1/docs', estadoSalud: '/api/v1/salud' }
+      datos: { nombre: 'discoteca-api', version: '1.1.0', recursos: 58, documentacion: '/api/v1/docs', estadoSalud: '/api/v1/salud' }
     });
   });
   app.get(
