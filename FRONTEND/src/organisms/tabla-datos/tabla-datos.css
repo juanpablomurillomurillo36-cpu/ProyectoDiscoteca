@@ -12,3 +12,4 @@
 .organismo-tabla__acciones { white-space: nowrap; text-align: right; }
 .organismo-tabla__secundario { display: block; font-size: 0.8rem; color: var(--color-gris); }
 .organismo-tabla__miniatura { display: block; width: 3.5rem; height: 2.5rem; object-fit: cover; border-radius: var(--radio-chico, 6px); background: var(--color-carbon-2); }
+.organismo-tabla__tabla :is([data-formato="fecha"], [data-formato="fechaHora"], [data-formato="hora"], [data-formato="moneda"], .atomo-dato--codigo) { white-space: nowrap; }
