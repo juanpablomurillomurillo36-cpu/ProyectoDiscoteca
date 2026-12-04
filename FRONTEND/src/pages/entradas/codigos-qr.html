@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Códigos QR · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./codigos-qr.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Puerta / <span aria-current="page">Códigos QR</span></nav>
+          <h1 class="atomo-titulo--pagina">Códigos QR</h1>
+          <p class="atomo-texto--secundario">Cada cliente tiene un QR activo. Si lo pierde, se inactiva y se genera otro desde su ficha.</p>
+        </div>
+      </div>
+      <section class="organismo-tabla" id="tabla-qr" aria-labelledby="qr-titulo">
+        <h2 class="atomo-solo-lectores" id="qr-titulo">Códigos QR</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="qr-q">Buscar</label><input class="atomo-campo" id="qr-q" name="q" type="search" placeholder="Cliente o código…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="qr-estado">Estado</label><select class="atomo-campo" id="qr-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Cliente</th><th scope="col">Código</th><th scope="col">Generado</th><th scope="col">Desactivado</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><strong data-campo="cliente.nombreCompleto"></strong><span class="organismo-tabla__secundario" data-campo="cliente.numeroDocumento"></span></td>
+            <td class="atomo-dato--codigo" data-campo="token"></td>
+            <td data-campo="generadoEn" data-formato="fechaHora"></td>
+            <td data-campo="desactivadoEn" data-formato="fechaHora"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones">
+              <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="../clientes/cliente-detalle.html?id={idCliente}" data-permiso="clientes.ver">Cliente</a>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="inactivar" data-mostrar-si="estado=activo">Inactivar</button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
