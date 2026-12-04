@@ -1,0 +1,9 @@
+/* Átomo: enlace. */
+.atomo-enlace { color: var(--color-dorado-claro); text-underline-offset: 3px; }
+.atomo-enlace:hover { text-decoration: underline; }
+.atomo-enlace--discreto { color: var(--color-gris); }
+.atomo-enlace--salto {
+  position: absolute; left: var(--esp-2); top: -4rem; z-index: 100; padding: var(--esp-2) var(--esp-4);
+  background: var(--color-dorado); border-radius: var(--radio-s); color: #14100a; font-weight: 600;
+}
+.atomo-enlace--salto:focus { top: var(--esp-2); }

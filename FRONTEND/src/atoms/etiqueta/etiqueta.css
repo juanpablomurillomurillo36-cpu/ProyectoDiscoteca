@@ -1,0 +1,4 @@
+/* Átomo: etiqueta de formulario. */
+.atomo-etiqueta { display: block; margin-bottom: var(--esp-1); font-size: 0.86rem; font-weight: 600; color: var(--color-blanco); }
+.atomo-etiqueta--requerida::after { content: " *"; color: var(--color-dorado); }
+.atomo-etiqueta--en-linea { display: inline; margin: 0; }
