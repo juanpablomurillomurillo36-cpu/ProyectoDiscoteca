@@ -1,0 +1,140 @@
+<!-- Organismo: menú lateral (parcial de la plantilla del panel).
+     Cada enlace declara su permiso (data-permiso); menu-lateral.js oculta los que el rol no tiene
+     y los grupos que quedan vacíos. Las rutas son relativas a src/pages/<modulo>/. -->
+<nav class="organismo-menu" id="menu-lateral" aria-label="Menú principal">
+  <a class="atomo-logo organismo-menu__logo" href="../panel/inicio.html" aria-label="Ibiza Night Club, ir al inicio">
+    <span class="atomo-logo__marca"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-moon"></use></svg></span>
+    <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">NIGHT CLUB</span></span>
+  </a>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-general">
+    <h2 class="organismo-menu__titulo" id="menu-general">General</h2>
+    <ul class="organismo-menu__lista">
+      <li><a class="organismo-menu__enlace" href="../panel/inicio.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-home"></use></svg>Inicio</a></li>
+      <li data-solo-personal><a class="organismo-menu__enlace" href="../panel/mi-cuenta.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-user"></use></svg>Mi cuenta</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-mi-espacio">
+    <h2 class="organismo-menu__titulo" id="menu-mi-espacio">Mi espacio</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="clientes.perfil"><a class="organismo-menu__enlace" href="../cliente/mi-perfil.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-user"></use></svg>Mi perfil y QR</a></li>
+      <li data-permiso="reservas.propias"><a class="organismo-menu__enlace" href="../cliente/mis-reservas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Mis reservas</a></li>
+      <li data-permiso="eventos.propios"><a class="organismo-menu__enlace" href="../cliente/mis-eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Mis fiestas privadas</a></li>
+      <li data-permiso="pedidos.propios"><a class="organismo-menu__enlace" href="../cliente/mis-pedidos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-glass"></use></svg>Mis pedidos</a></li>
+      <li data-permiso="clientes.perfil"><a class="organismo-menu__enlace" href="../cliente/mis-puntos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Mis puntos</a></li>
+      <li data-permiso="clientes.perfil"><a class="organismo-menu__enlace" href="../cliente/mis-notificaciones.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-bell"></use></svg>Mis notificaciones</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-seguridad">
+    <h2 class="organismo-menu__titulo" id="menu-seguridad">Seguridad</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="usuarios.ver"><a class="organismo-menu__enlace" href="../usuarios/usuarios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-users"></use></svg>Usuarios</a></li>
+      <li data-permiso="roles.ver"><a class="organismo-menu__enlace" href="../roles/roles.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-shield"></use></svg>Roles</a></li>
+      <li data-permiso="permisos.ver"><a class="organismo-menu__enlace" href="../roles/permisos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-lock"></use></svg>Permisos</a></li>
+      <li data-permiso="accesos.ver"><a class="organismo-menu__enlace" href="../acceso/bitacora.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-clock"></use></svg>Bitácora de accesos</a></li>
+      <li data-permiso="usuarios.reporte"><a class="organismo-menu__enlace" href="../usuarios/reporte-usuarios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de usuarios</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-clientes">
+    <h2 class="organismo-menu__titulo" id="menu-clientes">Clientes</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="clientes.ver"><a class="organismo-menu__enlace" href="../clientes/clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-users"></use></svg>Clientes</a></li>
+      <li data-permiso="categorias_clientes.ver"><a class="organismo-menu__enlace" href="../clientes/categorias-clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-grid"></use></svg>Categorías de clientes</a></li>
+      <li data-permiso="clientes_vip.ver"><a class="organismo-menu__enlace" href="../vip/clientes-vip.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Clientes VIP</a></li>
+      <li data-permiso="niveles_vip.gestionar"><a class="organismo-menu__enlace" href="../vip/niveles-vip.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Niveles VIP</a></li>
+      <li data-permiso="clientes.reporte"><a class="organismo-menu__enlace" href="../clientes/reporte-clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de clientes</a></li>
+      <li data-permiso="clientes_vip.reporte"><a class="organismo-menu__enlace" href="../vip/reporte-vip.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte VIP</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-puerta">
+    <h2 class="organismo-menu__titulo" id="menu-puerta">Puerta</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="ingresos.registrar"><a class="organismo-menu__enlace" href="../entradas/control-ingreso.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-door"></use></svg>Control de ingreso</a></li>
+      <li data-permiso="ingresos.ver"><a class="organismo-menu__enlace" href="../entradas/ingresos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-clock"></use></svg>Ingresos</a></li>
+      <li data-permiso="qr.gestionar"><a class="organismo-menu__enlace" href="../entradas/codigos-qr.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-qr"></use></svg>Códigos QR</a></li>
+      <li data-permiso="aforo.configurar"><a class="organismo-menu__enlace" href="../entradas/aforo.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gear"></use></svg>Aforo</a></li>
+      <li data-permiso="ingresos.reporte"><a class="organismo-menu__enlace" href="../entradas/reporte-ingresos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de afluencia</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-reservas">
+    <h2 class="organismo-menu__titulo" id="menu-reservas">Reservas</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="reservas.ver"><a class="organismo-menu__enlace" href="../reservas/reservas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Reservas</a></li>
+      <li data-permiso="reservas.crear"><a class="organismo-menu__enlace" href="../reservas/reserva-formulario.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva reserva</a></li>
+      <li data-permiso="espacios.ver"><a class="organismo-menu__enlace" href="../reservas/espacios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-grid"></use></svg>Espacios</a></li>
+      <li data-permiso="reservas.reporte"><a class="organismo-menu__enlace" href="../reservas/reporte-reservas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de reservas</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-eventos">
+    <h2 class="organismo-menu__titulo" id="menu-eventos">Eventos</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="eventos.ver"><a class="organismo-menu__enlace" href="../eventos/eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-music"></use></svg>Eventos</a></li>
+      <li data-permiso="fichas_tecnicas.ver"><a class="organismo-menu__enlace" href="../eventos/fichas-tecnicas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Fichas técnicas</a></li>
+      <li data-permiso="fichas_tecnicas.ver"><a class="organismo-menu__enlace" href="../eventos/tematicas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Temáticas</a></li>
+      <li data-permiso="agenda_eventos.ver"><a class="organismo-menu__enlace" href="../agenda-eventos/agenda-eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Agenda de eventos</a></li>
+      <li data-permiso="recordatorios.configurar"><a class="organismo-menu__enlace" href="../agenda-eventos/recordatorios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-bell"></use></svg>Recordatorios</a></li>
+      <li data-permiso="eventos.reporte|fichas_tecnicas.reporte"><a class="organismo-menu__enlace" href="../eventos/reporte-eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de eventos</a></li>
+      <li data-permiso="agenda_eventos.reporte"><a class="organismo-menu__enlace" href="../agenda-eventos/reporte-agenda-eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de agenda</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-barra-y-caja">
+    <h2 class="organismo-menu__titulo" id="menu-barra-y-caja">Barra y caja</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="pedidos.ver"><a class="organismo-menu__enlace" href="../pedidos/pedidos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-glass"></use></svg>Pedidos</a></li>
+      <li data-permiso="pedidos.crear"><a class="organismo-menu__enlace" href="../pedidos/pedido-formulario.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo pedido</a></li>
+      <li data-permiso="ventas.ver"><a class="organismo-menu__enlace" href="../ventas/ventas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-bag"></use></svg>Ventas</a></li>
+      <li data-permiso="ventas.crear"><a class="organismo-menu__enlace" href="../ventas/venta-nueva.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-cart"></use></svg>Nueva venta</a></li>
+      <li data-permiso="pedidos.reporte"><a class="organismo-menu__enlace" href="../pedidos/reporte-pedidos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de pedidos</a></li>
+      <li data-permiso="ventas.reporte"><a class="organismo-menu__enlace" href="../ventas/reporte-ventas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de ventas</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-inventario">
+    <h2 class="organismo-menu__titulo" id="menu-inventario">Inventario</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="productos.ver"><a class="organismo-menu__enlace" href="../productos/productos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-box"></use></svg>Productos</a></li>
+      <li data-permiso="productos.ver"><a class="organismo-menu__enlace" href="../productos/alertas-stock.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-alert"></use></svg>Alertas de stock</a></li>
+      <li data-permiso="proveedores.ver"><a class="organismo-menu__enlace" href="../proveedores/proveedores.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-truck"></use></svg>Proveedores</a></li>
+      <li data-permiso="compras.ver"><a class="organismo-menu__enlace" href="../compras/compras.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-cart"></use></svg>Compras</a></li>
+      <li data-permiso="productos.reporte"><a class="organismo-menu__enlace" href="../productos/reporte-inventario.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de inventario</a></li>
+      <li data-permiso="compras.reporte"><a class="organismo-menu__enlace" href="../compras/reporte-compras.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de compras</a></li>
+      <li data-permiso="proveedores.reporte"><a class="organismo-menu__enlace" href="../proveedores/reporte-proveedores.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de proveedores</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-personal-y-servicios">
+    <h2 class="organismo-menu__titulo" id="menu-personal-y-servicios">Personal y servicios</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="empleados.ver"><a class="organismo-menu__enlace" href="../empleados/empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-briefcase"></use></svg>Empleados</a></li>
+      <li data-permiso="categorias_empleados.ver"><a class="organismo-menu__enlace" href="../empleados/categorias-empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-grid"></use></svg>Categorías de empleados</a></li>
+      <li data-permiso="agenda_empleados.ver"><a class="organismo-menu__enlace" href="../agenda/agenda-empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Agenda de empleados</a></li>
+      <li data-permiso="servicios.ver"><a class="organismo-menu__enlace" href="../servicios/servicios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Servicios</a></li>
+      <li data-permiso="empleados.reporte"><a class="organismo-menu__enlace" href="../empleados/reporte-empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de empleados</a></li>
+      <li data-permiso="agenda_empleados.reporte"><a class="organismo-menu__enlace" href="../agenda/reporte-agenda-empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de agenda</a></li>
+      <li data-permiso="servicios.reporte"><a class="organismo-menu__enlace" href="../servicios/reporte-servicios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de servicios</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-fidelizacion">
+    <h2 class="organismo-menu__titulo" id="menu-fidelizacion">Fidelización</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="programa_puntos.consultar"><a class="organismo-menu__enlace" href="../puntos/puntos-clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Puntos de clientes</a></li>
+      <li data-permiso="programa_puntos.recompensas|programa_puntos.canjes"><a class="organismo-menu__enlace" href="../puntos/recompensas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Recompensas</a></li>
+      <li data-permiso="programa_puntos.reglas"><a class="organismo-menu__enlace" href="../puntos/reglas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gear"></use></svg>Reglas de puntos</a></li>
+      <li data-permiso="programa_puntos.reporte"><a class="organismo-menu__enlace" href="../puntos/reporte-puntos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte de puntos</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-notificaciones">
+    <h2 class="organismo-menu__titulo" id="menu-notificaciones">Notificaciones</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="notificaciones.campanas|notificaciones.eventos"><a class="organismo-menu__enlace" href="../notificaciones/campanas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Campañas</a></li>
+      <li data-permiso="notificaciones.plantillas"><a class="organismo-menu__enlace" href="../notificaciones/plantillas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Plantillas</a></li>
+      <li data-permiso="notificaciones.listas"><a class="organismo-menu__enlace" href="../notificaciones/listas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-users"></use></svg>Listas de destinatarios</a></li>
+      <li data-permiso="notificaciones.metricas"><a class="organismo-menu__enlace" href="../notificaciones/metricas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Monitor de envíos</a></li>
+      <li data-permiso="notificaciones.cumpleanos"><a class="organismo-menu__enlace" href="../notificaciones/cumpleanos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Cumpleaños</a></li>
+      <li data-permiso="telegram.administrar"><a class="organismo-menu__enlace" href="../telegram/administracion-bot.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-telegram"></use></svg>Bot de Telegram</a></li>
+    </ul>
+  </section>
+  <section class="organismo-menu__grupo" aria-labelledby="menu-analisis">
+    <h2 class="organismo-menu__titulo" id="menu-analisis">Análisis</h2>
+    <ul class="organismo-menu__lista">
+      <li data-permiso="indicadores.ver"><a class="organismo-menu__enlace" href="../indicadores/indicadores.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Indicadores</a></li>
+    </ul>
+  </section>
+</nav>

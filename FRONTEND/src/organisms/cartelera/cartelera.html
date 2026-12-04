@@ -1,0 +1,21 @@
+<!-- Organismo: cartelera de eventos temáticos (GET /cartelera, pública).
+     Cada tarjeta se CLONA del <template>; cartelera.js rellena textos, src y alt. -->
+<section class="organismo-cartelera" id="cartelera" aria-labelledby="cartelera-titulo">
+  <h2 class="atomo-titulo--seccion" id="cartelera-titulo">Próximos eventos</h2>
+  <div class="organismo-cartelera__rejilla" data-lista>
+    <template>
+      <article class="organismo-cartelera__evento">
+        <img class="organismo-cartelera__imagen" data-src="imagenUrl" alt="" width="400" height="225" loading="lazy" hidden>
+        <img class="organismo-cartelera__imagen" data-ocultar-si="imagenUrl" src="../../../assets/img/evento.svg" alt="" width="400" height="225">
+        <div class="organismo-cartelera__cuerpo">
+          <span class="atomo-insignia atomo-insignia--dorada" data-campo="tematica"></span>
+          <h3 class="atomo-titulo--menor" data-campo="nombre"></h3>
+          <p class="organismo-cartelera__fecha"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg><time data-campo="inicio" data-formato="fechaHora"></time></p>
+          <p class="organismo-cartelera__lugar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-home"></use></svg><span data-campo="ubicacion"></span></p>
+          <p class="atomo-texto--secundario" data-campo="descripcion"></p>
+        </div>
+      </article>
+    </template>
+  </div>
+  <div data-parcial="estado-carga"></div>
+</section>

@@ -1,0 +1,22 @@
+<!-- Organismo: modal de confirmación (parcial de todas las páginas del panel).
+     El campo "motivo" existe oculto; modal.js lo muestra cuando la acción exige un motivo. -->
+<dialog class="organismo-modal organismo-modal--chico" id="modal-confirmacion" aria-labelledby="modal-confirmacion-titulo" aria-describedby="modal-confirmacion-texto">
+  <form class="organismo-modal__caja" method="dialog" novalidate>
+    <div class="organismo-modal__cabecera">
+      <h2 class="atomo-titulo--seccion" id="modal-confirmacion-titulo">¿Confirmar?</h2>
+      <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" value="cancelar" data-cerrar-modal aria-label="Cerrar">
+        <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg>
+      </button>
+    </div>
+    <p class="organismo-modal__texto" id="modal-confirmacion-texto"></p>
+    <div class="molecula-campo" data-motivo hidden>
+      <label class="atomo-etiqueta" for="modal-confirmacion-motivo">Motivo</label>
+      <textarea class="atomo-campo atomo-campo--area" id="modal-confirmacion-motivo" maxlength="200"></textarea>
+      <p class="molecula-campo__error" hidden></p>
+    </div>
+    <div class="molecula-grupo-botones molecula-grupo-botones--derecha">
+      <button class="atomo-boton atomo-boton--secundario" type="button" value="cancelar" data-cerrar-modal>Cancelar</button>
+      <button class="atomo-boton atomo-boton--primario" type="submit" value="confirmar" data-confirmar>Confirmar</button>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,4 @@
+/* Organismo: notificación flotante (toast). */
+.organismo-notificacion { position: fixed; right: var(--esp-4); bottom: var(--esp-4); z-index: 80; display: flex; align-items: center; gap: var(--esp-3); max-width: min(26rem, calc(100vw - 2rem)); padding: var(--esp-3) var(--esp-4); background: var(--color-carbon-2); border: 1px solid var(--color-borde); border-left: 4px solid var(--estado-ok); border-radius: var(--radio-m); box-shadow: var(--sombra-suave); }
+.organismo-notificacion--error { border-left-color: var(--estado-error); }
+.organismo-notificacion--info { border-left-color: var(--estado-proceso); }

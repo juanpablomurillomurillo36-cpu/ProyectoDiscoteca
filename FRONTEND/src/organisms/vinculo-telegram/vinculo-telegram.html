@@ -1,0 +1,30 @@
+<!-- Organismo: vínculo propio con Telegram (parcial). Muestra si la cuenta está vinculada al
+     bot, genera el enlace de vinculación (POST /telegram/vinculos) y permite desvincularse.
+     Todos los bloques existen; vinculo-telegram.js solo alterna hidden y rellena textos/href. -->
+<section class="organismo-tarjeta organismo-vinculo" aria-labelledby="vinculo-telegram-titulo">
+  <header class="organismo-tarjeta__cabecera">
+    <h2 class="atomo-titulo--menor" id="vinculo-telegram-titulo"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-telegram"></use></svg> Notificaciones por Telegram</h2>
+    <span class="atomo-insignia" data-insignia="estado" data-mostrar-si="vinculado"></span>
+  </header>
+  <div data-parcial="estado-carga"></div>
+  <div class="organismo-tarjeta__cuerpo" data-vinculo-contenido hidden>
+    <div data-mostrar-si="vinculado">
+      <dl class="molecula-detalle">
+        <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Usuario de Telegram</dt><dd class="molecula-detalle__valor" data-campo="usuarioTelegram"></dd></div>
+        <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Chat</dt><dd class="molecula-detalle__valor atomo-dato--codigo" data-campo="chat"></dd></div>
+        <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Vinculado desde</dt><dd class="molecula-detalle__valor" data-campo="vinculadoEn" data-formato="fechaHora"></dd></div>
+        <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Bot</dt><dd class="molecula-detalle__valor" data-campo="bot"></dd></div>
+      </dl>
+    </div>
+    <p class="atomo-texto--secundario" data-ocultar-si="vinculado">Su cuenta aún no recibe mensajes por Telegram. Genere un enlace, ábralo en Telegram y pulse <strong>Iniciar</strong>; el bot confirmará la vinculación.</p>
+    <p class="molecula-aviso molecula-aviso--advertencia" data-ocultar-si="botConfigurado"><span class="molecula-aviso__texto">El bot de Telegram no está configurado en el servidor. Pida al administrador que lo active.</span></p>
+    <div class="molecula-aviso molecula-aviso--info" data-enlace-generado hidden>
+      <p class="molecula-aviso__texto">Enlace válido por <strong data-campo="minutosVigencia"></strong> minutos: <a class="atomo-enlace" data-href-enlace href="#" target="_blank" rel="noopener noreferrer">abrir el bot en Telegram</a>. Luego pulse «Actualizar estado».</p>
+    </div>
+    <div class="molecula-grupo-botones molecula-grupo-botones--fila">
+      <button class="atomo-boton atomo-boton--primario atomo-boton--chico" type="button" data-generar-enlace data-ocultar-si="vinculado"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-link"></use></svg>Generar enlace</button>
+      <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-actualizar-vinculo><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Actualizar estado</button>
+      <button class="atomo-boton atomo-boton--peligro atomo-boton--chico" type="button" data-desvincular data-mostrar-si="vinculado">Desvincular</button>
+    </div>
+  </div>
+</section>
