@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alertas de stock · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./alertas-stock.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="productos.html">Productos</a> / <span aria-current="page">Alertas de stock</span></nav>
+          <h1 class="atomo-titulo--pagina">Alertas de stock</h1>
+          <p class="atomo-texto--secundario">Productos con existencia igual o menor al mínimo y a quién se avisa por correo.</p>
+        </div>
+      </div>
+      <div class="plantilla-contenido__dos-columnas">
+        <section class="organismo-tabla" id="tabla-alertas" aria-labelledby="alertas-titulo">
+          <h2 class="atomo-titulo--menor" id="alertas-titulo">Productos en alerta</h2>
+          <div class="organismo-tabla__desplazable">
+            <table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+              <thead><tr><th scope="col">Producto</th><th scope="col" class="organismo-tabla__numero">Existencia</th><th scope="col" class="organismo-tabla__numero">Mínimo</th><th scope="col">Nivel</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+              <tbody data-lista>
+                <template><tr><td><strong data-campo="nombre"></strong><span class="organismo-tabla__secundario atomo-dato--codigo" data-campo="codigo"></span></td><td class="organismo-tabla__numero" data-campo="existencia"></td><td class="organismo-tabla__numero" data-campo="stockMinimo"></td><td><span class="atomo-insignia" data-insignia="nivel"></span></td><td class="organismo-tabla__acciones"><a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="producto-detalle.html?id={id}">Ver</a><a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="../compras/compra-formulario.html?producto={id}" data-permiso="compras.crear">Comprar</a></td></tr></template>
+              </tbody>
+            </table>
+          </div>
+          <div data-parcial="estado-carga"></div>
+        </section>
+        <form class="organismo-tarjeta organismo-formulario" id="form-config" novalidate data-permiso="alertas_stock.configurar">
+          <h2 class="atomo-titulo--menor">Configuración de avisos</h2>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cfg-correos">Correos (uno por línea)</label><textarea class="atomo-campo atomo-campo--area" id="cfg-correos" name="correos" data-tipo="lineas" required rows="4" data-campo-api="correos"></textarea><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cfg-frecuencia">Frecuencia</label><select class="atomo-campo" id="cfg-frecuencia" name="frecuencia" required><option value="inmediata">Inmediata</option><option value="diaria">Diaria</option><option value="semanal">Semanal</option></select><p class="molecula-campo__error" hidden></p></div>
+          <label class="atomo-casilla atomo-casilla--interruptor"><input class="atomo-casilla__entrada" type="checkbox" name="activa" role="switch"> Avisos activos</label>
+          <p class="organismo-formulario__nota">Último envío: <span data-campo="ultimoEnvio" data-formato="fechaHora"></span></p>
+          <div class="organismo-formulario__acciones">
+            <button class="atomo-boton atomo-boton--secundario" type="button" data-enviar-resumen><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Enviar resumen ahora</button>
+            <button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
