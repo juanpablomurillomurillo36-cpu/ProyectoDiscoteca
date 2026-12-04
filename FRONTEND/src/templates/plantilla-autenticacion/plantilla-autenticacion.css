@@ -1,11 +1,25 @@
-/* Plantilla de autenticación. */
+/* Plantilla de autenticación: panel de marca animado a la izquierda y tarjeta del formulario. */
 .plantilla-autenticacion { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 100vh; }
-.plantilla-autenticacion__marca { display: flex; align-items: flex-end; padding: var(--esp-7); background: radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.25), transparent 45%), radial-gradient(circle at 70% 80%, rgba(90, 47, 160, 0.7), transparent 55%), var(--color-violeta); }
-.plantilla-autenticacion__lema { font-family: var(--fuente-titulos); font-size: clamp(2rem, 4vw, 3.4rem); color: var(--color-dorado-claro); }
+
+.plantilla-autenticacion__marca {
+  position: relative; display: grid; align-content: space-between; gap: var(--esp-6); overflow: hidden;
+  padding: var(--esp-7);
+  background: radial-gradient(circle at 70% 85%, rgba(90, 47, 160, 0.75), transparent 55%), linear-gradient(160deg, #2a1452, var(--color-violeta) 45%, #130a25);
+}
+.plantilla-autenticacion__luz { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.55; pointer-events: none; }
+.plantilla-autenticacion__luz--dorada { top: -6rem; left: -4rem; width: 22rem; height: 22rem; background: rgba(212, 175, 55, 0.45); animation: deriva 14s ease-in-out infinite; }
+.plantilla-autenticacion__luz--violeta { right: -6rem; bottom: 4rem; width: 26rem; height: 26rem; background: rgba(140, 80, 230, 0.55); animation: deriva 18s ease-in-out infinite reverse; }
+.plantilla-autenticacion__emblema { position: relative; display: grid; justify-items: start; gap: var(--esp-4); align-self: center; }
+.plantilla-autenticacion__logo { width: clamp(7rem, 11vw, 9.5rem); height: auto; animation: flotar 6s ease-in-out infinite, brillo 4s ease-in-out infinite; }
+.plantilla-autenticacion__nombre { font-family: var(--fuente-titulos); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 700; line-height: 1; letter-spacing: 0.18em; color: var(--color-blanco); }
+.plantilla-autenticacion__nombre span { display: block; margin-top: var(--esp-2); font-family: var(--fuente-texto); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.6em; color: var(--color-dorado-claro); }
+.plantilla-autenticacion__lema { position: relative; font-family: var(--fuente-titulos); font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-style: italic; color: var(--color-dorado-claro); }
+
 .plantilla-autenticacion__zona { display: grid; place-items: center; padding: var(--esp-6) var(--esp-4); }
-.plantilla-autenticacion__tarjeta { display: grid; gap: var(--esp-4); width: min(100%, 27rem); padding: var(--esp-6); background: var(--color-carbon); border: 1px solid var(--color-borde); border-radius: var(--radio-l); box-shadow: var(--sombra-suave); }
+.plantilla-autenticacion__tarjeta { display: grid; gap: var(--esp-4); width: min(100%, 27rem); padding: var(--esp-6); background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 30%), var(--color-carbon); border: 1px solid var(--color-borde); border-radius: var(--radio-l); box-shadow: var(--sombra-suave), 0 0 0 1px rgba(212, 175, 55, 0.06); }
 .plantilla-autenticacion__pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-2); font-size: 0.9rem; }
-@media (max-width: 800px) {
+
+@media (max-width: 899px) {
   .plantilla-autenticacion { grid-template-columns: 1fr; }
   .plantilla-autenticacion__marca { display: none; }
 }
