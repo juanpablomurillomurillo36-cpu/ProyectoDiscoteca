@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de compra · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./compra-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="compras.html">Compras</a> / <span aria-current="page">Detalle</span></nav>
+          <h1 class="atomo-titulo--pagina">Compra <span data-campo="numero"></span></h1>
+          <p class="atomo-texto--secundario"><span data-campo="proveedor.razonSocial"></span> · <span data-campo="fechaCompra" data-formato="fecha"></span> · <span class="atomo-insignia" data-insignia="estado"></span></p>
+        </div>
+        <div class="organismo-encabezado__acciones" data-acciones-estado>
+          <a class="atomo-boton atomo-boton--secundario" href="compras.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chevron-left"></use></svg>Volver</a>
+          <a class="atomo-boton atomo-boton--secundario" data-href="compra-formulario.html?id={id}" data-mostrar-si="editable" data-permiso="compras.editar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-edit"></use></svg>Editar</a>
+          <button class="atomo-boton atomo-boton--primario" type="button" data-estado="aprobada" data-mostrar-si="estadosSiguientes=aprobada" data-permiso="compras.cambiar_estado">Aprobar</button>
+          <button class="atomo-boton atomo-boton--primario" type="button" data-estado="pagada" data-mostrar-si="estadosSiguientes=pagada" data-permiso="compras.cambiar_estado">Marcar pagada</button>
+          <button class="atomo-boton atomo-boton--primario" type="button" data-estado="recibida" data-mostrar-si="estadosSiguientes=recibida" data-permiso="compras.cambiar_estado">Marcar recibida</button>
+          <button class="atomo-boton atomo-boton--peligro" type="button" data-estado="anulada" data-mostrar-si="estadosSiguientes=anulada" data-permiso="compras.cambiar_estado">Anular</button>
+        </div>
+      </div>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="molecula-aviso molecula-aviso--exito" data-aviso-guardada role="status" hidden><p class="molecula-aviso__texto">Compra guardada correctamente.</p></div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tabla" aria-labelledby="compra-prod-titulo">
+            <h2 class="atomo-titulo--menor" id="compra-prod-titulo">Productos</h2>
+            <p class="atomo-texto--secundario" data-campo="descripcion"></p>
+            <div class="organismo-tabla__desplazable">
+              <table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+                <thead><tr><th scope="col">Producto</th><th scope="col" class="organismo-tabla__numero">Cantidad</th><th scope="col" class="organismo-tabla__numero">Costo unitario</th><th scope="col" class="organismo-tabla__numero">Subtotal</th></tr></thead>
+                <tbody data-lista="productos">
+                  <template><tr><td><span data-campo="producto"></span><span class="organismo-tabla__secundario atomo-dato--codigo" data-campo="codigo"></span></td><td class="organismo-tabla__numero" data-campo="cantidad"></td><td class="organismo-tabla__numero" data-campo="costoUnitario" data-formato="moneda"></td><td class="organismo-tabla__numero" data-campo="subtotal" data-formato="moneda"></td></tr></template>
+                </tbody>
+                <tfoot><tr><th scope="row" colspan="3">Total</th><td class="organismo-tabla__numero atomo-dato--fuerte" data-campo="total" data-formato="moneda"></td></tr></tfoot>
+              </table>
+            </div>
+          </section>
+          <div class="plantilla-contenido__pila">
+            <section class="organismo-tarjeta" aria-labelledby="compra-hist-titulo">
+              <h2 class="atomo-titulo--menor" id="compra-hist-titulo">Historial de estados</h2>
+              <ol class="molecula-detalle" data-lista="historialEstados">
+                <template><li class="molecula-detalle__fila"><span class="molecula-detalle__termino"><span data-campo="fecha" data-formato="fechaHora"></span></span><span class="molecula-detalle__valor"><span data-campo="estadoAnterior" data-formato="legible"></span> → <span class="atomo-insignia" data-insignia="estadoNuevo"></span></span><span class="organismo-tabla__secundario" data-campo="comentario"></span></li></template>
+              </ol>
+              <p class="atomo-texto--secundario" data-vacio-lista hidden>La compra no ha cambiado de estado.</p>
+            </section>
+            <section class="organismo-tarjeta" aria-labelledby="compra-adj-titulo">
+              <h2 class="atomo-titulo--menor" id="compra-adj-titulo">Facturas y soportes</h2>
+              <ul class="molecula-grupo-botones" data-lista="adjuntos">
+                <template><li><a class="atomo-enlace" data-href="{url}" target="_blank" rel="noopener noreferrer"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg><span data-campo="nombreArchivo"></span></a> <span class="organismo-tabla__secundario" data-campo="tamanoBytes" data-formato="bytes"></span></li></template>
+              </ul>
+              <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin adjuntos.</p>
+              <form class="organismo-formulario" id="form-adjunto" novalidate data-permiso="compras.crear">
+                <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta" for="adj-archivo">Archivo</label><input class="atomo-campo" id="adj-archivo" type="file" accept=".pdf,.jpg,.png" data-ignorar></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="adj-url">URL del archivo</label><input class="atomo-campo" id="adj-url" name="url" type="url" required placeholder="https://…"><p class="molecula-campo__error" hidden></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="adj-nombre">Nombre</label><input class="atomo-campo" id="adj-nombre" name="nombreArchivo" required maxlength="150"><p class="molecula-campo__error" hidden></p></div>
+                <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="adj-tamano">Tamaño (bytes)</label><input class="atomo-campo" id="adj-tamano" name="tamanoBytes" type="number" min="1" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+                <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--primario atomo-boton--chico" type="submit">Adjuntar</button></div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>

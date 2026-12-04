@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de compras · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-compras.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Inventario / <span aria-current="page">Reporte de compras</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de compras</h1>
+          <p class="atomo-texto--secundario">Total comprado agrupado por periodo y proveedor.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-periodo">Agrupar por</label><select class="atomo-campo" id="rep-periodo" name="periodo"><option value="mensual">Mes</option><option value="diario">Día</option><option value="semanal">Semana</option><option value="anual">Año</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-desde">Desde</label><input class="atomo-campo" id="rep-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-hasta">Hasta</label><input class="atomo-campo" id="rep-hasta" name="hasta" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-proveedor">Proveedor</label><select class="atomo-campo" id="rep-proveedor" name="proveedor"><option value="">Todos</option><template><option></option></template></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rep-estado">Estado</label><select class="atomo-campo" id="rep-estado" name="estado"><option value="">Todos menos anuladas</option><option value="pendiente">Pendiente</option><option value="aprobada">Aprobada</option><option value="pagada">Pagada</option><option value="recibida">Recibida</option><option value="anulada">Anulada</option></select></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Total comprado</p><p class="molecula-tarjeta-dato__valor" data-campo="totalComprado" data-formato="moneda"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Número de compras</p><p class="molecula-tarjeta-dato__valor" data-campo="numeroCompras" data-formato="numero"></p></article>
+        </div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tabla" aria-labelledby="rep-compras-titulo">
+            <h2 class="atomo-titulo--menor" id="rep-compras-titulo">Compras</h2>
+            <div class="organismo-tabla__desplazable">
+              <table class="organismo-tabla__tabla">
+                <thead><tr><th scope="col">Número</th><th scope="col">Fecha</th><th scope="col">Proveedor</th><th scope="col" class="organismo-tabla__numero">Total</th><th scope="col">Estado</th></tr></thead>
+                <tbody data-lista="compras">
+                  <template><tr><td class="atomo-dato--codigo" data-campo="numero"></td><td data-campo="fechaCompra" data-formato="fecha"></td><td data-campo="proveedor.razonSocial"></td><td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template>
+                </tbody>
+              </table>
+            </div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin compras en el periodo.</p>
+          </section>
+          <section class="organismo-tabla" aria-labelledby="rep-periodo-titulo">
+            <h2 class="atomo-titulo--menor" id="rep-periodo-titulo">Por periodo (<span data-campo="periodo" data-formato="legible"></span>)</h2>
+            <div class="organismo-tabla__desplazable">
+              <table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+                <thead><tr><th scope="col">Periodo</th><th scope="col" class="organismo-tabla__numero">Compras</th><th scope="col" class="organismo-tabla__numero">Total</th></tr></thead>
+                <tbody data-lista="porPeriodo">
+                  <template><tr><td data-campo="periodo"></td><td class="organismo-tabla__numero" data-campo="compras"></td><td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td></tr></template>
+                </tbody>
+              </table>
+            </div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin datos.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
