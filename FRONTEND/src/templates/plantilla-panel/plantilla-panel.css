@@ -3,6 +3,6 @@
 .plantilla-panel__principal { min-height: 100vh; margin-left: var(--ancho-menu); }
 .plantilla-panel__contenido { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-5); align-content: start; max-width: 1280px; padding: var(--esp-5) clamp(var(--esp-3), 3vw, var(--esp-6)) var(--esp-7); outline: none; }
 .plantilla-panel__fallo { margin: var(--esp-5); padding: var(--esp-4); border: 1px solid var(--estado-error); border-radius: var(--radio-m); color: var(--estado-error); background: rgba(240, 112, 122, 0.08); }
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   .plantilla-panel__principal { margin-left: 0; }
 }

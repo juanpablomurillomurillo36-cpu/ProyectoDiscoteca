@@ -1,6 +1,6 @@
 /* Átomo: insignia de estado. */
 .atomo-insignia {
-  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.12rem 0.6rem;
+  display: inline-flex; align-items: center; justify-self: start; width: fit-content; gap: 0.35rem; padding: 0.12rem 0.6rem;
   border: 1px solid currentColor; border-radius: 999px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; color: var(--color-gris);
 }
 .atomo-insignia::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; }

@@ -7,7 +7,11 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--color-negro);
+  background:
+    radial-gradient(1100px 600px at 105% -10%, rgba(90, 47, 160, 0.2), transparent 60%),
+    radial-gradient(900px 520px at -10% 110%, rgba(212, 175, 55, 0.06), transparent 60%),
+    var(--color-negro);
+  background-attachment: fixed;
   color: var(--color-blanco);
   font-family: var(--fuente-texto);
   font-size: 1rem;
@@ -28,6 +32,8 @@ dialog { color: inherit; }
 
 /* Mientras se verifica la sesión no se muestra contenido protegido */
 body[aria-busy="true"] .plantilla-panel__contenido { visibility: hidden; }
+
+::selection { background: rgba(212, 175, 55, 0.35); color: var(--color-blanco); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

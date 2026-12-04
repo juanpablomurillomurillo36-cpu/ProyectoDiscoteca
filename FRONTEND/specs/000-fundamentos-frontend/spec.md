@@ -35,7 +35,7 @@
 ## Reglas de implementación (no negociables)
 
 1. HTML5, CSS3 y JavaScript vanilla (módulos ES). Sin frameworks, librerías, npm ni bundlers.
-2. Atomic Design: `src/atoms`, `src/molecules`, `src/organisms`, `src/templates`, `src/pages`; cada componente con su `.html`, `.css` y `.js`.
+2. Atomic Design: `src/atoms`, `src/molecules`, `src/organisms`, `src/templates`, `src/pages`; cada componente con su `.html` y su `.css`, y un `.js` solo si tiene comportamiento (sin código muerto).
 3. El JS **no construye componentes**: solo clona `<template>` ya escritos o incluye parciales `.html` fijos.
 4. El JS solo asigna `textContent`, `value`, `src`, `href`, clases de estado, `hidden`, `disabled`, `checked`, `setCustomValidity` y `aria-*`. No escribe `innerHTML` armado, `style`, `className`, `dataset` ni atributos de validación.
 5. Solo `src/services/*.js` llama a `fetch` (a través de `src/services/api.js`).

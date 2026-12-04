@@ -22,17 +22,28 @@ export function prepararMenu(menu, { esCliente }) {
   });
 }
 
-/** Botón hamburguesa (barra superior) que abre/cierra el menú en pantallas pequeñas. */
+/**
+ * Botón hamburguesa (barra superior) que abre/cierra el menú en pantallas pequeñas.
+ * Se cierra con Escape, al tocar fuera del menú o al elegir un enlace.
+ */
 export function conectarMenuMovil(menu, boton) {
+  const cerrar = ({ devolverFoco = false } = {}) => {
+    if (!menu.classList.contains('esta-abierto')) return;
+    menu.classList.remove('esta-abierto');
+    boton?.setAttribute('aria-expanded', 'false');
+    if (devolverFoco) boton?.focus();
+  };
+
   boton?.addEventListener('click', () => {
     const abierto = menu.classList.toggle('esta-abierto');
     boton.setAttribute('aria-expanded', String(abierto));
+    if (abierto) menu.querySelector('.es-activo')?.scrollIntoView({ block: 'center' });
   });
   document.addEventListener('keydown', (evento) => {
-    if (evento.key === 'Escape' && menu.classList.contains('esta-abierto')) {
-      menu.classList.remove('esta-abierto');
-      boton?.setAttribute('aria-expanded', 'false');
-      boton?.focus();
-    }
+    if (evento.key === 'Escape') cerrar({ devolverFoco: true });
+  });
+  document.addEventListener('click', (evento) => {
+    const fuera = !menu.contains(evento.target) && !boton?.contains(evento.target);
+    if (fuera || evento.target.closest('.organismo-menu__enlace')) cerrar();
   });
 }
