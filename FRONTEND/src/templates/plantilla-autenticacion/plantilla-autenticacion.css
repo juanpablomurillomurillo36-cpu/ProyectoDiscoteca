@@ -1,0 +1,11 @@
+/* Plantilla de autenticación. */
+.plantilla-autenticacion { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 100vh; }
+.plantilla-autenticacion__marca { display: flex; align-items: flex-end; padding: var(--esp-7); background: radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.25), transparent 45%), radial-gradient(circle at 70% 80%, rgba(90, 47, 160, 0.7), transparent 55%), var(--color-violeta); }
+.plantilla-autenticacion__lema { font-family: var(--fuente-titulos); font-size: clamp(2rem, 4vw, 3.4rem); color: var(--color-dorado-claro); }
+.plantilla-autenticacion__zona { display: grid; place-items: center; padding: var(--esp-6) var(--esp-4); }
+.plantilla-autenticacion__tarjeta { display: grid; gap: var(--esp-4); width: min(100%, 27rem); padding: var(--esp-6); background: var(--color-carbon); border: 1px solid var(--color-borde); border-radius: var(--radio-l); box-shadow: var(--sombra-suave); }
+.plantilla-autenticacion__pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-2); font-size: 0.9rem; }
+@media (max-width: 800px) {
+  .plantilla-autenticacion { grid-template-columns: 1fr; }
+  .plantilla-autenticacion__marca { display: none; }
+}

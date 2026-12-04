@@ -1,0 +1,24 @@
+<!-- Organismo: líneas de detalle (compras, pedidos, ventas). Cada línea se CLONA del
+     <template> y lista-lineas.js solo cambia value/textContent/disabled de sus nodos. -->
+<fieldset class="organismo-lineas" data-lineas-raiz>
+  <legend class="atomo-titulo--menor">Productos</legend>
+  <div class="organismo-tabla__desplazable">
+    <table class="organismo-tabla__tabla organismo-lineas__tabla">
+      <thead><tr><th scope="col">Producto</th><th scope="col">Cantidad</th><th scope="col">Precio unitario</th><th scope="col" class="organismo-tabla__numero">Subtotal</th><th scope="col"><span class="atomo-solo-lectores">Quitar</span></th></tr></thead>
+      <tbody data-lineas>
+        <template>
+          <tr class="organismo-lineas__linea">
+            <td><select class="atomo-campo atomo-campo--chico" data-campo-linea="idProducto" data-tipo="entero" aria-label="Producto" required><option value="">Seleccione…</option><template><option></option></template></select></td>
+            <td><input class="atomo-campo atomo-campo--chico" data-campo-linea="cantidad" data-tipo="entero" type="number" min="1" step="1" value="1" aria-label="Cantidad" required></td>
+            <td><input class="atomo-campo atomo-campo--chico" data-campo-linea="precioUnitario" data-tipo="numero" type="number" min="0" step="0.01" aria-label="Precio unitario" required></td>
+            <td class="organismo-tabla__numero" data-subtotal>$ 0</td>
+            <td class="organismo-tabla__acciones"><button class="atomo-boton atomo-boton--icono atomo-boton--fantasma" type="button" data-quitar-linea aria-label="Quitar línea"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-trash"></use></svg></button></td>
+          </tr>
+        </template>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="3">Total</th><td class="organismo-tabla__numero atomo-dato--fuerte" data-total>$ 0</td><td></td></tr></tfoot>
+    </table>
+  </div>
+  <p class="molecula-campo__error" data-error-lineas hidden></p>
+  <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-agregar-linea><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Agregar producto</button>
+</fieldset>

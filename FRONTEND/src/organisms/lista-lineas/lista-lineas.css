@@ -1,0 +1,6 @@
+/* Organismo: líneas de detalle editables. */
+.organismo-lineas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-3); min-width: 0; min-inline-size: 0; padding: 0; border: 0; }
+.organismo-lineas__tabla { min-width: 36rem; }
+.organismo-lineas__tabla td { padding: 0.4rem 0.5rem; }
+.organismo-lineas__tabla tfoot th { text-align: right; padding: 0.6rem 0.7rem; font-size: 0.85rem; }
+.organismo-lineas__tabla tfoot td { padding: 0.6rem 0.7rem; }

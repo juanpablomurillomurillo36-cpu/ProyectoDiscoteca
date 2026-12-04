@@ -1,0 +1,8 @@
+/* Organismo: modal (<dialog> nativo). */
+.organismo-modal { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; background: var(--color-carbon); border: 1px solid var(--color-borde); border-radius: var(--radio-l); box-shadow: var(--sombra-suave); }
+.organismo-modal--ancho { width: min(60rem, calc(100vw - 2rem)); }
+.organismo-modal--chico { width: min(28rem, calc(100vw - 2rem)); }
+.organismo-modal::backdrop { background: rgba(5, 3, 10, 0.72); backdrop-filter: blur(3px); }
+.organismo-modal__caja { display: grid; gap: var(--esp-4); padding: var(--esp-5); }
+.organismo-modal__cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--esp-3); }
+.organismo-modal__texto { color: var(--color-gris); }

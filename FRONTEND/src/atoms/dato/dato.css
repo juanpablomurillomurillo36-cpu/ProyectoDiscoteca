@@ -1,0 +1,8 @@
+/* Átomo: dato (valor con formato). */
+.atomo-dato { font-variant-numeric: tabular-nums; }
+.atomo-dato--fuerte { font-weight: 600; color: var(--color-blanco); }
+.atomo-dato--secundario { color: var(--color-gris); font-size: 0.88rem; }
+.atomo-dato--grande { font-family: var(--fuente-titulos); font-size: 1.9rem; line-height: 1.1; }
+.atomo-dato--positivo { color: var(--estado-ok); }
+.atomo-dato--negativo { color: var(--estado-error); }
+.atomo-dato--codigo { font-family: Consolas, "Courier New", monospace; font-size: 0.86rem; letter-spacing: 0.02em; }
