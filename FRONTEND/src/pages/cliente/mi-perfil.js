@@ -1,0 +1,31 @@
+/**
+ * Mi perfil (cliente · spec 007 HU-48, 009 HU-59, 018 HU-132b): datos de contacto editables, QR de
+ * ingreso dibujado en el lienzo, últimos ingresos y vínculo con Telegram. 422 correo o teléfono inválidos.
+ */
+import { montarPanel } from '../../templates/plantilla-panel/plantilla-panel.js';
+import { bloqueDeDatos, estadoDe, pintarListas } from '../../templates/plantilla-contenido/plantilla-contenido.js';
+import { miPerfil } from '../../services/clientes.service.js';
+import { conectarFormulario, rellenarFormulario } from '../../organisms/formulario/formulario.js';
+import { conectarVinculoTelegram } from '../../organisms/vinculo-telegram/vinculo-telegram.js';
+import { rellenar } from '../../atoms/dato/dato.js';
+import { pintarQr } from '../../atoms/codigo-qr/codigo-qr.js';
+
+await montarPanel({ permiso: 'clientes.perfil', titulo: 'Mi perfil' });
+const main = document.getElementById('contenido');
+const form = document.getElementById('form-perfil');
+
+function pintar(datos) {
+  rellenar(main, datos);
+  pintarListas(main, datos);
+  rellenarFormulario(form, datos);
+  if (datos.qr?.token) pintarQr(main.querySelector('[data-qr]'), datos.qr.token, `Código QR de ingreso de ${datos.nombreCompleto}`);
+}
+const bloque = bloqueDeDatos({
+  estado: estadoDe(main),
+  contenido: main.querySelector('[data-contenido]'),
+  cargar: () => miPerfil.obtener(),
+  pintar: ({ datos }) => pintar(datos)
+});
+conectarFormulario(form, { enviar: (datos) => miPerfil.actualizar(datos), alExito: () => bloque.recargar() });
+await bloque.recargar();
+conectarVinculoTelegram(main.querySelector('.organismo-vinculo')).cargar();
