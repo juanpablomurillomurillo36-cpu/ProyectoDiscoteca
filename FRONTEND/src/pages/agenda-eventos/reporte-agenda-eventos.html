@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de agenda de eventos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-agenda-eventos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Eventos / <span aria-current="page">Reporte de agenda</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de agenda de eventos</h1>
+          <p class="atomo-texto--secundario">Actividades agrupadas por empleado, servicio, fecha o estado.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rae-agrupar">Agrupar por</label><select class="atomo-campo" id="rae-agrupar" name="agrupar"><option value="estado">Estado</option><option value="empleado">Empleado</option><option value="servicio">Servicio</option><option value="fecha">Fecha</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rae-evento">Evento</label><select class="atomo-campo" id="rae-evento" name="evento"><option value="">Todos</option><template><option></option></template></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rae-desde">Desde</label><input class="atomo-campo" id="rae-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rae-hasta">Hasta</label><input class="atomo-campo" id="rae-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Actividades</p><p class="molecula-tarjeta-dato__valor" data-campo="total" data-formato="numero"></p></article>
+        </div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tabla" aria-labelledby="rae-g-titulo"><h2 class="atomo-titulo--menor" id="rae-g-titulo">Grupos</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Grupo</th><th scope="col" class="organismo-tabla__numero">Actividades</th></tr></thead>
+            <tbody data-lista="grupos"><template><tr><td data-campo="grupo" data-formato="legible"></td><td class="organismo-tabla__numero" data-campo="total"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin datos.</p></section>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="rae-a-titulo"><h2 class="atomo-titulo--menor" id="rae-a-titulo">Actividades</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla"><thead><tr><th scope="col">Grupo</th><th scope="col">Actividad</th><th scope="col">Evento</th><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col">Estado</th></tr></thead>
+          <tbody data-lista="filas"><template><tr><td data-campo="grupo" data-formato="legible"></td><td><a class="atomo-enlace" data-href="actividad-detalle.html?id={id}" data-campo="titulo"></a></td><td data-campo="evento"></td><td data-campo="inicio" data-formato="fechaHora"></td><td data-campo="fin" data-formato="fechaHora"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody></table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin actividades para estos filtros.</p></section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
