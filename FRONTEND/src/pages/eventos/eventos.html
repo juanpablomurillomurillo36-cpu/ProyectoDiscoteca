@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./eventos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Eventos / <span aria-current="page">Eventos</span></nav>
+          <h1 class="atomo-titulo--pagina">Eventos</h1>
+          <p class="atomo-texto--secundario">Noches temáticas y fiestas privadas. Los eventos programados aparecen en la cartelera pública.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="eventos.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo evento</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-eventos" aria-labelledby="ev-titulo">
+        <h2 class="atomo-solo-lectores" id="ev-titulo">Eventos</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="ev-q">Buscar evento</label><input class="atomo-campo" id="ev-q" name="q" type="search" placeholder="Nombre o código…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ev-tipo">Tipo</label><select class="atomo-campo" id="ev-tipo" name="tipo"><option value="">Todos</option><option value="tematico">Temático</option><option value="fiesta_privada">Fiesta privada</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ev-estado">Estado</label><select class="atomo-campo" id="ev-estado" name="estado"><option value="">Todos</option><option value="solicitado">Solicitado</option><option value="programado">Programado</option><option value="en_curso">En curso</option><option value="finalizado">Finalizado</option><option value="cancelado">Cancelado</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ev-desde">Desde</label><input class="atomo-campo" id="ev-desde" name="desde" type="date"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="ev-hasta">Hasta</label><input class="atomo-campo" id="ev-hasta" name="hasta" type="date"></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Evento</th><th scope="col">Inicio</th><th scope="col">Tipo</th><th scope="col">Temática</th><th scope="col" class="organismo-tabla__numero">Aforo</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><a class="atomo-enlace" data-href="evento-detalle.html?id={id}"><strong data-campo="nombre"></strong></a><span class="organismo-tabla__secundario"><span class="atomo-dato--codigo" data-campo="codigo"></span> <span data-mostrar-si="cliente">· <span data-campo="cliente.nombreCompleto"></span></span></span></td>
+            <td><span data-campo="inicio" data-formato="fechaHora"></span><span class="organismo-tabla__secundario">hasta <span data-campo="fin" data-formato="fechaHora"></span></span></td>
+            <td data-campo="tipo" data-formato="legible"></td>
+            <td data-campo="tematica"></td>
+            <td class="organismo-tabla__numero" data-campo="capacidadMaxima"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones">
+              <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="evento-detalle.html?id={id}">Ver</a>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-mostrar-si="estado=solicitado|programado|en_curso" data-permiso="eventos.editar">Editar</button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-evento" aria-labelledby="dialogo-evento-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-evento-titulo" data-titulo-dialogo>Nuevo evento</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <p class="molecula-campo__ayuda" data-aviso-en-curso hidden>El evento está en curso: solo se pueden cambiar aforo, descripción, ubicación y hora de fin.</p>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="evf-nombre">Nombre</label><input class="atomo-campo" id="evf-nombre" name="nombre" required minlength="3" maxlength="100"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="evf-tipo">Tipo</label><select class="atomo-campo" id="evf-tipo" name="tipo" required><option value="tematico">Temático</option><option value="fiesta_privada">Fiesta privada</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="evf-cliente">Cliente (fiesta privada)</label><select class="atomo-campo" id="evf-cliente" name="idCliente" data-tipo="entero" data-vacio="null"><option value="">Ninguno</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="evf-ini">Inicio</label><input class="atomo-campo" id="evf-ini" name="inicio" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="evf-fin">Fin</label><input class="atomo-campo" id="evf-fin" name="fin" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="evf-cap">Aforo máximo</label><input class="atomo-campo" id="evf-cap" name="capacidadMaxima" type="number" min="1" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="evf-ubic">Ubicación</label><input class="atomo-campo" id="evf-ubic" name="ubicacion" maxlength="150" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="evf-estado">Registrar como</label><select class="atomo-campo" id="evf-estado" name="estado" data-solo-crear><option value="programado">Programado (visible en cartelera)</option><option value="solicitado">Solicitado (por aprobar)</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="evf-img">URL de la imagen</label><input class="atomo-campo" id="evf-img" name="imagenUrl" type="url" maxlength="500" placeholder="https://…" data-vacio="null"><p class="molecula-campo__ayuda">JPG, PNG o WEBP de hasta 2 MB; se muestra en la cartelera.</p><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="evf-desc">Descripción</label><textarea class="atomo-campo atomo-campo--area" id="evf-desc" name="descripcion" maxlength="1000" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
