@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de venta · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./venta-detalle.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="organismo-encabezado">
+          <div class="organismo-encabezado__textos">
+            <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="ventas.html">Ventas</a> / <span aria-current="page" data-campo="numeroComprobante"></span></nav>
+            <h1 class="atomo-titulo--pagina">Venta <span data-campo="numeroComprobante"></span></h1>
+            <p class="atomo-texto--secundario"><span class="atomo-insignia" data-insignia="estado"></span> · <span data-campo="fechaHora" data-formato="fechaHora"></span> · <span data-campo="metodoPago" data-formato="legible"></span></p>
+          </div>
+          <div class="organismo-encabezado__acciones molecula-grupo-botones molecula-grupo-botones--fila" data-transiciones data-permiso="ventas.cambiar_estado">
+            <button class="atomo-boton atomo-boton--primario" type="button" data-estado="pagada" data-mostrar-si="estadosSiguientes=pagada">Registrar pago</button>
+            <button class="atomo-boton atomo-boton--peligro" type="button" data-estado="anulada" data-mostrar-si="estadosSiguientes=anulada">Anular venta</button>
+          </div>
+        </div>
+        <div class="molecula-aviso molecula-aviso--exito" data-aviso-guardada role="status" hidden><p class="molecula-aviso__texto" data-texto-guardada>Venta registrada correctamente.</p></div>
+        <div class="molecula-aviso molecula-aviso--advertencia" data-aviso-advertencia role="status" hidden><p class="molecula-aviso__texto" data-texto-advertencia></p></div>
+        <div class="molecula-aviso molecula-aviso--error" role="status" data-mostrar-si="estado=anulada"><p class="molecula-aviso__texto">Anulada: <span data-campo="motivoAnulacion"></span></p></div>
+        <div class="plantilla-contenido__dos-columnas">
+          <section class="organismo-tabla" aria-labelledby="vd-items-titulo">
+            <h2 class="atomo-titulo--menor" id="vd-items-titulo">Ítems</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+              <thead><tr><th scope="col">Ítem</th><th scope="col" class="organismo-tabla__numero">Cant.</th><th scope="col" class="organismo-tabla__numero">Precio</th><th scope="col" class="organismo-tabla__numero">Descuento</th><th scope="col" class="organismo-tabla__numero">Total</th></tr></thead>
+              <tbody data-lista="items"><template><tr><td><span data-campo="nombre"></span><span class="organismo-tabla__secundario" data-campo="tipo" data-formato="legible"></span></td><td class="organismo-tabla__numero" data-campo="cantidad"></td><td class="organismo-tabla__numero" data-campo="precioUnitario" data-formato="moneda"></td><td class="organismo-tabla__numero" data-campo="descuento" data-formato="moneda"></td><td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td></tr></template></tbody>
+            </table></div>
+          </section>
+          <section class="organismo-tarjeta" aria-labelledby="vd-tot-titulo">
+            <h2 class="atomo-titulo--menor" id="vd-tot-titulo">Totales</h2>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Cliente</dt><dd class="molecula-detalle__valor"><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={cliente.id}" data-campo="cliente.nombreCompleto" data-mostrar-si="cliente.id"></a><span data-ocultar-si="cliente.id" data-campo="cliente.nombreCompleto"></span></dd></div>
+              <div class="molecula-detalle__fila" data-mostrar-si="idPedido"><dt class="molecula-detalle__termino">Pedido</dt><dd class="molecula-detalle__valor"><a class="atomo-enlace" data-href="../pedidos/pedido-detalle.html?id={idPedido}">Ver pedido</a></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Subtotal</dt><dd class="molecula-detalle__valor" data-campo="subtotal" data-formato="moneda"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Descuento</dt><dd class="molecula-detalle__valor" data-campo="descuento" data-formato="moneda"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Impuesto</dt><dd class="molecula-detalle__valor" data-campo="impuesto" data-formato="moneda"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Total</dt><dd class="molecula-detalle__valor atomo-dato--fuerte" data-campo="total" data-formato="moneda"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Puntos otorgados</dt><dd class="molecula-detalle__valor" data-campo="puntosOtorgados" data-formato="puntos"></dd></div>
+            </dl>
+          </section>
+        </div>
+        <section class="organismo-tarjeta" aria-labelledby="vd-comp-titulo" data-mostrar-si="estado=pagada">
+          <div class="organismo-tarjeta__cabecera">
+            <h2 class="atomo-titulo--menor" id="vd-comp-titulo">Comprobante</h2>
+            <div class="molecula-grupo-botones molecula-grupo-botones--fila">
+              <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-enviar-comprobante data-mostrar-si="cliente.id"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Enviar por correo</button>
+              <button class="atomo-boton atomo-boton--primario atomo-boton--chico" type="button" data-imprimir><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Imprimir</button>
+            </div>
+          </div>
+          <p class="atomo-texto--secundario" data-cargando-comprobante>Cargando comprobante…</p>
+          <div data-parcial="comprobante" data-comprobante></div>
+        </section>
+        <section class="organismo-tabla" aria-labelledby="vd-hist-titulo">
+          <h2 class="atomo-titulo--menor" id="vd-hist-titulo">Historial</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Acción</th><th scope="col">Cambio</th><th scope="col" class="organismo-tabla__numero">Por (id)</th></tr></thead>
+            <tbody data-lista="historial"><template><tr><td data-campo="fechaHora" data-formato="fechaHora"></td><td data-campo="accion" data-formato="legible"></td><td><span class="organismo-tabla__secundario" data-campo="valorAnterior" data-formato="pares"></span><span data-campo="valorNuevo" data-formato="pares"></span></td><td class="organismo-tabla__numero" data-campo="idUsuario"></td></tr></template></tbody>
+          </table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin cambios registrados.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
