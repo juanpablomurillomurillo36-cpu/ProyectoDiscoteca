@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de ventas · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./reporte-ventas.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Ventas / <span aria-current="page">Reporte de ventas</span></nav>
+          <h1 class="atomo-titulo--pagina">Reporte de ventas</h1>
+          <p class="atomo-texto--secundario">Total vendido, ticket promedio, descuentos, ventas por periodo y método de pago, y productos más vendidos.</p>
+        </div>
+      </div>
+      <form class="organismo-tarjeta plantilla-contenido__rango" id="filtros-reporte" novalidate>
+        <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rv-periodo">Agrupar por</label><select class="atomo-campo" id="rv-periodo" name="periodo"><option value="diario">Día</option><option value="semanal">Semana</option><option value="mensual">Mes</option><option value="anual">Año</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rv-metodo">Método</label><select class="atomo-campo" id="rv-metodo" name="metodo"><option value="">Todos</option><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option><option value="mixto">Mixto</option></select></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rv-desde">Desde</label><input class="atomo-campo" id="rv-desde" name="desde" type="date"></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta" for="rv-hasta">Hasta</label><input class="atomo-campo" id="rv-hasta" name="hasta" type="date"></div>
+        <button class="atomo-boton atomo-boton--primario" type="submit"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-refresh"></use></svg>Generar</button>
+      </form>
+      <div data-parcial="estado-carga"></div>
+      <div class="plantilla-contenido" data-contenido hidden>
+        <div class="plantilla-contenido__indicadores">
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Total vendido</p><p class="molecula-tarjeta-dato__valor" data-campo="totalVendido" data-formato="moneda"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Ventas</p><p class="molecula-tarjeta-dato__valor" data-campo="cantidadVentas" data-formato="numero"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Ticket promedio</p><p class="molecula-tarjeta-dato__valor" data-campo="ticketPromedio" data-formato="moneda"></p></article>
+          <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Descuentos</p><p class="molecula-tarjeta-dato__valor" data-campo="totalDescuentos" data-formato="moneda"></p></article>
+        </div>
+        <div class="plantilla-contenido__mitades">
+          <section class="organismo-tabla" aria-labelledby="rv-per-titulo"><h2 class="atomo-titulo--menor" id="rv-per-titulo">Por periodo</h2>
+            <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Periodo</th><th scope="col" class="organismo-tabla__numero">Ventas</th><th scope="col" class="organismo-tabla__numero">Total</th></tr></thead>
+            <tbody data-lista="porPeriodo"><template><tr><td data-campo="periodo"></td><td class="organismo-tabla__numero" data-campo="ventas"></td><td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td></tr></template></tbody></table></div>
+            <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin ventas en el periodo.</p></section>
+          <section class="organismo-tabla" aria-labelledby="rv-met-titulo"><h2 class="atomo-titulo--menor" id="rv-met-titulo">Por método de pago</h2>
+            <dl class="molecula-detalle">
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Efectivo</dt><dd class="molecula-detalle__valor" data-campo="porMetodoPago.efectivo" data-formato="moneda"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Tarjeta</dt><dd class="molecula-detalle__valor" data-campo="porMetodoPago.tarjeta" data-formato="moneda"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Transferencia</dt><dd class="molecula-detalle__valor" data-campo="porMetodoPago.transferencia" data-formato="moneda"></dd></div>
+              <div class="molecula-detalle__fila"><dt class="molecula-detalle__termino">Mixto</dt><dd class="molecula-detalle__valor" data-campo="porMetodoPago.mixto" data-formato="moneda"></dd></div>
+            </dl></section>
+        </div>
+        <section class="organismo-tabla" aria-labelledby="rv-prod-titulo"><h2 class="atomo-titulo--menor" id="rv-prod-titulo">Productos más vendidos</h2>
+          <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta"><thead><tr><th scope="col">Producto</th><th scope="col" class="organismo-tabla__numero">Cantidad</th><th scope="col" class="organismo-tabla__numero">Total</th></tr></thead>
+          <tbody data-lista="productosMasVendidos"><template><tr><td><a class="atomo-enlace" data-href="../productos/producto-detalle.html?id={idProducto}" data-campo="producto"></a></td><td class="organismo-tabla__numero" data-campo="cantidad"></td><td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td></tr></template></tbody></table></div>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin ventas en el periodo.</p></section>
+      </div>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
