@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicios · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./servicios.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Operación / <span aria-current="page">Servicios</span></nav>
+          <h1 class="atomo-titulo--pagina">Servicios</h1>
+          <p class="atomo-texto--secundario">Alquiler de espacios y servicios adicionales que se ofrecen en reservas, eventos y ventas.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="servicios.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo servicio</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-servicios" aria-labelledby="serv-titulo">
+        <h2 class="atomo-solo-lectores" id="serv-titulo">Servicios</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="serv-q">Buscar servicio</label><input class="atomo-campo" id="serv-q" name="q" type="search" placeholder="Nombre o descripción…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="serv-cat">Categoría</label><select class="atomo-campo" id="serv-cat" name="categoria"><option value="">Todas</option><option value="alquiler_espacio">Alquiler de espacio</option><option value="servicio_adicional">Servicio adicional</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="serv-estado">Estado</label><select class="atomo-campo" id="serv-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="serv-orden">Ordenar por</label><select class="atomo-campo" id="serv-orden" name="sort"><option value="nombre">Nombre</option><option value="precio">Menor precio</option><option value="-precio">Mayor precio</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col"><span class="atomo-solo-lectores">Imagen</span></th><th scope="col">Servicio</th><th scope="col">Categoría</th><th scope="col" class="organismo-tabla__numero">Precio</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><img class="organismo-tabla__miniatura" data-src="imagenUrl" alt="" width="56" height="40" loading="lazy" hidden></td>
+            <td><strong data-campo="nombre"></strong><span class="organismo-tabla__secundario" data-campo="descripcion"></span></td>
+            <td data-campo="categoria" data-formato="legible"></td>
+            <td class="organismo-tabla__numero" data-campo="precio" data-formato="moneda"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones">
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-permiso="servicios.editar" data-etiqueta="Editar {nombre}">Editar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=activo" data-permiso="servicios.cambiar_estado">Inactivar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=inactivo" data-permiso="servicios.cambiar_estado">Activar</button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-servicio" aria-labelledby="dialogo-servicio-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-servicio-titulo" data-titulo-dialogo>Nuevo servicio</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="srv-nombre">Nombre</label><input class="atomo-campo" id="srv-nombre" name="nombre" required minlength="2" maxlength="100"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="srv-cat">Categoría</label><select class="atomo-campo" id="srv-cat" name="categoria" required><option value="">Seleccione…</option><option value="alquiler_espacio">Alquiler de espacio</option><option value="servicio_adicional">Servicio adicional</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="srv-precio">Precio (COP)</label><input class="atomo-campo" id="srv-precio" name="precio" type="number" min="0" max="99999999.99" step="0.01" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="srv-img">URL de la imagen</label><input class="atomo-campo" id="srv-img" name="imagenUrl" type="url" maxlength="500" placeholder="https://…" data-vacio="null"><p class="molecula-campo__ayuda">JPG, PNG o WEBP de hasta 2 MB.</p><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="srv-desc">Descripción</label><textarea class="atomo-campo atomo-campo--area" id="srv-desc" name="descripcion" maxlength="500" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
