@@ -8,40 +8,63 @@
 const compraService = require('../services/compra.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class CompraController {
-  listar = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite, hayFiltros } = await compraService.listar(req.query);
-    const mensaje = hayFiltros && total === 0 ? MENSAJES.COMPRA.NO_ENCONTRADA : MENSAJES.EXITO.LISTA('compras');
-    return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite, hayFiltros } = await compraService.listar(req.query);
+      const mensaje = hayFiltros && total === 0 ? MENSAJES.COMPRA.NO_ENCONTRADA : MENSAJES.EXITO.LISTA('compras');
+      return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  crear = capturarAsync(async (req, res) => {
-    const compra = await compraService.crear(req.body, req.usuario);
-    res.set('Location', `/api/v1/compras/${compra.id}`);
-    return respuesta.creado(res, { mensaje: MENSAJES.COMPRA.REGISTRADA, datos: compra });
-  });
+  crear = async (req, res, next) => {
+    try {
+      const compra = await compraService.crear(req.body, req.usuario);
+      res.set('Location', `/api/v1/compras/${compra.id}`);
+      return respuesta.creado(res, { mensaje: MENSAJES.COMPRA.REGISTRADA, datos: compra });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  obtener = capturarAsync(async (req, res) => {
-    const compra = await compraService.obtenerPorId(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Compra'), datos: compra });
-  });
+  obtener = async (req, res, next) => {
+    try {
+      const compra = await compraService.obtenerPorId(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Compra'), datos: compra });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  actualizar = capturarAsync(async (req, res) => {
-    const compra = await compraService.actualizar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.COMPRA.ACTUALIZADA, datos: compra });
-  });
+  actualizar = async (req, res, next) => {
+    try {
+      const compra = await compraService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.COMPRA.ACTUALIZADA, datos: compra });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  cambiarEstado = capturarAsync(async (req, res) => {
-    const compra = await compraService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.COMPRA.ESTADO_ACTUALIZADO(compra.estado), datos: compra });
-  });
+  cambiarEstado = async (req, res, next) => {
+    try {
+      const compra = await compraService.cambiarEstado(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.COMPRA.ESTADO_ACTUALIZADO(compra.estado), datos: compra });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  reporte = capturarAsync(async (req, res) => {
-    const reporte = await compraService.reporte(req.query);
-    return respuesta.exito(res, { mensaje: MENSAJES.COMPRA.REPORTE, datos: reporte });
-  });
+  reporte = async (req, res, next) => {
+    try {
+      const reporte = await compraService.reporte(req.query);
+      return respuesta.exito(res, { mensaje: MENSAJES.COMPRA.REPORTE, datos: reporte });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new CompraController();

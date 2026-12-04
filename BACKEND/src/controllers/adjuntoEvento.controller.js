@@ -8,13 +8,16 @@
 const adjuntoEventoService = require('../services/adjuntoEvento.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class AdjuntoEventoController {
-  agregar = capturarAsync(async (req, res) => {
-    const datos = await adjuntoEventoService.agregar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.creado(res, { mensaje: MENSAJES.EVENTO.ADJUNTO, datos });
-  });
+  agregar = async (req, res, next) => {
+    try {
+      const datos = await adjuntoEventoService.agregar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.creado(res, { mensaje: MENSAJES.EVENTO.ADJUNTO, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new AdjuntoEventoController();

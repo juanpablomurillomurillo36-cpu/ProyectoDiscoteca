@@ -8,23 +8,34 @@
 const listaClienteService = require('../services/listaCliente.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class ListaClienteController {
-  actualizarMiembros = capturarAsync(async (req, res) => {
-    const datos = await listaClienteService.actualizarMiembros(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.LISTA.MIEMBROS_ACTUALIZADOS, datos });
-  });
+  actualizarMiembros = async (req, res, next) => {
+    try {
+      const datos = await listaClienteService.actualizarMiembros(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.LISTA.MIEMBROS_ACTUALIZADOS, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  importar = capturarAsync(async (req, res) => {
-    const datos = await listaClienteService.importar(req.idsValidados.id, req.body, req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.LISTA.IMPORTADA, datos });
-  });
+  importar = async (req, res, next) => {
+    try {
+      const datos = await listaClienteService.importar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.LISTA.IMPORTADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  exportar = capturarAsync(async (req, res) => {
-    const datos = await listaClienteService.exportar(req.idsValidados.id);
-    return respuesta.exito(res, { mensaje: MENSAJES.LISTA.EXPORTADA, datos });
-  });
+  exportar = async (req, res, next) => {
+    try {
+      const datos = await listaClienteService.exportar(req.idsValidados.id);
+      return respuesta.exito(res, { mensaje: MENSAJES.LISTA.EXPORTADA, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new ListaClienteController();

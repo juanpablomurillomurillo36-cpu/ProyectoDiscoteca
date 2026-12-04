@@ -8,18 +8,25 @@
 const codigoVinculacionService = require('../services/codigoVinculacion.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class CodigoVinculacionController {
-  generarMiEnlace = capturarAsync(async (req, res) => {
-    const datos = await codigoVinculacionService.enlaceParaUsuario(req.usuario);
-    return respuesta.creado(res, { mensaje: MENSAJES.TELEGRAM.ENLACE_GENERADO, datos });
-  });
+  generarMiEnlace = async (req, res, next) => {
+    try {
+      const datos = await codigoVinculacionService.enlaceParaUsuario(req.usuario);
+      return respuesta.creado(res, { mensaje: MENSAJES.TELEGRAM.ENLACE_GENERADO, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  generarEnlaceCliente = capturarAsync(async (req, res) => {
-    const datos = await codigoVinculacionService.enlaceParaCliente(req.idsValidados.id, req.usuario);
-    return respuesta.creado(res, { mensaje: MENSAJES.TELEGRAM.ENLACE_GENERADO, datos });
-  });
+  generarEnlaceCliente = async (req, res, next) => {
+    try {
+      const datos = await codigoVinculacionService.enlaceParaCliente(req.idsValidados.id, req.usuario);
+      return respuesta.creado(res, { mensaje: MENSAJES.TELEGRAM.ENLACE_GENERADO, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new CodigoVinculacionController();

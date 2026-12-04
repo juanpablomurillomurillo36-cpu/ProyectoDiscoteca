@@ -192,6 +192,8 @@ const PERMISOS = Object.freeze({
   NOTIFICACIONES_METRICAS: 'notificaciones.metricas',
   NOTIFICACIONES_CUMPLEANOS: 'notificaciones.cumpleanos',
   TELEGRAM_VINCULAR_CLIENTES: 'telegram.vincular_clientes',
+  // 022
+  TELEGRAM_ADMINISTRAR: 'telegram.administrar',
   // 019
   PUNTOS_REGLAS: 'programa_puntos.reglas',
   PUNTOS_RECOMPENSAS: 'programa_puntos.recompensas',
@@ -240,6 +242,20 @@ const REGLAS_NOTIFICACION = Object.freeze({
   MAX_TEXTO: 4096,
   MAX_LEYENDA: 1024,
   MAX_REINTENTOS_429: 3
+});
+
+/** Spec 022: limites de la Telegram Bot API para el perfil y los comandos del bot. */
+const REGLAS_BOT_TELEGRAM = Object.freeze({
+  MAX_NOMBRE: 64,
+  MAX_DESCRIPCION: 512,
+  MAX_DESCRIPCION_CORTA: 120,
+  MAX_COMANDOS: 100,
+  PATRON_COMANDO: /^[a-z0-9_]{1,32}$/,
+  MAX_DESCRIPCION_COMANDO: 256,
+  MAX_TEXTO_PRUEBA: 1000,
+  ESTADOS_VINCULO: Object.freeze(['activo', 'inactivo']),
+  TIPOS_TITULAR: Object.freeze(['usuario', 'cliente']),
+  CANALES: Object.freeze(['telegram', 'correo'])
 });
 
 /** Datos de la empresa para los comprobantes (TBD-01: nombre comercial informado por el equipo). */
@@ -574,6 +590,10 @@ const BITACORA = Object.freeze({
   DUPLICAR: 'duplicar',
   VINCULAR: 'vincular',
   DESVINCULAR: 'desvincular',
+  ENTIDAD_BOT: 'bot_telegram',
+  CONFIGURAR_BOT: 'configurar_bot',
+  CAMBIAR_POLLING: 'cambiar_polling',
+  MENSAJE_PRUEBA: 'mensaje_prueba',
   BAJA: 'baja',
   ACTUALIZAR_MIEMBROS: 'actualizar_miembros',
   MODULO_PUNTOS: 'programa_puntos',
@@ -588,6 +608,7 @@ const BITACORA = Object.freeze({
 });
 
 module.exports = {
+  REGLAS_BOT_TELEGRAM,
   HTTP,
   CODIGO_ERROR,
   ESTADO,

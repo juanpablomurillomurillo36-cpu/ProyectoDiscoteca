@@ -8,39 +8,62 @@
 const movimientoPuntosService = require('../services/movimientoPuntos.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class MovimientoPuntosController {
-  misPuntos = capturarAsync(async (req, res) => {
-    const datos = await movimientoPuntosService.misPuntos(req.usuario);
-    return respuesta.exito(res, { mensaje: MENSAJES.PUNTOS.MIS_PUNTOS, datos });
-  });
+  misPuntos = async (req, res, next) => {
+    try {
+      const datos = await movimientoPuntosService.misPuntos(req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.PUNTOS.MIS_PUNTOS, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  buscarClientes = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite } = await movimientoPuntosService.buscarClientes(req.query);
-    const mensaje = total === 0 ? MENSAJES.PUNTOS.CLIENTE_NO_ENCONTRADO : MENSAJES.EXITO.LISTA('clientes');
-    return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
-  });
+  buscarClientes = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite } = await movimientoPuntosService.buscarClientes(req.query);
+      const mensaje = total === 0 ? MENSAJES.PUNTOS.CLIENTE_NO_ENCONTRADO : MENSAJES.EXITO.LISTA('clientes');
+      return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  saldo = capturarAsync(async (req, res) => {
-    const datos = await movimientoPuntosService.saldoDe(req.idsValidados.idCliente);
-    return respuesta.exito(res, { mensaje: MENSAJES.PUNTOS.SALDO, datos });
-  });
+  saldo = async (req, res, next) => {
+    try {
+      const datos = await movimientoPuntosService.saldoDe(req.idsValidados.idCliente);
+      return respuesta.exito(res, { mensaje: MENSAJES.PUNTOS.SALDO, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  movimientos = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite } = await movimientoPuntosService.movimientosDe(req.idsValidados.idCliente, req.query);
-    return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('movimientos de puntos'), datos, total, pagina, limite });
-  });
+  movimientos = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite } = await movimientoPuntosService.movimientosDe(req.idsValidados.idCliente, req.query);
+      return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('movimientos de puntos'), datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  canjear = capturarAsync(async (req, res) => {
-    const datos = await movimientoPuntosService.canjear(req.body, req.usuario);
-    return respuesta.creado(res, { mensaje: MENSAJES.PUNTOS.CANJE_REALIZADO, datos });
-  });
+  canjear = async (req, res, next) => {
+    try {
+      const datos = await movimientoPuntosService.canjear(req.body, req.usuario);
+      return respuesta.creado(res, { mensaje: MENSAJES.PUNTOS.CANJE_REALIZADO, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 
-  reporte = capturarAsync(async (req, res) => {
-    const datos = await movimientoPuntosService.reporte(req.query);
-    return respuesta.exito(res, { mensaje: MENSAJES.PUNTOS.REPORTE, datos });
-  });
+  reporte = async (req, res, next) => {
+    try {
+      const datos = await movimientoPuntosService.reporte(req.query);
+      return respuesta.exito(res, { mensaje: MENSAJES.PUNTOS.REPORTE, datos });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new MovimientoPuntosController();

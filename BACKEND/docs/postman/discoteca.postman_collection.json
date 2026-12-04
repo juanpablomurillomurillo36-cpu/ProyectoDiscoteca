@@ -29001,6 +29001,944 @@
           }
         }
       ]
+    },
+    {
+      "name": "022 Administracion del bot de Telegram",
+      "description": "Perfil y comandos del bot en vivo (Bot API), long polling, vinculos de todos los titulares, mensaje de prueba e historial de envios. El exito de POST /telegram/bot/mensajes exige un vinculo con un chat REAL: los chats de la semilla son ficticios y Telegram responde 502 (chat not found). Vincule su cuenta con POST /telegram/vinculos y use el id de GET /telegram/vinculos. Spec: specs/022-administracion-telegram/spec.md",
+      "item": [
+        {
+          "name": "[EXITO 200] GET /telegram/bot - Perfil del bot en vivo (nombre, descripciones y comandos)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/bot",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "bot"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 200."
+          }
+        },
+        {
+          "name": "[ERROR 403] GET /telegram/bot - Sin telegram.administrar -> 403",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenEmpleado}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/bot",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "bot"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: empleado. Resultado esperado: HTTP 403."
+          }
+        },
+        {
+          "name": "[EXITO 200] PUT /telegram/bot",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcionCorta\": \"Ibiza Night Club - Envigado. Reservas, eventos y promociones.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/bot",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "bot"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 200."
+          }
+        },
+        {
+          "name": "[ERROR 422] PUT /telegram/bot - Nombre de mas de 64 caracteres -> 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/bot",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "bot"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 422."
+          }
+        },
+        {
+          "name": "[EXITO 200] PUT /telegram/bot/comandos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comandos\": [\n    {\n      \"comando\": \"start\",\n      \"descripcion\": \"Iniciar o vincular la cuenta\"\n    },\n    {\n      \"comando\": \"ayuda\",\n      \"descripcion\": \"Ver los comandos\"\n    },\n    {\n      \"comando\": \"baja\",\n      \"descripcion\": \"Dejar de recibir promociones\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/bot/comandos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "bot",
+                "comandos"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 200."
+          }
+        },
+        {
+          "name": "[ERROR 422] PUT /telegram/bot/comandos - Comando invalido y sin descripcion -> 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comandos\": [\n    {\n      \"comando\": \"Con Espacio\",\n      \"descripcion\": \"\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/bot/comandos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "bot",
+                "comandos"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 422."
+          }
+        },
+        {
+          "name": "[EXITO 200] PATCH /telegram/bot/polling - Activar el long polling (idempotente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/bot/polling",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "bot",
+                "polling"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 200."
+          }
+        },
+        {
+          "name": "[ERROR 422] PATCH /telegram/bot/polling - activo no booleano -> 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": \"si\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/bot/polling",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "bot",
+                "polling"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 422."
+          }
+        },
+        {
+          "name": "[EXITO 200] GET /telegram/vinculos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/vinculos?estado=activo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "vinculos"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "activo"
+                }
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 200."
+          }
+        },
+        {
+          "name": "[ERROR 422] GET /telegram/vinculos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/vinculos?estado=borrado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "vinculos"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "borrado"
+                }
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 422."
+          }
+        },
+        {
+          "name": "[EXITO 201] POST /telegram/bot/mensajes - Mensaje de prueba (requiere un chat real; ver la descripcion)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idVinculo\": 1,\n  \"texto\": \"Prueba del panel de administracion\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/bot/mensajes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "bot",
+                "mensajes"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 201."
+          }
+        },
+        {
+          "name": "[ERROR 409] POST /telegram/bot/mensajes - Vinculo inactivo -> 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idVinculo\": 2,\n  \"texto\": \"Prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/bot/mensajes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "bot",
+                "mensajes"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 409."
+          }
+        },
+        {
+          "name": "[EXITO 200] PATCH /telegram/vinculos/:id/estado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"inactivo\",\n  \"motivo\": \"Prueba de la coleccion Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/vinculos/1/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "vinculos",
+                "1",
+                "estado"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 200."
+          }
+        },
+        {
+          "name": "[ERROR 409] PATCH /telegram/vinculos/:id/estado - Ya inactivo -> 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"inactivo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/vinculos/1/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "vinculos",
+                "1",
+                "estado"
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 409."
+          }
+        },
+        {
+          "name": "[EXITO 200] GET /telegram/envios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/envios?estado=enviado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "envios"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "enviado"
+                }
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 200."
+          }
+        },
+        {
+          "name": "[ERROR 422] GET /telegram/envios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/telegram/envios?canal=fax",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "telegram",
+                "envios"
+              ],
+              "query": [
+                {
+                  "key": "canal",
+                  "value": "fax"
+                }
+              ]
+            },
+            "description": "Spec 022-administracion-telegram. Rol: admin. Resultado esperado: HTTP 422."
+          }
+        }
+      ]
     }
   ]
 }

@@ -8,14 +8,17 @@
 const intentoFallidoService = require('../services/intentoFallido.service');
 const respuesta = require('../utils/respuesta');
 const MENSAJES = require('../utils/mensajes');
-const { capturarAsync } = require('../middleware/errorHandler');
 
 class IntentoFallidoController {
   /** GET /ingresos/intentos-fallidos (spec 009, FR-007; solo lectura) */
-  listar = capturarAsync(async (req, res) => {
-    const { datos, total, pagina, limite } = await intentoFallidoService.listar(req.query);
-    return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('intentos de ingreso denegados'), datos, total, pagina, limite });
-  });
+  listar = async (req, res, next) => {
+    try {
+      const { datos, total, pagina, limite } = await intentoFallidoService.listar(req.query);
+      return respuesta.listado(res, { mensaje: MENSAJES.EXITO.LISTA('intentos de ingreso denegados'), datos, total, pagina, limite });
+    } catch (error) {
+      return next(error);
+    }
+  };
 }
 
 module.exports = new IntentoFallidoController();
