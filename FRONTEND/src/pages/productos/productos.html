@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./productos.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Inventario / <span aria-current="page">Productos</span></nav>
+          <h1 class="atomo-titulo--pagina">Productos</h1>
+          <p class="atomo-texto--secundario">Existencias con semáforo: <span class="atomo-insignia atomo-insignia--error">rojo</span> bajo el mínimo, <span class="atomo-insignia atomo-insignia--aviso">amarillo</span> cerca, <span class="atomo-insignia atomo-insignia--ok">verde</span> normal.</p>
+        </div>
+        <div class="organismo-encabezado__acciones">
+          <a class="atomo-boton atomo-boton--secundario" href="alertas-stock.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-alert"></use></svg>Alertas</a>
+          <a class="atomo-boton atomo-boton--secundario" href="reporte-inventario.html" data-permiso="productos.reporte"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Reporte</a>
+          <button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="productos.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo producto</button>
+        </div>
+      </div>
+      <section class="organismo-tabla" id="tabla-productos" aria-labelledby="tabla-productos-titulo">
+        <h2 class="atomo-solo-lectores" id="tabla-productos-titulo">Listado de productos</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador">
+            <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+            <label class="atomo-solo-lectores" for="prod-q">Buscar producto</label>
+            <input class="atomo-campo" id="prod-q" name="q" type="search" placeholder="Nombre o código…">
+          </div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="prod-tipo">Tipo</label><select class="atomo-campo" id="prod-tipo" name="tipo"><option value="">Todos</option><option value="licor">Licor</option><option value="cerveza">Cerveza</option><option value="coctel">Cóctel</option><option value="bebida_sin_alcohol">Bebida sin alcohol</option><option value="snack">Snack</option><option value="insumo">Insumo</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="prod-estado">Estado</label><select class="atomo-campo" id="prod-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="agotado">Agotado</option><option value="inactivo">Inactivo</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="prod-nivel">Nivel</label><select class="atomo-campo" id="prod-nivel" name="nivel"><option value="">Todos</option><option value="rojo">Rojo</option><option value="amarillo">Amarillo</option><option value="verde">Verde</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="prod-orden">Ordenar por</label><select class="atomo-campo" id="prod-orden" name="sort"><option value="nombre">Nombre</option><option value="codigo">Código</option><option value="existencia">Menor existencia</option><option value="-existencia">Mayor existencia</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable">
+          <table class="organismo-tabla__tabla">
+            <thead><tr><th scope="col">Producto</th><th scope="col">Tipo</th><th scope="col" class="organismo-tabla__numero">Precio</th><th scope="col" class="organismo-tabla__numero">Existencia</th><th scope="col">Mín. / Máx.</th><th scope="col">Nivel</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+            <tbody data-lista>
+              <template>
+                <tr>
+                  <td><strong data-campo="nombre"></strong><span class="organismo-tabla__secundario"><span class="atomo-dato--codigo" data-campo="codigo"></span> · <span data-campo="unidad"></span></span></td>
+                  <td data-campo="tipo" data-formato="legible"></td>
+                  <td class="organismo-tabla__numero" data-campo="precioVenta" data-formato="moneda"></td>
+                  <td class="organismo-tabla__numero" data-campo="existencia" data-formato="numero"></td>
+                  <td><span data-campo="stockMinimo"></span> / <span data-campo="stockMaximo"></span></td>
+                  <td><span class="atomo-insignia" data-insignia="nivel"></span></td>
+                  <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+                  <td class="organismo-tabla__acciones">
+                    <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="producto-detalle.html?id={id}" data-etiqueta="Ver {nombre}">Ver</a>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-etiqueta="Editar {nombre}" data-permiso="productos.editar">Editar</button>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="!estado=inactivo" data-permiso="productos.cambiar_estado">Inactivar</button>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=inactivo" data-permiso="productos.cambiar_estado">Activar</button>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+
+      <dialog class="organismo-modal" id="dialogo-producto" aria-labelledby="dialogo-producto-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera">
+            <h2 class="atomo-titulo--seccion" id="dialogo-producto-titulo" data-titulo-dialogo>Nuevo producto</h2>
+            <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button>
+          </div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="producto-codigo">Código</label><input class="atomo-campo" id="producto-codigo" name="codigo" required maxlength="20" placeholder="LIC-010"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="producto-nombre">Nombre</label><input class="atomo-campo" id="producto-nombre" name="nombre" required minlength="2" maxlength="100"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="producto-tipo">Tipo</label><select class="atomo-campo" id="producto-tipo" name="tipo" required><option value="">Seleccione…</option><option value="licor">Licor</option><option value="cerveza">Cerveza</option><option value="coctel">Cóctel</option><option value="bebida_sin_alcohol">Bebida sin alcohol</option><option value="snack">Snack</option><option value="insumo">Insumo</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="producto-unidad">Unidad</label><input class="atomo-campo" id="producto-unidad" name="unidad" maxlength="20" placeholder="botella, lata, paquete…"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="producto-precio">Precio de venta</label><input class="atomo-campo" id="producto-precio" name="precioVenta" type="number" min="0" step="0.01" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="producto-minimo">Stock mínimo</label><input class="atomo-campo" id="producto-minimo" name="stockMinimo" type="number" min="0" step="1" required data-tipo="entero" data-solo-crear><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="producto-maximo">Stock máximo</label><input class="atomo-campo" id="producto-maximo" name="stockMaximo" type="number" min="1" step="1" required data-tipo="entero" data-solo-crear><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="producto-descripcion">Descripción</label><textarea class="atomo-campo atomo-campo--area" id="producto-descripcion" name="descripcion" maxlength="255" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+            <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="contieneAlcohol"> Contiene alcohol (no se vende a menores)</label>
+          </div>
+          <p class="organismo-formulario__nota">Los límites de stock se cambian desde el detalle del producto.</p>
+          <div class="organismo-formulario__acciones">
+            <button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button>
+            <button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
