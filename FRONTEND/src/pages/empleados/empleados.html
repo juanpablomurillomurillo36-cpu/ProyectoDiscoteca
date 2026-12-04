@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empleados · Ibiza Night Club</title>
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/estilos.css">
+  <script type="module" src="./empleados.js"></script>
+</head>
+<body class="plantilla-panel" aria-busy="true">
+  <a class="atomo-enlace atomo-enlace--salto" href="#contenido">Saltar al contenido</a>
+  <div data-parcial="menu-lateral"></div>
+  <div class="plantilla-panel__principal">
+    <div data-parcial="barra-superior"></div>
+    <p class="plantilla-panel__fallo" data-fallo-panel role="alert" hidden></p>
+    <main class="plantilla-panel__contenido" id="contenido" tabindex="-1">
+      <div class="organismo-encabezado">
+        <div class="organismo-encabezado__textos">
+          <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Personal / <span aria-current="page">Empleados</span></nav>
+          <h1 class="atomo-titulo--pagina">Empleados</h1>
+          <p class="atomo-texto--secundario">Personal de la discoteca, su categoría y, si aplica, su usuario de acceso.</p>
+        </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="empleados.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo empleado</button></div>
+      </div>
+      <section class="organismo-tabla" id="tabla-empleados" aria-labelledby="emp-titulo">
+        <h2 class="atomo-solo-lectores" id="emp-titulo">Empleados</h2>
+        <form class="organismo-tabla__filtros" data-filtros role="search">
+          <div class="molecula-buscador"><svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg><label class="atomo-solo-lectores" for="emp-q">Buscar empleado</label><input class="atomo-campo" id="emp-q" name="q" type="search" placeholder="Nombre o documento…"></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="emp-cat">Categoría</label><select class="atomo-campo" id="emp-cat" name="categoria"><option value="">Todas</option><template><option></option></template></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="emp-estado">Estado</label><select class="atomo-campo" id="emp-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select></div>
+          <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="emp-orden">Ordenar por</label><select class="atomo-campo" id="emp-orden" name="sort"><option value="nombre">Nombre</option><option value="apellido">Apellido</option><option value="-fechaIngreso">Ingreso más reciente</option><option value="fechaIngreso">Ingreso más antiguo</option></select></div>
+        </form>
+        <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
+          <thead><tr><th scope="col">Empleado</th><th scope="col">Documento</th><th scope="col">Categoría</th><th scope="col">Ingreso</th><th scope="col">Usuario</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <tbody data-lista><template><tr>
+            <td><a class="atomo-enlace" data-href="empleado-detalle.html?id={id}"><strong data-campo="nombreCompleto"></strong></a><span class="organismo-tabla__secundario" data-campo="correo"></span></td>
+            <td><span data-campo="tipoDocumento"></span> <span data-campo="numeroDocumento"></span></td>
+            <td data-campo="categoria.nombre"></td>
+            <td data-campo="fechaIngreso" data-formato="fecha"></td>
+            <td data-campo="usuario.nombreUsuario"></td>
+            <td><span class="atomo-insignia" data-insignia="estado"></span></td>
+            <td class="organismo-tabla__acciones">
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-permiso="empleados.editar" data-etiqueta="Editar {nombreCompleto}">Editar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="inactivar" data-mostrar-si="estado=activo" data-permiso="empleados.cambiar_estado">Inactivar</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="activar" data-mostrar-si="estado=inactivo" data-permiso="empleados.cambiar_estado">Activar</button>
+            </td>
+          </tr></template></tbody>
+        </table></div>
+        <div data-parcial="estado-carga"></div>
+        <div data-parcial="paginador"></div>
+      </section>
+      <dialog class="organismo-modal" id="dialogo-empleado" aria-labelledby="dialogo-empleado-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-empleado-titulo" data-titulo-dialogo>Nuevo empleado</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <div class="organismo-formulario__rejilla">
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="em-tipo">Tipo de documento</label><select class="atomo-campo" id="em-tipo" name="tipoDocumento"><option value="CC">Cédula de ciudadanía</option><option value="CE">Cédula de extranjería</option><option value="PPT">Permiso por protección temporal</option></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="em-doc">Número de documento</label><input class="atomo-campo" id="em-doc" name="numeroDocumento" required pattern="[A-Za-z0-9]{5,20}" maxlength="20"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="em-pn">Primer nombre</label><input class="atomo-campo" id="em-pn" name="primerNombre" required maxlength="50"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="em-sn">Segundo nombre</label><input class="atomo-campo" id="em-sn" name="segundoNombre" maxlength="50" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="em-pa">Primer apellido</label><input class="atomo-campo" id="em-pa" name="primerApellido" required maxlength="50"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="em-sa">Segundo apellido</label><input class="atomo-campo" id="em-sa" name="segundoApellido" maxlength="50" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="em-nac">Fecha de nacimiento</label><input class="atomo-campo" id="em-nac" name="fechaNacimiento" type="date" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="em-ing">Fecha de ingreso</label><input class="atomo-campo" id="em-ing" name="fechaIngreso" type="date" required><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="em-cat">Categoría (activa)</label><select class="atomo-campo" id="em-cat" name="idCategoria" data-tipo="entero" data-origen="categoria.id" required><option value="">Seleccione…</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="em-tel">Teléfono</label><input class="atomo-campo" id="em-tel" name="telefono" type="tel" pattern="[0-9+ ]{7,15}" maxlength="15" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="em-correo">Correo</label><input class="atomo-campo" id="em-correo" name="correo" type="email" maxlength="100" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="em-dir">Dirección</label><input class="atomo-campo" id="em-dir" name="direccion" maxlength="150" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <fieldset class="organismo-formulario__grupo">
+            <legend class="atomo-etiqueta">Usuario de acceso (opcional, solo al crear)</legend>
+            <div class="organismo-formulario__rejilla">
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="em-us">Nombre de usuario</label><input class="atomo-campo" id="em-us" name="usuario.nombreUsuario" autocomplete="off" maxlength="50" data-solo-crear><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="em-pw">Contraseña</label><input class="atomo-campo" id="em-pw" name="usuario.contrasena" type="password" autocomplete="new-password" minlength="8" data-solo-crear><p class="molecula-campo__ayuda">Mínimo 8 caracteres con mayúscula, número y símbolo.</p><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="em-rol">Rol</label><select class="atomo-campo" id="em-rol" name="usuario.idRol" data-tipo="entero" data-solo-crear><option value="">Sin usuario</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+            </div>
+          </fieldset>
+          <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="aceptaDatos" required> El empleado autoriza el tratamiento de sus datos personales</label>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
+        </form>
+      </dialog>
+      <dialog class="organismo-modal" id="dialogo-inactivar" aria-labelledby="dialogo-inactivar-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-inactivar-titulo">Inactivar empleado</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <p><strong data-campo="nombreCompleto"></strong> dejará de aparecer para nuevas actividades. Si tiene turnos programados, puede cancelarlos ahora o reasignarlos después desde la agenda.</p>
+          <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="cancelarTurnos"> Cancelar sus turnos programados</label>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--peligro" type="submit">Inactivar</button></div>
+        </form>
+      </dialog>
+    </main>
+  </div>
+  <div data-parcial="modal-confirmacion"></div>
+  <div data-parcial="notificacion"></div>
+</body>
+</html>
