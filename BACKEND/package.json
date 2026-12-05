@@ -1,6 +1,6 @@
 {
   "name": "discoteca-api",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "API REST del Sistema de Gestion Integral para Discoteca (Node.js + Express + MySQL, POO).",
   "main": "index.js",
   "type": "commonjs",
