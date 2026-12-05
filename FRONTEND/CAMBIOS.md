@@ -2,6 +2,12 @@
 
 Formato: versión, fecha y qué cambió. Las decisiones que afectan a varias specs quedan explicadas aquí.
 
+## [1.2.1] — 2026-12-05 · versión 1.3.1 del proyecto
+
+### Documentación
+
+- Specs de interfaz 000, 001, 003, 007, 009, 012, 013, 014, 015, 016, 018 y 019 actualizadas con los ajustes del equipo: sesión de aclaraciones 2026-12-05, cambios por pantalla, historias, endpoints, decisiones y Fase 5 de tareas.
+
 ## [1.2.0] — 2026-12-05 · versión 1.3.0 del proyecto
 
 ### Agregado
