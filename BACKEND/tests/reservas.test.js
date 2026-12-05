@@ -85,7 +85,7 @@ describe('HU-82 Registrar una reserva (FR-002..FR-004, RN-21)', () => {
   test('HU-82 esc.2: cliente nuevo en el mismo flujo con sus validaciones', async () => {
     const res = await empleado.post('/api/v1/reservas').send({
       ...datos({ idCliente: undefined, idEspacio: 2, tipo: 'mesa', numeroPersonas: 4 }),
-      cliente: { primerNombre: 'Ana', primerApellido: 'Toro', numeroDocumento: '1040555666', fechaNacimiento: '1998-08-08', idCategoria: 1, aceptaDatos: true }
+      cliente: { primerNombre: 'Ana', primerApellido: 'Toro', numeroDocumento: '1040555666', fechaNacimiento: '1998-08-08', telefono: '3004445566', correo: 'ana.toro@correo.local', idCategoria: 1, aceptaDatos: true }
     });
     expect(res.status).toBe(201);
     expect(res.body.datos.cliente.nombreCompleto).toBe('Ana Toro');
@@ -145,7 +145,7 @@ describe('HU-85 Cambiar el estado de una reserva (FR-007, FR-008, RN-23)', () =>
   });
 
   test('HU-85 esc.2 / RN-23: la reserva confirmada de la noche pasa a cumplida al registrar el ingreso', async () => {
-    const nuevo = await empleado.post('/api/v1/clientes').send({ primerNombre: 'Pablo', primerApellido: 'Rios', numeroDocumento: '1040777888', fechaNacimiento: '1990-01-01', idCategoria: 1, aceptaDatos: true });
+    const nuevo = await empleado.post('/api/v1/clientes').send({ primerNombre: 'Pablo', primerApellido: 'Rios', numeroDocumento: '1040777888', fechaNacimiento: '1990-01-01', telefono: '3007778888', correo: 'pablo.rios@correo.local', idCategoria: 1, aceptaDatos: true });
     const idCliente = nuevo.body.datos.id;
     const noche = Ingreso.nocheDe();
     await db.ejecutar(
