@@ -36,3 +36,10 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T015-019 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T015-020 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T015-021 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T015-022 Nueva actividad: casillas de empleados y servicios; crear y luego asignar.
+- [X] T015-023 Detalle: aviso del cruce recibido por la URL.
+- [X] T015-024 Reporte: texto sobre el alcance por empleado.
+- [X] T015-025 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.

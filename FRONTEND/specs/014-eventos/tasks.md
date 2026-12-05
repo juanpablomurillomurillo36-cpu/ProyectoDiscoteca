@@ -42,3 +42,10 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T014-025 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T014-026 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T014-027 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T014-028 Eventos: quitar la ubicación; sección «Ficha técnica» con temática, invitados, observaciones y servicios.
+- [X] T014-029 Fichas técnicas: quitar el alta aparte y enlazar a «Nuevo evento».
+- [X] T014-030 Detalle y cartelera: quitar la ubicación y mostrar la temática.
+- [X] T014-031 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.

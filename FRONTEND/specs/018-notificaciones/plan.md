@@ -162,3 +162,20 @@ FRONTEND/
 - Los formularios de alta/edición rápidos van en `<dialog>` (organismo modal); los de varias líneas tienen página propia (`*-formulario.html`).
 - Los reportes usan `montarReporte`: filtros con validación «desde ≤ hasta», tabla y exportación desde la API.
 - Cada fallo de la API se traduce con `ErrorApi.mensajeUsuario`; los 422 se pintan por campo.
+
+## Ajustes del 2026-12-05
+
+Pedido del equipo (17 puntos); ver `FRONTEND/CAMBIOS.md` [1.2.0].
+
+**Componentes nuevos o ampliados**
+
+- `src/organisms/campos-cliente/` (`conectarUbicacion`, `fijarUbicacion`)
+
+**Endpoints que se agregan o cambian**
+
+- `GET /listas?automatica=true|false`
+- `GET /ubicaciones/departamentos/:codigo/municipios`
+
+**Decisiones**
+
+- Las listas automáticas se sincronizan en el backend cada vez que se listan; la interfaz no las crea.

@@ -27,3 +27,11 @@
 - [X] F-012 Reenvío de los enlaces de correo (`restablecer.html`, `baja`).
 - [X] F-013 Revisión automática de todas las páginas y capturas en `docs/capturas/`.
 - [X] F-014 `docs/pruebas-interfaz.md`, `docs/escenarios-error.md`, `README.md` y `CAMBIOS.md`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T000-001 Menú lateral: abrir y cerrar secciones al presionar; modo plano con 10 enlaces o menos (`organisms/menu-lateral`).
+- [X] T000-002 Barra superior: botón de cuenta con iniciales y menú desplegable con «Mi cuenta» y «Cerrar sesión» (`organisms/barra-superior`).
+- [X] T000-003 Plantilla panel: mostrar solo el código del motivo cuando el sistema no carga.
+- [X] T000-004 Regenerar vitrinas y capturas.
+- [X] T000-005 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.

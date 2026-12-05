@@ -37,3 +37,10 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T016-020 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T016-021 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T016-022 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T016-023 `llenarOpciones` admite `deshabilitado(item)`; CSS `option:disabled` en rojo.
+- [X] T016-024 `ListaLineas`: `deshabilitado` y `limiteDe` (suma por referencia y `setCustomValidity`).
+- [X] T016-025 Catálogo: `textoItemCliente`, `agotado` y `limiteItem`; Mis pedidos los usa.
+- [X] T016-026 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.
