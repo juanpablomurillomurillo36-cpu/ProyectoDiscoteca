@@ -278,9 +278,9 @@ Algunos efectos entre módulos ocurren **dentro de la misma transacción**, por 
 
 | Herramienta | Qué cubre | Cómo |
 |---|---|---|
-| **Jest + Supertest** | Cada escenario de aceptación de las specs (una `describe` por historia de usuario) | `npm test` (411 pruebas) |
-| **Postman + Newman** | Cada endpoint con un caso de éxito y uno de error, en una carpeta por spec | `npm run test:api` (527 peticiones, 2 099 aserciones), o importe `docs/postman/*.json` en Postman |
-| **Swagger / OpenAPI 3** | Documentación interactiva de los 251 endpoints | <http://localhost:3000/api/v1/docs> |
+| **Jest + Supertest** | Cada escenario de aceptación de las specs (una `describe` por historia de usuario) | `npm test` (435 pruebas) |
+| **Postman + Newman** | Cada endpoint con un caso de éxito y uno de error, en una carpeta por spec | `npm run test:api` (549 peticiones, 2 187 aserciones), o importe `docs/postman/*.json` en Postman |
+| **Swagger / OpenAPI 3** | Documentación interactiva de los 262 endpoints | <http://localhost:3000/api/v1/docs> |
 | **Prueba en vivo** | Integración real con Telegram | `npm run telegram:probar` |
 
 La colección y el `openapi.json` se generan desde la lista **real** de rutas de Express. El generador falla si un endpoint queda sin probar.
@@ -426,17 +426,17 @@ En `config/app.js` quedan también, como infraestructura (igual que Swagger), el
 | Requisito | Cómo se cumple | Dónde |
 |---|---|---|
 | **Postman por carpeta** | Colección con **22 carpetas**: `000` (preparación y tokens) y una por cada spec, de `001` a `021`. Los reportes de cada módulo están en la carpeta de su spec | `docs/postman/discoteca.postman_collection.json` |
-| **Éxito + error** | Los **251 endpoints** tienen al menos un caso **[EXITO]** y uno **[ERROR]**: **527 peticiones** (275 de éxito y 252 de error) | misma colección |
-| **Newman** | `npm run test:api` ejecuta toda la colección contra la API real: **527 peticiones, 2 099 aserciones, 0 fallas** | `docs/postman/reporte-newman.xml` (JUnit) |
-| **Swagger** | OpenAPI 3.0.3 con las **251 operaciones**, cada una con su respuesta de éxito y de error documentadas y agrupadas en 22 etiquetas (una por spec) | <http://localhost:3000/api/v1/docs> y `/api/v1/openapi.json` (`docs/api/openapi.json`) |
+| **Éxito + error** | Los **262 endpoints** tienen al menos un caso **[EXITO]** y uno **[ERROR]**: **549 peticiones** (286 de éxito y 263 de error) | misma colección |
+| **Newman** | `npm run test:api` ejecuta toda la colección contra la API real: **549 peticiones, 2 187 aserciones, 0 fallas** | `docs/postman/reporte-newman.xml` (JUnit) |
+| **Swagger** | OpenAPI 3.0.3 con las **262 operaciones**, cada una con su respuesta de éxito y de error documentadas y agrupadas en 22 etiquetas (una por spec) | <http://localhost:3000/api/v1/docs> y `/api/v1/openapi.json` (`docs/api/openapi.json`) |
 | **Siempre al día** | La colección y el OpenAPI se generan desde la lista **real** de rutas de Express. El generador **falla** si un endpoint no tiene caso de éxito y de error, o si un caso apunta a una ruta inexistente | `npm run docs:api` |
 
 ### 3.2 Carpetas de la colección
 
 | Carpeta | Peticiones | Éxito | Error | Endpoints | Códigos de error probados |
 |---|---|---|---|---|---|
-| 000 Preparación (tokens y salud) | 7 | 5 | 2 | 4 | 404 |
-| 001 Roles y permisos | 24 | 12 | 12 | 12 | 400, 401, 403, 404, 409, 422 |
+| 000 Preparación (tokens y salud) | 11 | 7 | 4 | 5 | 404 |
+| 001 Roles y permisos | 26 | 13 | 13 | 13 | 400, 401, 403, 404, 409, 422 |
 | 002 Gestión de usuarios | 16 | 8 | 8 | 8 | 403, 404, 409, 422 |
 | 003 Gestión de acceso | 15 | 7 | 8 | 7 | 401, 403, 422 |
 | 004 Proveedores | 15 | 8 | 7 | 7 | 403, 404, 422 |
@@ -457,165 +457,5 @@ En `config/app.js` quedan también, como infraestructura (igual que Swagger), el
 | 019 Programa de puntos | 26 | 13 | 13 | 13 | 403, 404, 409, 422 |
 | 020 Medición y desempeño | 12 | 6 | 6 | 6 | 403, 422 |
 | 021 Integración API externa Telegram | 3 | 2 | 1 | 1 | 403 (los 502, 503 y 504 se prueban en `tests/telegramApi.test.js`) |
-| **Total** | **527** | **275** | **252** | **251** | |
-
-Unos pocos endpoints tienen el éxito en una carpeta y el error en otra, porque las carpetas se ejecutan en orden. Por ejemplo, el login exitoso está en `000` porque genera los tokens, y sus errores están en `003`.
-
-### 3.3 Qué verifica cada petición
-
-Cada petición se llama `[EXITO 201] POST /ventas` o `[ERROR 409] POST /pedidos - Sin existencia suficiente -> 409` y comprueba:
-
-1. **El código HTTP** esperado.
-2. **El tiempo de respuesta**: menos de 3 s.
-3. **El sobre**: `ok` es `true` en éxito y `false` en error.
-4. **El contenido**: en éxito, que estén `mensaje` y `datos`; en error, que `error.codigo` y `error.mensaje` sean texto.
-5. **Las variables**: los ids que se crean (`idCliente`, `idVenta`, `idPedido`…) se guardan para encadenar las peticiones siguientes.
-
-Las fechas (`{{hoy}}`, `{{dia30}}`…) y un sufijo único (`{{sufijo}}`) se calculan antes de cada petición, así que la colección no caduca. Los tokens de Administrador, Empleado y Cliente los obtiene la carpeta `000` al iniciar sesión.
-
-### 3.4 Ejecutar con Newman (automático)
-
-```bash
-npm run test:api
-```
-
-El comando hace todo:
-1. Regenera la colección y el OpenAPI desde las rutas reales.
-2. Recrea la base de pruebas `DB_NAME_TEST` con los datos semilla.
-3. Siembra los dos tokens que en producción llegan por correo (ver 3.5).
-4. Levanta la API en un puerto libre. Usa un Telegram **simulado**: la prueba real es `npm run telegram:probar`.
-5. Corre Newman.
-
-Resultado esperado:
-
-```
-│                requests │               527 │                0 │
-│              assertions │              2099 │                0 │
-Newman: 527 peticiones, 2099 aserciones, 0 fallas.
-```
-
-Deja `docs/postman/reporte-newman.xml` (JUnit, para CI o para el evaluador) y `reporte-newman.json`. Sale con código 1 si falla alguna aserción.
-
-### 3.5 Ejecutar a mano en Postman
-
-#### Paso 1. Preparar la API
-
-```bash
-cd BACKEND
-npm run db:reset      # recrea la base DB_NAME con su estructura y los datos semilla
-npm run dev           # deja la API en http://localhost:3000/api/v1
-```
-
-La colección espera los datos semilla. Si la base ya se usó, algunos casos fallan porque los registros que crean ya existen (409) o cambiaron de estado.
-
-#### Paso 2. Importar la colección y el environment
-
-1. En Postman pulse **Import** y elija los dos archivos:
-   - `docs/postman/discoteca.postman_collection.json`
-   - `docs/postman/local.postman_environment.json`
-2. Arriba a la derecha, elija el environment **Discoteca local** (`baseUrl` = `http://localhost:3000/api/v1`).
-
-#### Paso 3. Obtener los tokens (carpeta `000`)
-
-Ejecute siempre primero la carpeta **`000 Preparacion (tokens y salud)`**: clic derecho sobre ella y **Run folder**, o **Send** en cada petición. Sus tres logins guardan `tokenAdmin`, `tokenEmpleado` y `tokenCliente` en las variables de la colección, y el resto de las peticiones ya los usan solas. No hace falta copiar tokens a mano.
-
-| Usuario | Clave | Variable que se guarda |
-|---|---|---|
-| `admin` | `Discoteca2026*` | `tokenAdmin` |
-| `empleado` | `Discoteca2026*` | `tokenEmpleado` |
-| `cliente` | `Discoteca2026*` | `tokenCliente` |
-
-El token dura `JWT_EXPIRES_IN` (8 h por defecto). Si una petición responde 401, vuelva a ejecutar la carpeta `000`.
-
-#### Paso 4. Probar los endpoints
-
-Elija una de dos formas:
-
-**A. Toda la colección de una vez.** Clic derecho sobre la colección → **Run collection**. Deje el orden como está y pulse **Run**. Al terminar, el Runner muestra cuántas aserciones pasaron y cuántas fallaron en cada petición.
-
-**B. Petición por petición.** Abra las carpetas en orden numérico (`000`, `001`, `002`… `021`) y pulse **Send** en cada petición, de arriba abajo. En cada una revise:
-
-1. **El nombre de la petición**, que dice el resultado esperado: `[EXITO 200]`, `[EXITO 201]`, `[ERROR 404]`, `[ERROR 422]`…
-2. **El código HTTP**, arriba a la derecha de la respuesta. Debe coincidir con el del nombre.
-3. **La pestaña Body**: en éxito, `{ "ok": true, "mensaje": …, "datos": … }`; en error, `{ "ok": false, "error": { "codigo", "mensaje", "detalles" } }`.
-4. **La pestaña Test Results**: todas las aserciones en verde.
-
-Respete el orden. Las rutas con variables como `{{idRol}}`, `{{idCliente}}` o `{{idVenta}}` usan el id que guardó la petición `POST` que creó ese registro, más arriba en la misma carpeta. Si una URL sale con la variable vacía, ejecute antes el `POST` correspondiente. Los valores guardados se ven en la colección → pestaña **Variables**.
-
-#### Paso 5. Los dos tokens que llegan por correo
-
-Dos casos necesitan un token que, en producción, llega por correo. Con `SMTP_HOST` vacío, los correos se escriben en la consola donde corre `npm run dev`:
-
-- **`tokenRecuperacion`** (carpeta 003, `POST /auth/restablecer`): haga `POST /auth/recuperar` con `{ "usuario": "admin2@discoteca.local" }`. Copie el valor de `token=` del enlace que aparece en la consola y péguelo en la variable `tokenRecuperacion` del environment.
-- **`tokenBaja`** (carpeta 018, `POST /suscripciones/baja`): envíe una campaña a un cliente sin Telegram. En la consola aparece el correo de respaldo con el enlace `…/baja?token=…`; copie ese valor en `tokenBaja`.
-
-Sin esos dos valores, solo fallan esos dos casos. Newman (3.4) los siembra solo.
-
-#### Paso 6. Telegram (carpetas 018 y 021)
-
-Con `TELEGRAM_BOT_TOKEN` en el `.env`, estas carpetas llaman al bot real. Sin el token, los casos que dependen de Telegram responden 503 (Telegram sin configurar). Para probar Telegram sin bot real use `npm run test:api`, que lo simula.
-
-#### Paso 7. Repetir la prueba
-
-Antes de cada ronda completa vuelva al paso 1 (`npm run db:reset`): hay casos que cambian o desactivan los datos semilla.
-
-#### Prueba rápida de los GET
-
-Para comprobar solo las consultas, basta con un token. Haga `POST /auth/login` con `{ "usuario": "admin", "contrasena": "Discoteca2026*" }`, copie `datos.token` y póngalo en **Authorization → Bearer Token**. Para las rutas `/clientes/me/...` inicie sesión con `cliente`. En las rutas con `:id`, use un id que exista en los datos semilla (por ejemplo `1`). Todas las rutas van precedidas de `http://localhost:3000/api/v1`.
-
-| Módulo | Endpoints GET |
-|---|---|
-| Públicos (sin token) | `/`, `/salud`, `/cartelera` |
-| Roles y permisos | `/roles`, `/roles/:id`, `/roles/:id/permisos`, `/permisos`, `/permisos/modulos`, `/permisos/:id` |
-| Usuarios y acceso | `/usuarios`, `/usuarios/:id`, `/usuarios/:id/historial`, `/auth/sesion`, `/auth/accesos` |
-| Proveedores | `/proveedores`, `/proveedores/:id` |
-| Productos | `/productos`, `/productos/alertas`, `/productos/:id`, `/productos/:id/movimientos` |
-| Compras | `/compras`, `/compras/:id` |
-| Clientes | `/categorias-clientes`, `/categorias-clientes/:id`, `/clientes`, `/clientes/:id` |
-| Cliente autenticado (token de cliente) | `/clientes/me`, `/clientes/me/qr`, `/clientes/me/puntos`, `/clientes/me/suscripciones`, `/clientes/me/reservas`, `/clientes/me/eventos`, `/clientes/me/eventos/:id`, `/clientes/me/pedidos`, `/clientes/me/pedidos/:id` |
-| Clientes VIP | `/clientes-vip`, `/clientes-vip/:id`, `/niveles-vip`, `/niveles-vip/:id` |
-| Control de entradas | `/ingresos`, `/ingresos/ocupacion`, `/qr`, `/qr/:token/cliente` |
-| Servicios | `/servicios`, `/servicios/:id` |
-| Empleados | `/categorias-empleados`, `/categorias-empleados/:id`, `/empleados`, `/empleados/:id` |
-| Agenda de empleados | `/agenda-empleados`, `/agenda-empleados/:id` |
-| Reservas | `/espacios`, `/espacios/disponibles`, `/espacios/:id`, `/reservas`, `/reservas/:id` |
-| Eventos | `/eventos`, `/eventos/:id`, `/eventos/:id/asistentes`, `/fichas-tecnicas`, `/fichas-tecnicas/:id`, `/tematicas` |
-| Agenda de eventos | `/agenda-eventos`, `/agenda-eventos/:id`, `/agenda-eventos/:id/notificaciones` |
-| Pedidos | `/pedidos`, `/pedidos/:id` |
-| Ventas | `/ventas`, `/ventas/:id`, `/ventas/:id/comprobante` |
-| Notificaciones | `/telegram/estado`, `/telegram/vinculos/me`, `/campanas`, `/campanas/metricas`, `/campanas/:id`, `/plantillas`, `/plantillas/:id`, `/listas`, `/listas/:id`, `/listas/:id/exportacion` |
-| Puntos | `/puntos/reglas`, `/puntos/recompensas`, `/puntos/recompensas/:id`, `/puntos/clientes`, `/puntos/clientes/:idCliente`, `/puntos/clientes/:idCliente/movimientos` |
-| Indicadores | `/indicadores/top-clientes`, `/indicadores/servicios-solicitados`, `/indicadores/programacion-servicios`, `/indicadores/ventas-mensuales`, `/indicadores/top-tematicas`, `/indicadores/tematicos-vs-privadas` |
-| Configuración | `/configuracion/alertas-stock`, `/configuracion/aforo`, `/configuracion/recordatorios-eventos`, `/configuracion/cumpleanos` |
-| Reportes | `/reportes/usuarios`, `/reportes/proveedores`, `/reportes/inventario`, `/reportes/compras`, `/reportes/clientes`, `/reportes/clientes-vip`, `/reportes/ingresos`, `/reportes/servicios`, `/reportes/empleados`, `/reportes/agenda-empleados`, `/reportes/reservas`, `/reportes/eventos`, `/reportes/fichas-tecnicas`, `/reportes/agenda-eventos`, `/reportes/pedidos`, `/reportes/ventas`, `/reportes/puntos` |
-
-Una respuesta correcta trae HTTP 200 y `"ok": true`. Un 401 indica que falta el token o que venció; un 403, que el rol del token no tiene permiso para esa ruta.
-
-### 3.6 Swagger / OpenAPI
-
-- **Swagger UI**: <http://localhost:3000/api/v1/docs>. Pulse **Authorize**, pegue el token de `POST /auth/login` y pruebe cualquier endpoint desde el navegador.
-- **Especificación**: `GET /api/v1/openapi.json` (archivo `docs/api/openapi.json`).
-- **Contenido**: cada operación trae su etiqueta (la spec), los parámetros de ruta, un cuerpo de ejemplo tomado del caso de éxito y sus respuestas de éxito y de error, con los esquemas `SobreExito` y `SobreError`. Las rutas públicas (login, cartelera, baja, salud) se marcan sin seguridad.
-
-### 3.7 Cómo se mantiene al día
-
-| Archivo | Qué hace |
-|---|---|
-| `docs/api/rutas.js` | Lee de Express, en tiempo de ejecución, la lista real de endpoints (método + ruta) |
-| `docs/api/casos.js` | Los casos de prueba de cada spec: método, ruta, rol, cuerpo, código esperado y variables a guardar |
-| `docs/api/generar.js` | Cruza ambos y escribe la colección, el environment y el `openapi.json`. **Falla** si falta cobertura |
-| `scripts/newman.js` | Ejecuta la colección con Newman contra la API real |
-
-**Al agregar un endpoint:** escriba en `docs/api/casos.js` su caso de éxito y su caso de error y ejecute `npm run docs:api` (o `npm run test:api`). Si se olvida, el generador lo informa:
-
-```
-Endpoints SIN caso de exito:
-  DELETE /api/v1/listas/:id
-```
-
-### 3.8 Otras pruebas
-
-| Herramienta | Qué cubre | Comando |
-|---|---|---|
-| **Jest + Supertest** | Cada escenario de aceptación de las specs: un archivo por spec y una `describe` por historia de usuario (HU-xx), con reglas de negocio, concurrencia y casos límite | `npm test` (23 archivos, 411 pruebas) |
-| **Prueba en vivo de Telegram** | La API externa real: estado con caché, vinculación, aviso, campaña con foto y botón de baja | `npm run telegram:probar` |
+| 022 Administracion del bot de Telegram | 16 | 8 | 8 | 8 | 403, 409, 422 |
+| **Total** | **549** | **286** | **263** | **262** | |

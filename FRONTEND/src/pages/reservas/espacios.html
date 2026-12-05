@@ -30,13 +30,14 @@
           <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="esp-estado">Estado</label><select class="atomo-campo" id="esp-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select></div>
         </form>
         <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
-          <thead><tr><th scope="col">Espacio</th><th scope="col">Tipo</th><th scope="col">Zona</th><th scope="col" class="organismo-tabla__numero">Capacidad</th><th scope="col" class="organismo-tabla__numero">Consumo mínimo</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+          <thead><tr><th scope="col">Espacio</th><th scope="col">Tipo</th><th scope="col">Zona</th><th scope="col" class="organismo-tabla__numero">Capacidad</th><th scope="col" class="organismo-tabla__numero">Consumo mínimo</th><th scope="col" class="organismo-tabla__numero">Valor reserva</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
           <tbody data-lista><template><tr>
             <td><strong data-campo="nombre"></strong></td>
             <td data-campo="tipo" data-formato="legible"></td>
             <td data-campo="zona"></td>
             <td class="organismo-tabla__numero" data-campo="capacidad"></td>
             <td class="organismo-tabla__numero" data-campo="consumoMinimo" data-formato="moneda"></td>
+            <td class="organismo-tabla__numero" data-campo="precioReserva" data-formato="moneda"></td>
             <td><span class="atomo-insignia" data-insignia="estado"></span></td>
             <td class="organismo-tabla__acciones" data-permiso="espacios.gestionar">
               <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar">Editar</button>
@@ -58,6 +59,7 @@
             <div class="molecula-campo"><label class="atomo-etiqueta" for="es-zona">Zona</label><input class="atomo-campo" id="es-zona" name="zona" maxlength="60" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
             <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="es-cap">Capacidad (personas)</label><input class="atomo-campo" id="es-cap" name="capacidad" type="number" min="1" max="200" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
             <div class="molecula-campo"><label class="atomo-etiqueta" for="es-cm">Consumo mínimo (COP)</label><input class="atomo-campo" id="es-cm" name="consumoMinimo" type="number" min="0" step="1000" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+            <div class="molecula-campo"><label class="atomo-etiqueta" for="es-pr">Valor de la reserva (COP)</label><input class="atomo-campo" id="es-pr" name="precioReserva" type="number" min="0" step="1000" data-tipo="numero" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
           </div>
           <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
         </form>

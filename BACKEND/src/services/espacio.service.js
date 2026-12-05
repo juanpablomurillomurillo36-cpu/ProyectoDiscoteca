@@ -44,6 +44,7 @@ class EspacioService {
     if (hay('zona')) e.exigirTexto('zona', datos.zona, { requerido: false, maximo: 40 });
     if (hay('capacidad')) e.exigirEntero('capacidad', datos.capacidad, { minimo: 1, maximo: 100 });
     if (hay('consumoMinimo')) e.exigirNumero('consumoMinimo', datos.consumoMinimo, { requerido: false, minimo: 0, maximo: 99999999 });
+    if (hay('precioReserva')) e.exigirNumero('precioReserva', datos.precioReserva, { requerido: false, minimo: 0, maximo: 99999999 });
     e.lanzarSiHay();
   }
 
@@ -66,8 +67,8 @@ class EspacioService {
     await db.conTransaccion(async (conexion) => {
       const f = espacio.aFilaBaseDatos();
       const [r] = await conexion.execute(
-        'INSERT INTO espacios (nombre, tipo, zona, capacidad, consumo_minimo, estado, fecha_creacion) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        [f.nombre, f.tipo, f.zona, f.capacidad, f.consumo_minimo, f.estado, f.fecha_creacion]
+        'INSERT INTO espacios (nombre, tipo, zona, capacidad, consumo_minimo, precio_reserva, estado, fecha_creacion) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        [f.nombre, f.tipo, f.zona, f.capacidad, f.consumo_minimo, f.precio_reserva, f.estado, f.fecha_creacion]
       );
       espacio.id = r.insertId;
       await this.#bitacora(conexion, autor, BITACORA.CREAR, BITACORA.ENTIDAD_ESPACIO, espacio.id, null, espacio.aInstantanea());
@@ -103,12 +104,13 @@ class EspacioService {
       const anterior = espacio.aInstantanea();
       for (const [c, v] of Object.entries(datos)) espacio[c] = v;
       const f = espacio.aFilaBaseDatos();
-      await conexion.execute('UPDATE espacios SET nombre = ?, tipo = ?, zona = ?, capacidad = ?, consumo_minimo = ?, fecha_actualizacion = ? WHERE id_espacio = ?', [
+      await conexion.execute('UPDATE espacios SET nombre = ?, tipo = ?, zona = ?, capacidad = ?, consumo_minimo = ?, precio_reserva = ?, fecha_actualizacion = ? WHERE id_espacio = ?', [
         f.nombre,
         f.tipo,
         f.zona,
         f.capacidad,
         f.consumo_minimo,
+        f.precio_reserva,
         fechas.ahoraMySQL(),
         id
       ]);
@@ -155,18 +157,23 @@ class EspacioService {
   }
 
   // ================================================================ disponibilidad (RN-21)
-  async tieneReservaQueCruza(conexion, idEspacio, inicio, fin, idExcluido = 0) {
+  /** Hay otra reserva activa que se cruza en horario o (2026-12-05) que es de la misma noche. */
+  async tieneReservaQueCruza(conexion, idEspacio, inicio, fin, idExcluido = 0, noche = null) {
     const sql = `SELECT r.id_reserva FROM reservas r WHERE r.id_espacio = ? AND r.estado IN ('pendiente', 'confirmada') AND r.id_reserva <> ?
-                 AND ${INICIO_SQL} < ? AND ${FIN_SQL} > ? LIMIT 1`;
-    const parametros = [idEspacio, idExcluido, fechas.aFechaHoraMySQL(fin), fechas.aFechaHoraMySQL(inicio)];
+                 AND ((${INICIO_SQL} < ? AND ${FIN_SQL} > ?) OR r.fecha = ?) LIMIT 1`;
+    const parametros = [idEspacio, idExcluido, fechas.aFechaHoraMySQL(fin), fechas.aFechaHoraMySQL(inicio), noche];
     const filas = conexion ? (await conexion.execute(sql, parametros))[0] : await db.ejecutar(sql, parametros);
     return filas.length > 0;
   }
 
-  /** GET /espacios/disponibles: activos, con capacidad y sin cruce. */
-  async disponibles({ inicio, fin, personas = 1, tipo = null, excluirReserva = 0 }) {
+  /**
+   * GET /espacios/disponibles: activos, con capacidad, sin cruce y (2026-12-05) sin otra
+   * reserva activa esa misma noche: un espacio se reserva una vez por noche.
+   */
+  async disponibles({ inicio, fin, personas = 1, tipo = null, excluirReserva = 0, noche = null }) {
     const filtro = new FiltroSQL().agregar("estado = 'activo'").agregar('capacidad >= ?', Number(personas));
     filtro.siHay(tipo, 'tipo = ?');
+    if (noche) filtro.agregar("NOT EXISTS (SELECT 1 FROM reservas r WHERE r.id_espacio = espacios.id_espacio AND r.fecha = ? AND r.estado IN ('pendiente', 'confirmada') AND r.id_reserva <> ?)", noche, Number(excluirReserva) || 0);
     const filas = await db.ejecutar(`SELECT * FROM espacios ${filtro.where} ORDER BY capacidad, nombre`, filtro.parametros);
     const libres = [];
     for (const fila of filas) {
@@ -184,7 +191,7 @@ class EspacioService {
     e.exigirValorDeLista('tipo', filtros.tipo, R.TIPOS_ESPACIO, { requerido: false });
     e.lanzarSiHay();
     const h = horario(filtros.fecha, filtros.horaInicio, filtros.horaFin);
-    return this.disponibles({ inicio: AgendaEmpleado.aDate(h.inicio), fin: AgendaEmpleado.aDate(h.fin), personas: filtros.personas ?? 1, tipo: filtros.tipo });
+    return this.disponibles({ inicio: AgendaEmpleado.aDate(h.inicio), fin: AgendaEmpleado.aDate(h.fin), personas: filtros.personas ?? 1, tipo: filtros.tipo, noche: filtros.fecha });
   }
 }
 

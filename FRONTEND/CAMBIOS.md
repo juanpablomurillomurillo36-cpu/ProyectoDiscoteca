@@ -2,6 +2,28 @@
 
 Formato: versión, fecha y qué cambió. Las decisiones que afectan a varias specs quedan explicadas aquí.
 
+## [1.2.0] — 2026-12-05 · versión 1.3.0 del proyecto
+
+### Agregado
+
+- **Permisos como paquetes de acciones**: «Nuevo permiso» muestra todas las acciones del sistema agrupadas por módulo, con buscador y botones *Todas / Ninguna*; el permiso concede exactamente las acciones marcadas y se puede editar. «Nuevo rol» usa la misma lista de casillas.
+- **Ubicación real**: en Mi perfil, el registro en línea y Clientes se elige departamento y luego municipio, distrito o área no municipalizada (DIVIPOLA del DANE). Ya no se acepta texto libre. El teléfono es obligatorio.
+- **Crear cliente crea su cuenta**: se envía por correo el usuario y la contraseña. El registro rápido de la puerta solo registra a la persona y su entrada (sin cuenta); si después se crea el cliente con el mismo documento, sus ingresos pasan a él.
+- **Listas automáticas** de destinatarios: todos los que aceptan notificaciones, por género, por ciudad y por mes de cumpleaños. No se editan ni eliminan; se filtran con «Origen». Las listas manuales admiten ciudad (municipio) y mes de cumpleaños como criterios.
+- **Evento con su ficha técnica** en un solo formulario: temática o tipo de fiesta (salsa, halloween…), invitados, observaciones y servicios. La ubicación se quitó (siempre es la discoteca); la cartelera muestra la temática.
+- **Nueva actividad** de la agenda de eventos con empleados y servicios. Si un empleado tiene un cruce, la actividad queda creada y su detalle muestra el aviso.
+- **Reservas**: los espacios libres se cargan solos al elegir fecha, hora, personas o tipo; solo salen los que no tienen reserva esa noche, con su consumo mínimo y el valor de la reserva (nuevo campo en Espacios).
+
+### Cambiado
+
+- **Menú lateral**: los enlaces de una sección se abren y cierran al presionar su título (antes, al pasar el mouse). Con 10 pantallas o menos (p. ej. el cliente) se muestran sin secciones.
+- **Barra superior**: solo la foto (iniciales) de la cuenta; al presionarla se abre un menú con «Mi cuenta» y «Cerrar sesión».
+- **Inicio** ya no muestra el estado del sistema; si el panel no carga, solo se ve el código del motivo. **Mi cuenta** ya no lista «Lo que puede hacer».
+- **Pre-pedido del cliente**: no se muestra la existencia; los productos agotados salen en rojo con «No disponible» y la cantidad no puede superar lo disponible.
+- **Mis puntos**: sin barra de avance; solo el saldo y las recompensas que ya puede canjear (las administra el Administrador en Puntos › Recompensas).
+- **Agenda**: cada empleado ve y reporta solo su agenda; el Administrador ve y gestiona la de todos.
+- **Campañas**: si Telegram falla (incluso con el bot bloqueado), el mensaje se intenta por correo.
+
 ## [1.1.0] — 2026-12-05
 
 ### Agregado

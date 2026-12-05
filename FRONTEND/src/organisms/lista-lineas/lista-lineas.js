@@ -18,11 +18,14 @@ export class ListaLineas {
    * @param {{ textoOpcion?:(p:object)=>string, precioDe?:(p:object)=>number|null, campoPrecio?:string, alCambiar?:(total:number)=>void }} config
    *   campoPrecio: data-campo-linea del precio editable (precioUnitario, costoUnitario); si la línea no lo tiene, se usa precioDe(producto).
    *   campoId: data-campo-linea del select del elemento (idProducto, idServicio). nombre: texto para "Agregue al menos un …".
+   *   deshabilitado(p): la opción se muestra pero no se puede elegir (agotado).
+   *   limiteDe(p): unidades máximas entre todas las líneas de ese elemento (null = sin límite);
+   *   si se supera, la cantidad queda inválida (setCustomValidity) sin revelar el número.
    */
   constructor(raiz, config = {}) {
     this.#raiz = raiz;
     this.#cuerpo = raiz.querySelector('[data-lineas]');
-    this.#config = { textoOpcion: (p) => p.nombre, precioDe: () => null, campoPrecio: 'precioUnitario', campoId: 'idProducto', nombre: 'producto', ...config };
+    this.#config = { textoOpcion: (p) => p.nombre, precioDe: () => null, campoPrecio: 'precioUnitario', campoId: 'idProducto', nombre: 'producto', deshabilitado: undefined, limiteDe: () => null, ...config };
     raiz.querySelector('[data-agregar-linea]').addEventListener('click', () => this.agregar());
     this.#cuerpo.addEventListener('input', (evento) => this.#alEditar(evento));
     this.#cuerpo.addEventListener('change', (evento) => this.#alEditar(evento));
@@ -39,7 +42,7 @@ export class ListaLineas {
     this.#opciones = lista ?? [];
     this.lineas().forEach((fila) => {
       const select = fila.querySelector(`[data-campo-linea="${this.#config.campoId}"]`);
-      llenarOpciones(select, this.#opciones, { texto: this.#config.textoOpcion, seleccionado: select.value });
+      llenarOpciones(select, this.#opciones, { texto: this.#config.textoOpcion, seleccionado: select.value, deshabilitado: this.#config.deshabilitado });
     });
   }
 
@@ -52,7 +55,7 @@ export class ListaLineas {
     const copia = this.#cuerpo.querySelector(':scope > template').content.cloneNode(true);
     const fila = copia.querySelector('tr');
     const select = fila.querySelector(`[data-campo-linea="${this.#config.campoId}"]`);
-    llenarOpciones(select, this.#opciones, { texto: this.#config.textoOpcion, seleccionado: valores[this.#config.campoId] });
+    llenarOpciones(select, this.#opciones, { texto: this.#config.textoOpcion, seleccionado: valores[this.#config.campoId], deshabilitado: this.#config.deshabilitado });
     for (const [campo, valor] of Object.entries(valores)) {
       const control = fila.querySelector(`[data-campo-linea="${campo}"]`);
       if (control && valor !== undefined && valor !== null) control.value = String(valor);
@@ -123,6 +126,23 @@ export class ListaLineas {
     this.#recalcular();
   }
 
+  /** Suma las cantidades de cada elemento y marca inválidas las que pasan su límite. */
+  #revisarLimites() {
+    const suma = new Map();
+    const filas = this.lineas().map((fila) => ({
+      id: fila.querySelector(`[data-campo-linea="${this.#config.campoId}"]`).value,
+      cantidad: fila.querySelector('[data-campo-linea="cantidad"]')
+    }));
+    filas.forEach(({ id, cantidad }) => suma.set(id, (suma.get(id) ?? 0) + Number(cantidad?.value || 0)));
+    filas.forEach(({ id, cantidad }) => {
+      if (!cantidad) return;
+      const producto = this.#opciones.find((p) => String(p.id) === String(id));
+      const limite = producto ? this.#config.limiteDe(producto) : null;
+      const excede = limite !== null && limite !== undefined && suma.get(id) > limite;
+      cantidad.setCustomValidity(!excede ? '' : limite <= 0 ? 'Este ítem no está disponible.' : 'No hay tantas unidades disponibles; reduzca la cantidad.');
+    });
+  }
+
   #recalcular() {
     this.lineas().forEach((fila) => {
       const cantidad = Number(fila.querySelector('[data-campo-linea="cantidad"]')?.value || 0);
@@ -130,6 +150,7 @@ export class ListaLineas {
       const precio = precioCampo ? Number(precioCampo.value || 0) : this.#precioProducto(fila.querySelector(`[data-campo-linea="${this.#config.campoId}"]`).value) ?? 0;
       fila.querySelector('[data-subtotal]').textContent = formatear(cantidad * precio, 'moneda');
     });
+    this.#revisarLimites();
     const total = this.total();
     this.#raiz.querySelector('[data-total]').textContent = formatear(total, 'moneda');
     this.#config.alCambiar?.(total);

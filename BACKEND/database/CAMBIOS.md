@@ -211,3 +211,16 @@ Sin tablas ni columnas nuevas: los indicadores son consultas de solo lectura sob
 | 2026-12-05 | 016 / 015 (datos de prueba) | El rol Cliente recibe `productos.ver` y `servicios.ver` (solo lectura) | HU-117, HU-119 y HU-110: el cliente arma su pre-pedido y elige los servicios de su fiesta desde el catálogo |
 
 Sin tablas ni columnas nuevas: el perfil del bot vive en Telegram; los vínculos y envíos reutilizan `vinculos_telegram` y `envios` (018).
+
+## 2026-12-05 · Ajustes pedidos por el equipo
+
+| Fecha | Spec | Cambio | Justificación |
+|---|---|---|---|
+| 2026-12-05 | 001-roles-permisos | `permisos.tipo ENUM('accion','paquete')` y nueva tabla `permiso_accion (id_permiso, id_accion)`; nueva acción `permisos.editar` | Un permiso creado por el administrador agrupa acciones del sistema y concede exactamente esas |
+| 2026-12-05 | 007-clientes | `clientes.departamento VARCHAR(80)` y `clientes.codigo_municipio CHAR(5)` | El lugar se elige de la DIVIPOLA del DANE (`src/data/divipola.json`); `ciudad` guarda el nombre del municipio |
+| 2026-12-05 | 009-control-entradas | Nueva tabla `personas_ingreso`; `ingresos.id_cliente` pasa a `NULL` y se agrega `ingresos.id_persona` | El registro rápido en la puerta no crea cuenta; al crearse el cliente con el mismo documento sus ingresos pasan a él |
+| 2026-12-05 | 013-reservas | `espacios.precio_reserva DECIMAL(12,2)` | Se muestra el valor de la reserva junto al consumo mínimo. Un espacio se reserva una vez por noche (regla en el servicio, sin cambio de tabla) |
+| 2026-12-05 | 015-agenda-eventos | `agenda_eventos.id_usuario_crea INT NULL` y permiso `agenda_eventos.todas` (solo Administrador) | Sin ese permiso el empleado solo ve, reporta y modifica las actividades que creó o en las que está asignado |
+| 2026-12-05 | 018-notificaciones | `listas_destinatarios.automatica TINYINT(1)` y `clave_automatica VARCHAR(40) UNIQUE` | Listas que mantiene el sistema: todos los que aceptan notificaciones, por género, por ciudad y por mes de cumpleaños |
+
+Para una base que ya existe sin borrar datos, las sentencias equivalentes son `ALTER TABLE … ADD COLUMN`, el `CREATE TABLE personas_ingreso` y los `INSERT IGNORE` de los dos permisos nuevos (con su asignación al rol 1). `npm run db:reset` crea todo desde cero.

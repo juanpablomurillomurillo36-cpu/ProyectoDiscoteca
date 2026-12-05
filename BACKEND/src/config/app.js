@@ -27,6 +27,7 @@ const db = require('./database');
 const { ahoraISO } = require('../utils/fechas');
 
 // Rutas: una por tabla (58). Cada una se monta abajo con su propio app.use.
+const ubicacionRoutes = require('../routes/ubicacion.routes');
 const accesoRoutes = require('../routes/acceso.routes');
 const adjuntoCompraRoutes = require('../routes/adjuntoCompra.routes');
 const adjuntoEventoRoutes = require('../routes/adjuntoEvento.routes');
@@ -136,6 +137,7 @@ function crearAplicacion() {
 
   // ---------------------------------------------------------------- rutas: una por tabla (58)
   // Cada route declara sus rutas relativas a su prefijo; envio va antes que campana por /campanas/metricas.
+  app.use('/api/v1/ubicaciones', ubicacionRoutes);
   app.use('/api/v1/auth/accesos', accesoRoutes);
   app.use('/api/v1/compras', adjuntoCompraRoutes);
   app.use('/api/v1/eventos', adjuntoEventoRoutes);

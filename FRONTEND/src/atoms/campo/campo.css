@@ -13,4 +13,6 @@
 .atomo-campo--chico { min-height: 2.1rem; padding: 0.35rem 0.6rem; font-size: 0.88rem; }
 select.atomo-campo { appearance: auto; }
 .atomo-campo option { background: var(--color-carbon-2); color: var(--color-blanco); }
+/* Opción que no se puede elegir (agotado): en rojo. */
+.atomo-campo option:disabled { color: var(--estado-error); }
 input[type="date"].atomo-campo, input[type="datetime-local"].atomo-campo, input[type="time"].atomo-campo { color-scheme: dark; }

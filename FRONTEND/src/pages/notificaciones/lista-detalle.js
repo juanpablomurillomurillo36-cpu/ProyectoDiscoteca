@@ -15,7 +15,7 @@ import { mostrarAviso } from '../../molecules/aviso/aviso.js';
 import { llenarOpciones } from '../../atoms/campo/campo.js';
 import { rellenar } from '../../atoms/dato/dato.js';
 import { parametroUrl, descargarTexto, aCsv } from '../../atoms/enlace/enlace.js';
-import { cargarCatalogosCriterios, describirCriterios } from './criterios-lista.js';
+import { cargarCatalogosCriterios, cargarMunicipios, describirCriterios } from './criterios-lista.js';
 
 await montarPanel({ permiso: 'notificaciones.listas', titulo: 'Detalle de lista' });
 const id = parametroUrl('id');
@@ -27,9 +27,13 @@ const canales = (m) => [m.telegram && 'Telegram', m.correo && 'Correo'].filter(B
 const bloque = bloqueDeDatos({
   estado: estadoDe(main),
   contenido: main.querySelector('[data-contenido]'),
-  cargar: () => listas.obtener(id),
+  cargar: async () => {
+    const respuesta = await listas.obtener(id);
+    await cargarMunicipios(catalogos, [respuesta.datos?.criterios]);
+    return respuesta;
+  },
   pintar: ({ datos }) => {
-    lista = { ...datos, criteriosTexto: describirCriterios(datos.criterios, catalogos), miembros: datos.miembros.map((m) => ({ ...m, canales: canales(m) })) };
+    lista = { ...datos, criteriosTexto: describirCriterios(datos.criterios, catalogos, datos.automatica), miembros: datos.miembros.map((m) => ({ ...m, canales: canales(m) })) };
     rellenar(main, lista);
     pintarListas(main, lista);
   }

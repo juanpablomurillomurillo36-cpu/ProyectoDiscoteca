@@ -88,7 +88,7 @@ describe('HU-49 Registrar un cliente VIP (FR-001, FR-002, RN-14)', () => {
 
     const res = await empleado.post('/api/v1/clientes-vip').send({
       ...base,
-      cliente: { primerNombre: 'Leo', primerApellido: 'Paz', numeroDocumento: '1100200300', fechaNacimiento: '1990-01-01', idCategoria: 1, aceptaDatos: true }
+      cliente: { primerNombre: 'Leo', primerApellido: 'Paz', numeroDocumento: '1100200300', fechaNacimiento: '1990-01-01', telefono: '3001002003', correo: 'leo.paz@correo.local', idCategoria: 1, aceptaDatos: true }
     });
     expect(res.status).toBe(201);
     expect(res.body.datos.cliente.numeroDocumento).toBe('1100200300');

@@ -50,7 +50,7 @@
         <div data-parcial="estado-carga"></div>
         <div data-parcial="paginador"></div>
       </section>
-      <dialog class="organismo-modal" id="dialogo-actividad" aria-labelledby="dialogo-actividad-titulo">
+      <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-actividad" aria-labelledby="dialogo-actividad-titulo">
         <form class="organismo-modal__caja organismo-formulario" novalidate>
           <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-actividad-titulo" data-titulo-dialogo>Nueva actividad</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
           <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
@@ -62,6 +62,15 @@
             <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="aef-fin">Fin</label><input class="atomo-campo" id="aef-fin" name="fin" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
             <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="aef-ubic">Ubicación</label><input class="atomo-campo" id="aef-ubic" name="ubicacion" maxlength="150" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
             <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="aef-desc">Descripción</label><textarea class="atomo-campo atomo-campo--area" id="aef-desc" name="descripcion" maxlength="500" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+          </div>
+          <div class="plantilla-contenido__mitades" data-asignar-al-crear data-permiso="agenda_eventos.asignar">
+            <fieldset class="organismo-formulario__grupo" data-campo-api="empleados" data-solo-crear><legend class="atomo-etiqueta">Empleados</legend>
+              <div class="molecula-grupo-botones" data-lista="opcionesEmpleados"><template><label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="empleados" data-tipo="lista" data-campo-valor="id"> <span data-campo="nombreCompleto"></span> <span class="organismo-tabla__secundario" data-campo="categoria.nombre"></span></label></template></div>
+            </fieldset>
+            <fieldset class="organismo-formulario__grupo" data-campo-api="servicios" data-solo-crear><legend class="atomo-etiqueta">Servicios</legend>
+              <div class="molecula-grupo-botones" data-lista="opcionesServicios"><template><label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="servicios" data-tipo="lista" data-campo-valor="id"> <span data-campo="nombre"></span></label></template></div>
+            </fieldset>
+            <p class="molecula-campo__ayuda">Se guarda la actividad y luego las asignaciones. Si un empleado tiene otro turno a esa hora, la actividad queda creada y el cruce se avisa en su detalle.</p>
           </div>
           <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
         </form>

@@ -318,6 +318,174 @@
           }
         },
         {
+          "name": "[EXITO 200] GET /ubicaciones/departamentos - Departamentos (DIVIPOLA del DANE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/departamentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "departamentos"
+              ]
+            },
+            "description": "Spec transversal. Rol: publico. Resultado esperado: HTTP 200."
+          }
+        },
+        {
+          "name": "[ERROR 404] GET /ubicaciones/departamentos - Ruta mal escrita -> 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/departamento",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "departamento"
+              ]
+            },
+            "description": "Spec transversal. Rol: publico. Resultado esperado: HTTP 404."
+          }
+        },
+        {
+          "name": "[EXITO 200] GET /ubicaciones/departamentos/:codigo/municipios - Municipios de Antioquia",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/departamentos/05/municipios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "departamentos",
+                "05",
+                "municipios"
+              ]
+            },
+            "description": "Spec transversal. Rol: publico. Resultado esperado: HTTP 200."
+          }
+        },
+        {
+          "name": "[ERROR 404] GET /ubicaciones/departamentos/:codigo/municipios - Departamento inexistente -> 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ubicaciones/departamentos/00/municipios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ubicaciones",
+                "departamentos",
+                "00",
+                "municipios"
+              ]
+            },
+            "description": "Spec transversal. Rol: publico. Resultado esperado: HTTP 404."
+          }
+        },
+        {
           "name": "[ERROR 404] POST /salud - Metodo no soportado en /salud -> 404",
           "event": [
             {
@@ -405,7 +573,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"postman{{sufijoLetras}}.probar\",\n  \"descripcion\": \"Permiso de la coleccion Postman\"\n}",
+              "raw": "{\n  \"nombre\": \"Paquete Postman {{sufijo}}\",\n  \"descripcion\": \"Permiso de la coleccion Postman\",\n  \"acciones\": [\n    1,\n    2\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -425,7 +593,7 @@
           }
         },
         {
-          "name": "[ERROR 422] POST /permisos - Formato modulo.accion invalido -> 422",
+          "name": "[ERROR 422] POST /permisos - Permiso sin acciones -> 422",
           "event": [
             {
               "listen": "test",
@@ -465,7 +633,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"sin-punto\"\n}",
+              "raw": "{\n  \"nombre\": \"Sin acciones\",\n  \"acciones\": []\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -482,6 +650,128 @@
               ]
             },
             "description": "Spec 001-roles-permisos. Rol: admin. Resultado esperado: HTTP 422."
+          }
+        },
+        {
+          "name": "[EXITO 200] PUT /permisos/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('Sobre de exito: mensaje y datos', () => { pm.expect(cuerpo).to.have.property('mensaje'); pm.expect(cuerpo).to.have.property('datos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Paquete editado desde Postman\",\n  \"acciones\": [\n    1\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/permisos/{{idPermiso}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "permisos",
+                "{{idPermiso}}"
+              ]
+            },
+            "description": "Spec 001-roles-permisos. Rol: admin. Resultado esperado: HTTP 200."
+          }
+        },
+        {
+          "name": "[ERROR 409] PUT /permisos/:id - Accion del sistema -> 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Responde en menos de 3 s', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sobre con ok = false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('Sobre de error: error.codigo y error.mensaje', () => { pm.expect(cuerpo.error.codigo).to.be.a('string'); pm.expect(cuerpo.error.mensaje).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Una accion del sistema no se edita\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/permisos/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "permisos",
+                "1"
+              ]
+            },
+            "description": "Spec 001-roles-permisos. Rol: admin. Resultado esperado: HTTP 409."
           }
         },
         {
@@ -7393,7 +7683,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"primerNombre\": \"Juliana\",\n  \"primerApellido\": \"Correa\",\n  \"tipoDocumento\": \"CC\",\n  \"numeroDocumento\": \"20{{sufijo}}1\",\n  \"fechaNacimiento\": \"1996-03-10\",\n  \"telefono\": \"3108887766\",\n  \"correo\": \"juliana.{{sufijo}}@correo.local\",\n  \"ciudad\": \"Envigado\",\n  \"idCategoria\": {{idCategoriaCliente}},\n  \"aceptaDatos\": true,\n  \"aceptaPromociones\": true\n}",
+              "raw": "{\n  \"primerNombre\": \"Juliana\",\n  \"primerApellido\": \"Correa\",\n  \"tipoDocumento\": \"CC\",\n  \"numeroDocumento\": \"20{{sufijo}}1\",\n  \"fechaNacimiento\": \"1996-03-10\",\n  \"telefono\": \"3108887766\",\n  \"correo\": \"juliana.{{sufijo}}@correo.local\",\n  \"codigoMunicipio\": \"05266\",\n  \"idCategoria\": {{idCategoriaCliente}},\n  \"aceptaDatos\": true,\n  \"aceptaPromociones\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -8241,7 +8531,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"primerNombre\": \"Borrar\",\n  \"primerApellido\": \"Prueba\",\n  \"numeroDocumento\": \"30{{sufijo}}1\",\n  \"fechaNacimiento\": \"1990-01-01\",\n  \"idCategoria\": 1,\n  \"aceptaDatos\": true\n}",
+              "raw": "{\n  \"primerNombre\": \"Borrar\",\n  \"primerApellido\": \"Prueba\",\n  \"numeroDocumento\": \"30{{sufijo}}1\",\n  \"fechaNacimiento\": \"1990-01-01\",\n  \"telefono\": \"3107776655\",\n  \"correo\": \"borrar.{{sufijo}}@correo.local\",\n  \"codigoMunicipio\": \"05001\",\n  \"idCategoria\": 1,\n  \"aceptaDatos\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"

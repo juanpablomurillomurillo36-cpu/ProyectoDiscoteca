@@ -9,7 +9,7 @@ import { clientes, categoriasClientes } from '../../services/clientes.service.js
 import { TablaDatos } from '../../organisms/tabla-datos/tabla-datos.js';
 import { dialogoFormulario, confirmar } from '../../organisms/modal/modal.js';
 import { notificar } from '../../organisms/notificacion/notificacion.js';
-import { validarCliente } from '../../organisms/campos-cliente/campos-cliente.js';
+import { validarCliente, conectarUbicacion, fijarUbicacion } from '../../organisms/campos-cliente/campos-cliente.js';
 import { llenarOpciones } from '../../atoms/campo/campo.js';
 import { parametroUrl } from '../../atoms/enlace/enlace.js';
 
@@ -36,7 +36,11 @@ const dialogo = dialogoFormulario(document.getElementById('dialogo-cliente'), {
   actualizar: (id, datos) => clientes.actualizar(id, datos),
   titulos: { crear: 'Nuevo cliente', editar: 'Editar cliente' },
   notificar,
-  alGuardar: () => tabla.recargar(),
+  // 2026-12-05: crear un cliente crea su cuenta; la API envía usuario y contraseña a su correo.
+  alGuardar: (respuesta) => {
+    if (respuesta?.datos?.cuenta) notificar(`Se creó la cuenta «${respuesta.datos.cuenta.usuario}» y se enviaron los datos de acceso a ${respuesta.datos.cuenta.correoEnviadoA}.`);
+    return tabla.recargar();
+  },
   preparar: (datos) => {
     const problema = validarCliente(datos);
     if (problema) throw Object.assign(new Error(problema), { detalles: [{ campo: 'fechaNacimiento', mensaje: problema }] });
@@ -44,9 +48,23 @@ const dialogo = dialogoFormulario(document.getElementById('dialogo-cliente'), {
   }
 });
 
-document.querySelector('[data-nuevo]').addEventListener('click', () => dialogo.nuevo());
+const formCliente = dialogo.form;
+conectarUbicacion(formCliente).catch((error) => notificar(error.mensajeUsuario ?? error.message, 'error'));
+document.querySelector('[data-nuevo]').addEventListener('click', () => dialogo.nuevo().then(() => fijarUbicacion(formCliente, null)));
 tabla.alAccion({
-  editar: (c) => dialogo.editar(c),
+  // Se edita la ficha vigente (GET /clientes/:id) y se dejan elegidos su departamento y municipio.
+  editar: async (fila, boton) => {
+    boton.disabled = true;
+    try {
+      const { datos } = await clientes.obtener(fila.id);
+      await dialogo.editar(datos);
+      await fijarUbicacion(formCliente, datos.codigoMunicipio);
+    } catch (error) {
+      notificar(error.mensajeUsuario ?? error.message, 'error');
+    } finally {
+      boton.disabled = false;
+    }
+  },
   estado: (c) =>
     cambiarEstado({
       confirmar,
