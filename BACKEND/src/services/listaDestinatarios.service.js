@@ -126,13 +126,13 @@ class ListaDestinatariosService {
   async #automaticasEsperadas() {
     const esperadas = [{ clave: 'todos', nombre: 'Todos los que aceptan notificaciones', tipo: 'general', criterios: {} }];
     const generos = await db.ejecutar("SELECT DISTINCT genero FROM clientes WHERE genero IS NOT NULL AND genero <> '' ORDER BY genero");
-    for (const { genero } of generos) esperadas.push({ clave: `genero:${genero}`.slice(0, 40), nombre: `Genero: ${capital(genero)}`, tipo: 'general', criterios: { genero } });
+    for (const { genero } of generos) esperadas.push({ clave: `genero:${genero}`.slice(0, 40), nombre: `Género: ${capital(genero)}`, tipo: 'general', criterios: { genero } });
     const municipios = await db.ejecutar('SELECT DISTINCT codigo_municipio FROM clientes WHERE codigo_municipio IS NOT NULL ORDER BY codigo_municipio');
     for (const { codigo_municipio: codigo } of municipios) {
       const m = ubicaciones.municipio(codigo);
       if (m) esperadas.push({ clave: `ciudad:${codigo}`, nombre: `Ciudad: ${m.nombre} (${m.departamento.nombre})`.slice(0, 80), tipo: 'general', criterios: { codigoMunicipio: codigo } });
     }
-    MESES.forEach((mes, i) => esperadas.push({ clave: `mes:${i + 1}`, nombre: `Cumpleanos en ${mes}`, tipo: 'cumpleanos', criterios: { mesNacimiento: i + 1 } }));
+    MESES.forEach((mes, i) => esperadas.push({ clave: `mes:${i + 1}`, nombre: `Cumpleaños en ${mes}`, tipo: 'cumpleanos', criterios: { mesNacimiento: i + 1 } }));
     return esperadas;
   }
 
@@ -193,7 +193,7 @@ class ListaDestinatariosService {
     filtro.siHay(texto, 'l.nombre LIKE ?', patronLike(texto));
     filtro.siHay(filtros.tipo, 'l.tipo_notificacion = ?');
     filtro.siHay(filtros.automatica === undefined ? undefined : (filtros.automatica === 'true' ? 1 : 0), 'l.automatica = ?');
-    const pagina = await listarPaginado({ select: 'l.*', desde: 'listas_destinatarios l', filtro, orden: 'l.automatica, l.nombre', query: filtros });
+    const pagina = await listarPaginado({ select: 'l.*', desde: 'listas_destinatarios l', filtro, orden: 'l.automatica, IF(l.automatica = 1, l.id_lista, 0), l.nombre', query: filtros });
     const datos = [];
     for (const fila of pagina.filas) datos.push(await this.#conConteo(ListaDestinatarios.desdeFila(fila)));
     return { ...pagina, datos };
