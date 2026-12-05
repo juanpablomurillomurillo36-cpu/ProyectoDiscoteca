@@ -118,6 +118,7 @@
   .atomo-campo { min-height: 44px; font-size: 16px; }
   .atomo-casilla { min-height: 44px; }
   .organismo-menu__enlace { padding-block: 0.7rem; }
+  .organismo-menu__seccion { min-height: 44px; }
   .organismo-pestanas__pestana { min-height: 44px; }
   .atomo-boton:hover, .molecula-tarjeta-dato:hover, .organismo-cartelera__evento:hover { transform: none; }
 }

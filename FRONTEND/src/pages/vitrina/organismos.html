@@ -57,10 +57,12 @@
     <section class="vitrina__seccion" id="v-barra-superior" aria-labelledby="v-barra-superior-titulo">
       <header class="vitrina__cabecera">
         <h2 class="atomo-titulo--seccion" id="v-barra-superior-titulo">Barra superior</h2>
-        <p class="atomo-texto--secundario">Barra-superior.js rellena el nombre, el rol y conecta "Cerrar sesión"; el botón de menú abre el menú lateral en celulares.</p>
+        <p class="atomo-texto--secundario">Service.js lo quita. Sin ella lo pondría en cada ícono y cortaría el archivo.</p>
         <p class="vitrina__archivos"><code>src/organisms/barra-superior/barra-superior.html</code> · <code>src/organisms/barra-superior/barra-superior.css</code> · <code>src/organisms/barra-superior/barra-superior.js</code></p>
       </header>
       <div class="vitrina__lienzo">
+        <!-- Organismo: barra superior del panel (parcial). barra-superior.js rellena el nombre,
+             el rol y conecta "Cerrar sesión"; el botón de menú abre el menú lateral en celulares. -->
         <header class="organismo-barra">
           <button class="atomo-boton atomo-boton--icono atomo-boton--fantasma organismo-barra__menu" type="button" aria-controls="menu-lateral" aria-expanded="false" aria-label="Abrir o cerrar el menú" data-alternar-menu>
             <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-menu"></use></svg>
@@ -88,10 +90,12 @@
     <section class="vitrina__seccion" id="v-cabecera-publica" aria-labelledby="v-cabecera-publica-titulo">
       <header class="vitrina__cabecera">
         <h2 class="atomo-titulo--seccion" id="v-cabecera-publica-titulo">Cabecera pública</h2>
-        <p class="atomo-texto--secundario">Muestra "Ingresar" o "Ir a mi panel" según haya sesión; cabecera-publica.js solo alterna hidden.</p>
+        <p class="atomo-texto--secundario">Service.js lo quita. Sin ella lo pondría en cada ícono y cortaría el archivo.</p>
         <p class="vitrina__archivos"><code>src/organisms/cabecera-publica/cabecera-publica.html</code> · <code>src/organisms/cabecera-publica/cabecera-publica.css</code> · <code>src/organisms/cabecera-publica/cabecera-publica.js</code></p>
       </header>
       <div class="vitrina__lienzo">
+        <!-- Organismo: cabecera del sitio público (parcial). Muestra "Ingresar" o "Ir a mi panel"
+             según haya sesión; cabecera-publica.js solo alterna hidden. -->
         <header class="organismo-cabecera-publica">
           <a class="atomo-logo" href="../publico/inicio.html" aria-label="Ibiza Night Club, inicio">
             <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
@@ -109,10 +113,13 @@
     <section class="vitrina__seccion" id="v-campos-cliente" aria-labelledby="v-campos-cliente-titulo">
       <header class="vitrina__cabecera">
         <h2 class="atomo-titulo--seccion" id="v-campos-cliente-titulo">Campos del cliente</h2>
-        <p class="atomo-texto--secundario">Se reutiliza en Clientes, Registro en línea y Registro rápido en puerta. Validación nativa + mensajes de formulario.js; la API repite las reglas (mayor de edad, documento 5-15, teléfono 10 dígitos).</p>
+        <p class="atomo-texto--secundario">Service.js lo quita. Sin ella lo pondría en cada ícono y cortaría el archivo.</p>
         <p class="vitrina__archivos"><code>src/organisms/campos-cliente/campos-cliente.html</code> · <code>src/organisms/campos-cliente/campos-cliente.css</code> · <code>src/organisms/campos-cliente/campos-cliente.js</code></p>
       </header>
       <div class="vitrina__lienzo">
+        <!-- Organismo: campos de datos personales del cliente (parcial). Se reutiliza en Clientes,
+             Registro en línea y Registro rápido en puerta. Validación nativa + mensajes de formulario.js;
+             la API repite las reglas (mayor de edad, documento 5-15, teléfono 10 dígitos). -->
         <div class="organismo-formulario__rejilla organismo-campos-cliente">
           <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-tipoDocumento">Tipo de documento</label><select class="atomo-campo" id="cli-tipoDocumento" name="tipoDocumento" required><option value="CC">Cédula de ciudadanía</option><option value="CE">Cédula de extranjería</option><option value="PAS">Pasaporte</option><option value="PPT">Permiso por protección temporal</option></select><p class="molecula-campo__error" hidden></p></div>
           <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-numeroDocumento">Número de documento</label><input class="atomo-campo" id="cli-numeroDocumento" name="numeroDocumento" required pattern="[0-9A-Za-z\-]{5,15}" data-mensaje-patron="Entre 5 y 15 letras, números o guiones." autocomplete="off"><p class="molecula-campo__error" hidden></p></div>
@@ -268,25 +275,29 @@
     <section class="vitrina__seccion" id="v-menu-lateral" aria-labelledby="v-menu-lateral-titulo">
       <header class="vitrina__cabecera">
         <h2 class="atomo-titulo--seccion" id="v-menu-lateral-titulo">Menú lateral</h2>
-        <p class="atomo-texto--secundario">Cada enlace declara su permiso (data-permiso); menu-lateral.js oculta los que el rol no tiene y los grupos que quedan vacíos. Las rutas son relativas a src/pages/&lt;modulo&gt;/.</p>
+        <p class="atomo-texto--secundario">Service.js lo quita. Sin ella lo pondría en cada ícono y cortaría el archivo.</p>
         <p class="vitrina__archivos"><code>src/organisms/menu-lateral/menu-lateral.html</code> · <code>src/organisms/menu-lateral/menu-lateral.css</code> · <code>src/organisms/menu-lateral/menu-lateral.js</code></p>
       </header>
       <div class="vitrina__lienzo">
+        <!-- Organismo: menú lateral (parcial de la plantilla del panel).
+             Cada enlace declara su permiso (data-permiso); menu-lateral.js oculta los que el rol no tiene
+             y los grupos que quedan vacíos. Cada sección muestra solo su título: sus enlaces se despliegan
+             al pasar el mouse (o al enfocarla con el teclado) y, en pantallas táctiles, al tocar el título. Las rutas son relativas a src/pages/<modulo>/. -->
         <nav class="organismo-menu" id="vitrina-menu" aria-label="Menú principal">
           <a class="atomo-logo organismo-menu__logo" href="../panel/inicio.html" aria-label="Ibiza Night Club, ir al inicio">
             <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
             <span class="atomo-logo__nombre">IBIZA<span class="atomo-logo__subtitulo">NIGHT CLUB</span></span>
           </a>
           <section class="organismo-menu__grupo" aria-labelledby="menu-general">
-            <h2 class="organismo-menu__titulo" id="menu-general">General</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-general"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-general-lista"><span>General</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-general-lista">
               <li><a class="organismo-menu__enlace" href="../panel/inicio.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-home"></use></svg>Inicio</a></li>
               <li data-solo-personal><a class="organismo-menu__enlace" href="../panel/mi-cuenta.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-user"></use></svg>Mi cuenta</a></li>
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-mi-espacio">
-            <h2 class="organismo-menu__titulo" id="menu-mi-espacio">Mi espacio</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-mi-espacio"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-mi-espacio-lista"><span>Mi espacio</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-mi-espacio-lista">
               <li data-permiso="clientes.perfil"><a class="organismo-menu__enlace" href="../cliente/mi-perfil.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-user"></use></svg>Mi perfil y QR</a></li>
               <li data-permiso="reservas.propias"><a class="organismo-menu__enlace" href="../cliente/mis-reservas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Mis reservas</a></li>
               <li data-permiso="eventos.propios"><a class="organismo-menu__enlace" href="../cliente/mis-eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Mis fiestas privadas</a></li>
@@ -296,8 +307,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-seguridad">
-            <h2 class="organismo-menu__titulo" id="menu-seguridad">Seguridad</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-seguridad"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-seguridad-lista"><span>Seguridad</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-seguridad-lista">
               <li data-permiso="usuarios.ver"><a class="organismo-menu__enlace" href="../usuarios/usuarios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-users"></use></svg>Usuarios</a></li>
               <li data-permiso="roles.ver"><a class="organismo-menu__enlace" href="../roles/roles.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-shield"></use></svg>Roles</a></li>
               <li data-permiso="permisos.ver"><a class="organismo-menu__enlace" href="../roles/permisos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-lock"></use></svg>Permisos</a></li>
@@ -306,8 +317,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-clientes">
-            <h2 class="organismo-menu__titulo" id="menu-clientes">Clientes</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-clientes"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-clientes-lista"><span>Clientes</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-clientes-lista">
               <li data-permiso="clientes.ver"><a class="organismo-menu__enlace" href="../clientes/clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-users"></use></svg>Clientes</a></li>
               <li data-permiso="categorias_clientes.ver"><a class="organismo-menu__enlace" href="../clientes/categorias-clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-grid"></use></svg>Categorías de clientes</a></li>
               <li data-permiso="clientes_vip.ver"><a class="organismo-menu__enlace" href="../vip/clientes-vip.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Clientes VIP</a></li>
@@ -317,8 +328,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-puerta">
-            <h2 class="organismo-menu__titulo" id="menu-puerta">Puerta</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-puerta"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-puerta-lista"><span>Puerta</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-puerta-lista">
               <li data-permiso="ingresos.registrar"><a class="organismo-menu__enlace" href="../entradas/control-ingreso.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-door"></use></svg>Control de ingreso</a></li>
               <li data-permiso="ingresos.ver"><a class="organismo-menu__enlace" href="../entradas/ingresos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-clock"></use></svg>Ingresos</a></li>
               <li data-permiso="qr.gestionar"><a class="organismo-menu__enlace" href="../entradas/codigos-qr.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-qr"></use></svg>Códigos QR</a></li>
@@ -327,8 +338,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-reservas">
-            <h2 class="organismo-menu__titulo" id="menu-reservas">Reservas</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-reservas"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-reservas-lista"><span>Reservas</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-reservas-lista">
               <li data-permiso="reservas.ver"><a class="organismo-menu__enlace" href="../reservas/reservas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Reservas</a></li>
               <li data-permiso="reservas.crear"><a class="organismo-menu__enlace" href="../reservas/reserva-formulario.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nueva reserva</a></li>
               <li data-permiso="espacios.ver"><a class="organismo-menu__enlace" href="../reservas/espacios.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-grid"></use></svg>Espacios</a></li>
@@ -336,8 +347,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-eventos">
-            <h2 class="organismo-menu__titulo" id="menu-eventos">Eventos</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-eventos"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-eventos-lista"><span>Eventos</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-eventos-lista">
               <li data-permiso="eventos.ver"><a class="organismo-menu__enlace" href="../eventos/eventos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-music"></use></svg>Eventos</a></li>
               <li data-permiso="fichas_tecnicas.ver"><a class="organismo-menu__enlace" href="../eventos/fichas-tecnicas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Fichas técnicas</a></li>
               <li data-permiso="fichas_tecnicas.ver"><a class="organismo-menu__enlace" href="../eventos/tematicas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Temáticas</a></li>
@@ -348,8 +359,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-barra-y-caja">
-            <h2 class="organismo-menu__titulo" id="menu-barra-y-caja">Barra y caja</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-barra-y-caja"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-barra-y-caja-lista"><span>Barra y caja</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-barra-y-caja-lista">
               <li data-permiso="pedidos.ver"><a class="organismo-menu__enlace" href="../pedidos/pedidos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-glass"></use></svg>Pedidos</a></li>
               <li data-permiso="pedidos.crear"><a class="organismo-menu__enlace" href="../pedidos/pedido-formulario.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo pedido</a></li>
               <li data-permiso="ventas.ver"><a class="organismo-menu__enlace" href="../ventas/ventas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-bag"></use></svg>Ventas</a></li>
@@ -359,8 +370,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-inventario">
-            <h2 class="organismo-menu__titulo" id="menu-inventario">Inventario</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-inventario"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-inventario-lista"><span>Inventario</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-inventario-lista">
               <li data-permiso="productos.ver"><a class="organismo-menu__enlace" href="../productos/productos.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-box"></use></svg>Productos</a></li>
               <li data-permiso="productos.ver"><a class="organismo-menu__enlace" href="../productos/alertas-stock.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-alert"></use></svg>Alertas de stock</a></li>
               <li data-permiso="proveedores.ver"><a class="organismo-menu__enlace" href="../proveedores/proveedores.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-truck"></use></svg>Proveedores</a></li>
@@ -371,8 +382,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-personal-y-servicios">
-            <h2 class="organismo-menu__titulo" id="menu-personal-y-servicios">Personal y servicios</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-personal-y-servicios"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-personal-y-servicios-lista"><span>Personal y servicios</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-personal-y-servicios-lista">
               <li data-permiso="empleados.ver"><a class="organismo-menu__enlace" href="../empleados/empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-briefcase"></use></svg>Empleados</a></li>
               <li data-permiso="categorias_empleados.ver"><a class="organismo-menu__enlace" href="../empleados/categorias-empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-grid"></use></svg>Categorías de empleados</a></li>
               <li data-permiso="agenda_empleados.ver"><a class="organismo-menu__enlace" href="../agenda/agenda-empleados.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-calendar"></use></svg>Agenda de empleados</a></li>
@@ -383,8 +394,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-fidelizacion">
-            <h2 class="organismo-menu__titulo" id="menu-fidelizacion">Fidelización</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-fidelizacion"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-fidelizacion-lista"><span>Fidelización</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-fidelizacion-lista">
               <li data-permiso="programa_puntos.consultar"><a class="organismo-menu__enlace" href="../puntos/puntos-clientes.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-star"></use></svg>Puntos de clientes</a></li>
               <li data-permiso="programa_puntos.recompensas|programa_puntos.canjes"><a class="organismo-menu__enlace" href="../puntos/recompensas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gift"></use></svg>Recompensas</a></li>
               <li data-permiso="programa_puntos.reglas"><a class="organismo-menu__enlace" href="../puntos/reglas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gear"></use></svg>Reglas de puntos</a></li>
@@ -392,8 +403,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-notificaciones">
-            <h2 class="organismo-menu__titulo" id="menu-notificaciones">Notificaciones</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-notificaciones"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-notificaciones-lista"><span>Notificaciones</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-notificaciones-lista">
               <li data-permiso="notificaciones.campanas|notificaciones.eventos"><a class="organismo-menu__enlace" href="../notificaciones/campanas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-send"></use></svg>Campañas</a></li>
               <li data-permiso="notificaciones.plantillas"><a class="organismo-menu__enlace" href="../notificaciones/plantillas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Plantillas</a></li>
               <li data-permiso="notificaciones.listas"><a class="organismo-menu__enlace" href="../notificaciones/listas.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-users"></use></svg>Listas de destinatarios</a></li>
@@ -403,8 +414,8 @@
             </ul>
           </section>
           <section class="organismo-menu__grupo" aria-labelledby="menu-analisis">
-            <h2 class="organismo-menu__titulo" id="menu-analisis">Análisis</h2>
-            <ul class="organismo-menu__lista">
+            <h2 class="organismo-menu__titulo" id="menu-analisis"><button class="organismo-menu__seccion" type="button" aria-expanded="false" aria-controls="menu-analisis-lista"><span>Análisis</span><svg class="atomo-icono organismo-menu__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg></button></h2>
+            <ul class="organismo-menu__lista" id="menu-analisis-lista">
               <li data-permiso="indicadores.ver"><a class="organismo-menu__enlace" href="../indicadores/indicadores.html"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-chart"></use></svg>Indicadores</a></li>
             </ul>
           </section>
@@ -414,10 +425,12 @@
     <section class="vitrina__seccion" id="v-modal" aria-labelledby="v-modal-titulo">
       <header class="vitrina__cabecera">
         <h2 class="atomo-titulo--seccion" id="v-modal-titulo">Modal</h2>
-        <p class="atomo-texto--secundario">El campo "motivo" existe oculto; modal.js lo muestra cuando la acción exige un motivo.</p>
+        <p class="atomo-texto--secundario">Service.js lo quita. Sin ella lo pondría en cada ícono y cortaría el archivo.</p>
         <p class="vitrina__archivos"><code>src/organisms/modal/modal.html</code> · <code>src/organisms/modal/modal.css</code> · <code>src/organisms/modal/modal.js</code></p>
       </header>
       <div class="vitrina__lienzo">
+        <!-- Organismo: modal de confirmación (parcial de todas las páginas del panel).
+             El campo "motivo" existe oculto; modal.js lo muestra cuando la acción exige un motivo. -->
         <dialog class="organismo-modal organismo-modal--chico" id="vitrina-modal" open aria-labelledby="vitrina-modal-titulo" aria-describedby="vitrina-modal-texto">
           <form class="organismo-modal__caja" method="dialog" novalidate>
             <div class="organismo-modal__cabecera">
@@ -443,10 +456,11 @@
     <section class="vitrina__seccion" id="v-notificacion" aria-labelledby="v-notificacion-titulo">
       <header class="vitrina__cabecera">
         <h2 class="atomo-titulo--seccion" id="v-notificacion-titulo">Notificación</h2>
-        <p class="atomo-texto--secundario">Existe oculta; notificacion.js le pone texto y tipo.</p>
+        <p class="atomo-texto--secundario">Service.js lo quita. Sin ella lo pondría en cada ícono y cortaría el archivo.</p>
         <p class="vitrina__archivos"><code>src/organisms/notificacion/notificacion.html</code> · <code>src/organisms/notificacion/notificacion.css</code> · <code>src/organisms/notificacion/notificacion.js</code></p>
       </header>
       <div class="vitrina__lienzo">
+        <!-- Organismo: notificación (parcial). Existe oculta; notificacion.js le pone texto y tipo. -->
         <div class="organismo-notificacion" role="status" aria-live="polite">
           <p data-texto>Cambios guardados.</p>
           <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-notificacion aria-label="Cerrar notificación">
@@ -475,10 +489,11 @@
     <section class="vitrina__seccion" id="v-pie-publico" aria-labelledby="v-pie-publico-titulo">
       <header class="vitrina__cabecera">
         <h2 class="atomo-titulo--seccion" id="v-pie-publico-titulo">Pie público</h2>
-        <p class="atomo-texto--secundario">Pie del sitio público (parcial, contenido fijo).</p>
+        <p class="atomo-texto--secundario">Service.js lo quita. Sin ella lo pondría en cada ícono y cortaría el archivo.</p>
         <p class="vitrina__archivos"><code>src/organisms/pie-publico/pie-publico.html</code> · <code>src/organisms/pie-publico/pie-publico.css</code> · <code>src/organisms/pie-publico/pie-publico.js</code></p>
       </header>
       <div class="vitrina__lienzo">
+        <!-- Organismo: pie del sitio público (parcial, contenido fijo). -->
         <footer class="organismo-pie">
           <div class="organismo-pie__marca">
             <p class="atomo-titulo--menor">Ibiza Night Club</p>
@@ -554,10 +569,13 @@
     <section class="vitrina__seccion" id="v-vinculo-telegram" aria-labelledby="v-vinculo-telegram-titulo">
       <header class="vitrina__cabecera">
         <h2 class="atomo-titulo--seccion" id="v-vinculo-telegram-titulo">Vínculo con Telegram</h2>
-        <p class="atomo-texto--secundario">Muestra si la cuenta está vinculada al bot, genera el enlace de vinculación (POST /telegram/vinculos) y permite desvincularse. Todos los bloques existen; vinculo-telegram.js solo alterna hidden y rellena textos/href.</p>
+        <p class="atomo-texto--secundario">Service.js lo quita. Sin ella lo pondría en cada ícono y cortaría el archivo.</p>
         <p class="vitrina__archivos"><code>src/organisms/vinculo-telegram/vinculo-telegram.html</code> · <code>src/organisms/vinculo-telegram/vinculo-telegram.css</code> · <code>src/organisms/vinculo-telegram/vinculo-telegram.js</code></p>
       </header>
       <div class="vitrina__lienzo">
+        <!-- Organismo: vínculo propio con Telegram (parcial). Muestra si la cuenta está vinculada al
+             bot, genera el enlace de vinculación (POST /telegram/vinculos) y permite desvincularse.
+             Todos los bloques existen; vinculo-telegram.js solo alterna hidden y rellena textos/href. -->
         <section class="organismo-tarjeta organismo-vinculo" aria-labelledby="vinculo-telegram-titulo">
           <header class="organismo-tarjeta__cabecera">
             <h2 class="atomo-titulo--menor" id="vinculo-telegram-titulo"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-telegram"></use></svg> Notificaciones por Telegram</h2>
