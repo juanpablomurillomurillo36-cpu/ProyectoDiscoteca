@@ -2,6 +2,28 @@
 
 Formato: versión, fecha y qué cambió. Las decisiones que afectan a varias specs quedan explicadas aquí.
 
+## [1.1.0] — 2026-12-05
+
+### Agregado
+
+- **Todos los endpoints de la API se consumen desde la interfaz (259 de 259).** Los que faltaban:
+  - Portal del cliente: **pre-pedido** para una reserva confirmada, su detalle y su modificación mientras está pendiente (HU-117, HU-119); **servicios de la fiesta privada** con valor estimado (HU-110); el QR sale de `GET /clientes/me/qr`.
+  - Detalles de compras, reservas, pedidos y ventas: las líneas vienen de `GET /…/:id/detalles`.
+  - **Asistentes de un evento** en el reporte de eventos (HU-93).
+  - Editar en los catálogos (categorías, niveles VIP, servicios, espacios, plantillas, recompensas, reglas, temáticas) y en la agenda abre el registro vigente (`GET /…/:id`).
+  - Servicios: edición parcial con `PATCH /servicios/:id` (solo viajan los campos cambiados, HU-64).
+  - Inactivar categorías de clientes y clientes, y cancelar eventos y fichas técnicas, usan sus `DELETE` (baja lógica).
+  - Permisos y roles: `GET /permisos/:id` antes de cambiar el estado; la cabecera del rol muestra su descripción y usuarios (`GET /roles/:id`).
+  - Bot de Telegram: «Consultar en vivo» usa `GET /telegram/estado?fresco=true`.
+  - Inicio: tarjeta **Estado del sistema** con `GET /salud` y `GET /`.
+- **Menú lateral por secciones**: solo se ven los títulos; los enlaces se despliegan al pasar el mouse y se pliegan al salir. Con teclado se abren al enfocarlos; en pantallas táctiles, al tocar el título. La sección de la pantalla actual se marca en dorado.
+
+### Corregido
+
+- **Live Server**: la aplicación quedaba vacía (sin datos, sin nombre en la barra y sin «Cerrar sesión»). Live Server inyecta su script de recarga en cada `.html`, y en los fragmentos sin `</body>` lo ponía antes de cada `</svg>` y cortaba el archivo. Cada fragmento lleva ahora un comentario-marca con `</body>` (una sola inyección) y `parciales.service.js` la quita. El sprite de íconos ya no menciona `</svg>` en su comentario.
+- La agenda de empleados abre en «Todas»: con «Semana» no mostraba nada cuando las actividades eran de otra semana.
+- Un cliente ya no puede abrir pantallas del personal escribiendo su dirección: solo usa su portal.
+
 ## [1.0.0] — 2026-12-04 · versión 1.2.0 del proyecto
 
 Primera versión del frontend vanilla con Atomic Design. Reemplaza el prototipo anterior (páginas sueltas en `FRONTEND/pages`): de ese prototipo se conservó solo la identidad visual (paleta violeta y dorado, tipografías, logo IBIZA); el código se rehízo completo.
@@ -39,7 +61,7 @@ Primera versión del frontend vanilla con Atomic Design. Reemplaza el prototipo 
 ### Observaciones para el backend (no se cambiaron)
 
 - El usuario de prueba **`portero`** (rol «Personal de ingreso») solo tiene `clientes.ver`. Por eso no puede abrir «Control de ingreso», «Ingresos» ni «Aforo»; para probarlas use `admin`, o asigne a ese rol los permisos del módulo de entradas.
-- El rol **Cliente** no tiene catálogo de productos ni de servicios (`GET /productos` y `GET /servicios` → 403). Por eso «Mis pedidos» es de solo lectura y los pedidos los toma el personal.
+- ~~El rol Cliente no tenía catálogo de productos ni de servicios~~: resuelto en 1.1.0 con permisos de solo lectura (`productos.ver`, `servicios.ver`) en los datos de prueba.
 - Un servicio de los datos de prueba tiene una `imagenUrl` de un dominio inexistente. La interfaz oculta la imagen y muestra el respaldo, pero el navegador registra el fallo de red en la consola.
 
 ### Datos creados durante las pruebas

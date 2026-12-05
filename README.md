@@ -882,7 +882,7 @@ Se consideró que estas desventajas eran aceptables frente al mayor valor de apr
 - ✅ **Backend completo**: 22 specs implementadas, con sus pruebas y documentación.
 - ✅ Pruebas en verde: 411 de Jest y 2 099 aserciones de Newman.
 - ✅ Integración con Telegram probada en vivo.
-- ✅ **Frontend completo** (`FRONTEND/`): 90 pantallas de las specs 001–022, specs de interfaz 000–022, adaptado a celular, tableta y escritorio (320 a 1920 px), con animaciones y respeto por `prefers-reduced-motion`.
+- ✅ **Frontend completo** (`FRONTEND/`): 90 pantallas de las specs 001–022 que consumen los 259 endpoints de la API, specs de interfaz 000–022, adaptado a celular, tableta y escritorio (320 a 1920 px), con animaciones y respeto por `prefers-reduced-motion`.
 - ✅ Interfaz verificada con navegador automatizado: todas las pantallas sin errores de consola ni desborde, y los 10 escenarios de error superados (`FRONTEND/docs/escenarios-error.md`).
 
 ---
