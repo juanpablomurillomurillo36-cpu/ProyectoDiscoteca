@@ -3,6 +3,6 @@ import { peticion, recurso } from './api.js';
 
 export const servicios = Object.freeze({
   ...recurso('/servicios'),
-  actualizarPrecio: (id, datos) => peticion('PATCH', `/servicios/${id}`, { cuerpo: datos }),
+  actualizarParcial: (id, datos) => peticion('PATCH', `/servicios/${id}`, { cuerpo: datos }),
   reporte: (query) => peticion('GET', '/reportes/servicios', { query })
 });

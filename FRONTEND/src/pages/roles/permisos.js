@@ -30,8 +30,16 @@ const dialogo = dialogoFormulario(document.getElementById('dialogo-permiso'), {
 document.querySelector('[data-nuevo]').addEventListener('click', () => dialogo.nuevo());
 
 tabla.alAccion({
-  estado: (permiso) =>
-    cambiarEstado({
+  // Se decide con el estado vigente del servidor (GET /permisos/:id), no con la fila de la lista.
+  estado: async (fila, boton) => {
+    boton.disabled = true;
+    const permiso = await permisos
+      .obtener(fila.id)
+      .then((r) => r.datos)
+      .catch((error) => notificar(error.mensajeUsuario ?? error.message, 'error'))
+      .finally(() => { boton.disabled = false; });
+    if (!permiso) return;
+    await cambiarEstado({
       confirmar,
       notificar,
       titulo: permiso.estado === 'activo' ? 'Inactivar permiso' : 'Activar permiso',
@@ -40,7 +48,8 @@ tabla.alAccion({
       peligro: permiso.estado === 'activo',
       accion: () => permisos.cambiarEstado(permiso.id, { estado: estadoOpuesto(permiso.estado) }),
       alTerminar: () => tabla.recargar()
-    })
+    });
+  }
 });
 
 tabla.recargar();

@@ -236,6 +236,10 @@ INSERT INTO rol_permiso (roles_id_rol, permisos_id_permisos)
   SELECT 2, id_permiso FROM permisos WHERE nombre_permiso IN ('pedidos.editar', 'pedidos.cambiar_estado', 'pedidos.reporte');
 INSERT INTO rol_permiso (roles_id_rol, permisos_id_permisos)
   SELECT 3, id_permiso FROM permisos WHERE nombre_permiso = 'pedidos.propios';
+-- Cliente: lee el catálogo de productos y servicios para armar su pre-pedido (HU-117, HU-119)
+-- y elegir los servicios de su fiesta privada (HU-110). Solo lectura.
+INSERT INTO rol_permiso (roles_id_rol, permisos_id_permisos)
+  SELECT 3, id_permiso FROM permisos WHERE nombre_permiso IN ('productos.ver', 'servicios.ver');
 DELETE rp FROM rol_permiso rp INNER JOIN permisos p ON p.id_permiso = rp.permisos_id_permisos
   WHERE rp.roles_id_rol = 1 AND p.nombre_permiso = 'pedidos.propios';
 -- [018-notificaciones] Empleado: campanas, listas, cumpleanos y vincular clientes (eventos, plantillas y metricas: Administrador)

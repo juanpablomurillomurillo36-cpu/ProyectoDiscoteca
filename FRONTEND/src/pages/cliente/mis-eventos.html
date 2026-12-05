@@ -35,6 +35,7 @@
               <td><span class="atomo-insignia" data-insignia="estado"></span></td>
               <td class="organismo-tabla__acciones">
                 <a class="atomo-boton atomo-boton--fantasma atomo-boton--chico" data-href="mis-eventos.html?id={id}">Ver</a>
+                <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="servicios" data-mostrar-si="estado=solicitado" data-etiqueta="Servicios de {nombre}">Servicios</button>
                 <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-mostrar-si="estado=solicitado">Modificar</button>
                 <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="cancelar" data-mostrar-si="estado=solicitado">Cancelar</button>
               </td>
@@ -64,6 +65,32 @@
           </div>
         </section>
       </div>
+      <!-- Servicios de la fiesta (HU-110: PUT /clientes/me/eventos/:id/servicios); solo mientras está «solicitado». -->
+      <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-servicios-fiesta" aria-labelledby="dialogo-servicios-titulo">
+        <form class="organismo-modal__caja organismo-formulario" novalidate>
+          <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-servicios-titulo">Servicios de <span data-fiesta-servicios></span></h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
+          <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+          <p class="organismo-modal__texto">Elija los servicios y su cantidad. El personal lo asigna la discoteca; el valor es un estimado con los precios de hoy.</p>
+          <fieldset class="organismo-lineas" data-lineas-raiz data-ignorar>
+            <legend class="atomo-solo-lectores">Servicios</legend>
+            <div class="organismo-tabla__desplazable">
+              <table class="organismo-tabla__tabla organismo-lineas__tabla">
+                <thead><tr><th scope="col">Servicio</th><th scope="col">Cantidad</th><th scope="col" class="organismo-tabla__numero">Subtotal</th><th scope="col"><span class="atomo-solo-lectores">Quitar</span></th></tr></thead>
+                <tbody data-lineas><template><tr class="organismo-lineas__linea">
+                  <td><select class="atomo-campo atomo-campo--chico" data-campo-linea="idServicio" data-tipo="entero" aria-label="Servicio" required><option value="">Seleccione…</option><template><option></option></template></select></td>
+                  <td><input class="atomo-campo atomo-campo--chico" data-campo-linea="cantidad" data-tipo="entero" type="number" min="1" max="50" step="1" value="1" aria-label="Cantidad" required></td>
+                  <td class="organismo-tabla__numero" data-subtotal>$ 0</td>
+                  <td class="organismo-tabla__acciones"><button class="atomo-boton atomo-boton--icono atomo-boton--fantasma" type="button" data-quitar-linea aria-label="Quitar servicio"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-trash"></use></svg></button></td>
+                </tr></template></tbody>
+                <tfoot><tr><th scope="row" colspan="2">Valor estimado</th><td class="organismo-tabla__numero atomo-dato--fuerte" data-total>$ 0</td><td></td></tr></tfoot>
+              </table>
+            </div>
+            <p class="molecula-campo__error" data-error-lineas hidden></p>
+            <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-agregar-linea><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Agregar servicio</button>
+          </fieldset>
+          <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar servicios</button></div>
+        </form>
+      </dialog>
       <dialog class="organismo-modal" id="dialogo-fiesta" aria-labelledby="dialogo-fiesta-titulo">
         <form class="organismo-modal__caja organismo-formulario" novalidate>
           <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-fiesta-titulo" data-titulo-dialogo>Solicitar fiesta privada</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
