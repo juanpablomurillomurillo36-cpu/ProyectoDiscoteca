@@ -62,7 +62,7 @@ const bloque = bloqueDeDatos({
 
 // 2026-12-05: viene de «Nueva actividad» y las asignaciones no se pudieron guardar (p. ej. un cruce).
 if (parametroUrl('cruce')) {
-  mostrarAviso(form.querySelector('.molecula-aviso'), 'advertencia', `La actividad quedó creada, pero no se guardaron las asignaciones: ${parametroUrl('cruce')} Ajuste el personal aquí.`);
+  mostrarAviso(form.querySelector('.molecula-aviso'), 'advertencia', `La actividad quedó creada, pero no se guardaron las asignaciones: ${parametroUrl('cruce').replace(/\.?$/, '.')} Ajuste el personal aquí.`);
 }
 
 conectarFormulario(form, {
