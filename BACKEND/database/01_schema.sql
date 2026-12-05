@@ -1039,6 +1039,9 @@ CREATE TABLE IF NOT EXISTS `permisos` (
   -- [001-roles-permisos] FR-008/FR-009: modulo (prefijo de modulo.accion) y fecha de creacion
   `modulo` VARCHAR(40) NOT NULL,
   `fecha_creacion` DATETIME NOT NULL,
+  -- 2026-12-05: 'accion' = cosa que se puede hacer (modulo.accion, la revisa el backend);
+  -- 'paquete' = permiso creado por el administrador que agrupa acciones (tabla permiso_accion).
+  `tipo` ENUM('accion', 'paquete') NOT NULL DEFAULT 'accion',
   PRIMARY KEY (`id_permiso`))
 ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
@@ -1065,6 +1068,28 @@ CREATE TABLE IF NOT EXISTS `rol_permiso` (
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+
+
+-- -----------------------------------------------------
+-- Table `permiso_accion`  (2026-12-05: acciones que concede un permiso tipo paquete)
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `permiso_accion` (
+  `id_permiso` INT(11) NOT NULL,
+  `id_accion` INT(11) NOT NULL,
+  PRIMARY KEY (`id_permiso`, `id_accion`),
+  CONSTRAINT `fk_permiso_accion_paquete`
+    FOREIGN KEY (`id_permiso`)
+    REFERENCES `permisos` (`id_permiso`)
+    ON DELETE CASCADE
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_permiso_accion_accion`
+    FOREIGN KEY (`id_accion`)
+    REFERENCES `permisos` (`id_permiso`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+
+CREATE INDEX `fk_permiso_accion_accion_idx` ON `permiso_accion` (`id_accion` ASC);
 
 
 -- -----------------------------------------------------
