@@ -17,13 +17,9 @@ const path = require('node:path');
 const newman = require('newman');
 const { generar } = require('../docs/api/generar');
 const { reiniciarBaseDatos } = require('./db');
+const { transporteTelegram } = require('./telegramSimulado');
 
 const POSTMAN = path.resolve(__dirname, '..', 'docs', 'postman');
-
-function transporteTelegram(metodo) {
-  if (metodo === 'getMe') return { id: 8000000001, is_bot: true, first_name: 'Ibiza Night Club', username: 'IbizaNightClubBot' };
-  return { message_id: Math.floor(Math.random() * 1e6) };
-}
 
 (async () => {
   if (!generar()) process.exit(1);

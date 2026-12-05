@@ -100,9 +100,7 @@ async function prepararEntorno() {
   const suscripcionService = require('../src/services/suscripcionCliente.service');
   const { crearAplicacion } = require('../src/config/app');
 
-  telegram.usarTransporte((metodo) => (metodo === 'getMe'
-    ? { id: 8000000001, is_bot: true, first_name: 'Ibiza Night Club', username: 'IbizaNightClubBot' }
-    : { message_id: Math.floor(Math.random() * 1e6) }));
+  telegram.usarTransporte(require('./telegramSimulado').transporteTelegram);
 
   const tokenRecuperacion = crypto.randomBytes(32).toString('hex');
   await db.ejecutar(
