@@ -430,6 +430,7 @@ const MENSAJES = Object.freeze({
   }),
 
   AGENDA_EVENTO: Object.freeze({
+    SOLO_PROPIAS: 'Solo puede ver y gestionar las actividades en las que esta asignado',
     REGISTRADA: 'Actividad del evento programada correctamente',
     ACTUALIZADA: 'Actividad del evento actualizada correctamente',
     ESTADO_ACTUALIZADO: (estado) => `Estado de la actividad actualizado a ${estado}`,

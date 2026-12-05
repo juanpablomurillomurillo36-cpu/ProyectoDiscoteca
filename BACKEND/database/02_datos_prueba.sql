@@ -121,6 +121,8 @@ INSERT INTO permisos (nombre_permiso, descripcion, estado, modulo, fecha_creacio
   ('agenda_eventos.programar',   'Programar y editar actividades de eventos', 'activo', 'agenda_eventos', @ahora),
   ('agenda_eventos.asignar',     'Asignar empleados y servicios a actividades', 'activo', 'agenda_eventos', @ahora),
   ('agenda_eventos.reporte',     'Generar el reporte de agenda de eventos', 'activo', 'agenda_eventos', @ahora),
+  -- 2026-12-05: sin este permiso el empleado solo ve, reporta y modifica las actividades en las que esta asignado
+  ('agenda_eventos.todas',       'Ver y gestionar la agenda de eventos de todos', 'activo', 'agenda_eventos', @ahora),
   ('recordatorios.configurar',   'Configurar recordatorios de eventos',    'activo', 'recordatorios', @ahora),
   ('eventos.propios',            'Solicitar y seguir fiestas privadas (cliente)', 'activo', 'eventos', @ahora),
   -- [016-pedidos] (pedidos.crear y pedidos.ver ya existen)

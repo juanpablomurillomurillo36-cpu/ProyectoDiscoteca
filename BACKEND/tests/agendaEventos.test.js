@@ -156,6 +156,30 @@ describe('HU-104 Generar el reporte de agenda de eventos (FR-007)', () => {
   });
 });
 
+describe('2026-12-05 Alcance: el empleado solo ve y gestiona sus actividades', () => {
+  test('la del administrador no se ve hasta que lo asignan; el reporte solo trae las suyas', async () => {
+    const { id_empleado: suyo } = await db.obtenerUno("SELECT e.id_empleado FROM empleados e INNER JOIN usuarios u ON u.id_usuario = e.id_usuario WHERE u.email = 'empleado@discoteca.local'");
+    const ajena = await admin.post('/api/v1/agenda-eventos').send({ idEvento, titulo: 'Solo del admin', tipo: 'reunion', inicio: `${dia(85)}T10:00`, fin: `${dia(85)}T11:00` });
+    expect(ajena.status).toBe(201);
+    const id = ajena.body.datos.id;
+    const lista = await empleado.get('/api/v1/agenda-eventos?limit=100');
+    expect(lista.body.datos.map((a) => a.id)).not.toContain(id);
+    expect((await empleado.get(`/api/v1/agenda-eventos/${id}`)).status).toBe(403);
+    expect((await empleado.put(`/api/v1/agenda-eventos/${id}`).send({ titulo: 'Cambio ajeno' })).status).toBe(403);
+    const reporte = await empleado.get('/api/v1/reportes/agenda-eventos?agrupar=estado');
+    expect(reporte.status).toBe(200);
+    expect(reporte.body.datos.grupos.flatMap((g) => g.actividades).map((a) => a.id)).not.toContain(id);
+    expect((await admin.put(`/api/v1/agenda-eventos/${id}/asignaciones`).send({ empleados: [suyo] })).status).toBe(200);
+    expect((await empleado.get(`/api/v1/agenda-eventos/${id}`)).status).toBe(200);
+    // La que crea el empleado es suya aunque no este asignado.
+    const propia = await empleado.post('/api/v1/agenda-eventos').send({ idEvento, titulo: 'Creada por mi', tipo: 'otro', inicio: `${dia(86)}T10:00`, fin: `${dia(86)}T11:00` });
+    expect((await empleado.get(`/api/v1/agenda-eventos/${propia.body.datos.id}`)).status).toBe(200);
+    // El administrador (agenda_eventos.todas) ve todas.
+    const todas = await admin.get('/api/v1/agenda-eventos?limit=100');
+    expect(todas.body.datos.length).toBeGreaterThanOrEqual(lista.body.datos.length + 1);
+  });
+});
+
 describe('HU-106 a HU-110 Fiestas privadas del cliente (FR-010..FR-015, RN-30)', () => {
   let idFiesta;
   const F = dia(90);

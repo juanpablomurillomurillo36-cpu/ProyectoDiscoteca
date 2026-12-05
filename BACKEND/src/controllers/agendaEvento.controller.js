@@ -12,7 +12,7 @@ const MENSAJES = require('../utils/mensajes');
 class AgendaEventoController {
   listar = async (req, res, next) => {
     try {
-      const { datos, total, pagina, limite } = await agendaEventoService.listar(req.query);
+      const { datos, total, pagina, limite } = await agendaEventoService.listar(req.query, req.usuario);
       const mensaje = total === 0 ? MENSAJES.AGENDA_EVENTO.SIN_ACTIVIDADES : MENSAJES.EXITO.LISTA('actividades de eventos');
       return respuesta.listado(res, { mensaje, datos, total, pagina, limite });
     } catch (error) {
@@ -32,7 +32,7 @@ class AgendaEventoController {
 
   obtener = async (req, res, next) => {
     try {
-      const datos = await agendaEventoService.obtenerPorId(req.idsValidados.id);
+      const datos = await agendaEventoService.obtenerPorId(req.idsValidados.id, req.usuario);
       return respuesta.exito(res, { mensaje: MENSAJES.EXITO.DETALLE('Actividad'), datos });
     } catch (error) {
       return next(error);
@@ -68,7 +68,7 @@ class AgendaEventoController {
 
   reporte = async (req, res, next) => {
     try {
-      const datos = await agendaEventoService.reporte(req.query);
+      const datos = await agendaEventoService.reporte(req.query, req.usuario);
       return respuesta.exito(res, { mensaje: MENSAJES.AGENDA_EVENTO.REPORTE, datos });
     } catch (error) {
       return next(error);
