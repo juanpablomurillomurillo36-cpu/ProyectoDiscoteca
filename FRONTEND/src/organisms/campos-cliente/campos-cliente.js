@@ -19,7 +19,8 @@ export function esMayorDeEdad(fecha, edad = 18) {
 
 export function modoCampos(raiz, { soloBasicos = false, correoObligatorio = false } = {}) {
   raiz.querySelectorAll('[data-campo-opcional]').forEach((bloque) => {
-    const ocultar = soloBasicos && bloque.dataset.campoOpcional !== 'telefono';
+    // Registro rápido en puerta (2026-12-05): solo datos de la persona; el teléfono (obligatorio en un cliente) no se pide.
+    const ocultar = soloBasicos;
     bloque.hidden = ocultar;
     bloque.querySelectorAll('input, select').forEach((c) => { c.disabled = ocultar; });
   });
