@@ -130,12 +130,14 @@ class Notificador {
         const { idMensaje } = await telegram.enviar(chatId, { titulo, cuerpo, imagenUrl, botones });
         return { canal: CANAL.TELEGRAM, destino: String(chatId), estado: ESTADO.ENVIADO, motivo: null, idMensaje };
       } catch (error) {
+        // 2026-12-05: si Telegram no se puede (bot bloqueado u otro fallo), se intenta por correo.
         if (error instanceof telegram.ErrorTelegram && error.bloqueado) {
           await this.desactivarChat(chatId).catch(() => {});
-          return { canal: CANAL.TELEGRAM, destino: String(chatId), estado: ESTADO.FALLIDO, motivo: MENSAJES.TELEGRAM.BLOQUEADO, idMensaje: null };
+          motivoTelegram = MENSAJES.TELEGRAM.BLOQUEADO;
+        } else {
+          motivoTelegram = MENSAJES.TELEGRAM.FALLO(error.message);
+          console.error('[TELEGRAM]', motivoTelegram);
         }
-        motivoTelegram = MENSAJES.TELEGRAM.FALLO(error.message);
-        console.error('[TELEGRAM]', motivoTelegram);
       }
     }
     if (email) {
