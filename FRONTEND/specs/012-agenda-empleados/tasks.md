@@ -29,3 +29,8 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T012-012 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T012-013 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T012-014 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T012-015 Verificar que el empleado solo ve y reporta su agenda (revisión en navegador).
+- [X] T012-016 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.
