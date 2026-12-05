@@ -27,6 +27,7 @@ INSERT INTO permisos (nombre_permiso, descripcion, estado, modulo, fecha_creacio
   ('permisos.crear',          'Registrar permisos',                      'activo', 'permisos',  @ahora),
   ('permisos.ver',            'Consultar permisos',                      'activo', 'permisos',  @ahora),
   ('permisos.cambiar_estado', 'Activar o inactivar permisos',            'activo', 'permisos',  @ahora),
+  ('permisos.editar',         'Modificar los permisos creados (paquetes de acciones)', 'activo', 'permisos', @ahora),
   ('usuarios.crear',          'Registrar usuarios',                      'activo', 'usuarios',  @ahora),
   ('usuarios.ver',            'Consultar usuarios',                      'activo', 'usuarios',  @ahora),
   ('usuarios.editar',         'Actualizar usuarios',                     'activo', 'usuarios',  @ahora),
@@ -620,3 +621,15 @@ INSERT INTO movimientos_puntos (id_cliente, tipo, puntos, saldo_resultante, desc
   SELECT id_cliente, 'ajuste', puntos_acumulados, puntos_acumulados, 'Saldo inicial del programa', 1, NOW() - INTERVAL 30 DAY
   FROM clientes WHERE COALESCE(puntos_acumulados, 0) > 0;
 UPDATE clientes SET puntos_acumulados = COALESCE(puntos_acumulados, 0), fecha_actualizacion_puntos = NOW() - INTERVAL 30 DAY;
+
+-- ---------------------------------------------------------------------
+-- 2026-12-05 Permisos creados por el administrador = paquetes de acciones (permiso_accion).
+-- Ejemplo: "Consulta de permisos" deja VER roles y permisos, pero no crearlos ni editarlos.
+-- ---------------------------------------------------------------------
+INSERT INTO permisos (nombre_permiso, descripcion, estado, modulo, fecha_creacion, tipo) VALUES
+  ('Consulta de permisos', 'Ver roles y permisos sin poder crearlos ni modificarlos', 'activo', 'personalizados', @ahora, 'paquete'),
+  ('Cajero de barra',      'Registrar ventas y consultar productos y pedidos',      'activo', 'personalizados', @ahora, 'paquete');
+INSERT INTO permiso_accion (id_permiso, id_accion)
+  SELECT paquete.id_permiso, a.id_permiso FROM permisos paquete INNER JOIN permisos a
+    ON (paquete.nombre_permiso = 'Consulta de permisos' AND a.nombre_permiso IN ('roles.ver', 'permisos.ver'))
+    OR (paquete.nombre_permiso = 'Cajero de barra' AND a.nombre_permiso IN ('ventas.crear', 'ventas.ver', 'productos.ver', 'pedidos.ver'));

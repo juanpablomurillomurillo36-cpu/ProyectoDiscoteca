@@ -10,7 +10,7 @@ import { listarTodo } from '../../services/api.js';
 import { TablaDatos } from '../../organisms/tabla-datos/tabla-datos.js';
 import { dialogoFormulario, confirmar } from '../../organisms/modal/modal.js';
 import { notificar } from '../../organisms/notificacion/notificacion.js';
-import { llenarOpciones } from '../../atoms/campo/campo.js';
+import { pintarSelector, marcarSelector, conectarSelector } from '../../organisms/selector-acciones/selector-acciones.js';
 
 await montarPanel({ permiso: 'roles.ver' });
 
@@ -19,19 +19,26 @@ const tabla = new TablaDatos(document.getElementById('tabla-roles'), {
   mensajeVacio: 'No se encontró el rol.'
 });
 
-let permisosCargados = false;
+// Selector de permisos del rol nuevo: acciones del sistema y permisos creados, por módulo.
+const selector = document.querySelector('#dialogo-rol [data-selector-acciones]');
+selector.querySelector('[data-titulo-selector]').textContent = 'Permisos iniciales';
+conectarSelector(selector);
+let catalogo = null;
+
 const dialogo = dialogoFormulario(document.getElementById('dialogo-rol'), {
   crear: (datos) => roles.crear(datos),
   actualizar: (id, datos) => roles.actualizar(id, datos),
   titulos: { crear: 'Nuevo rol', editar: 'Editar rol' },
   notificar,
+  // Las casillas del selector se llaman "acciones"; la API de roles las recibe como "permisos".
+  preparar: ({ acciones, ...datos }, registro) => (registro ? datos : { ...datos, permisos: (acciones ?? []).map(Number) }),
   alGuardar: () => tabla.recargar(),
   antesDeAbrir: async (registro, form) => {
     form.querySelector('[data-bloque-permisos]').hidden = Boolean(registro);
-    if (registro || permisosCargados) return;
-    const lista = await listarTodo(permisos.listar, { estado: 'activo' });
-    llenarOpciones(form.elements.permisos, lista, { texto: (p) => `${p.nombre} — ${p.descripcion ?? ''}` });
-    permisosCargados = true;
+    if (registro) return;
+    catalogo ??= listarTodo(permisos.listar, { estado: 'activo' }).then((lista) => pintarSelector(selector, lista));
+    await catalogo;
+    marcarSelector(selector, []);
   }
 });
 

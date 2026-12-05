@@ -1,0 +1,34 @@
+<!-- Marca para Live Server: inyecta su script de recarga antes de </body> (aquí, una sola vez) y parciales.service.js lo quita. Sin ella lo pondría en cada ícono y cortaría el archivo. -->
+<!-- Organismo: selector de acciones agrupadas por módulo (parcial). Cada módulo es una sección
+     desplegable (<details>) con sus casillas; selector-acciones.js clona grupos y casillas de los
+     <template> y solo cambia checked/hidden/textContent. Lo usan «Nuevo permiso» y «Nuevo rol». -->
+<fieldset class="organismo-selector" data-selector-acciones data-campo-api="acciones">
+  <legend class="atomo-etiqueta atomo-etiqueta--requerida" data-titulo-selector>Acciones que concede</legend>
+  <p class="organismo-selector__total"><span data-total-marcadas>0</span> elegidas · abra cada módulo para elegir</p>
+  <div class="molecula-buscador" data-ignorar>
+    <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+    <input class="atomo-campo" type="search" placeholder="Buscar acción o módulo…" aria-label="Buscar acción o módulo" data-filtro-acciones>
+  </div>
+  <div class="organismo-selector__grupos" data-grupos>
+    <template>
+      <details class="organismo-selector__grupo" data-grupo-acciones>
+        <summary class="organismo-selector__resumen">
+          <span class="organismo-selector__titulo"><svg class="atomo-icono organismo-selector__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg><span data-campo="titulo"></span></span>
+          <span class="atomo-insignia organismo-selector__contador"><span data-marcadas>0</span>/<span data-campo="total"></span></span>
+        </summary>
+        <div class="organismo-selector__contenido">
+          <div class="molecula-grupo-botones molecula-grupo-botones--fila">
+            <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-marcar value="todos">Todas</button>
+            <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-marcar value="ninguno">Ninguna</button>
+          </div>
+          <div class="organismo-selector__casillas" data-lista>
+            <template>
+              <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="acciones" data-tipo="lista" data-campo-valor="id"> <span><span data-campo="descripcion"></span><code class="organismo-selector__codigo" data-campo="nombre"></code></span></label>
+            </template>
+          </div>
+        </div>
+      </details>
+    </template>
+  </div>
+  <p class="molecula-campo__error" hidden></p>
+</fieldset>

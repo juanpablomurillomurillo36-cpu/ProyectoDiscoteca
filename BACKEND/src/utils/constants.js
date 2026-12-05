@@ -69,6 +69,7 @@ const PERMISOS = Object.freeze({
   ROLES_ASIGNAR_PERMISOS: 'roles.asignar_permisos',
   PERMISOS_CREAR: 'permisos.crear',
   PERMISOS_VER: 'permisos.ver',
+  PERMISOS_EDITAR: 'permisos.editar',
   PERMISOS_CAMBIAR_ESTADO: 'permisos.cambiar_estado',
   // 002-gestion-usuarios
   USUARIOS_CREAR: 'usuarios.crear',

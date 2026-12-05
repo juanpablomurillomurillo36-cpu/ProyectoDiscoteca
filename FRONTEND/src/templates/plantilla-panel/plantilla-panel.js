@@ -6,6 +6,7 @@
  * 4. Oculta lo que el rol no puede ver (data-permiso), rellena barra y menú,
  *    conecta cerrar sesión, íconos y modales, y muestra el contenido.
  */
+import { sistema } from '../../services/sistema.service.js';
 import { RUTAS } from '../../config.js';
 import { sesion } from '../../services/sesion.service.js';
 import { incluirParciales } from '../parciales.js';
@@ -21,6 +22,17 @@ function irA(destino, parametros = {}) {
   for (const [clave, valor] of Object.entries(parametros)) url.searchParams.set(clave, valor);
   location.replace(url.href);
   return new Promise(() => {}); // la navegación ya empezó
+}
+
+async function codigoDeFallo(error) {
+  const propio = `${error.estado ? `HTTP ${error.estado} · ` : ''}${error.codigo ?? error.name}`;
+  if (error.estado && error.estado < 500) return propio;
+  try {
+    const { datos } = await sistema.salud();
+    return datos.baseDatos === 'conectada' ? propio : `HTTP 503 · BD_DESCONECTADA`;
+  } catch (fallo) {
+    return `${fallo.estado ? `HTTP ${fallo.estado} · ` : ''}${fallo.codigo ?? propio}`;
+  }
 }
 
 /** true si el rol de la sesión es "Cliente" (usa el portal "Mi espacio"). */
@@ -42,7 +54,10 @@ export async function montarPanel({ permiso, titulo } = {}) {
     [usuario] = await Promise.all([sesion.obtener(), incluirParciales(document.body)]);
   } catch (error) {
     const fallo = document.querySelector('[data-fallo-panel]');
-    fallo.textContent = `${error.mensajeUsuario ?? error.message} Recargue la página para intentarlo de nuevo.`;
+    // Solo el código de por qué no cargó: HTTP y código de la API, SIN_CONEXION si el servidor no
+    // responde o BD_DESCONECTADA si GET /salud informa que la base de datos no está disponible.
+    const codigo = await codigoDeFallo(error);
+    fallo.textContent = `No se pudo cargar el sistema · código ${codigo}`;
     fallo.hidden = false;
     document.body.setAttribute('aria-busy', 'false');
     document.querySelector('.plantilla-panel__contenido').hidden = true;

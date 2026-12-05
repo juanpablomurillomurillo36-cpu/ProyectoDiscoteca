@@ -12,6 +12,8 @@
  *   modulo                 modulo
  *   estado                 estado
  *   fecha_creacion         fechaCreacion
+ *   tipo                   tipo  ('accion' | 'paquete', 2026-12-05)
+ *   permiso_accion         acciones (solo paquetes: acciones que concede)
  */
 
 const fechas = require('../utils/fechas');
@@ -25,12 +27,16 @@ class Permiso {
   #estado;
   #fechaCreacion;
   #asignado; // solo en la matriz de un rol (HU-07); null en los demas casos
+  #tipo;
+  #acciones; // solo en el detalle de un paquete; null en los demas casos
 
-  constructor(id = null, nombre, descripcion = null, modulo = null, estado = ESTADO.ACTIVO, fechaCreacion = null) {
+  constructor(id = null, nombre, descripcion = null, modulo = null, estado = ESTADO.ACTIVO, fechaCreacion = null, tipo = Permiso.TIPO_ACCION) {
     this.#id = id;
     this.#nombre = nombre;
     this.#descripcion = descripcion;
-    this.#modulo = modulo ?? Permiso.moduloDe(nombre);
+    this.#tipo = tipo;
+    this.#modulo = modulo ?? (tipo === Permiso.TIPO_PAQUETE ? Permiso.MODULO_PAQUETES : Permiso.moduloDe(nombre));
+    this.#acciones = null;
     this.#estado = estado;
     this.#fechaCreacion = fechaCreacion;
     this.#asignado = null;
@@ -50,7 +56,24 @@ class Permiso {
 
   set nombre(valor) {
     this.#nombre = valor;
-    this.#modulo = Permiso.moduloDe(valor);
+    if (!this.esPaquete()) this.#modulo = Permiso.moduloDe(valor);
+  }
+
+  get tipo() {
+    return this.#tipo;
+  }
+
+  get acciones() {
+    return this.#acciones;
+  }
+
+  /** Acciones que concede el paquete (permisos tipo accion). */
+  set acciones(lista) {
+    this.#acciones = lista;
+  }
+
+  esPaquete() {
+    return this.#tipo === Permiso.TIPO_PAQUETE;
   }
 
   get descripcion() {
@@ -96,6 +119,13 @@ class Permiso {
     this.#estado = ESTADO.INACTIVO;
   }
 
+  static TIPO_ACCION = 'accion';
+
+  static TIPO_PAQUETE = 'paquete';
+
+  /** Modulo con el que se agrupan los permisos creados por el administrador. */
+  static MODULO_PAQUETES = 'personalizados';
+
   /** "ventas.crear" -> "ventas" */
   static moduloDe(nombre) {
     if (typeof nombre !== 'string' || !nombre.includes('.')) return null;
@@ -112,7 +142,8 @@ class Permiso {
       fila.descripcion,
       fila.modulo,
       fila.estado,
-      fila.fecha_creacion
+      fila.fecha_creacion,
+      fila.tipo ?? Permiso.TIPO_ACCION
     );
     if (fila.asignado !== undefined) {
       permiso.asignado = Number(fila.asignado) === 1;
@@ -127,7 +158,8 @@ class Permiso {
       datos.descripcion ?? null,
       null,
       datos.estado ?? ESTADO.ACTIVO,
-      datos.fechaCreacion ?? null
+      datos.fechaCreacion ?? null,
+      datos.tipo ?? Permiso.TIPO_ACCION
     );
   }
 
@@ -137,13 +169,14 @@ class Permiso {
       descripcion: this.#descripcion,
       modulo: this.#modulo,
       estado: this.#estado,
-      fecha_creacion: fechas.aFechaHoraMySQL(this.#fechaCreacion ?? new Date())
+      fecha_creacion: fechas.aFechaHoraMySQL(this.#fechaCreacion ?? new Date()),
+      tipo: this.#tipo
     };
   }
 
   /** Version corta para listas dentro de un rol. */
   aResumen() {
-    return { id: this.#id, nombre: this.#nombre, modulo: this.#modulo };
+    return { id: this.#id, nombre: this.#nombre, modulo: this.#modulo, tipo: this.#tipo };
   }
 
   toJSON() {
@@ -152,10 +185,14 @@ class Permiso {
       nombre: this.#nombre,
       descripcion: this.#descripcion,
       modulo: this.#modulo,
+      tipo: this.#tipo,
       estado: this.#estado,
       activo: this.estaActivo(),
       fechaCreacion: this.fechaCreacion
     };
+    if (this.#acciones !== null) {
+      json.acciones = this.#acciones.map((a) => ({ id: a.id, nombre: a.nombre, descripcion: a.descripcion, modulo: a.modulo }));
+    }
     if (this.#asignado !== null) {
       json.asignado = this.#asignado;
     }
