@@ -244,6 +244,30 @@ describe('HU-131 Gestionar listas de destinatarios (FR-010, FR-011)', () => {
     const listado = await empleado.get('/api/v1/listas?q=Envigado');
     expect(listado.body.datos[0]).toHaveProperty('conteo');
   });
+
+  test('2026-12-05 listas automaticas: todos, genero, ciudad y mes; solo suscritos y no editables', async () => {
+    const res = await empleado.get('/api/v1/listas?automatica=true&limit=100');
+    expect(res.status).toBe(200);
+    const nombres = res.body.datos.map((l) => l.nombre);
+    expect(nombres).toEqual(expect.arrayContaining(['Todos los que aceptan notificaciones', 'Cumpleanos en enero', 'Cumpleanos en diciembre', 'Ciudad: Envigado (Antioquia)']));
+    expect(res.body.datos.every((l) => l.automatica === true)).toBe(true);
+    const todos = res.body.datos.find((l) => l.nombre === 'Todos los que aceptan notificaciones');
+    const detalle = await empleado.get(`/api/v1/listas/${todos.id}`);
+    expect(detalle.body.datos.miembros.length).toBeGreaterThan(0);
+    expect(detalle.body.datos.miembros.every((m) => m.elegible)).toBe(true);
+    expect(detalle.body.datos.miembros.map((m) => m.id)).not.toContain(4); // no acepta promociones
+    const envigado = res.body.datos.find((l) => l.nombre === 'Ciudad: Envigado (Antioquia)');
+    expect(envigado.criterios).toEqual({ codigoMunicipio: '05266' });
+    expect((await empleado.put(`/api/v1/listas/${todos.id}`).send({ nombre: 'Otra' })).status).toBe(409);
+    expect((await empleado.delete(`/api/v1/listas/${todos.id}`)).status).toBe(409);
+    expect((await empleado.post(`/api/v1/listas/${todos.id}/miembros`).send({ agregar: [4] })).status).toBe(409);
+    expect((await empleado.get(`/api/v1/listas/${todos.id}/exportacion`)).status).toBe(200);
+    // Una segunda sincronizacion no duplica.
+    const otra = await empleado.get('/api/v1/listas?automatica=true&limit=100');
+    expect(otra.body.meta.total).toBe(res.body.meta.total);
+    expect((await empleado.post('/api/v1/listas').send({ nombre: 'Mes malo', tipoNotificacion: 'general', criterios: { mesNacimiento: 13 } })).status).toBe(422);
+    expect((await empleado.post('/api/v1/listas').send({ nombre: 'Ciudad mala', tipoNotificacion: 'general', criterios: { codigoMunicipio: '99999' } })).status).toBe(422);
+  });
 });
 
 describe('HU-129 Gestionar plantillas de mensaje (FR-007, FR-008)', () => {

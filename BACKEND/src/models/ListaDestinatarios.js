@@ -3,14 +3,16 @@
  * ---------------------------------------------------------------------
  * Segmento de clientes (spec 018, FR-010). Tablas `listas_destinatarios`
  * y `lista_cliente` (miembros manuales).
- * criterios: { categoria, nivelVip, soloVip, ciudad, genero } -> todos se cumplen (AND).
+ * criterios: { categoria, nivelVip, soloVip, ciudad, codigoMunicipio, genero, mesNacimiento } -> AND.
  * Miembros = clientes que cumplen los criterios (si hay) UNION miembros manuales.
+ * Automatica (2026-12-05): la crea y mantiene el sistema; solo criterios, sin miembros
+ * manuales, y sus miembros son solo los clientes que aceptan notificaciones.
  */
 
 const fechas = require('../utils/fechas');
 
 class ListaDestinatarios {
-  static CRITERIOS = Object.freeze(['categoria', 'nivelVip', 'soloVip', 'ciudad', 'genero']);
+  static CRITERIOS = Object.freeze(['categoria', 'nivelVip', 'soloVip', 'ciudad', 'codigoMunicipio', 'genero', 'mesNacimiento']);
   static CAMPOS_EDITABLES = Object.freeze(['nombre', 'tipoNotificacion', 'criterios']);
 
   #id;
@@ -20,6 +22,8 @@ class ListaDestinatarios {
   #fechaCreacion;
   #fechaActualizacion;
   #conteo;
+  #automatica;
+  #claveAutomatica;
 
   constructor(d = {}) {
     this.#id = d.id ?? null;
@@ -29,6 +33,12 @@ class ListaDestinatarios {
     this.#fechaCreacion = d.fechaCreacion ?? new Date();
     this.#fechaActualizacion = d.fechaActualizacion ?? null;
     this.#conteo = d.conteo ?? null;
+    this.#automatica = Boolean(d.automatica);
+    this.#claveAutomatica = d.claveAutomatica ?? null;
+  }
+
+  get esAutomatica() {
+    return this.#automatica;
   }
 
   static limpiarCriterios(criterios) {
@@ -84,7 +94,9 @@ class ListaDestinatarios {
       tipoNotificacion: fila.tipo_notificacion,
       criterios: fila.criterios,
       fechaCreacion: fila.fecha_creacion,
-      fechaActualizacion: fila.fecha_actualizacion
+      fechaActualizacion: fila.fecha_actualizacion,
+      automatica: Number(fila.automatica) === 1,
+      claveAutomatica: fila.clave_automatica
     });
   }
 
@@ -104,6 +116,7 @@ class ListaDestinatarios {
       nombre: this.#nombre,
       tipoNotificacion: this.#tipoNotificacion,
       criterios: this.criterios,
+      automatica: this.#automatica,
       ...(this.#conteo ? { conteo: this.#conteo } : {}),
       fechaCreacion: fechas.aFechaHoraISO(this.#fechaCreacion),
       fechaActualizacion: fechas.aFechaHoraISO(this.#fechaActualizacion)

@@ -45,7 +45,7 @@ class ListaClienteService {
     e.exigirListaIds('agregar', datos?.agregar, { requerido: false, minimo: 0 });
     e.exigirListaIds('quitar', datos?.quitar, { requerido: false, minimo: 0 });
     e.lanzarSiHay();
-    await listaDestinatariosService().obtenerPorId(id);
+    await listaDestinatariosService().exigirManual(id);
     const agregar = [...new Set((datos.agregar ?? []).map(Number))];
     const quitar = [...new Set((datos.quitar ?? []).map(Number))];
     await db.conTransaccion(async (conexion) => {
@@ -64,7 +64,7 @@ class ListaClienteService {
     e.exigirLista('documentos', datos?.documentos, { requerido: false, minimo: 1 });
     e.exigirListaIds('ids', datos?.ids, { requerido: false });
     e.lanzarSiHay();
-    await listaDestinatariosService().obtenerPorId(id);
+    await listaDestinatariosService().exigirManual(id);
     const documentos = [...new Set((datos.documentos ?? []).map((d) => String(d).trim()).filter(Boolean))];
     const ids = [...new Set((datos.ids ?? []).map(Number))];
     const encontrados = new Map();
