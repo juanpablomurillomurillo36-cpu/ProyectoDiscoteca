@@ -249,7 +249,7 @@ describe('HU-131 Gestionar listas de destinatarios (FR-010, FR-011)', () => {
     const res = await empleado.get('/api/v1/listas?automatica=true&limit=100');
     expect(res.status).toBe(200);
     const nombres = res.body.datos.map((l) => l.nombre);
-    expect(nombres).toEqual(expect.arrayContaining(['Todos los que aceptan notificaciones', 'Cumpleanos en enero', 'Cumpleanos en diciembre', 'Ciudad: Envigado (Antioquia)']));
+    expect(nombres).toEqual(expect.arrayContaining(['Todos los que aceptan notificaciones', 'Cumpleaños en enero', 'Cumpleaños en diciembre', 'Ciudad: Envigado (Antioquia)']));
     expect(res.body.datos.every((l) => l.automatica === true)).toBe(true);
     const todos = res.body.datos.find((l) => l.nombre === 'Todos los que aceptan notificaciones');
     const detalle = await empleado.get(`/api/v1/listas/${todos.id}`);
