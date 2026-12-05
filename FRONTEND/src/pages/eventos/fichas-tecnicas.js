@@ -56,7 +56,6 @@ const dialogo = dialogoFormulario(dialogoEl, {
   alGuardar: () => tabla.recargar()
 });
 
-document.querySelector('[data-nuevo]').addEventListener('click', () => dialogo.nuevo());
 tabla.alAccion({ editar: (f) => dialogo.editar(f) });
 tabla.recargar();
 if (parametroUrl('evento')) dialogo.nuevo({ idEvento: parametroUrl('evento') });

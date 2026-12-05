@@ -50,11 +50,11 @@
         <div data-parcial="estado-carga"></div>
         <div data-parcial="paginador"></div>
       </section>
-      <dialog class="organismo-modal" id="dialogo-evento" aria-labelledby="dialogo-evento-titulo">
+      <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-evento" aria-labelledby="dialogo-evento-titulo">
         <form class="organismo-modal__caja organismo-formulario" novalidate>
           <div class="organismo-modal__cabecera"><h2 class="atomo-titulo--seccion" id="dialogo-evento-titulo" data-titulo-dialogo>Nuevo evento</h2><button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button></div>
           <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
-          <p class="molecula-campo__ayuda" data-aviso-en-curso hidden>El evento está en curso: solo se pueden cambiar aforo, descripción, ubicación y hora de fin.</p>
+          <p class="molecula-campo__ayuda" data-aviso-en-curso hidden>El evento está en curso: solo se pueden cambiar aforo, descripción y hora de fin.</p>
           <div class="organismo-formulario__rejilla">
             <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="evf-nombre">Nombre</label><input class="atomo-campo" id="evf-nombre" name="nombre" required minlength="3" maxlength="100"><p class="molecula-campo__error" hidden></p></div>
             <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="evf-tipo">Tipo</label><select class="atomo-campo" id="evf-tipo" name="tipo" required><option value="tematico">Temático</option><option value="fiesta_privada">Fiesta privada</option></select><p class="molecula-campo__error" hidden></p></div>
@@ -62,11 +62,37 @@
             <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="evf-ini">Inicio</label><input class="atomo-campo" id="evf-ini" name="inicio" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
             <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="evf-fin">Fin</label><input class="atomo-campo" id="evf-fin" name="fin" type="datetime-local" required><p class="molecula-campo__error" hidden></p></div>
             <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="evf-cap">Aforo máximo</label><input class="atomo-campo" id="evf-cap" name="capacidadMaxima" type="number" min="1" step="1" required data-tipo="entero"><p class="molecula-campo__error" hidden></p></div>
-            <div class="molecula-campo"><label class="atomo-etiqueta" for="evf-ubic">Ubicación</label><input class="atomo-campo" id="evf-ubic" name="ubicacion" maxlength="150" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
             <div class="molecula-campo"><label class="atomo-etiqueta" for="evf-estado">Registrar como</label><select class="atomo-campo" id="evf-estado" name="estado" data-solo-crear><option value="programado">Programado (visible en cartelera)</option><option value="solicitado">Solicitado (por aprobar)</option></select><p class="molecula-campo__error" hidden></p></div>
             <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="evf-img">URL de la imagen</label><input class="atomo-campo" id="evf-img" name="imagenUrl" type="url" maxlength="500" placeholder="https://…" data-vacio="null"><p class="molecula-campo__ayuda">JPG, PNG o WEBP de hasta 2 MB; se muestra en la cartelera.</p><p class="molecula-campo__error" hidden></p></div>
             <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="evf-desc">Descripción</label><textarea class="atomo-campo atomo-campo--area" id="evf-desc" name="descripcion" maxlength="1000" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
           </div>
+          <fieldset class="organismo-formulario__grupo" data-ficha-evento data-solo-crear>
+            <legend class="organismo-formulario__leyenda">Ficha técnica</legend>
+            <p class="molecula-campo__ayuda">Tipo de fiesta y lo que se necesita. Se registra junto con el evento; su franja es el horario del evento.</p>
+            <div class="organismo-formulario__rejilla">
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="evf-tem">Temática (tipo de fiesta)</label><select class="atomo-campo" id="evf-tem" name="fichaTecnica.idTematica" data-tipo="entero" data-vacio="null"><option value="">Seleccione…</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="evf-tem-nueva">…o escriba una nueva</label><input class="atomo-campo" id="evf-tem-nueva" name="fichaTecnica.tematica" maxlength="60" placeholder="Salsa, Halloween…" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo"><label class="atomo-etiqueta" for="evf-inv">Invitados esperados</label><input class="atomo-campo" id="evf-inv" name="fichaTecnica.cantidadInvitados" type="number" min="0" step="1" data-tipo="entero" data-vacio="null"><p class="molecula-campo__ayuda">No puede superar el aforo.</p><p class="molecula-campo__error" hidden></p></div>
+              <div class="molecula-campo molecula-campo--ancho"><label class="atomo-etiqueta" for="evf-obs">Observaciones</label><textarea class="atomo-campo atomo-campo--area" id="evf-obs" name="fichaTecnica.observaciones" maxlength="500" data-vacio="null"></textarea><p class="molecula-campo__error" hidden></p></div>
+            </div>
+            <fieldset class="organismo-lineas" data-lineas-raiz data-ignorar>
+              <legend class="atomo-titulo--menor">Servicios requeridos</legend>
+              <div class="organismo-tabla__desplazable">
+                <table class="organismo-tabla__tabla organismo-lineas__tabla">
+                  <thead><tr><th scope="col">Servicio</th><th scope="col">Cantidad</th><th scope="col" class="organismo-tabla__numero">Subtotal</th><th scope="col"><span class="atomo-solo-lectores">Quitar</span></th></tr></thead>
+                  <tbody data-lineas><template><tr class="organismo-lineas__linea">
+                    <td><select class="atomo-campo atomo-campo--chico" data-campo-linea="idServicio" data-tipo="entero" aria-label="Servicio" required><option value="">Seleccione…</option><template><option></option></template></select></td>
+                    <td><input class="atomo-campo atomo-campo--chico" data-campo-linea="cantidad" data-tipo="entero" type="number" min="1" step="1" value="1" aria-label="Cantidad" required></td>
+                    <td class="organismo-tabla__numero" data-subtotal>$ 0</td>
+                    <td class="organismo-tabla__acciones"><button class="atomo-boton atomo-boton--icono atomo-boton--fantasma" type="button" data-quitar-linea aria-label="Quitar servicio"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-trash"></use></svg></button></td>
+                  </tr></template></tbody>
+                  <tfoot><tr><th scope="row" colspan="2">Costo estimado</th><td class="organismo-tabla__numero atomo-dato--fuerte" data-total>$ 0</td><td></td></tr></tfoot>
+                </table>
+              </div>
+              <p class="molecula-campo__error" data-error-lineas hidden></p>
+              <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-agregar-linea><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Agregar servicio</button>
+            </fieldset>
+          </fieldset>
           <div class="organismo-formulario__acciones"><button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button><button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button></div>
         </form>
       </dialog>
