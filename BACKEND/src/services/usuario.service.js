@@ -15,6 +15,7 @@
 
 const bcrypt = require('bcryptjs');
 const db = require('../config/database');
+const { accionesDelRol } = require('../utils/permisosEfectivos');
 const { Usuario, UsuarioAutenticado } = require('../models/Usuario');
 const bitacora = require('./bitacora.service');
 const formato = require('../utils/formato');
@@ -509,13 +510,9 @@ class UsuarioService {
     await this.guardarIntentos(usuario);
   }
 
+  /** Acciones del rol, incluidas las de sus permisos-paquete. */
   async #permisosDelRol(idRol) {
-    const filas = await db.ejecutar(
-      `SELECT p.nombre_permiso FROM rol_permiso rp INNER JOIN permisos p ON p.id_permiso = rp.permisos_id_permisos
-       WHERE rp.roles_id_rol = ? AND p.estado = ? ORDER BY p.nombre_permiso`,
-      [idRol, ESTADO.ACTIVO]
-    );
-    return filas.map((f) => f.nombre_permiso);
+    return accionesDelRol(idRol);
   }
 
   // ---------------------------------------------------------------- publicos

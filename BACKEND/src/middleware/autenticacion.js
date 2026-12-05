@@ -19,6 +19,7 @@ const AppError = require('../utils/AppError');
 const MENSAJES = require('../utils/mensajes');
 const { ESTADO } = require('../utils/constants');
 const { UsuarioAutenticado } = require('../models/Usuario');
+const { accionesDelRol } = require('../utils/permisosEfectivos');
 
 function leerToken(req) {
   const [tipo, token] = String(req.get('authorization') ?? '').split(' ');
@@ -64,13 +65,8 @@ async function autenticar(req, res, next) {
       throw AppError.prohibido(MENSAJES.AUTH.ACCESO_DENEGADO);
     }
 
-    const permisos = await db.ejecutar(
-      `SELECT p.nombre_permiso
-       FROM rol_permiso rp
-       INNER JOIN permisos p ON p.id_permiso = rp.permisos_id_permisos
-       WHERE rp.roles_id_rol = ? AND p.estado = ?`,
-      [fila.id_rol, ESTADO.ACTIVO]
-    );
+    // Acciones directas del rol mas las de sus permisos-paquete (utils/permisosEfectivos).
+    const permisos = await accionesDelRol(fila.id_rol);
 
     req.usuario = new UsuarioAutenticado(
       fila.id_usuario,
@@ -78,7 +74,7 @@ async function autenticar(req, res, next) {
       `${fila.primer_nombre} ${fila.primer_apellido}`,
       fila.id_rol,
       fila.nombre_rol,
-      permisos.map((p) => p.nombre_permiso)
+      permisos
     );
     req.sesion = { jti: carga.jti ?? null, expiraEn: carga.exp ? new Date(carga.exp * 1000) : null };
     next();
