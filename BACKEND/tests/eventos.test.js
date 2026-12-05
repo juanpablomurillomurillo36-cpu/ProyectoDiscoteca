@@ -72,6 +72,35 @@ describe('HU-89 Registrar un evento (FR-001..FR-003)', () => {
   });
 });
 
+describe('2026-12-05 Evento con su ficha tecnica en un solo formulario', () => {
+  test('crea el evento sin ubicacion, con tematica Halloween y la ficha con la franja del evento', async () => {
+    const res = await empleado.post('/api/v1/eventos').send(evento({
+      nombre: 'Halloween 2026', ubicacion: undefined, inicio: `${dia(70)}T21:00`, fin: `${dia(71)}T03:00`,
+      fichaTecnica: { tematica: 'Halloween', cantidadInvitados: 200, observaciones: 'Disfraces', servicios: [{ idServicio: 3, cantidad: 1 }] }
+    }));
+    expect(res.status).toBe(201);
+    expect(res.body.datos.tematica).toBe('Halloween');
+    const detalle = await empleado.get(`/api/v1/eventos/${res.body.datos.id}`);
+    expect(detalle.body.datos.fichaTecnica).toMatchObject({ estado: 'pendiente', cantidadInvitados: 200, franjaHoraria: '21:00 - 03:00', tematica: { nombre: 'Halloween' } });
+  });
+
+  test('ficha invalida -> 422 con el campo de la ficha y el evento no se crea', async () => {
+    const res = await empleado.post('/api/v1/eventos').send(evento({
+      nombre: 'Salsa sin servicios', inicio: `${dia(72)}T21:00`, fin: `${dia(73)}T03:00`,
+      fichaTecnica: { tematica: 'Salsa', cantidadInvitados: 50, servicios: [] }
+    }));
+    expect(res.status).toBe(422);
+    expect(res.body.error.detalles.map((d) => d.campo)).toContain('fichaTecnica.servicios');
+    expect(await db.obtenerUno("SELECT id_evento FROM evento WHERE nombre = 'Salsa sin servicios'")).toBeNull();
+    const muchos = await empleado.post('/api/v1/eventos').send(evento({
+      nombre: 'Salsa llena', capacidadMaxima: 10, inicio: `${dia(74)}T21:00`, fin: `${dia(75)}T03:00`,
+      fichaTecnica: { tematica: 'Salsa', cantidadInvitados: 50, servicios: [{ idServicio: 3, cantidad: 1 }] }
+    }));
+    expect(muchos.status).toBe(422);
+    expect(await db.obtenerUno("SELECT id_evento FROM evento WHERE nombre = 'Salsa llena'")).toBeNull();
+  });
+});
+
 describe('HU-90 Consultar eventos (FR-004)', () => {
   test('HU-90 esc.1: por nombre, codigo, fecha, ubicacion o tipo y estado', async () => {
     const detalle = (await empleado.get(`/api/v1/eventos/${idEvento}`)).body.datos;

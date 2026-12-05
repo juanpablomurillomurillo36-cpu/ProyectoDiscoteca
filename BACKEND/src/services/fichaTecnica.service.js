@@ -108,15 +108,35 @@ class FichaTecnicaService {
     return fichaServicioService.cargarEn(FichaTecnica.desdeFila(filas[0]), conexion);
   }
 
-  /** HU-94 · FR-010, FR-011, RN-24: queda pendiente. */
-  async crear(datos, autor) {
+  /**
+   * Valida los datos de una ficha nueva. prefijo (p. ej. "fichaTecnica.") se antepone a los campos
+   * con error cuando la ficha viene dentro del formulario del evento (2026-12-05).
+   * @returns {object} datos con las observaciones limpias
+   */
+  validarNueva(datos, { prefijo = '', sinEvento = false } = {}) {
     const observaciones = typeof datos?.observaciones === 'string' ? formato.limpiarTexto(datos.observaciones) : datos?.observaciones;
     const e = new ColectorErrores();
-    this.#validar(e, { ...datos, observaciones }, true);
+    this.#validar(e, { ...datos, ...(sinEvento ? { idEvento: 1 } : {}), observaciones }, true);
+    if (prefijo) e.errores.forEach((x) => { x.campo = `${prefijo}${x.campo}`; });
     e.lanzarSiHay('No se pudo registrar la ficha tecnica porque hay datos invalidos.');
-    const ficha = new FichaTecnica({ ...datos, observaciones: observaciones ?? null, fechaCreacion: new Date() });
+    return { ...datos, observaciones: observaciones ?? null };
+  }
+
+  /** HU-94 · FR-010, FR-011, RN-24: queda pendiente. */
+  async crear(datosCrudos, autor) {
+    const datos = this.validarNueva(datosCrudos);
+    let id;
     await db.conTransaccion(async (conexion) => {
-      const evento = await this.#eventoBloqueado(conexion, ficha.idEvento);
+      const evento = await this.#eventoBloqueado(conexion, Number(datos.idEvento));
+      id = await this.crearEn(conexion, evento, datos, autor);
+    });
+    return this.obtenerPorId(id);
+  }
+
+  /** Crea la ficha (ya validada) del evento dentro de una transaccion abierta; devuelve su id. */
+  async crearEn(conexion, evento, datos, autor) {
+    const ficha = new FichaTecnica({ ...datos, idEvento: evento.id, fechaCreacion: new Date() });
+    {
       if (['finalizado', 'cancelado'].includes(evento.estado)) throw AppError.reglaNegocio(MENSAJES.FICHA.EVENTO_CERRADO(evento.estado));
       const [ya] = await conexion.execute('SELECT id_ficha_tecnica FROM ficha_tecnica WHERE id_evento = ?', [ficha.idEvento]);
       if (ya.length > 0) throw AppError.conflicto(MENSAJES.FICHA.YA_TIENE);
@@ -131,8 +151,8 @@ class FichaTecnicaService {
       await fichaServicioService.guardar(conexion, ficha.id, ficha.servicios);
       await this.#guardarTematicaEvento(conexion, evento, tematica.nombre);
       await this.#bitacora(conexion, autor, BITACORA.CREAR, ficha.id, null, ficha.aInstantanea());
-    });
-    return this.obtenerPorId(ficha.id);
+    }
+    return ficha.id;
   }
 
   /** HU-95 · FR-012: ?q (id, evento, tematica o franja), ?evento, ?tematica, ?estado, ?desde, ?hasta */
