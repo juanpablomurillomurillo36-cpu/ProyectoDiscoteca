@@ -172,13 +172,15 @@ describe('FR-013 / RN-38b Canal transversal: Telegram, si no correo, si no omiti
     expect(enviadosA(200000003)).toHaveLength(1);
   });
 
-  test('SC-003: Telegram 403 -> fallido, vinculo inactivo y el siguiente aviso usa el correo', async () => {
+  test('SC-003: Telegram 403 -> vinculo inactivo, ese aviso sale por correo y los siguientes tambien', async () => {
     fallos.set('200000003', () => {
       throw new ErrorTelegram(403, 'Forbidden: bot was blocked by the user');
     });
-    expect(await notificador.enviar({ para: [CORREO_MOSTRADOR], asunto: 'Bloqueo 1', texto: 'x' })).toBe(false);
+    expect(await notificador.enviar({ para: [CORREO_MOSTRADOR], asunto: 'Bloqueo 1', texto: 'x' })).toBe(true);
     const [f] = await db.ejecutar("SELECT canal, estado, motivo FROM envios WHERE asunto = 'Bloqueo 1'");
-    expect(f).toEqual({ canal: 'telegram', estado: 'fallido', motivo: 'El usuario bloqueo el bot' });
+    expect(f).toEqual({ canal: 'correo', estado: 'enviado', motivo: 'El usuario bloqueo el bot' });
+    const [v] = await db.ejecutar("SELECT estado FROM vinculos_telegram WHERE chat_id = '200000003'");
+    expect(v.estado).toBe('inactivo');
     const correo = jest.spyOn(notificador, 'enviarCorreo');
     await notificador.enviar({ para: [CORREO_MOSTRADOR], asunto: 'Bloqueo 2', texto: 'x' });
     expect(correo).toHaveBeenCalledWith(expect.objectContaining({ para: [CORREO_MOSTRADOR] }));
