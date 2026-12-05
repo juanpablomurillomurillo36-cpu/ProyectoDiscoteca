@@ -24,7 +24,7 @@ Formato: versión, fecha y qué cambió. Las decisiones que afectan a varias spe
 - **Agenda**: cada empleado ve y reporta solo su agenda; el Administrador ve y gestiona la de todos.
 - **Campañas**: si Telegram falla (incluso con el bot bloqueado), el mensaje se intenta por correo.
 
-## [1.1.0] — 2026-12-05
+## [1.1.0] — 2026-12-05 · versión 1.3.0 del proyecto
 
 ### Agregado
 
