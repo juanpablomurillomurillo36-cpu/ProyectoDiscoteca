@@ -1,6 +1,6 @@
 # Especificación de interfaz: Gestión de acceso
 
-**Rama**: `003-gestion-acceso` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada
+**Rama**: `003-gestion-acceso` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada · actualizada 2026-12-05
 **Spec del backend**: [`specs/003-gestion-acceso/spec.md`](../../../specs/003-gestion-acceso/spec.md) (fuente de las historias, reglas y contratos)
 **Constitución**: `.specify/memory/constitution.md` v2.2.0 (Principio V y anexo de frontend)
 
@@ -13,6 +13,12 @@
 - P: ¿La spec de interfaz reemplaza a la del backend? → R: No. Va en `FRONTEND/specs/NNN-modulo`, paralela, y enlaza la del backend para reglas y contratos.
 - P: ¿Qué puede hacer el JavaScript de la página? → R: Solo rellenar nodos ya maquetados (`textContent`, `value`, `src`, `href`, clases de estado, `hidden`, `disabled`, `checked`, `aria-*`) y clonar `<template>`; no construye componentes.
 - P: ¿Dónde vive el token de sesión? → R: En `sessionStorage`; nunca en el HTML ni en la consola. Un 401 con token lleva al login con «Su sesión expiró».
+
+### Sesión 2026-12-05
+
+- P: ¿El inicio muestra el estado del sistema? → R: No. Se quitó la tarjeta «Estado del sistema»; si el sistema no carga, la plantilla muestra solo el código del motivo.
+- P: ¿Mi cuenta lista lo que puede hacer? → R: No. Se quitó la sección «Lo que puede hacer» y la fila con el total de permisos; quedan los datos de la sesión y el vínculo con Telegram.
+- P: ¿Qué rol recibe quien se registra en la página web? → R: Siempre el rol Cliente (lo asigna el backend).
 
 ## Pantallas
 
@@ -65,6 +71,7 @@
 Login (spec 003, HU-14). POST /auth/login → guarda el JWT en sessionStorage y lleva a la pantalla inicial del rol (o a ?volver= si venía de una página protegida). Errores: 422 campos vacíos, 401 credenciales, 403 usuario inactivo/bloqueado, 0 sin conexión.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `422` — campos vacíos
 - `401` — credenciales
 - `403` — usuario inactivo/bloqueado, 0 sin conexión
@@ -78,6 +85,7 @@ Recuperar contraseña (spec 003 · HU-16): POST /auth/recuperar (pública). Por 
 Restablecer contraseña (spec 003 · HU-17): POST /auth/restablecer con el token del enlace. 422 contraseña débil o que no coincide; 400/422 enlace vencido, usado o inválido.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `422` — contraseña débil o que no coincide
 - `400/422` — enlace vencido, usado o inválido
 
@@ -90,6 +98,7 @@ Bitácora de accesos (spec 003 · HU-19): GET /auth/accesos con filtros y pagina
 Pantalla 403: se muestra cuando el rol no tiene el permiso de la página pedida.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `403` — se muestra cuando el rol no tiene el permiso de la página pedida
 
 ### Inicio (`panel/inicio.html`)
@@ -99,6 +108,16 @@ Inicio del panel (tablero). Cada tarjeta se consulta solo si el rol tiene su per
 ### Mi cuenta (`panel/mi-cuenta.html`)
 
 Mi cuenta (personal): datos de la sesión (GET /auth/sesion), permisos y vínculo con Telegram.
+
+## Cambios 2026-12-05 (ajustes del equipo)
+
+### Inicio (`panel/inicio.html`)
+
+Solo las tarjetas de ocupación, reservas pendientes, alertas de stock y ventas, la tabla de reservas por confirmar y los accesos rápidos.
+
+### Mi cuenta (`panel/mi-cuenta.html`)
+
+Datos de la sesión (`GET /auth/sesion`) y vínculo con Telegram.
 
 ## Estados de la interfaz (obligatorio en cada pantalla)
 
