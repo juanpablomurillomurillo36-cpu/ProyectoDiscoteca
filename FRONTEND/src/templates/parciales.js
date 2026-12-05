@@ -19,7 +19,8 @@ const PARCIALES = Object.freeze({
   'pie-publico': ruta('../organisms/pie-publico/pie-publico.html'),
   'campos-cliente': ruta('../organisms/campos-cliente/campos-cliente.html'),
   'vinculo-telegram': ruta('../organisms/vinculo-telegram/vinculo-telegram.html'),
-  comprobante: ruta('../organisms/comprobante/comprobante.html')
+  comprobante: ruta('../organisms/comprobante/comprobante.html'),
+  'selector-acciones': ruta('../organisms/selector-acciones/selector-acciones.html')
 });
 
 export async function incluirParciales(raiz = document.body) {

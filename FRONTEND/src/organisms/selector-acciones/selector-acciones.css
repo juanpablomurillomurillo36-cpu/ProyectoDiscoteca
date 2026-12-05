@@ -1,0 +1,18 @@
+/* Organismo: selector de acciones (permisos) agrupadas por módulo en secciones desplegables. */
+.organismo-selector { display: grid; gap: var(--esp-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.organismo-selector__total { color: var(--color-gris); font-size: 0.85rem; }
+.organismo-selector__grupos { display: grid; gap: var(--esp-1); max-height: min(52vh, 26rem); overflow-y: auto; padding: var(--esp-1); border: 1px solid var(--color-borde); border-radius: var(--radio-s); background: rgba(255, 255, 255, 0.02); }
+.organismo-selector__grupo { border-radius: var(--radio-s); }
+.organismo-selector__grupo[open] { background: rgba(90, 47, 160, 0.1); }
+.organismo-selector__resumen { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2); padding: 0.55rem 0.75rem; border-radius: var(--radio-s); cursor: pointer; font-weight: 600; list-style: none; }
+.organismo-selector__resumen::-webkit-details-marker { display: none; }
+.organismo-selector__resumen:hover { background: rgba(90, 47, 160, 0.16); }
+.organismo-selector__resumen:focus-visible { outline: 2px solid var(--color-dorado); outline-offset: 2px; }
+.organismo-selector__flecha { width: 0.9rem; height: 0.9rem; flex-shrink: 0; transition: transform 200ms ease; }
+.organismo-selector__grupo[open] .organismo-selector__flecha { transform: rotate(90deg); }
+.organismo-selector__titulo { display: inline-flex; align-items: center; gap: var(--esp-2); }
+.organismo-selector__contenido { display: grid; gap: var(--esp-2); padding: 0 0.75rem var(--esp-3) 2rem; }
+.organismo-selector__casillas { display: grid; gap: var(--esp-2); }
+.organismo-selector__casillas .atomo-casilla { align-items: flex-start; }
+.organismo-selector__codigo { display: block; color: var(--color-gris); font-family: var(--fuente-codigo, monospace); font-size: 0.75rem; }
+.organismo-selector__grupo:has(:checked) .organismo-selector__contador { border-color: var(--color-dorado); color: var(--color-dorado-claro); }
