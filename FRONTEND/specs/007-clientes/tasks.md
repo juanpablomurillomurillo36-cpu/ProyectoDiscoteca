@@ -37,3 +37,11 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T007-020 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T007-021 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T007-022 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T007-023 Servicio `src/services/ubicaciones.service.js` (departamentos y municipios, en caché).
+- [X] T007-024 Campos del cliente: selects de departamento y municipio, teléfono y correo obligatorios (`conectarUbicacion`, `fijarUbicacion`).
+- [X] T007-025 Clientes: editar con el registro vigente y aviso de la cuenta creada.
+- [X] T007-026 Mi perfil y Registro: selects de ubicación y teléfono obligatorio.
+- [X] T007-027 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.
