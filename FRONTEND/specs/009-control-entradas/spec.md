@@ -1,6 +1,6 @@
 # Especificación de interfaz: Control de entradas
 
-**Rama**: `009-control-entradas` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada
+**Rama**: `009-control-entradas` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada · actualizada 2026-12-05
 **Spec del backend**: [`specs/009-control-entradas/spec.md`](../../../specs/009-control-entradas/spec.md) (fuente de las historias, reglas y contratos)
 **Constitución**: `.specify/memory/constitution.md` v2.2.0 (Principio V y anexo de frontend)
 
@@ -14,6 +14,12 @@
 - P: ¿Qué puede hacer el JavaScript de la página? → R: Solo rellenar nodos ya maquetados (`textContent`, `value`, `src`, `href`, clases de estado, `hidden`, `disabled`, `checked`, `aria-*`) y clonar `<template>`; no construye componentes.
 - P: ¿Dónde vive el token de sesión? → R: En `sessionStorage`; nunca en el HTML ni en la consola. Un 401 con token lleva al login con «Su sesión expiró».
 - P: ¿Quién usa el control de ingreso en las pruebas? → R: El usuario `admin`: el rol «Personal de ingreso» de los datos de prueba solo tiene `clientes.ver` (observación registrada en `CAMBIOS.md`).
+
+### Sesión 2026-12-05
+
+- P: ¿El registro rápido en la puerta crea un cliente? → R: No. Solo registra a la persona (documento, nombre, apellido, fecha de nacimiento, autorización de datos) y su entrada; no crea cuenta (decisión del usuario: «solo persona + ingreso»). El teléfono no se pide.
+- P: ¿Qué pasa si después se crea el cliente? → R: Al crear la cuenta (en línea o desde Clientes) con el mismo documento, los ingresos de esa persona pasan al cliente.
+- P: ¿Y si el documento ya es de un cliente? → R: La API devuelve el cliente existente y la puerta muestra su ficha para registrar la entrada normal.
 
 ## Pantallas
 
@@ -69,6 +75,11 @@
 - **Dado** una sesión con el acceso indicado, **cuando** la persona usa «Control de ingreso», «Aforo» y confirma la acción, **entonces** la interfaz llama a la API, muestra la notificación de éxito y actualiza los datos sin recargar.
 - **Dado** que la API rechaza la acción (409/422), **entonces** el mensaje aparece junto al campo afectado o en el aviso del formulario, sin perder lo escrito.
 
+### HU-55 (actualizada) — Registro rápido sin cuenta (P1)
+
+- **Dado** el portero en «Control de ingreso», **cuando** registra a una persona mayor de edad que no es cliente, **entonces** su entrada queda registrada sin crear cuenta y ve su ficha con «sin cuenta».
+- **Dado** que el documento ya es de un cliente, **entonces** ve la ficha de ese cliente.
+
 ## Comportamiento por pantalla
 
 ### Control de ingreso (`entradas/control-ingreso.html`)
@@ -76,6 +87,7 @@
 Control de ingreso (spec 009 · HU-55, HU-57, HU-58, HU-61). Pantalla del personal de puerta: ocupación de la noche, lectura de QR (GET /qr/:token/cliente; 404 «Código QR no válido»), búsqueda por documento, entrada (POST /ingresos; 409 «Denegado: motivo»), salida y registro rápido.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `404` — «Código QR no válido»), búsqueda por documento, entrada (POST /ingresos
 - `409` — «Denegado: motivo»), salida y registro rápido
 
@@ -92,11 +104,23 @@ Configuración de aforo (spec 009 · HU-61): GET/PUT /configuracion/aforo.
 Códigos QR (spec 009 · HU-56): listado e inactivación (409 si ya está inactivo).
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — si ya está inactivo
 
 ### Reporte de afluencia (`entradas/reporte-ingresos.html`)
 
 Reporte de afluencia (spec 009 · HU-60): GET /reportes/ingresos.
+
+## Cambios 2026-12-05 (ajustes del equipo)
+
+### Control de ingreso (`entradas/control-ingreso.html`)
+
+El diálogo «Registro rápido» usa `modoCampos(…, { soloBasicos: true })`, que oculta y deshabilita todos los campos opcionales (también el teléfono). Envía `{ …datos, puerta, tipoDispositivo }`. Si la respuesta trae `existente: true` se muestra la ficha del cliente; si no, la ficha de la persona (`sinCuenta`) con el aviso de éxito y la ocupación actualizada. El botón dice «Registrar entrada».
+
+Errores de la API que la pantalla muestra al usuario:
+
+- `422` — menor de edad (`fechaNacimiento`) o sin autorización de datos
+- `409` — la persona ya está adentro esa noche
 
 ## Estados de la interfaz (obligatorio en cada pantalla)
 
