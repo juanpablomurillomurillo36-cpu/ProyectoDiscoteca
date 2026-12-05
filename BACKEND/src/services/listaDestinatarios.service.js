@@ -6,6 +6,10 @@
  * con el conteo de elegibles (RN-36) y de cuantos tienen Telegram vinculado.
  * Importar / exportar en JSON (decision del equipo: solo JSON).
  * destinatarios() es la fuente de las campanas.
+ *
+ * Listas automaticas (2026-12-05): el sistema mantiene una lista con todos los clientes
+ * que aceptan notificaciones, una por genero, una por ciudad y una por mes de cumpleanos.
+ * Se sincronizan al listar; no se editan, no se eliminan y no admiten miembros manuales.
  */
 
 const db = require('../config/database');
@@ -19,6 +23,10 @@ const { ColectorErrores } = require('../utils/validadores');
 const { FiltroSQL, listarPaginado, patronLike } = require('../utils/consulta');
 const { REGLAS_NOTIFICACION: R, BITACORA } = require('../utils/constants');
 const listaClienteService = require('./listaCliente.service');
+const ubicaciones = require('../utils/ubicaciones');
+
+const MESES = Object.freeze(['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']);
+const capital = (texto) => String(texto).charAt(0).toUpperCase() + String(texto).slice(1);
 
 const tipoSuscripcion = (tipo) => (R.TIPOS_SUSCRIPCION.includes(tipo) ? tipo : 'promocion');
 
@@ -42,6 +50,10 @@ class ListaDestinatariosService {
         e.exigirBooleano('criterios.soloVip', c.soloVip, { requerido: false });
         e.exigirTexto('criterios.ciudad', c.ciudad, { requerido: false, maximo: 60 });
         e.exigirTexto('criterios.genero', c.genero, { requerido: false, maximo: 20 });
+        e.exigirEntero('criterios.mesNacimiento', c.mesNacimiento, { requerido: false, minimo: 1, maximo: 12 });
+        if (c.codigoMunicipio !== undefined && c.codigoMunicipio !== null && c.codigoMunicipio !== '' && ubicaciones.municipio(c.codigoMunicipio) === null) {
+          e.agregar('criterios.codigoMunicipio', MENSAJES.LISTA.MUNICIPIO_INVALIDO);
+        }
       }
     }
     if (Object.hasOwn(datos, 'miembros')) e.exigirListaIds('miembros', datos.miembros, { minimo: 0 });
@@ -57,7 +69,11 @@ class ListaDestinatariosService {
     if (c.nivelVip) (partes.push("EXISTS (SELECT 1 FROM clientes_vip cv WHERE cv.id_cliente = c.id_cliente AND cv.id_nivel = ? AND cv.estado = 'activo')"), parametros.push(Number(c.nivelVip)));
     if (c.soloVip) partes.push("EXISTS (SELECT 1 FROM clientes_vip cv WHERE cv.id_cliente = c.id_cliente AND cv.estado = 'activo')");
     if (c.ciudad) (partes.push('c.ciudad = ?'), parametros.push(c.ciudad));
+    if (c.codigoMunicipio) (partes.push('c.codigo_municipio = ?'), parametros.push(String(c.codigoMunicipio)));
     if (c.genero) (partes.push('c.genero = ?'), parametros.push(c.genero));
+    if (c.mesNacimiento) (partes.push('MONTH(c.fecha_nacimiento) = ?'), parametros.push(Number(c.mesNacimiento)));
+    // Automatica: solo criterios (sin criterios = todos los clientes).
+    if (lista.esAutomatica) return { sql: partes.length ? `(${partes.join(' AND ')})` : '1 = 1', parametros };
     const manual = 'c.id_cliente IN (SELECT lc.id_cliente FROM lista_cliente lc WHERE lc.id_lista = ?)';
     const sql = partes.length ? `((${partes.join(' AND ')}) OR ${manual})` : manual;
     return { sql, parametros: [...parametros, lista.id] };
@@ -73,8 +89,8 @@ class ListaDestinatariosService {
     const filas = await db.ejecutar(
       `SELECT ${suscripcionService.COLUMNAS_DESTINATARIO}, c.documento, c.ciudad, c.genero, (${cond.sql}) AS elegible,
               EXISTS (SELECT 1 FROM lista_cliente lc WHERE lc.id_lista = ? AND lc.id_cliente = c.id_cliente) AS manual
-       FROM clientes c WHERE ${p.sql} ORDER BY c.primer_nombre, c.primer_apellido, c.id_cliente`,
-      [...cond.parametros, lista.id, ...p.parametros]
+       FROM clientes c WHERE ${p.sql}${lista.esAutomatica ? ` AND ${cond.sql}` : ''} ORDER BY c.primer_nombre, c.primer_apellido, c.id_cliente`,
+      [...cond.parametros, lista.id, ...p.parametros, ...(lista.esAutomatica ? cond.parametros : [])]
     );
     return filas.map((fila) => ({ fila, elegible: Number(fila.elegible) === 1 }));
   }
@@ -99,6 +115,54 @@ class ListaDestinatariosService {
     return lista;
   }
 
+  /** 409 si la lista la mantiene el sistema. */
+  async exigirManual(id) {
+    const lista = await this.obtenerPorId(id);
+    if (lista.esAutomatica) throw AppError.reglaNegocio(MENSAJES.LISTA.AUTOMATICA);
+    return lista;
+  }
+
+  /** Listas automaticas que deben existir hoy: { clave, nombre, tipo, criterios }. */
+  async #automaticasEsperadas() {
+    const esperadas = [{ clave: 'todos', nombre: 'Todos los que aceptan notificaciones', tipo: 'general', criterios: {} }];
+    const generos = await db.ejecutar("SELECT DISTINCT genero FROM clientes WHERE genero IS NOT NULL AND genero <> '' ORDER BY genero");
+    for (const { genero } of generos) esperadas.push({ clave: `genero:${genero}`.slice(0, 40), nombre: `Genero: ${capital(genero)}`, tipo: 'general', criterios: { genero } });
+    const municipios = await db.ejecutar('SELECT DISTINCT codigo_municipio FROM clientes WHERE codigo_municipio IS NOT NULL ORDER BY codigo_municipio');
+    for (const { codigo_municipio: codigo } of municipios) {
+      const m = ubicaciones.municipio(codigo);
+      if (m) esperadas.push({ clave: `ciudad:${codigo}`, nombre: `Ciudad: ${m.nombre} (${m.departamento.nombre})`.slice(0, 80), tipo: 'general', criterios: { codigoMunicipio: codigo } });
+    }
+    MESES.forEach((mes, i) => esperadas.push({ clave: `mes:${i + 1}`, nombre: `Cumpleanos en ${mes}`, tipo: 'cumpleanos', criterios: { mesNacimiento: i + 1 } }));
+    return esperadas;
+  }
+
+  /**
+   * Crea las automaticas que faltan y quita las que ya no aplican (si ninguna campana las usa).
+   * Si el nombre lo tiene una lista manual, la automatica se crea con " (automatica)".
+   */
+  async sincronizarAutomaticas() {
+    const esperadas = await this.#automaticasEsperadas();
+    const existentes = new Map((await db.ejecutar('SELECT id_lista, clave_automatica FROM listas_destinatarios WHERE automatica = 1')).map((f) => [f.clave_automatica, f.id_lista]));
+    for (const a of esperadas) {
+      if (existentes.has(a.clave)) continue;
+      for (const nombre of [a.nombre, `${a.nombre} (automatica)`.slice(0, 80)]) {
+        try {
+          await db.ejecutar('INSERT INTO listas_destinatarios (nombre, tipo_notificacion, criterios, automatica, clave_automatica, fecha_creacion) VALUES (?, ?, ?, 1, ?, NOW())', [nombre, a.tipo, Object.keys(a.criterios).length ? JSON.stringify(a.criterios) : null, a.clave]);
+          break;
+        } catch (error) {
+          if (error.code !== 'ER_DUP_ENTRY') throw error;
+          // La clave ya la creo otra peticion en paralelo: listo.
+          const ya = await db.obtenerUno('SELECT 1 AS si FROM listas_destinatarios WHERE clave_automatica = ?', [a.clave]);
+          if (ya) break;
+        }
+      }
+    }
+    const vigentes = new Set(esperadas.map((a) => a.clave));
+    for (const [clave, id] of existentes) {
+      if (!vigentes.has(clave)) await db.ejecutar('DELETE FROM listas_destinatarios WHERE id_lista = ? AND NOT EXISTS (SELECT 1 FROM campanas WHERE id_lista = ?)', [id, id]);
+    }
+  }
+
   async #conConteo(lista) {
     lista.conteo = await this.#conteo(lista);
     return lista;
@@ -117,16 +181,19 @@ class ListaDestinatariosService {
     if (faltan.length) throw AppError.validacion(MENSAJES.VALIDACION.DATOS_INVALIDOS, [{ campo: 'miembros', mensaje: MENSAJES.LISTA.CLIENTES_NO_EXISTEN(faltan) }]);
   }
 
-  /** ?q (nombre), ?tipo */
+  /** ?q (nombre), ?tipo, ?automatica=true|false */
   async listar(filtros = {}) {
     const e = new ColectorErrores();
     e.exigirValorDeLista('tipo', filtros.tipo, R.TIPOS_PLANTILLA, { requerido: false });
+    e.exigirValorDeLista('automatica', filtros.automatica, ['true', 'false'], { requerido: false });
     e.lanzarSiHay();
+    await this.sincronizarAutomaticas();
     const filtro = new FiltroSQL();
     const texto = formato.limpiarTexto(filtros.q);
     filtro.siHay(texto, 'l.nombre LIKE ?', patronLike(texto));
     filtro.siHay(filtros.tipo, 'l.tipo_notificacion = ?');
-    const pagina = await listarPaginado({ select: 'l.*', desde: 'listas_destinatarios l', filtro, orden: 'l.nombre', query: filtros });
+    filtro.siHay(filtros.automatica === undefined ? undefined : (filtros.automatica === 'true' ? 1 : 0), 'l.automatica = ?');
+    const pagina = await listarPaginado({ select: 'l.*', desde: 'listas_destinatarios l', filtro, orden: 'l.automatica, l.nombre', query: filtros });
     const datos = [];
     for (const fila of pagina.filas) datos.push(await this.#conConteo(ListaDestinatarios.desdeFila(fila)));
     return { ...pagina, datos };
@@ -180,6 +247,7 @@ class ListaDestinatariosService {
       const [filas] = await conexion.execute('SELECT * FROM listas_destinatarios WHERE id_lista = ? FOR UPDATE', [id]);
       const lista = ListaDestinatarios.desdeFila(filas[0]);
       if (lista === null) throw AppError.noEncontrado(MENSAJES.LISTA.NO_EXISTE(id));
+      if (lista.esAutomatica) throw AppError.reglaNegocio(MENSAJES.LISTA.AUTOMATICA);
       const anterior = lista.aInstantanea();
       lista.aplicarCambios(datos);
       const f = lista.aFilaBaseDatos();
@@ -195,6 +263,7 @@ class ListaDestinatariosService {
       const [filas] = await conexion.execute('SELECT * FROM listas_destinatarios WHERE id_lista = ? FOR UPDATE', [id]);
       const lista = ListaDestinatarios.desdeFila(filas[0]);
       if (lista === null) throw AppError.noEncontrado(MENSAJES.LISTA.NO_EXISTE(id));
+      if (lista.esAutomatica) throw AppError.reglaNegocio(MENSAJES.LISTA.AUTOMATICA);
       const [uso] = await conexion.execute('SELECT COUNT(*) AS n FROM campanas WHERE id_lista = ?', [id]);
       if (Number(uso[0].n) > 0) throw AppError.reglaNegocio(MENSAJES.LISTA.EN_USO);
       await conexion.execute('DELETE FROM listas_destinatarios WHERE id_lista = ?', [id]);
