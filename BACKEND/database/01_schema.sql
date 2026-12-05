@@ -176,6 +176,8 @@ CREATE TABLE IF NOT EXISTS `agenda_eventos` (
   `ubicacion` VARCHAR(80) NULL,
   `hora_fin` TIME NULL,
   `id_usuario_actualiza` INT(11) NULL,
+  -- 2026-12-05: quien la creo (sin agenda_eventos.todas solo se ven las propias o asignadas)
+  `id_usuario_crea` INT(11) NULL,
   `fecha_creacion` DATETIME NULL,
   `fecha_actualizacion` DATETIME NULL,
   PRIMARY KEY (`id_agenda_evento`),

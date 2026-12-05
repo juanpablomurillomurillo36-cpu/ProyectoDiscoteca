@@ -26,7 +26,7 @@ const AppError = require('../utils/AppError');
 const MENSAJES = require('../utils/mensajes');
 const { ColectorErrores } = require('../utils/validadores');
 const { FiltroSQL, listarPaginado, patronLike } = require('../utils/consulta');
-const { REGLAS_AGENDA_EVENTO: R, BITACORA } = require('../utils/constants');
+const { REGLAS_AGENDA_EVENTO: R, BITACORA, PERMISOS } = require('../utils/constants');
 const configRecordatorioService = require('./configRecordatorio.service');
 const agendaEventoServicioService = require('./agendaEventoServicio.service');
 const notificacionEventoService = require('./notificacionEvento.service');
@@ -120,14 +120,35 @@ class AgendaEventoService {
     return actividades;
   }
 
+  // ---------------------------------------------------------------- alcance (2026-12-05)
+  /**
+   * Sin agenda_eventos.todas el usuario solo ve, reporta y modifica sus actividades: las que creo
+   * o en las que esta asignado su empleado. Devuelve null (todas) o { idUsuario, idEmpleado }.
+   */
+  async #alcance(usuario) {
+    if (!usuario || usuario.tienePermiso(PERMISOS.AGENDA_EVENTOS_TODAS)) return null;
+    const fila = await db.obtenerUno('SELECT id_empleado FROM empleados WHERE id_usuario = ?', [usuario.id]);
+    return { idUsuario: usuario.id, idEmpleado: fila?.id_empleado ?? 0 };
+  }
+
+  #esPropia(actividad, propio) {
+    return Number(actividad.idUsuarioCrea) === Number(propio.idUsuario) || actividad.empleados.some((emp) => Number(emp.idEmpleado) === Number(propio.idEmpleado));
+  }
+
+  /** 403 si la actividad no es del usuario (y no gestiona todas). */
+  async #verificarAlcance(usuario, actividad) {
+    const propio = await this.#alcance(usuario);
+    if (propio !== null && !this.#esPropia(actividad, propio)) throw AppError.prohibido(MENSAJES.AGENDA_EVENTO.SOLO_PROPIAS);
+  }
+
   // ---------------------------------------------------------------- publicos
-  /** HU-99 · FR-001, RN-28: queda pendiente (programada). */
+  /** HU-99 · FR-001, RN-28: queda pendiente (programada); guarda quien la creo. */
   async programar(datos, autor) {
     const limpios = { ...datos, titulo: this.#limpiar(datos?.titulo), descripcion: this.#limpiar(datos?.descripcion), ubicacion: this.#limpiar(datos?.ubicacion) };
     const e = new ColectorErrores();
     this.#validar(e, limpios, true);
     e.lanzarSiHay('No se pudo programar la actividad porque hay datos invalidos.');
-    const actividad = new AgendaEvento({ ...limpios, fechaCreacion: new Date() });
+    const actividad = new AgendaEvento({ ...limpios, idUsuarioCrea: autor?.id ?? null, fechaCreacion: new Date() });
     this.#verificarHorario(actividad);
     await db.conTransaccion(async (conexion) => {
       await this.#eventoAbierto(conexion, actividad.idEvento);
@@ -140,8 +161,8 @@ class AgendaEventoService {
     return this.obtenerPorId(actividad.id);
   }
 
-  /** HU-100 · FR-002: ?evento&empleado&servicio&estado&desde&hasta&q */
-  async listar(filtros = {}) {
+  /** HU-100 · FR-002: ?evento&empleado&servicio&estado&desde&hasta&q (sin "todas": solo las propias) */
+  async listar(filtros = {}, usuario = null) {
     const e = new ColectorErrores();
     e.exigirId('evento', filtros.evento, { requerido: false });
     e.exigirId('empleado', filtros.empleado, { requerido: false });
@@ -150,6 +171,8 @@ class AgendaEventoService {
     e.exigirRangoFechas(filtros.desde, filtros.hasta);
     e.lanzarSiHay();
     const filtro = new FiltroSQL();
+    const propio = await this.#alcance(usuario);
+    if (propio !== null) filtro.agregar("(a.id_usuario_crea = ? OR EXISTS (SELECT 1 FROM agenda_empleado ae WHERE ae.id_agenda_evento = a.id_agenda_evento AND ae.id_empleados = ? AND ae.estado <> 'cancelada'))", propio.idUsuario, propio.idEmpleado);
     filtro.siHay(filtros.evento, 'a.id_evento = ?', Number(filtros.evento));
     filtro.siHay(filtros.estado, 'a.estado = ?');
     filtro.siHay(filtros.desde, 'a.fecha >= ?');
@@ -164,10 +187,12 @@ class AgendaEventoService {
     return { ...pagina, datos };
   }
 
-  async obtenerPorId(id) {
+  async obtenerPorId(id, usuario = null) {
     const fila = await db.obtenerUno(`SELECT ${COLUMNAS} FROM ${DESDE} WHERE a.id_agenda_evento = ?`, [id]);
     if (fila === null) throw AppError.noEncontrado(MENSAJES.AGENDA_EVENTO.NO_EXISTE(id));
-    return this.#cargarAsignaciones(AgendaEvento.desdeFila(fila));
+    const actividad = await this.#cargarAsignaciones(AgendaEvento.desdeFila(fila));
+    await this.#verificarAlcance(usuario, actividad);
+    return actividad;
   }
 
   /** HU-101 · FR-003: datos y horario; las agendas de los empleados asignados se mueven con la actividad. */
@@ -180,6 +205,7 @@ class AgendaEventoService {
     e.lanzarSiHay();
     await db.conTransaccion(async (conexion) => {
       const actividad = await this.#obtenerParaEditar(conexion, id);
+      await this.#verificarAlcance(autor, actividad);
       if (!actividad.esEditable()) throw AppError.reglaNegocio(MENSAJES.AGENDA_EVENTO.NO_EDITABLE(actividad.estado));
       const anterior = actividad.aInstantanea();
       for (const [c, v] of Object.entries(campos)) actividad[c] = v;
@@ -215,6 +241,7 @@ class AgendaEventoService {
     e.lanzarSiHay();
     await db.conTransaccion(async (conexion) => {
       const actividad = await this.#obtenerParaEditar(conexion, id);
+      await this.#verificarAlcance(autor, actividad);
       const anterior = actividad.estado;
       if (!actividad.puedePasarA(datos.estado)) throw AppError.reglaNegocio(MENSAJES.AGENDA_EVENTO.TRANSICION(anterior, datos.estado));
       actividad.cambiarEstado(datos.estado);
@@ -279,6 +306,7 @@ class AgendaEventoService {
     this.#validarAsignaciones(datos);
     await db.conTransaccion(async (conexion) => {
       const actividad = await this.#obtenerParaEditar(conexion, id);
+      await this.#verificarAlcance(autor, actividad);
       if (!actividad.esEditable()) throw AppError.reglaNegocio(MENSAJES.AGENDA_EVENTO.NO_EDITABLE(actividad.estado));
       await this.#eventoAbierto(conexion, actividad.idEvento);
       await this.#aplicarAsignaciones(conexion, actividad, datos, autor);
@@ -287,7 +315,7 @@ class AgendaEventoService {
   }
 
   /** HU-104 · FR-007: ?agrupar=empleado|servicio|fecha|estado */
-  async reporte(filtros = {}) {
+  async reporte(filtros = {}, usuario = null) {
     const agrupar = filtros.agrupar ?? 'empleado';
     const e = new ColectorErrores();
     e.exigirValorDeLista('agrupar', agrupar, R.AGRUPAR);
@@ -295,7 +323,7 @@ class AgendaEventoService {
     e.lanzarSiHay();
     const actividades = [];
     for (let page = 1; ; page += 1) {
-      const { datos } = await this.listar({ ...filtros, page, limit: 100 });
+      const { datos } = await this.listar({ ...filtros, page, limit: 100 }, usuario);
       actividades.push(...datos.map((a) => a.toJSON()));
       if (datos.length < 100) break;
     }

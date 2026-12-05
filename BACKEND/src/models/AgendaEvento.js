@@ -11,6 +11,7 @@
  *   hora_fin                    fin  (al dia siguiente si hora_fin <= hora)
  *   estado                      estado (programada = pendiente de la spec)
  *   id_usuario_actualiza        idUsuarioActualiza
+ *   id_usuario_crea             idUsuarioCrea (2026-12-05)
  * Empleados asignados = filas de agenda_empleado con id_agenda_evento (FR-006).
  */
 
@@ -30,6 +31,7 @@ class AgendaEvento {
   #fin;
   #estado;
   #idUsuarioActualiza;
+  #idUsuarioCrea;
   #empleados;
   #servicios;
   #fechaCreacion;
@@ -47,6 +49,7 @@ class AgendaEvento {
     this.#fin = AgendaEmpleado.aDate(d.fin);
     this.#estado = d.estado ?? 'programada';
     this.#idUsuarioActualiza = d.idUsuarioActualiza ?? null;
+    this.#idUsuarioCrea = d.idUsuarioCrea ?? null;
     this.#empleados = d.empleados ?? [];
     this.#servicios = d.servicios ?? [];
     this.#fechaCreacion = d.fechaCreacion ?? null;
@@ -146,6 +149,10 @@ class AgendaEvento {
     this.#estado = estado;
   }
 
+  get idUsuarioCrea() {
+    return this.#idUsuarioCrea;
+  }
+
   marcarActualizado(idUsuario, fecha = new Date()) {
     this.#idUsuarioActualiza = idUsuario;
     this.#fechaActualizacion = fecha;
@@ -174,6 +181,7 @@ class AgendaEvento {
       fin: `${fechaFin}T${horaFin}`,
       estado: fila.estado,
       idUsuarioActualiza: fila.id_usuario_actualiza,
+      idUsuarioCrea: fila.id_usuario_crea,
       fechaCreacion: fila.fecha_creacion,
       fechaActualizacion: fila.fecha_actualizacion
     });
@@ -193,6 +201,7 @@ class AgendaEvento {
       hora_fin: fin.slice(11),
       estado: this.#estado,
       id_usuario_actualiza: this.#idUsuarioActualiza,
+      id_usuario_crea: this.#idUsuarioCrea,
       fecha_creacion: fechas.aFechaHoraMySQL(this.#fechaCreacion ?? new Date()),
       fecha_actualizacion: this.#fechaActualizacion === null ? null : fechas.aFechaHoraMySQL(this.#fechaActualizacion)
     };
