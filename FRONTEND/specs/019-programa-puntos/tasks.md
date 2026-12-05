@@ -36,3 +36,8 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T019-019 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T019-020 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T019-021 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T019-022 Mis puntos: quitar las barras de avance y listar solo las recompensas alcanzables.
+- [X] T019-023 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.

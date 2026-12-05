@@ -1,6 +1,6 @@
 # Especificación de interfaz: Agenda de empleados
 
-**Rama**: `012-agenda-empleados` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada
+**Rama**: `012-agenda-empleados` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada · actualizada 2026-12-05
 **Spec del backend**: [`specs/012-agenda-empleados/spec.md`](../../../specs/012-agenda-empleados/spec.md) (fuente de las historias, reglas y contratos)
 **Constitución**: `.specify/memory/constitution.md` v2.2.0 (Principio V y anexo de frontend)
 
@@ -13,6 +13,10 @@
 - P: ¿La spec de interfaz reemplaza a la del backend? → R: No. Va en `FRONTEND/specs/NNN-modulo`, paralela, y enlaza la del backend para reglas y contratos.
 - P: ¿Qué puede hacer el JavaScript de la página? → R: Solo rellenar nodos ya maquetados (`textContent`, `value`, `src`, `href`, clases de estado, `hidden`, `disabled`, `checked`, `aria-*`) y clonar `<template>`; no construye componentes.
 - P: ¿Dónde vive el token de sesión? → R: En `sessionStorage`; nunca en el HTML ni en la consola. Un 401 con token lleva al login con «Su sesión expiró».
+
+### Sesión 2026-12-05
+
+- P: ¿Quién ve la agenda de todos? → R: Solo quien tiene `agenda_empleados.todas` (el Administrador). El empleado ve, programa y reporta solo su propia agenda; el filtro «Empleado» se oculta sin ese permiso. El reporte de agenda del empleado trae solo su información.
 
 ## Pantallas
 
@@ -60,12 +64,23 @@
 Agenda de empleados (spec 012 · HU-76..HU-79). Vista día/semana/mes/lista. Sin agenda_empleados.todas solo se ve y programa la agenda propia (RN-20). 409 cruce de horario o actividad no pendiente; 422 fin ≤ inicio o más de 24 h.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — cruce de horario o actividad no pendiente
 - `422` — fin ≤ inicio o más de 24 h
 
 ### Reporte de agenda (`agenda/reporte-agenda-empleados.html`)
 
 Reporte de agenda de empleados (spec 012 · HU-80): GET /reportes/agenda-empleados.
+
+## Cambios 2026-12-05 (ajustes del equipo)
+
+### Agenda y reporte (`agenda/agenda-empleados.html`, `agenda/reporte-agenda-empleados.html`)
+
+Sin cambios de código: se confirmó que el filtro por empleado lleva `data-permiso="agenda_empleados.todas"` y que la API limita los datos al empleado de la sesión.
+
+Errores de la API que la pantalla muestra al usuario:
+
+- `403` — usuario sin empleado vinculado o actividad de otro empleado
 
 ## Estados de la interfaz (obligatorio en cada pantalla)
 

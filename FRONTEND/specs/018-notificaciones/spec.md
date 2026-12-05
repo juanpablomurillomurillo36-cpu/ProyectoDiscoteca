@@ -1,6 +1,6 @@
 # Especificación de interfaz: Notificaciones
 
-**Rama**: `018-notificaciones` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada
+**Rama**: `018-notificaciones` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada · actualizada 2026-12-05
 **Spec del backend**: [`specs/018-notificaciones/spec.md`](../../../specs/018-notificaciones/spec.md) (fuente de las historias, reglas y contratos)
 **Constitución**: `.specify/memory/constitution.md` v2.2.0 (Principio V y anexo de frontend)
 
@@ -15,6 +15,12 @@
 - P: ¿Dónde vive el token de sesión? → R: En `sessionStorage`; nunca en el HTML ni en la consola. Un 401 con token lleva al login con «Su sesión expiró».
 - P: ¿Cómo llegan los enlaces de los correos al frontend? → R: `APP_URL/restablecer.html` y `APP_URL/baja` son páginas de reenvío en la raíz de `FRONTEND/` que conservan el `token`.
 - P: ¿Qué variables acepta una plantilla? → R: Solo `{{nombre}}`, `{{fecha}}`, `{{hora}}`, `{{cupon}}`, `{{beneficio}}` y `{{evento}}`; otra variable devuelve 422 y se muestra bajo el mensaje.
+
+### Sesión 2026-12-05
+
+- P: ¿A quién van las campañas? → R: Solo a clientes, primero por Telegram y, si no se puede (sin vínculo, bot bloqueado u otro fallo), por correo.
+- P: ¿Hay listas automáticas? → R: Sí (decisión del usuario: «listas por género, ciudad, mes de nacimiento»). El sistema mantiene: todos los que aceptan notificaciones, una por género, una por ciudad y una por mes de cumpleaños. Solo incluyen clientes elegibles; no se editan, no se eliminan y no admiten miembros a mano. Sí se exportan.
+- P: ¿Qué criterios tiene una lista manual? → R: Categoría, nivel VIP, solo VIP, ciudad (departamento y municipio de la DIVIPOLA), género y mes de cumpleaños.
 
 ## Pantallas
 
@@ -80,6 +86,11 @@
 - **Dado** una sesión con el acceso indicado, **cuando** la persona usa «Mis notificaciones», «Darse de baja» y confirma la acción, **entonces** la interfaz llama a la API, muestra la notificación de éxito y actualiza los datos sin recargar.
 - **Dado** que la API rechaza la acción (409/422), **entonces** el mensaje aparece junto al campo afectado o en el aviso del formulario, sin perder lo escrito.
 
+### HU-131 (actualizada) — Usar las listas automáticas (P2)
+
+- **Dado** el personal en «Listas», **cuando** filtra por «Automáticas», **entonces** ve «Todos los que aceptan notificaciones», las de género, las de ciudad y «Cumpleaños en enero» a «Cumpleaños en diciembre», con sus conteos.
+- **Dado** una lista automática, **entonces** no puede editarla, eliminarla ni agregarle miembros.
+
 ## Comportamiento por pantalla
 
 ### Campañas (`notificaciones/campanas.html`)
@@ -87,6 +98,7 @@
 Campañas (spec 018 · HU-126, HU-127): listado con filtros, alta y edición. 422 contenido, fecha pasada, variable desconocida, URL o evento requerido; 403 campaña de evento sin permiso; 409 plantilla inactiva o de otro tipo, evento no vigente o campaña no editable.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `422` — contenido, fecha pasada, variable desconocida, URL o evento requerido
 - `403` — campaña de evento sin permiso
 - `409` — plantilla inactiva o de otro tipo, evento no vigente o campaña no editable
@@ -96,6 +108,7 @@ Errores de la API que la pantalla muestra al usuario:
 Detalle de campaña (spec 018 · HU-126, HU-130): mensaje, programación, resumen por canal y últimos 50 envíos. Pausar, reanudar, cancelar (409 transición) y enviar ahora (409 si no está programada).
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — transición
 - `409` — si no está programada
 
@@ -104,6 +117,7 @@ Errores de la API que la pantalla muestra al usuario:
 Plantillas de mensaje (spec 018 · HU-129): crear, editar, duplicar, enviar una prueba a mi Telegram (o correo), activar/inactivar y eliminar. 422 variable desconocida; 409 nombre repetido, plantilla en uso por campañas programadas o por el cumpleaños (se sugiere inactivarla) o prueba fallida.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `422` — variable desconocida
 - `409` — nombre repetido, plantilla en uso por campañas programadas o por el cumpleaños (se sugiere inactivarla
 
@@ -112,6 +126,7 @@ Errores de la API que la pantalla muestra al usuario:
 Listas de destinatarios (spec 018 · HU-131): segmentos por criterios + miembros manuales, con el conteo de miembros, elegibles y con Telegram. 422 criterios inválidos; 409 nombre repetido o lista usada por campañas.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `422` — criterios inválidos
 - `409` — nombre repetido o lista usada por campañas
 
@@ -120,6 +135,7 @@ Errores de la API que la pantalla muestra al usuario:
 Detalle de lista (spec 018 · HU-131): miembros con el motivo por el que no recibirían, agregar o quitar miembros manuales (422 cliente inexistente), importar por documento y exportar en CSV.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `422` — cliente inexistente), importar por documento y exportar en CSV
 
 ### Monitor de envíos (`notificaciones/metricas.html`)
@@ -131,6 +147,7 @@ Monitor de envíos (spec 018 · HU-130, FR-009): GET /campanas/metricas. Avisa s
 Felicitación de cumpleaños (spec 018 · HU-128): GET/PUT /configuracion/cumpleanos y ejecución manual. 422 hora, cupón o beneficio inválidos; 409 la plantilla no es de cumpleaños o está inactiva.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `422` — hora, cupón o beneficio inválidos
 - `409` — la plantilla no es de cumpleaños o está inactiva
 
@@ -143,7 +160,23 @@ Mis notificaciones (cliente · spec 018 HU-132, HU-132b): suscripciones por tipo
 Baja de suscripción por enlace (spec 018 · HU-132, RNF-PRI-04): POST /suscripciones/baja (pública) con el token firmado del correo. Se pide confirmar para que los antivirus que abren enlaces no den de baja. 422 token inválido o vencido.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `422` — token inválido o vencido
+
+## Cambios 2026-12-05 (ajustes del equipo)
+
+### Listas (`notificaciones/listas.html`)
+
+Filtro «Origen» (todas, automáticas, creadas a mano); las automáticas muestran «Automática» y no tienen Editar ni Eliminar. En el diálogo, selects de departamento y municipio (`criterios.codigoMunicipio`), género y mes (`criterios.mesNacimiento`). `describirCriterios` traduce el municipio y el mes.
+
+Errores de la API que la pantalla muestra al usuario:
+
+- `422` — mes fuera de 1–12 o municipio inexistente
+- `409` — modificar o eliminar una lista automática
+
+### Detalle de lista (`notificaciones/lista-detalle.html`)
+
+En una automática se ocultan «Agregar cliente», «Importar» y «Quitar», y se explica que la mantiene el sistema.
 
 ## Estados de la interfaz (obligatorio en cada pantalla)
 

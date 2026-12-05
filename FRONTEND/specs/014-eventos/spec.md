@@ -1,6 +1,6 @@
 # Especificación de interfaz: Eventos y fichas técnicas
 
-**Rama**: `014-eventos` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada
+**Rama**: `014-eventos` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada · actualizada 2026-12-05
 **Spec del backend**: [`specs/014-eventos/spec.md`](../../../specs/014-eventos/spec.md) (fuente de las historias, reglas y contratos)
 **Constitución**: `.specify/memory/constitution.md` v2.2.0 (Principio V y anexo de frontend)
 
@@ -13,6 +13,12 @@
 - P: ¿La spec de interfaz reemplaza a la del backend? → R: No. Va en `FRONTEND/specs/NNN-modulo`, paralela, y enlaza la del backend para reglas y contratos.
 - P: ¿Qué puede hacer el JavaScript de la página? → R: Solo rellenar nodos ya maquetados (`textContent`, `value`, `src`, `href`, clases de estado, `hidden`, `disabled`, `checked`, `aria-*`) y clonar `<template>`; no construye componentes.
 - P: ¿Dónde vive el token de sesión? → R: En `sessionStorage`; nunca en el HTML ni en la consola. Un 401 con token lleva al login con «Su sesión expiró».
+
+### Sesión 2026-12-05
+
+- P: ¿El evento lleva ubicación? → R: No: siempre es la discoteca. Se quitó del formulario y del detalle; la cartelera muestra la temática en su lugar.
+- P: ¿Cómo se indica el tipo de fiesta? → R: Con la temática de la ficha técnica (p. ej. salsa, halloween): se elige del catálogo o se escribe una nueva.
+- P: ¿Dónde se registra la ficha técnica? → R: En el mismo formulario «Nuevo evento»: temática, invitados, observaciones y servicios. Se envía como `fichaTecnica` en `POST /eventos` y su franja es el horario del evento. Si la ficha tiene errores, el evento no se crea. «Fichas técnicas» ya no tiene un alta aparte (solo para eventos antiguos sin ficha, desde su detalle).
 
 ## Pantallas
 
@@ -89,6 +95,11 @@
 - **Dado** una sesión con el acceso indicado, **cuando** la persona abre «Reporte de eventos» y aplica filtros, **entonces** ve los datos de la API en tablas o tarjetas, con paginación, o el mensaje de «sin resultados» si no hay datos.
 - **Dado** un filtro inválido (p. ej. «desde» posterior a «hasta») o una falla de la API, **entonces** se muestra el error junto al filtro o el bloque de error con «Reintentar».
 
+### HU-89/HU-94 (actualizadas) — Evento y ficha técnica en un solo formulario (P1)
+
+- **Dado** el personal en «Eventos», **cuando** crea «Noche de salsa» con temática «Salsa», 120 invitados y un servicio, **entonces** se crean el evento y su ficha pendiente.
+- **Dado** que los invitados superan el aforo, **entonces** el error aparece en la ficha y no se crea el evento.
+
 ## Comportamiento por pantalla
 
 ### Eventos (`eventos/eventos.html`)
@@ -96,6 +107,7 @@
 Eventos (spec 014 · HU-89..HU-91). 422 fin ≤ inicio, aforo, imagen o fiesta privada sin cliente; 409 cliente inactivo o evento no editable. En curso solo se editan aforo, descripción, ubicación y fin.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `422` — fin ≤ inicio, aforo, imagen o fiesta privada sin cliente
 - `409` — cliente inactivo o evento no editable
 
@@ -104,6 +116,7 @@ Errores de la API que la pantalla muestra al usuario:
 Detalle de evento (spec 014 · HU-90, HU-92, HU-93): datos, ficha técnica, adjuntos (422 formato o > 10 MB), asistentes y transiciones (cancelar exige motivo; se notifica a los reservados).
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `422` — formato o > 10 MB), asistentes y transiciones (cancelar exige motivo
 
 ### Fichas técnicas (`eventos/fichas-tecnicas.html`)
@@ -111,6 +124,7 @@ Errores de la API que la pantalla muestra al usuario:
 Fichas técnicas (spec 014 · HU-94..HU-96). ?evento= abre el alta con el evento elegido. 409 el evento ya tiene ficha / está cerrado / servicio inactivo; 422 franja, invitados o sin servicios (servicios[i].campo). La temática se elige o se escribe nueva (se crea al guardar).
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — el evento ya tiene ficha / está cerrado / servicio inactivo
 - `422` — franja, invitados o sin servicios (servicios[i].campo
 
@@ -119,6 +133,7 @@ Errores de la API que la pantalla muestra al usuario:
 Detalle de ficha técnica (spec 014 · HU-95, HU-97): checklist de servicios (PATCH por servicio), transiciones de estado (409 con la lista de servicios pendientes al completar) e historial.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — con la lista de servicios pendientes al completar
 
 ### Temáticas (`eventos/tematicas.html`)
@@ -126,6 +141,7 @@ Errores de la API que la pantalla muestra al usuario:
 Temáticas (spec 014 · HU-94): listado y alta (409 nombre repetido).
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — nombre repetido
 
 ### Reporte de eventos (`eventos/reporte-eventos.html`)
@@ -137,12 +153,31 @@ Reportes de eventos (spec 014 · HU-93) y de fichas técnicas por temática (HU-
 Mis fiestas privadas (cliente · spec 014 HU-107..HU-109): solicitar, modificar o cancelar mientras está «solicitado» (409 si ya no lo está) y ver servicios, personal asignado e historial. 422 fin ≤ inicio.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — si ya no lo está
 - `422` — fin ≤ inicio
 
 ### Ibiza Night Club (`publico/inicio.html`)
 
 Página pública de inicio: portada y cartelera de eventos temáticos (GET /cartelera, HU-107). No requiere sesión.
+
+## Cambios 2026-12-05 (ajustes del equipo)
+
+### Eventos (`eventos/eventos.html`)
+
+Diálogo ancho con la sección «Ficha técnica» (`data-solo-crear`, oculta al editar) y líneas de servicios (organismo `lista-lineas`). Si no se llena ninguna parte de la ficha, el evento se crea sin ella; si se empieza, se exige temática, invitados y al menos un servicio.
+
+Errores de la API que la pantalla muestra al usuario:
+
+- `422` — `fichaTecnica.*` (temática, invitados mayores al aforo, servicios)
+
+### Fichas técnicas (`eventos/fichas-tecnicas.html`)
+
+El botón de la cabecera lleva a «Nuevo evento con ficha».
+
+### Cartelera (`publico/inicio.html`, `organisms/cartelera`)
+
+Muestra la temática (ícono de música) en lugar de la ubicación.
 
 ## Estados de la interfaz (obligatorio en cada pantalla)
 

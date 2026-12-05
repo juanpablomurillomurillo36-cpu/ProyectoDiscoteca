@@ -1,6 +1,6 @@
 # Especificación de interfaz: Pedidos
 
-**Rama**: `016-pedidos` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada
+**Rama**: `016-pedidos` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada · actualizada 2026-12-05
 **Spec del backend**: [`specs/016-pedidos/spec.md`](../../../specs/016-pedidos/spec.md) (fuente de las historias, reglas y contratos)
 **Constitución**: `.specify/memory/constitution.md` v2.2.0 (Principio V y anexo de frontend)
 
@@ -14,6 +14,12 @@
 - P: ¿Qué puede hacer el JavaScript de la página? → R: Solo rellenar nodos ya maquetados (`textContent`, `value`, `src`, `href`, clases de estado, `hidden`, `disabled`, `checked`, `aria-*`) y clonar `<template>`; no construye componentes.
 - P: ¿Dónde vive el token de sesión? → R: En `sessionStorage`; nunca en el HTML ni en la consola. Un 401 con token lleva al login con «Su sesión expiró».
 - P: ¿Puede el cliente armar pedidos desde su portal? → R: No: la API no le da catálogo de productos ni servicios (403). «Mis pedidos» es de solo lectura; los pedidos los toma el personal.
+
+### Sesión 2026-12-05
+
+- P: ¿El cliente ve cuántas botellas hay? → R: No. Su pre-pedido no muestra la existencia.
+- P: ¿Cómo ve lo agotado? → R: En rojo, con «No disponible», y no lo puede elegir (opción deshabilitada).
+- P: ¿Puede pedir más de lo que hay? → R: No: si la suma de una misma referencia supera lo disponible, la cantidad queda inválida con «No hay tantas unidades disponibles; reduzca la cantidad», sin decir el número.
 
 ## Pantallas
 
@@ -81,6 +87,11 @@
 - **Dado** una sesión con el acceso indicado, **cuando** la persona usa «Pedidos», «Nuevo pedido», «Detalle de pedido», «Reporte de pedidos», «Mis pedidos» y confirma la acción, **entonces** la interfaz llama a la API, muestra la notificación de éxito y actualiza los datos sin recargar.
 - **Dado** que la API rechaza la acción (409/422), **entonces** el mensaje aparece junto al campo afectado o en el aviso del formulario, sin perder lo escrito.
 
+### HU-117 (actualizada) — Pre-pedido sin existencias visibles (P1)
+
+- **Dado** un cliente con una reserva confirmada, **cuando** arma su pre-pedido, **entonces** ve nombre, precio y «+18», pero no la existencia; lo agotado sale en rojo con «No disponible».
+- **Dado** que escribe más unidades de las disponibles, **entonces** la línea queda inválida y no se envía.
+
 ## Comportamiento por pantalla
 
 ### Pedidos (`pedidos/pedidos.html`)
@@ -92,6 +103,7 @@ Pedidos (spec 016 · HU-112): listado con búsqueda por número o cliente y filt
 Crear o editar un pedido (spec 016 · HU-111, HU-113). ?id= edita (solo pendiente o en preparación). 409 sin existencia, ítem inactivo o alcohol a menor; 422 por campo (items[i].campo).
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — sin existencia, ítem inactivo o alcohol a menor
 - `422` — por campo (items[i].campo
 
@@ -100,6 +112,7 @@ Errores de la API que la pantalla muestra al usuario:
 Detalle de pedido (spec 016 · HU-112, HU-114, HU-115; spec 017 · HU-121): ítems, historial, transiciones (409 existencia al entregar; 403 cancelar en preparación sin ser Administrador), asociar cliente (id o QR; 409 inactivo o alcohol a menor) y cobro (venta + advertencia de consumo mínimo).
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — existencia al entregar
 - `403` — cancelar en preparación sin ser Administrador), asociar cliente (id o QR
 - `409` — inactivo o alcohol a menor
@@ -113,7 +126,18 @@ Reporte de pedidos (spec 016 · HU-116): GET /reportes/pedidos.
 Mis pedidos (cliente · spec 016 HU-118): pedidos propios con productos, total y estado. Nota: la API no da al rol Cliente un catálogo de productos (GET /productos → 403), por eso el pre-pedido se hace con el mesero; aquí solo se consultan.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `403` — ), por eso el pre-pedido se hace con el mesero
+
+## Cambios 2026-12-05 (ajustes del equipo)
+
+### Mis pedidos (`cliente/mis-pedidos.html`)
+
+`ListaLineas` con `textoOpcion: textoItemCliente`, `deshabilitado: agotado` y `limiteDe: limiteItem`. La validez se marca con `setCustomValidity` (el JS no escribe `max`).
+
+Errores de la API que la pantalla muestra al usuario:
+
+- `409` — sin existencia al confirmar (lo revisa el backend igual)
 
 ## Estados de la interfaz (obligatorio en cada pantalla)
 

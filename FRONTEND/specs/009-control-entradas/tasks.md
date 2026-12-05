@@ -34,3 +34,9 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T009-017 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T009-018 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T009-019 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T009-020 Registro rápido: solo datos de la persona y su entrada; ficha de persona sin cuenta o del cliente existente.
+- [X] T009-021 Campos del cliente en modo básico: ocultar también el teléfono.
+- [X] T009-022 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.

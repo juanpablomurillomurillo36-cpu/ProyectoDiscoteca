@@ -41,3 +41,9 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T003-024 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T003-025 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T003-026 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T003-027 Inicio: quitar la tarjeta de estado del sistema.
+- [X] T003-028 Mi cuenta: quitar «Lo que puede hacer» y el total de permisos.
+- [X] T003-029 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.
