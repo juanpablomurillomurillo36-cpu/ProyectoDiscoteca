@@ -22,7 +22,7 @@ const ficha = document.getElementById('ficha-cliente');
 const resultado = ficha.querySelector('[data-resultado]');
 const formQr = document.getElementById('form-qr');
 const puerta = document.getElementById('qr-puerta');
-let identificacion = null; // { token } o { idCliente }
+let identificacion = null; // { token }, { idCliente } o { idPersona } (registro rápido)
 
 async function cargarOcupacion(datos) {
   try {
@@ -105,12 +105,21 @@ conectarAperturas(document, () => formRapido.reset());
 conectarFormulario(formRapido, {
   mostrarExito: false,
   validar: (d) => validarCliente(d),
-  enviar: (d) => ingresos.registroRapido(d),
+  enviar: (d) => ingresos.registroRapido({ ...d, puerta: puerta.value, tipoDispositivo: 'escritorio' }),
   alExito: ({ datos, mensaje }) => {
     cerrarModal(dialogo);
-    notificar(mensaje || (datos.existente ? 'El cliente ya estaba registrado.' : 'Cliente registrado.'));
-    const c = datos.cliente;
-    mostrarFicha({ ...c, edad: null, mayorDeEdad: true, nivelVip: null }, { idCliente: c.id });
+    if (datos.existente) {
+      // El documento es de un cliente: se muestra su ficha para registrar su ingreso.
+      notificar(mensaje || 'El cliente ya estaba registrado.');
+      const c = datos.cliente;
+      mostrarFicha({ ...c, edad: null, mayorDeEdad: true, nivelVip: null }, { idCliente: c.id });
+      return;
+    }
+    // 2026-12-05: persona sin cuenta; la entrada ya quedó registrada.
+    const p = datos.persona;
+    mostrarFicha({ ...p, estado: 'activo', esVip: false, nivelVip: null }, { idPersona: p.id });
+    mostrarAviso(resultado, 'exito', `${mensaje} Si luego crea su cuenta con este documento, este ingreso pasará a ella.`);
+    cargarOcupacion(datos.ocupacion);
   }
 });
 

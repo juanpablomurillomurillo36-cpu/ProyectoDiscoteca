@@ -22,6 +22,15 @@ export async function cargarCatalogo() {
 /** Texto de cada opción: nombre, precio y existencia (o "servicio"). */
 export const textoItem = (i) => `${i.nombre} · ${formatear(i.precio, 'moneda')} · ${i.servicio ? 'servicio' : `existencia ${i.existencia}`}${i.contieneAlcohol ? ' · +18' : ''}`;
 
+/** El producto no tiene unidades (los servicios siempre están disponibles). */
+export const agotado = (i) => !i.servicio && Number(i.existencia ?? 0) <= 0;
+
+/** Para el cliente (2026-12-05): sin la existencia; los agotados dicen "No disponible". */
+export const textoItemCliente = (i) => `${i.nombre} · ${formatear(i.precio, 'moneda')}${i.contieneAlcohol ? ' · +18' : ''}${agotado(i) ? ' · No disponible' : ''}`;
+
+/** Unidades que el cliente puede pedir de un ítem (null = sin límite). */
+export const limiteItem = (i) => (i.servicio ? null : Math.max(0, Number(i.existencia ?? 0)));
+
 /** Clave del <select> a partir de un ítem de la API ({ tipo, idProducto, idServicio }). */
 export const claveDeItem = (item) => (item.idProducto ? `p${item.idProducto}` : `s${item.idServicio}`);
 

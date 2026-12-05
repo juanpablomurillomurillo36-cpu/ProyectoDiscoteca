@@ -201,6 +201,7 @@ const MENSAJES = Object.freeze({
   }),
 
   CLIENTE: Object.freeze({
+    CIUDAD_DE_LISTA: 'Elija el departamento y el municipio de la lista (DIVIPOLA del DANE).',
     REGISTRADO: 'Cliente registrado correctamente',
     ACTUALIZADO: 'Cliente actualizado correctamente',
     ESTADO_ACTUALIZADO: (estado) => `Estado del cliente actualizado a ${estado}`,
@@ -221,6 +222,9 @@ const MENSAJES = Object.freeze({
     QR: 'Codigo QR vigente obtenido correctamente.',
     SIN_QR: 'El cliente no tiene un codigo QR activo',
     REPORTE: 'Reporte de clientes generado correctamente.',
+    CORREO_CUENTA_ASUNTO: 'Tu cuenta de Ibiza Night Club',
+    CORREO_CUENTA_TEXTO: (nombre, usuario, contrasena) =>
+      `Hola ${nombre}, te registramos como cliente de Ibiza Night Club y creamos tu cuenta.\n\nUsuario: ${usuario}\nContrasena temporal: ${contrasena}\n\nIngresa y cambiala desde "Olvide mi contrasena". Con tu cuenta ves tu QR de ingreso, tus reservas, pedidos y puntos.`,
     CORREO_BIENVENIDA_ASUNTO: 'Bienvenido a la discoteca',
     CORREO_BIENVENIDA_TEXTO: (nombre) =>
       `Hola ${nombre}. Tu cuenta de cliente quedo creada. En "Mi QR" encuentras el codigo para presentar en la puerta.`
@@ -269,7 +273,7 @@ const MENSAJES = Object.freeze({
     SIN_ENTRADA: 'El cliente no tiene una entrada abierta esta noche',
     IDENTIFICAR: 'Envie "token" (QR) o "idCliente" (registro manual)',
     CLIENTE_EXISTENTE: 'El documento ya esta registrado: se muestra el cliente existente',
-    REGISTRO_RAPIDO: 'Cliente registrado en la entrada correctamente',
+    REGISTRO_RAPIDO: 'Persona registrada en la puerta y entrada permitida (sin cuenta).',
     OCUPACION: 'Ocupacion de la noche obtenida correctamente.',
     ALERTA_AFORO: (porcentaje) => `Alerta: la ocupacion llego al ${porcentaje} % del aforo`,
     CONSULTA_QR: 'Informacion del cliente del codigo QR',
@@ -426,6 +430,7 @@ const MENSAJES = Object.freeze({
   }),
 
   AGENDA_EVENTO: Object.freeze({
+    SOLO_PROPIAS: 'Solo puede ver y gestionar las actividades en las que esta asignado',
     REGISTRADA: 'Actividad del evento programada correctamente',
     ACTUALIZADA: 'Actividad del evento actualizada correctamente',
     ESTADO_ACTUALIZADO: (estado) => `Estado de la actividad actualizado a ${estado}`,
@@ -590,7 +595,10 @@ const MENSAJES = Object.freeze({
     CLIENTES_NO_EXISTEN: (ids) => `No existen los clientes: ${ids.join(', ')}`,
     MIEMBROS_VACIO: 'Indique "agregar" o "quitar"',
     IMPORTACION_VACIA: 'Indique "documentos" o "ids" de los clientes a importar',
-    EN_USO: 'La lista se usa en campanas y no se puede eliminar'
+    EN_USO: 'La lista se usa en campanas y no se puede eliminar',
+    AUTOMATICA: 'Esta lista es automatica: la mantiene el sistema y no se puede modificar ni eliminar',
+    MES_INVALIDO: 'El mes de nacimiento debe ser un numero de 1 a 12',
+    MUNICIPIO_INVALIDO: 'El municipio no esta en la lista DIVIPOLA del DANE'
   }),
 
   CAMPANA: Object.freeze({

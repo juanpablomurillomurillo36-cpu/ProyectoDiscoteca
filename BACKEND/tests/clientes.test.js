@@ -28,7 +28,7 @@ const clienteValido = (extra = {}) => ({
   telefono: '3108887766',
   correo: 'juliana.correa@correo.local',
   direccion: 'Cl 36 Sur # 41-10',
-  ciudad: 'Envigado',
+  codigoMunicipio: '05266',
   idCategoria: idCorporativo,
   aceptaDatos: true,
   ...extra
@@ -92,7 +92,7 @@ describe('HU-41 Cambiar el estado de una categoria (FR-004, RN-12)', () => {
     const inactiva = await empleado.patch(`/api/v1/categorias-clientes/${id}/estado`).send({ estado: 'inactivo' });
     expect(inactiva.body.datos.estado).toBe('inactivo');
 
-    const res = await empleado.post('/api/v1/clientes').send(clienteValido({ numeroDocumento: '1037999099', correo: null, idCategoria: id }));
+    const res = await empleado.post('/api/v1/clientes').send(clienteValido({ numeroDocumento: '1037999099', correo: 'categoria.inactiva@correo.local', idCategoria: id }));
     expect(res.status).toBe(422);
     expect(res.body.error.mensaje).toBe('La categoria esta inactiva y no se le pueden asignar clientes');
 
@@ -108,15 +108,45 @@ describe('HU-42 Registrar un cliente (FR-005..FR-007, RN-02, RN-12)', () => {
     expect(res.body.mensaje).toBe('Cliente registrado correctamente');
     expect(res.body.datos).toMatchObject({ estado: 'activo', nombreCompleto: 'Juliana Correa', esVip: false, aceptaDatos: true, aceptaPromociones: false });
     expect(res.body.datos.qr.token).toMatch(/^[a-f0-9]{32}$/);
+    // 2026-12-05: lugar real de la DIVIPOLA
+    expect(res.body.datos).toMatchObject({ ciudad: 'Envigado', departamento: 'Antioquia', codigoMunicipio: '05266' });
     idCliente = res.body.datos.id;
   });
 
+  test('2026-12-05: crear un cliente crea su cuenta (rol Cliente) y le envia usuario y contrasena', async () => {
+    const espia = jest.spyOn(notificador, 'enviar').mockResolvedValue(true);
+    const res = await empleado.post('/api/v1/clientes').send(clienteValido({ numeroDocumento: '1037999055', correo: 'cuenta.nueva@correo.local' }));
+    expect(res.status).toBe(201);
+    expect(res.body.datos.tieneCuenta).toBe(true);
+    expect(res.body.datos.cuenta).toMatchObject({ usuario: 'cuenta.nueva', correoEnviadoA: 'cuenta.nueva@correo.local' });
+    const correo = espia.mock.calls.find(([c]) => c.para.includes('cuenta.nueva@correo.local'))[0];
+    const contrasena = correo.texto.match(/Contrasena temporal: (\S+)/)[1];
+    expect(correo.texto).toContain('Usuario: cuenta.nueva');
+
+    const login = await request(app).post('/api/v1/auth/login').send({ usuario: 'cuenta.nueva', contrasena });
+    expect(login.status).toBe(200);
+    expect(login.body.datos.usuario.rol.nombre).toBe('Cliente');
+  });
+
+  test('2026-12-05: ciudad escrita a mano, municipio inexistente o sin telefono -> 422', async () => {
+    const escrita = await empleado.post('/api/v1/clientes').send(clienteValido({ numeroDocumento: '1037999056', correo: 'c1@correo.local', codigoMunicipio: undefined, ciudad: ';hasgdjkh' }));
+    expect(escrita.status).toBe(422);
+    expect(escrita.body.error.detalles.map((d) => d.campo)).toContain('ciudad');
+
+    const inexistente = await empleado.post('/api/v1/clientes').send(clienteValido({ numeroDocumento: '1037999057', correo: 'c2@correo.local', codigoMunicipio: '99999' }));
+    expect(inexistente.status).toBe(422);
+
+    const sinTelefono = await empleado.post('/api/v1/clientes').send(clienteValido({ numeroDocumento: '1037999058', correo: 'c3@correo.local', telefono: null }));
+    expect(sinTelefono.status).toBe(422);
+    expect(sinTelefono.body.error.detalles.map((d) => d.campo)).toContain('telefono');
+  });
+
   test('HU-42 esc.2 / RN-02: menor de 18 -> rechazado; quien cumple 18 hoy se admite', async () => {
-    const menor = await empleado.post('/api/v1/clientes').send(clienteValido({ numeroDocumento: '1100000001', correo: null, fechaNacimiento: nacimiento(18, 1) }));
+    const menor = await empleado.post('/api/v1/clientes').send(clienteValido({ numeroDocumento: '1100000001', correo: 'menor.18@correo.local', fechaNacimiento: nacimiento(18, 1) }));
     expect(menor.status).toBe(422);
     expect(menor.body.error.detalles).toContainEqual({ campo: 'fechaNacimiento', mensaje: 'Solo se registran personas mayores de 18 años' });
 
-    const cumpleHoy = await empleado.post('/api/v1/clientes').send(clienteValido({ numeroDocumento: '1100000002', correo: null, fechaNacimiento: nacimiento(18) }));
+    const cumpleHoy = await empleado.post('/api/v1/clientes').send(clienteValido({ numeroDocumento: '1100000002', correo: 'cumple.hoy@correo.local', fechaNacimiento: nacimiento(18) }));
     expect(cumpleHoy.status).toBe(201);
   });
 

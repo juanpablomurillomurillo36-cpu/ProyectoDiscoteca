@@ -90,7 +90,7 @@ FRONTEND/
 │   ├── services/                 # api.js (único cliente HTTP) + un servicio por recurso
 │   ├── atoms/        (12)        # botón, campo, etiqueta, ícono, insignia, enlace, logo, título, dato, cargador, casilla, código QR
 │   ├── molecules/    (9)         # campo de formulario, buscador, aviso, estados de carga, paginador, tarjeta de dato, detalle, grupo de botones, barra de progreso
-│   ├── organisms/    (16)        # tabla de datos, formulario, modal, pestañas, menú, barra, comprobante, cartelera, vínculo Telegram…
+│   ├── organisms/    (17)        # tabla de datos, formulario, modal, pestañas, menú, barra, comprobante, cartelera, vínculo Telegram…
 │   ├── templates/    (4)         # panel, autenticación, pública, contenido + parciales.js
 │   └── pages/<modulo>/<pagina>.{html,js}   # 90 pantallas + vitrina/
 ├── specs/                        # specs de interfaz por módulo (spec, plan, tasks)
@@ -104,7 +104,8 @@ Cada componente tiene su `.html` (muestra) y su `.css` en la misma carpeta, y un
 
 ### 2.2 Diseño, pantallas y movimiento
 
-- **Menú lateral por secciones**: solo se ven los títulos; los enlaces de cada sección se despliegan al pasar el mouse y se pliegan al salir (con teclado, al enfocarlos; en pantallas táctiles, al tocar el título). La sección de la pantalla actual se marca en dorado.
+- **Menú lateral por secciones**: solo se ven los títulos; los enlaces de una sección se abren al presionar su título y se cierran al presionarlo otra vez. La sección de la pantalla actual empieza abierta y en dorado. Con 10 pantallas o menos se muestran los enlaces sin secciones. Las pantallas sin permiso no aparecen.
+- **Cuenta en la barra superior**: la foto (iniciales) abre un menú con «Mi cuenta» y «Cerrar sesión».
 - **Marca**: emblema `assets/img/logo.svg` (luna dorada sobre disco violeta) en el menú, la barra del celular, la cabecera pública, las pantallas de acceso y el favicon. Paleta violeta y dorado definida en `assets/css/variables.css`.
 - **Tamaños de pantalla** (`assets/css/responsive.css`):
 

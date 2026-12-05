@@ -44,6 +44,7 @@
           <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-notificacion">Notificación</a></li>
           <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-pestanas">Pestañas</a></li>
           <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-pie-publico">Pie público</a></li>
+          <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-selector-acciones">Selector acciones</a></li>
           <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-tabla-datos">Tabla de datos</a></li>
           <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-tarjeta">Tarjeta</a></li>
           <li><a class="atomo-enlace atomo-enlace--discreto" href="#v-vinculo-telegram">Vínculo con Telegram</a></li>
@@ -61,8 +62,9 @@
         <p class="vitrina__archivos"><code>src/organisms/barra-superior/barra-superior.html</code> · <code>src/organisms/barra-superior/barra-superior.css</code> · <code>src/organisms/barra-superior/barra-superior.js</code></p>
       </header>
       <div class="vitrina__lienzo">
-        <!-- Organismo: barra superior del panel (parcial). barra-superior.js rellena el nombre,
-             el rol y conecta "Cerrar sesión"; el botón de menú abre el menú lateral en celulares. -->
+        <!-- Organismo: barra superior del panel (parcial). Solo muestra el título y el avatar del usuario;
+             al presionar el avatar se despliega un menú pequeño con el nombre, «Mi cuenta» y «Cerrar sesión».
+             barra-superior.js rellena los textos y abre/cierra el menú (hidden + aria-expanded). -->
         <header class="organismo-barra">
           <button class="atomo-boton atomo-boton--icono atomo-boton--fantasma organismo-barra__menu" type="button" aria-controls="menu-lateral" aria-expanded="false" aria-label="Abrir o cerrar el menú" data-alternar-menu>
             <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-menu"></use></svg>
@@ -72,17 +74,18 @@
           </a>
           <p class="organismo-barra__titulo" data-titulo-barra>Panel</p>
           <div class="organismo-barra__usuario">
-            <span class="organismo-barra__avatar" aria-hidden="true"><svg class="atomo-icono"><use data-icono="i-user"></use></svg></span>
-            <span class="organismo-barra__datos">
-              <span class="organismo-barra__nombre" data-campo="nombreCompleto">Usuario</span>
-              <span class="organismo-barra__rol" data-campo="rol.nombre">Rol</span>
-            </span>
-            <a class="atomo-boton atomo-boton--icono atomo-boton--fantasma" href="../panel/mi-cuenta.html" aria-label="Mi cuenta" data-enlace-cuenta>
-              <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gear"></use></svg>
-            </a>
-            <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-cerrar-sesion>
-              <svg class="atomo-icono" aria-hidden="true"><use data-icono="i-logout"></use></svg><span class="organismo-barra__salir">Cerrar sesión</span>
+            <button class="organismo-barra__avatar" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-usuario" data-abrir-menu-usuario>
+              <span class="organismo-barra__iniciales" data-iniciales aria-hidden="true">U</span>
+              <span class="atomo-solo-lectores">Menú de la cuenta de <span data-campo="nombreCompleto">Usuario</span></span>
             </button>
+            <div class="organismo-barra__desplegable" id="menu-usuario" role="menu" hidden>
+              <p class="organismo-barra__datos">
+                <span class="organismo-barra__nombre" data-campo="nombreCompleto">Usuario</span>
+                <span class="organismo-barra__rol" data-campo="rol.nombre">Rol</span>
+              </p>
+              <a class="organismo-barra__opcion" role="menuitem" href="../panel/mi-cuenta.html" data-enlace-cuenta><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-gear"></use></svg>Mi cuenta</a>
+              <button class="organismo-barra__opcion organismo-barra__opcion--salir" role="menuitem" type="button" data-cerrar-sesion><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-logout"></use></svg>Cerrar sesión</button>
+            </div>
           </div>
         </header>
       </div>
@@ -119,7 +122,8 @@
       <div class="vitrina__lienzo">
         <!-- Organismo: campos de datos personales del cliente (parcial). Se reutiliza en Clientes,
              Registro en línea y Registro rápido en puerta. Validación nativa + mensajes de formulario.js;
-             la API repite las reglas (mayor de edad, documento 5-15, teléfono 10 dígitos). -->
+             la API repite las reglas (mayor de edad, documento 5-15, teléfono 10 dígitos obligatorio,
+             municipio de la lista DIVIPOLA: primero el departamento y luego sus municipios). -->
         <div class="organismo-formulario__rejilla organismo-campos-cliente">
           <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-tipoDocumento">Tipo de documento</label><select class="atomo-campo" id="cli-tipoDocumento" name="tipoDocumento" required><option value="CC">Cédula de ciudadanía</option><option value="CE">Cédula de extranjería</option><option value="PAS">Pasaporte</option><option value="PPT">Permiso por protección temporal</option></select><p class="molecula-campo__error" hidden></p></div>
           <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-numeroDocumento">Número de documento</label><input class="atomo-campo" id="cli-numeroDocumento" name="numeroDocumento" required pattern="[0-9A-Za-z\-]{5,15}" data-mensaje-patron="Entre 5 y 15 letras, números o guiones." autocomplete="off"><p class="molecula-campo__error" hidden></p></div>
@@ -128,10 +132,11 @@
           <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-primerApellido">Primer apellido</label><input class="atomo-campo" id="cli-primerApellido" name="primerApellido" required minlength="2" maxlength="45" autocomplete="family-name"><p class="molecula-campo__error" hidden></p></div>
           <div class="molecula-campo"><label class="atomo-etiqueta" for="cli-segundoApellido">Segundo apellido</label><input class="atomo-campo" id="cli-segundoApellido" name="segundoApellido" maxlength="45" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
           <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-fechaNacimiento">Fecha de nacimiento</label><input class="atomo-campo" id="cli-fechaNacimiento" name="fechaNacimiento" type="date" required aria-describedby="cli-fechaNacimiento-ayuda"><p class="molecula-campo__ayuda" id="cli-fechaNacimiento-ayuda">Solo mayores de 18 años.</p><p class="molecula-campo__error" hidden></p></div>
-          <div class="molecula-campo" data-campo-opcional="correo"><label class="atomo-etiqueta" for="cli-correo" data-etiqueta-correo>Correo</label><input class="atomo-campo" id="cli-correo" name="correo" type="email" maxlength="100" autocomplete="email" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
-          <div class="molecula-campo" data-campo-opcional="telefono"><label class="atomo-etiqueta" for="cli-telefono">Teléfono</label><input class="atomo-campo" id="cli-telefono" name="telefono" type="tel" pattern="\d{10}" data-mensaje-patron="Escriba 10 dígitos, sin espacios." autocomplete="tel" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo" data-campo-opcional="correo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-correo" data-etiqueta-correo>Correo</label><input class="atomo-campo" id="cli-correo" name="correo" type="email" required maxlength="100" autocomplete="email" aria-describedby="cli-correo-ayuda"><p class="molecula-campo__ayuda" id="cli-correo-ayuda">Allí recibirá su usuario y contraseña.</p><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo" data-campo-opcional="telefono"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="cli-telefono">Teléfono</label><input class="atomo-campo" id="cli-telefono" name="telefono" type="tel" required pattern="\d{10}" data-mensaje-patron="Escriba 10 dígitos, sin espacios." autocomplete="tel"><p class="molecula-campo__error" hidden></p></div>
           <div class="molecula-campo" data-campo-opcional="direccion"><label class="atomo-etiqueta" for="cli-direccion">Dirección</label><input class="atomo-campo" id="cli-direccion" name="direccion" maxlength="120" autocomplete="street-address" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
-          <div class="molecula-campo" data-campo-opcional="ciudad"><label class="atomo-etiqueta" for="cli-ciudad">Ciudad</label><input class="atomo-campo" id="cli-ciudad" name="ciudad" maxlength="60" data-vacio="null"><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo" data-campo-opcional="ubicacion" data-ignorar><label class="atomo-etiqueta" for="cli-departamento">Departamento</label><select class="atomo-campo" id="cli-departamento" data-departamento><option value="">Seleccione…</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+          <div class="molecula-campo" data-campo-opcional="ubicacion"><label class="atomo-etiqueta" for="cli-municipio">Municipio</label><select class="atomo-campo" id="cli-municipio" name="codigoMunicipio" data-municipio data-vacio="null" disabled aria-describedby="cli-municipio-ayuda"><option value="">Primero elija el departamento</option><template><option></option></template></select><p class="molecula-campo__ayuda" id="cli-municipio-ayuda">Municipios, distritos y áreas no municipalizadas (DANE).</p><p class="molecula-campo__error" hidden></p></div>
           <div class="molecula-campo" data-campo-opcional="genero"><label class="atomo-etiqueta" for="cli-genero">Género</label><select class="atomo-campo" id="cli-genero" name="genero" data-vacio="null"><option value="">Prefiere no decir</option><option value="femenino">Femenino</option><option value="masculino">Masculino</option><option value="otro">Otro</option></select><p class="molecula-campo__error" hidden></p></div>
         </div>
       </div>
@@ -281,8 +286,8 @@
       <div class="vitrina__lienzo">
         <!-- Organismo: menú lateral (parcial de la plantilla del panel).
              Cada enlace declara su permiso (data-permiso); menu-lateral.js oculta los que el rol no tiene
-             y los grupos que quedan vacíos. Cada sección muestra solo su título: sus enlaces se despliegan
-             al pasar el mouse (o al enfocarla con el teclado) y, en pantallas táctiles, al tocar el título. Las rutas son relativas a src/pages/<modulo>/. -->
+             y los grupos que quedan vacíos. Cada sección muestra solo su título y se despliega o se pliega al
+             presionarlo; con 10 pantallas o menos se muestran todos los enlaces sin secciones. Las rutas son relativas a src/pages/<modulo>/. -->
         <nav class="organismo-menu" id="vitrina-menu" aria-label="Menú principal">
           <a class="atomo-logo organismo-menu__logo" href="../panel/inicio.html" aria-label="Ibiza Night Club, ir al inicio">
             <img class="atomo-logo__marca" src="../../../assets/img/logo.svg" alt="" width="44" height="44">
@@ -506,6 +511,48 @@
           </nav>
           <p class="atomo-texto--chico atomo-texto--secundario organismo-pie__legal">© 2026 Ibiza Night Club · Envigado, Antioquia</p>
         </footer>
+      </div>
+    </section>
+    <section class="vitrina__seccion" id="v-selector-acciones" aria-labelledby="v-selector-acciones-titulo">
+      <header class="vitrina__cabecera">
+        <h2 class="atomo-titulo--seccion" id="v-selector-acciones-titulo">Selector acciones</h2>
+        <p class="atomo-texto--secundario">Service.js lo quita. Sin ella lo pondría en cada ícono y cortaría el archivo.</p>
+        <p class="vitrina__archivos"><code>src/organisms/selector-acciones/selector-acciones.html</code> · <code>src/organisms/selector-acciones/selector-acciones.css</code> · <code>src/organisms/selector-acciones/selector-acciones.js</code></p>
+      </header>
+      <div class="vitrina__lienzo">
+        <!-- Organismo: selector de acciones agrupadas por módulo (parcial). Cada módulo es una sección
+             desplegable (<details>) con sus casillas; selector-acciones.js clona grupos y casillas de los
+             <template> y solo cambia checked/hidden/textContent. Lo usan «Nuevo permiso» y «Nuevo rol». -->
+        <fieldset class="organismo-selector" data-selector-acciones data-campo-api="acciones">
+          <legend class="atomo-etiqueta atomo-etiqueta--requerida" data-titulo-selector>Acciones que concede</legend>
+          <p class="organismo-selector__total"><span data-total-marcadas>0</span> elegidas · abra cada módulo para elegir</p>
+          <div class="molecula-buscador" data-ignorar>
+            <svg class="atomo-icono molecula-buscador__icono" aria-hidden="true"><use data-icono="i-search"></use></svg>
+            <input class="atomo-campo" type="search" placeholder="Buscar acción o módulo…" aria-label="Buscar acción o módulo" data-filtro-acciones>
+          </div>
+          <div class="organismo-selector__grupos" data-grupos>
+            <template>
+              <details class="organismo-selector__grupo" data-grupo-acciones>
+                <summary class="organismo-selector__resumen">
+                  <span class="organismo-selector__titulo"><svg class="atomo-icono organismo-selector__flecha" aria-hidden="true"><use data-icono="i-chevron-right"></use></svg><span data-campo="titulo"></span></span>
+                  <span class="atomo-insignia organismo-selector__contador"><span data-marcadas>0</span>/<span data-campo="total"></span></span>
+                </summary>
+                <div class="organismo-selector__contenido">
+                  <div class="molecula-grupo-botones molecula-grupo-botones--fila">
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-marcar value="todos">Todas</button>
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-marcar value="ninguno">Ninguna</button>
+                  </div>
+                  <div class="organismo-selector__casillas" data-lista>
+                    <template>
+                      <label class="atomo-casilla"><input class="atomo-casilla__entrada" type="checkbox" name="acciones" data-tipo="lista" data-campo-valor="id"> <span><span data-campo="descripcion"></span><code class="organismo-selector__codigo" data-campo="nombre"></code></span></label>
+                    </template>
+                  </div>
+                </div>
+              </details>
+            </template>
+          </div>
+          <p class="molecula-campo__error" hidden></p>
+        </fieldset>
       </div>
     </section>
     <section class="vitrina__seccion" id="v-tabla-datos" aria-labelledby="v-tabla-datos-titulo">

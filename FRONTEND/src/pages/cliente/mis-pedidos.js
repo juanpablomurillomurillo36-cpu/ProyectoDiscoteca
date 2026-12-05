@@ -16,7 +16,7 @@ import { notificar } from '../../organisms/notificacion/notificacion.js';
 import { mostrarAviso, ocultarAviso } from '../../molecules/aviso/aviso.js';
 import { llenarOpciones } from '../../atoms/campo/campo.js';
 import { rellenar, formatear } from '../../atoms/dato/dato.js';
-import { cargarCatalogo, textoItem, claveDeItem, aLineasApi } from '../pedidos/catalogo-items.js';
+import { cargarCatalogo, textoItemCliente, agotado, limiteItem, claveDeItem, aLineasApi } from '../pedidos/catalogo-items.js';
 
 await montarPanel({ permiso: 'pedidos.propios', titulo: 'Mis pedidos' });
 
@@ -35,7 +35,8 @@ const dialogo = document.getElementById('dialogo-prepedido');
 const form = dialogo.querySelector('form');
 const aviso = form.querySelector('.molecula-aviso');
 const campoReserva = form.elements.idReserva;
-const lineas = new ListaLineas(form.querySelector('[data-lineas-raiz]'), { campoId: 'clave', nombre: 'producto o servicio', textoOpcion: textoItem, precioDe: (i) => i.precio });
+// El cliente no ve la existencia: los agotados salen en rojo con "No disponible" y la cantidad no puede pasar lo disponible.
+const lineas = new ListaLineas(form.querySelector('[data-lineas-raiz]'), { campoId: 'clave', nombre: 'producto o servicio', textoOpcion: textoItemCliente, precioDe: (i) => i.precio, deshabilitado: agotado, limiteDe: limiteItem });
 let editando = null;
 
 // Catálogo de productos y servicios activos, y reservas confirmadas del cliente (se cargan una vez).

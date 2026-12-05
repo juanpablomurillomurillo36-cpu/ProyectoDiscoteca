@@ -149,7 +149,7 @@ describe('HU-61 Configurar el aforo y registrar salidas (FR-012, FR-013)', () =>
 });
 
 describe('HU-55 Registrar un cliente en la entrada (FR-001, FR-002)', () => {
-  test('HU-55 esc.1: mayor de edad con autorizacion -> cliente con QR (y puede ingresar de inmediato)', async () => {
+  test('HU-55 esc.1 (2026-12-05): registra a la persona SIN crear cliente ni cuenta y le da la entrada', async () => {
     const res = await empleado.post('/api/v1/ingresos/registro-rapido').send({
       primerNombre: 'Sebastian',
       primerApellido: 'Ruiz',
@@ -159,9 +159,26 @@ describe('HU-55 Registrar un cliente en la entrada (FR-001, FR-002)', () => {
     });
     expect(res.status).toBe(201);
     expect(res.body.datos.existente).toBe(false);
-    expect(res.body.datos.cliente.categoria.nombre).toBe('General');
-    const entrada = await empleado.post('/api/v1/ingresos').send({ token: res.body.datos.cliente.qr.token });
-    expect(entrada.status).toBe(201);
+    expect(res.body.datos).toMatchObject({ resultado: 'permitido', persona: { nombreCompleto: 'Sebastian Ruiz', sinCuenta: true } });
+    expect(res.body.datos.ingreso).toMatchObject({ idCliente: null, idPersona: res.body.datos.persona.id, tipo: 'entrada' });
+    expect(await db.obtenerUno("SELECT id_cliente FROM clientes WHERE documento = '1001555777'")).toBeNull();
+
+    // Ya esta adentro: otra entrada se niega; la salida se registra con idPersona.
+    const otra = await empleado.post('/api/v1/ingresos/registro-rapido').send({ numeroDocumento: '1001555777' });
+    expect(otra.status).toBe(409);
+    const salida = await empleado.post('/api/v1/ingresos/salidas').send({ idPersona: res.body.datos.persona.id });
+    expect(salida.status).toBe(201);
+  });
+
+  test('2026-12-05: al registrarse como cliente con el mismo documento, sus ingresos pasan a su cuenta', async () => {
+    const res = await empleado.post('/api/v1/clientes').send({
+      primerNombre: 'Sebastian', primerApellido: 'Ruiz', tipoDocumento: 'CC', numeroDocumento: '1001555777', fechaNacimiento: '2001-02-02',
+      telefono: '3001234567', correo: 'sebastian.ruiz@correo.local', idCategoria: 1, aceptaDatos: true
+    });
+    expect(res.status).toBe(201);
+    expect(res.body.datos.ingresosVinculados).toBe(2);
+    const fila = await db.obtenerUno('SELECT COUNT(*) AS n FROM ingresos WHERE id_cliente = ?', [res.body.datos.id]);
+    expect(Number(fila.n)).toBe(2);
   });
 
   test('HU-55 esc.2: documento ya registrado -> muestra el cliente existente', async () => {

@@ -171,6 +171,7 @@ const PERMISOS = Object.freeze({
   AGENDA_EVENTOS_PROGRAMAR: 'agenda_eventos.programar',
   AGENDA_EVENTOS_ASIGNAR: 'agenda_eventos.asignar',
   AGENDA_EVENTOS_REPORTE: 'agenda_eventos.reporte',
+  AGENDA_EVENTOS_TODAS: 'agenda_eventos.todas',
   RECORDATORIOS_CONFIGURAR: 'recordatorios.configurar',
   EVENTOS_PROPIOS: 'eventos.propios',
   // 016-pedidos

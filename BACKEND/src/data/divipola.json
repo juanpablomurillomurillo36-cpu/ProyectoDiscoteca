@@ -1,0 +1,5813 @@
+{
+"fuente": "DANE - DIVIPOLA, codigos de municipios (datos.gov.co gdxc-w37w), descargado 2026-12-05",
+"departamentos": [
+{
+"codigo": "91",
+"nombre": "Amazonas",
+"municipios": [
+{
+"codigo": "91263",
+"nombre": "El Encanto",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "91405",
+"nombre": "La Chorrera",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "91407",
+"nombre": "La Pedrera",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "91430",
+"nombre": "La Victoria",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "91001",
+"nombre": "Leticia",
+"tipo": "municipio"
+},
+{
+"codigo": "91460",
+"nombre": "Mirití - Paraná",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "91530",
+"nombre": "Puerto Alegría",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "91536",
+"nombre": "Puerto Arica",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "91540",
+"nombre": "Puerto Nariño",
+"tipo": "municipio"
+},
+{
+"codigo": "91669",
+"nombre": "Puerto Santander",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "91798",
+"nombre": "Tarapacá",
+"tipo": "area_no_municipalizada"
+}
+]
+},
+{
+"codigo": "05",
+"nombre": "Antioquia",
+"municipios": [
+{
+"codigo": "05002",
+"nombre": "Abejorral",
+"tipo": "municipio"
+},
+{
+"codigo": "05004",
+"nombre": "Abriaquí",
+"tipo": "municipio"
+},
+{
+"codigo": "05021",
+"nombre": "Alejandría",
+"tipo": "municipio"
+},
+{
+"codigo": "05030",
+"nombre": "Amagá",
+"tipo": "municipio"
+},
+{
+"codigo": "05031",
+"nombre": "Amalfi",
+"tipo": "municipio"
+},
+{
+"codigo": "05034",
+"nombre": "Andes",
+"tipo": "municipio"
+},
+{
+"codigo": "05036",
+"nombre": "Angelópolis",
+"tipo": "municipio"
+},
+{
+"codigo": "05038",
+"nombre": "Angostura",
+"tipo": "municipio"
+},
+{
+"codigo": "05040",
+"nombre": "Anorí",
+"tipo": "municipio"
+},
+{
+"codigo": "05044",
+"nombre": "Anzá",
+"tipo": "municipio"
+},
+{
+"codigo": "05045",
+"nombre": "Apartadó",
+"tipo": "municipio"
+},
+{
+"codigo": "05051",
+"nombre": "Arboletes",
+"tipo": "municipio"
+},
+{
+"codigo": "05055",
+"nombre": "Argelia",
+"tipo": "municipio"
+},
+{
+"codigo": "05059",
+"nombre": "Armenia",
+"tipo": "municipio"
+},
+{
+"codigo": "05079",
+"nombre": "Barbosa",
+"tipo": "municipio"
+},
+{
+"codigo": "05088",
+"nombre": "Bello",
+"tipo": "municipio"
+},
+{
+"codigo": "05086",
+"nombre": "Belmira",
+"tipo": "municipio"
+},
+{
+"codigo": "05091",
+"nombre": "Betania",
+"tipo": "municipio"
+},
+{
+"codigo": "05093",
+"nombre": "Betulia",
+"tipo": "municipio"
+},
+{
+"codigo": "05107",
+"nombre": "Briceño",
+"tipo": "municipio"
+},
+{
+"codigo": "05113",
+"nombre": "Buriticá",
+"tipo": "municipio"
+},
+{
+"codigo": "05125",
+"nombre": "Caicedo",
+"tipo": "municipio"
+},
+{
+"codigo": "05129",
+"nombre": "Caldas",
+"tipo": "municipio"
+},
+{
+"codigo": "05134",
+"nombre": "Campamento",
+"tipo": "municipio"
+},
+{
+"codigo": "05142",
+"nombre": "Caracolí",
+"tipo": "municipio"
+},
+{
+"codigo": "05145",
+"nombre": "Caramanta",
+"tipo": "municipio"
+},
+{
+"codigo": "05147",
+"nombre": "Carepa",
+"tipo": "municipio"
+},
+{
+"codigo": "05150",
+"nombre": "Carolina",
+"tipo": "municipio"
+},
+{
+"codigo": "05154",
+"nombre": "Caucasia",
+"tipo": "municipio"
+},
+{
+"codigo": "05138",
+"nombre": "Cañasgordas",
+"tipo": "municipio"
+},
+{
+"codigo": "05172",
+"nombre": "Chigorodó",
+"tipo": "municipio"
+},
+{
+"codigo": "05190",
+"nombre": "Cisneros",
+"tipo": "municipio"
+},
+{
+"codigo": "05101",
+"nombre": "Ciudad Bolívar",
+"tipo": "municipio"
+},
+{
+"codigo": "05197",
+"nombre": "Cocorná",
+"tipo": "municipio"
+},
+{
+"codigo": "05206",
+"nombre": "Concepción",
+"tipo": "municipio"
+},
+{
+"codigo": "05209",
+"nombre": "Concordia",
+"tipo": "municipio"
+},
+{
+"codigo": "05212",
+"nombre": "Copacabana",
+"tipo": "municipio"
+},
+{
+"codigo": "05120",
+"nombre": "Cáceres",
+"tipo": "municipio"
+},
+{
+"codigo": "05234",
+"nombre": "Dabeiba",
+"tipo": "municipio"
+},
+{
+"codigo": "05237",
+"nombre": "Donmatías",
+"tipo": "municipio"
+},
+{
+"codigo": "05240",
+"nombre": "Ebéjico",
+"tipo": "municipio"
+},
+{
+"codigo": "05250",
+"nombre": "El Bagre",
+"tipo": "municipio"
+},
+{
+"codigo": "05148",
+"nombre": "El Carmen de Viboral",
+"tipo": "municipio"
+},
+{
+"codigo": "05697",
+"nombre": "El Santuario",
+"tipo": "municipio"
+},
+{
+"codigo": "05264",
+"nombre": "Entrerríos",
+"tipo": "municipio"
+},
+{
+"codigo": "05266",
+"nombre": "Envigado",
+"tipo": "municipio"
+},
+{
+"codigo": "05282",
+"nombre": "Fredonia",
+"tipo": "municipio"
+},
+{
+"codigo": "05284",
+"nombre": "Frontino",
+"tipo": "municipio"
+},
+{
+"codigo": "05306",
+"nombre": "Giraldo",
+"tipo": "municipio"
+},
+{
+"codigo": "05308",
+"nombre": "Girardota",
+"tipo": "municipio"
+},
+{
+"codigo": "05313",
+"nombre": "Granada",
+"tipo": "municipio"
+},
+{
+"codigo": "05315",
+"nombre": "Guadalupe",
+"tipo": "municipio"
+},
+{
+"codigo": "05318",
+"nombre": "Guarne",
+"tipo": "municipio"
+},
+{
+"codigo": "05321",
+"nombre": "Guatapé",
+"tipo": "municipio"
+},
+{
+"codigo": "05310",
+"nombre": "Gómez Plata",
+"tipo": "municipio"
+},
+{
+"codigo": "05347",
+"nombre": "Heliconia",
+"tipo": "municipio"
+},
+{
+"codigo": "05353",
+"nombre": "Hispania",
+"tipo": "municipio"
+},
+{
+"codigo": "05360",
+"nombre": "Itagüí",
+"tipo": "municipio"
+},
+{
+"codigo": "05361",
+"nombre": "Ituango",
+"tipo": "municipio"
+},
+{
+"codigo": "05364",
+"nombre": "Jardín",
+"tipo": "municipio"
+},
+{
+"codigo": "05368",
+"nombre": "Jericó",
+"tipo": "municipio"
+},
+{
+"codigo": "05376",
+"nombre": "La Ceja",
+"tipo": "municipio"
+},
+{
+"codigo": "05380",
+"nombre": "La Estrella",
+"tipo": "municipio"
+},
+{
+"codigo": "05390",
+"nombre": "La Pintada",
+"tipo": "municipio"
+},
+{
+"codigo": "05400",
+"nombre": "La Unión",
+"tipo": "municipio"
+},
+{
+"codigo": "05411",
+"nombre": "Liborina",
+"tipo": "municipio"
+},
+{
+"codigo": "05425",
+"nombre": "Maceo",
+"tipo": "municipio"
+},
+{
+"codigo": "05440",
+"nombre": "Marinilla",
+"tipo": "municipio"
+},
+{
+"codigo": "05001",
+"nombre": "Medellín",
+"tipo": "municipio"
+},
+{
+"codigo": "05467",
+"nombre": "Montebello",
+"tipo": "municipio"
+},
+{
+"codigo": "05475",
+"nombre": "Murindó",
+"tipo": "municipio"
+},
+{
+"codigo": "05480",
+"nombre": "Mutatá",
+"tipo": "municipio"
+},
+{
+"codigo": "05483",
+"nombre": "Nariño",
+"tipo": "municipio"
+},
+{
+"codigo": "05495",
+"nombre": "Nechí",
+"tipo": "municipio"
+},
+{
+"codigo": "05490",
+"nombre": "Necoclí",
+"tipo": "municipio"
+},
+{
+"codigo": "05501",
+"nombre": "Olaya",
+"tipo": "municipio"
+},
+{
+"codigo": "05543",
+"nombre": "Peque",
+"tipo": "municipio"
+},
+{
+"codigo": "05541",
+"nombre": "Peñol",
+"tipo": "municipio"
+},
+{
+"codigo": "05576",
+"nombre": "Pueblorrico",
+"tipo": "municipio"
+},
+{
+"codigo": "05579",
+"nombre": "Puerto Berrío",
+"tipo": "municipio"
+},
+{
+"codigo": "05585",
+"nombre": "Puerto Nare",
+"tipo": "municipio"
+},
+{
+"codigo": "05591",
+"nombre": "Puerto Triunfo",
+"tipo": "municipio"
+},
+{
+"codigo": "05604",
+"nombre": "Remedios",
+"tipo": "municipio"
+},
+{
+"codigo": "05607",
+"nombre": "Retiro",
+"tipo": "municipio"
+},
+{
+"codigo": "05615",
+"nombre": "Rionegro",
+"tipo": "municipio"
+},
+{
+"codigo": "05628",
+"nombre": "Sabanalarga",
+"tipo": "municipio"
+},
+{
+"codigo": "05631",
+"nombre": "Sabaneta",
+"tipo": "municipio"
+},
+{
+"codigo": "05642",
+"nombre": "Salgar",
+"tipo": "municipio"
+},
+{
+"codigo": "05647",
+"nombre": "San Andrés de Cuerquía",
+"tipo": "municipio"
+},
+{
+"codigo": "05649",
+"nombre": "San Carlos",
+"tipo": "municipio"
+},
+{
+"codigo": "05652",
+"nombre": "San Francisco",
+"tipo": "municipio"
+},
+{
+"codigo": "05656",
+"nombre": "San Jerónimo",
+"tipo": "municipio"
+},
+{
+"codigo": "05658",
+"nombre": "San José de la Montaña",
+"tipo": "municipio"
+},
+{
+"codigo": "05659",
+"nombre": "San Juan de Urabá",
+"tipo": "municipio"
+},
+{
+"codigo": "05660",
+"nombre": "San Luis",
+"tipo": "municipio"
+},
+{
+"codigo": "05665",
+"nombre": "San Pedro de Urabá",
+"tipo": "municipio"
+},
+{
+"codigo": "05664",
+"nombre": "San Pedro de los Milagros",
+"tipo": "municipio"
+},
+{
+"codigo": "05667",
+"nombre": "San Rafael",
+"tipo": "municipio"
+},
+{
+"codigo": "05670",
+"nombre": "San Roque",
+"tipo": "municipio"
+},
+{
+"codigo": "05674",
+"nombre": "San Vicente Ferrer",
+"tipo": "municipio"
+},
+{
+"codigo": "05679",
+"nombre": "Santa Bárbara",
+"tipo": "municipio"
+},
+{
+"codigo": "05042",
+"nombre": "Santa Fé de Antioquia",
+"tipo": "municipio"
+},
+{
+"codigo": "05686",
+"nombre": "Santa Rosa de Osos",
+"tipo": "municipio"
+},
+{
+"codigo": "05690",
+"nombre": "Santo Domingo",
+"tipo": "municipio"
+},
+{
+"codigo": "05736",
+"nombre": "Segovia",
+"tipo": "municipio"
+},
+{
+"codigo": "05756",
+"nombre": "Sonsón",
+"tipo": "municipio"
+},
+{
+"codigo": "05761",
+"nombre": "Sopetrán",
+"tipo": "municipio"
+},
+{
+"codigo": "05790",
+"nombre": "Tarazá",
+"tipo": "municipio"
+},
+{
+"codigo": "05792",
+"nombre": "Tarso",
+"tipo": "municipio"
+},
+{
+"codigo": "05809",
+"nombre": "Titiribí",
+"tipo": "municipio"
+},
+{
+"codigo": "05819",
+"nombre": "Toledo",
+"tipo": "municipio"
+},
+{
+"codigo": "05837",
+"nombre": "Turbo",
+"tipo": "municipio"
+},
+{
+"codigo": "05789",
+"nombre": "Támesis",
+"tipo": "municipio"
+},
+{
+"codigo": "05842",
+"nombre": "Uramita",
+"tipo": "municipio"
+},
+{
+"codigo": "05847",
+"nombre": "Urrao",
+"tipo": "municipio"
+},
+{
+"codigo": "05854",
+"nombre": "Valdivia",
+"tipo": "municipio"
+},
+{
+"codigo": "05856",
+"nombre": "Valparaíso",
+"tipo": "municipio"
+},
+{
+"codigo": "05858",
+"nombre": "Vegachí",
+"tipo": "municipio"
+},
+{
+"codigo": "05861",
+"nombre": "Venecia",
+"tipo": "municipio"
+},
+{
+"codigo": "05873",
+"nombre": "Vigía del Fuerte",
+"tipo": "municipio"
+},
+{
+"codigo": "05885",
+"nombre": "Yalí",
+"tipo": "municipio"
+},
+{
+"codigo": "05887",
+"nombre": "Yarumal",
+"tipo": "municipio"
+},
+{
+"codigo": "05890",
+"nombre": "Yolombó",
+"tipo": "municipio"
+},
+{
+"codigo": "05893",
+"nombre": "Yondó",
+"tipo": "municipio"
+},
+{
+"codigo": "05895",
+"nombre": "Zaragoza",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "81",
+"nombre": "Arauca",
+"municipios": [
+{
+"codigo": "81001",
+"nombre": "Arauca",
+"tipo": "municipio"
+},
+{
+"codigo": "81065",
+"nombre": "Arauquita",
+"tipo": "municipio"
+},
+{
+"codigo": "81220",
+"nombre": "Cravo Norte",
+"tipo": "municipio"
+},
+{
+"codigo": "81300",
+"nombre": "Fortul",
+"tipo": "municipio"
+},
+{
+"codigo": "81591",
+"nombre": "Puerto Rondón",
+"tipo": "municipio"
+},
+{
+"codigo": "81736",
+"nombre": "Saravena",
+"tipo": "municipio"
+},
+{
+"codigo": "81794",
+"nombre": "Tame",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "88",
+"nombre": "Archipiélago de San Andrés, Providencia y Santa Catalina",
+"municipios": [
+{
+"codigo": "88564",
+"nombre": "Providencia",
+"tipo": "municipio"
+},
+{
+"codigo": "88001",
+"nombre": "San Andrés",
+"tipo": "isla"
+}
+]
+},
+{
+"codigo": "08",
+"nombre": "Atlántico",
+"municipios": [
+{
+"codigo": "08078",
+"nombre": "Baranoa",
+"tipo": "municipio"
+},
+{
+"codigo": "08001",
+"nombre": "Barranquilla",
+"tipo": "municipio"
+},
+{
+"codigo": "08137",
+"nombre": "Campo de la Cruz",
+"tipo": "municipio"
+},
+{
+"codigo": "08141",
+"nombre": "Candelaria",
+"tipo": "municipio"
+},
+{
+"codigo": "08296",
+"nombre": "Galapa",
+"tipo": "municipio"
+},
+{
+"codigo": "08372",
+"nombre": "Juan de Acosta",
+"tipo": "municipio"
+},
+{
+"codigo": "08421",
+"nombre": "Luruaco",
+"tipo": "municipio"
+},
+{
+"codigo": "08433",
+"nombre": "Malambo",
+"tipo": "municipio"
+},
+{
+"codigo": "08436",
+"nombre": "Manatí",
+"tipo": "municipio"
+},
+{
+"codigo": "08520",
+"nombre": "Palmar de Varela",
+"tipo": "municipio"
+},
+{
+"codigo": "08549",
+"nombre": "Piojó",
+"tipo": "municipio"
+},
+{
+"codigo": "08558",
+"nombre": "Polonuevo",
+"tipo": "municipio"
+},
+{
+"codigo": "08560",
+"nombre": "Ponedera",
+"tipo": "municipio"
+},
+{
+"codigo": "08573",
+"nombre": "Puerto Colombia",
+"tipo": "municipio"
+},
+{
+"codigo": "08606",
+"nombre": "Repelón",
+"tipo": "municipio"
+},
+{
+"codigo": "08634",
+"nombre": "Sabanagrande",
+"tipo": "municipio"
+},
+{
+"codigo": "08638",
+"nombre": "Sabanalarga",
+"tipo": "municipio"
+},
+{
+"codigo": "08675",
+"nombre": "Santa Lucía",
+"tipo": "municipio"
+},
+{
+"codigo": "08685",
+"nombre": "Santo Tomás",
+"tipo": "municipio"
+},
+{
+"codigo": "08758",
+"nombre": "Soledad",
+"tipo": "municipio"
+},
+{
+"codigo": "08770",
+"nombre": "Suan",
+"tipo": "municipio"
+},
+{
+"codigo": "08832",
+"nombre": "Tubará",
+"tipo": "municipio"
+},
+{
+"codigo": "08849",
+"nombre": "Usiacurí",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "11",
+"nombre": "Bogotá, D.C.",
+"municipios": [
+{
+"codigo": "11001",
+"nombre": "Bogotá, D.C.",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "13",
+"nombre": "Bolívar",
+"municipios": [
+{
+"codigo": "13006",
+"nombre": "Achí",
+"tipo": "municipio"
+},
+{
+"codigo": "13030",
+"nombre": "Altos del Rosario",
+"tipo": "municipio"
+},
+{
+"codigo": "13042",
+"nombre": "Arenal",
+"tipo": "municipio"
+},
+{
+"codigo": "13052",
+"nombre": "Arjona",
+"tipo": "municipio"
+},
+{
+"codigo": "13062",
+"nombre": "Arroyohondo",
+"tipo": "municipio"
+},
+{
+"codigo": "13074",
+"nombre": "Barranco de Loba",
+"tipo": "municipio"
+},
+{
+"codigo": "13140",
+"nombre": "Calamar",
+"tipo": "municipio"
+},
+{
+"codigo": "13160",
+"nombre": "Cantagallo",
+"tipo": "municipio"
+},
+{
+"codigo": "13001",
+"nombre": "Cartagena de Indias",
+"tipo": "municipio"
+},
+{
+"codigo": "13188",
+"nombre": "Cicuco",
+"tipo": "municipio"
+},
+{
+"codigo": "13222",
+"nombre": "Clemencia",
+"tipo": "municipio"
+},
+{
+"codigo": "13212",
+"nombre": "Córdoba",
+"tipo": "municipio"
+},
+{
+"codigo": "13244",
+"nombre": "El Carmen de Bolívar",
+"tipo": "municipio"
+},
+{
+"codigo": "13248",
+"nombre": "El Guamo",
+"tipo": "municipio"
+},
+{
+"codigo": "13268",
+"nombre": "El Peñón",
+"tipo": "municipio"
+},
+{
+"codigo": "13300",
+"nombre": "Hatillo de Loba",
+"tipo": "municipio"
+},
+{
+"codigo": "13430",
+"nombre": "Magangué",
+"tipo": "municipio"
+},
+{
+"codigo": "13433",
+"nombre": "Mahates",
+"tipo": "municipio"
+},
+{
+"codigo": "13440",
+"nombre": "Margarita",
+"tipo": "municipio"
+},
+{
+"codigo": "13442",
+"nombre": "María la Baja",
+"tipo": "municipio"
+},
+{
+"codigo": "13458",
+"nombre": "Montecristo",
+"tipo": "municipio"
+},
+{
+"codigo": "13473",
+"nombre": "Morales",
+"tipo": "municipio"
+},
+{
+"codigo": "13490",
+"nombre": "Norosí",
+"tipo": "municipio"
+},
+{
+"codigo": "13549",
+"nombre": "Pinillos",
+"tipo": "municipio"
+},
+{
+"codigo": "13580",
+"nombre": "Regidor",
+"tipo": "municipio"
+},
+{
+"codigo": "13600",
+"nombre": "Río Viejo",
+"tipo": "municipio"
+},
+{
+"codigo": "13620",
+"nombre": "San Cristóbal",
+"tipo": "municipio"
+},
+{
+"codigo": "13647",
+"nombre": "San Estanislao",
+"tipo": "municipio"
+},
+{
+"codigo": "13650",
+"nombre": "San Fernando",
+"tipo": "municipio"
+},
+{
+"codigo": "13654",
+"nombre": "San Jacinto",
+"tipo": "municipio"
+},
+{
+"codigo": "13655",
+"nombre": "San Jacinto del Cauca",
+"tipo": "municipio"
+},
+{
+"codigo": "13657",
+"nombre": "San Juan Nepomuceno",
+"tipo": "municipio"
+},
+{
+"codigo": "13667",
+"nombre": "San Martín de Loba",
+"tipo": "municipio"
+},
+{
+"codigo": "13670",
+"nombre": "San Pablo",
+"tipo": "municipio"
+},
+{
+"codigo": "13673",
+"nombre": "Santa Catalina",
+"tipo": "municipio"
+},
+{
+"codigo": "13468",
+"nombre": "Santa Cruz de Mompox",
+"tipo": "municipio"
+},
+{
+"codigo": "13683",
+"nombre": "Santa Rosa",
+"tipo": "municipio"
+},
+{
+"codigo": "13688",
+"nombre": "Santa Rosa del Sur",
+"tipo": "municipio"
+},
+{
+"codigo": "13744",
+"nombre": "Simití",
+"tipo": "municipio"
+},
+{
+"codigo": "13760",
+"nombre": "Soplaviento",
+"tipo": "municipio"
+},
+{
+"codigo": "13780",
+"nombre": "Talaigua Nuevo",
+"tipo": "municipio"
+},
+{
+"codigo": "13810",
+"nombre": "Tiquisio",
+"tipo": "municipio"
+},
+{
+"codigo": "13836",
+"nombre": "Turbaco",
+"tipo": "municipio"
+},
+{
+"codigo": "13838",
+"nombre": "Turbaná",
+"tipo": "municipio"
+},
+{
+"codigo": "13873",
+"nombre": "Villanueva",
+"tipo": "municipio"
+},
+{
+"codigo": "13894",
+"nombre": "Zambrano",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "15",
+"nombre": "Boyacá",
+"municipios": [
+{
+"codigo": "15022",
+"nombre": "Almeida",
+"tipo": "municipio"
+},
+{
+"codigo": "15047",
+"nombre": "Aquitania",
+"tipo": "municipio"
+},
+{
+"codigo": "15051",
+"nombre": "Arcabuco",
+"tipo": "municipio"
+},
+{
+"codigo": "15087",
+"nombre": "Belén",
+"tipo": "municipio"
+},
+{
+"codigo": "15090",
+"nombre": "Berbeo",
+"tipo": "municipio"
+},
+{
+"codigo": "15092",
+"nombre": "Betéitiva",
+"tipo": "municipio"
+},
+{
+"codigo": "15097",
+"nombre": "Boavita",
+"tipo": "municipio"
+},
+{
+"codigo": "15104",
+"nombre": "Boyacá",
+"tipo": "municipio"
+},
+{
+"codigo": "15106",
+"nombre": "Briceño",
+"tipo": "municipio"
+},
+{
+"codigo": "15109",
+"nombre": "Buenavista",
+"tipo": "municipio"
+},
+{
+"codigo": "15114",
+"nombre": "Busbanzá",
+"tipo": "municipio"
+},
+{
+"codigo": "15131",
+"nombre": "Caldas",
+"tipo": "municipio"
+},
+{
+"codigo": "15135",
+"nombre": "Campohermoso",
+"tipo": "municipio"
+},
+{
+"codigo": "15162",
+"nombre": "Cerinza",
+"tipo": "municipio"
+},
+{
+"codigo": "15172",
+"nombre": "Chinavita",
+"tipo": "municipio"
+},
+{
+"codigo": "15176",
+"nombre": "Chiquinquirá",
+"tipo": "municipio"
+},
+{
+"codigo": "15180",
+"nombre": "Chiscas",
+"tipo": "municipio"
+},
+{
+"codigo": "15183",
+"nombre": "Chita",
+"tipo": "municipio"
+},
+{
+"codigo": "15185",
+"nombre": "Chitaraque",
+"tipo": "municipio"
+},
+{
+"codigo": "15187",
+"nombre": "Chivatá",
+"tipo": "municipio"
+},
+{
+"codigo": "15236",
+"nombre": "Chivor",
+"tipo": "municipio"
+},
+{
+"codigo": "15232",
+"nombre": "Chíquiza",
+"tipo": "municipio"
+},
+{
+"codigo": "15189",
+"nombre": "Ciénega",
+"tipo": "municipio"
+},
+{
+"codigo": "15212",
+"nombre": "Coper",
+"tipo": "municipio"
+},
+{
+"codigo": "15215",
+"nombre": "Corrales",
+"tipo": "municipio"
+},
+{
+"codigo": "15218",
+"nombre": "Covarachía",
+"tipo": "municipio"
+},
+{
+"codigo": "15223",
+"nombre": "Cubará",
+"tipo": "municipio"
+},
+{
+"codigo": "15224",
+"nombre": "Cucaita",
+"tipo": "municipio"
+},
+{
+"codigo": "15226",
+"nombre": "Cuítiva",
+"tipo": "municipio"
+},
+{
+"codigo": "15204",
+"nombre": "Cómbita",
+"tipo": "municipio"
+},
+{
+"codigo": "15238",
+"nombre": "Duitama",
+"tipo": "municipio"
+},
+{
+"codigo": "15244",
+"nombre": "El Cocuy",
+"tipo": "municipio"
+},
+{
+"codigo": "15248",
+"nombre": "El Espino",
+"tipo": "municipio"
+},
+{
+"codigo": "15272",
+"nombre": "Firavitoba",
+"tipo": "municipio"
+},
+{
+"codigo": "15276",
+"nombre": "Floresta",
+"tipo": "municipio"
+},
+{
+"codigo": "15293",
+"nombre": "Gachantivá",
+"tipo": "municipio"
+},
+{
+"codigo": "15299",
+"nombre": "Garagoa",
+"tipo": "municipio"
+},
+{
+"codigo": "15317",
+"nombre": "Guacamayas",
+"tipo": "municipio"
+},
+{
+"codigo": "15322",
+"nombre": "Guateque",
+"tipo": "municipio"
+},
+{
+"codigo": "15325",
+"nombre": "Guayatá",
+"tipo": "municipio"
+},
+{
+"codigo": "15296",
+"nombre": "Gámeza",
+"tipo": "municipio"
+},
+{
+"codigo": "15332",
+"nombre": "Güicán de la Sierra",
+"tipo": "municipio"
+},
+{
+"codigo": "15362",
+"nombre": "Iza",
+"tipo": "municipio"
+},
+{
+"codigo": "15367",
+"nombre": "Jenesano",
+"tipo": "municipio"
+},
+{
+"codigo": "15368",
+"nombre": "Jericó",
+"tipo": "municipio"
+},
+{
+"codigo": "15380",
+"nombre": "La Capilla",
+"tipo": "municipio"
+},
+{
+"codigo": "15403",
+"nombre": "La Uvita",
+"tipo": "municipio"
+},
+{
+"codigo": "15401",
+"nombre": "La Victoria",
+"tipo": "municipio"
+},
+{
+"codigo": "15377",
+"nombre": "Labranzagrande",
+"tipo": "municipio"
+},
+{
+"codigo": "15425",
+"nombre": "Macanal",
+"tipo": "municipio"
+},
+{
+"codigo": "15442",
+"nombre": "Maripí",
+"tipo": "municipio"
+},
+{
+"codigo": "15455",
+"nombre": "Miraflores",
+"tipo": "municipio"
+},
+{
+"codigo": "15464",
+"nombre": "Mongua",
+"tipo": "municipio"
+},
+{
+"codigo": "15466",
+"nombre": "Monguí",
+"tipo": "municipio"
+},
+{
+"codigo": "15469",
+"nombre": "Moniquirá",
+"tipo": "municipio"
+},
+{
+"codigo": "15476",
+"nombre": "Motavita",
+"tipo": "municipio"
+},
+{
+"codigo": "15480",
+"nombre": "Muzo",
+"tipo": "municipio"
+},
+{
+"codigo": "15491",
+"nombre": "Nobsa",
+"tipo": "municipio"
+},
+{
+"codigo": "15494",
+"nombre": "Nuevo Colón",
+"tipo": "municipio"
+},
+{
+"codigo": "15500",
+"nombre": "Oicatá",
+"tipo": "municipio"
+},
+{
+"codigo": "15507",
+"nombre": "Otanche",
+"tipo": "municipio"
+},
+{
+"codigo": "15511",
+"nombre": "Pachavita",
+"tipo": "municipio"
+},
+{
+"codigo": "15516",
+"nombre": "Paipa",
+"tipo": "municipio"
+},
+{
+"codigo": "15518",
+"nombre": "Pajarito",
+"tipo": "municipio"
+},
+{
+"codigo": "15522",
+"nombre": "Panqueba",
+"tipo": "municipio"
+},
+{
+"codigo": "15531",
+"nombre": "Pauna",
+"tipo": "municipio"
+},
+{
+"codigo": "15533",
+"nombre": "Paya",
+"tipo": "municipio"
+},
+{
+"codigo": "15537",
+"nombre": "Paz de Río",
+"tipo": "municipio"
+},
+{
+"codigo": "15542",
+"nombre": "Pesca",
+"tipo": "municipio"
+},
+{
+"codigo": "15550",
+"nombre": "Pisba",
+"tipo": "municipio"
+},
+{
+"codigo": "15572",
+"nombre": "Puerto Boyacá",
+"tipo": "municipio"
+},
+{
+"codigo": "15514",
+"nombre": "Páez",
+"tipo": "municipio"
+},
+{
+"codigo": "15580",
+"nombre": "Quípama",
+"tipo": "municipio"
+},
+{
+"codigo": "15599",
+"nombre": "Ramiriquí",
+"tipo": "municipio"
+},
+{
+"codigo": "15621",
+"nombre": "Rondón",
+"tipo": "municipio"
+},
+{
+"codigo": "15600",
+"nombre": "Ráquira",
+"tipo": "municipio"
+},
+{
+"codigo": "15632",
+"nombre": "Saboyá",
+"tipo": "municipio"
+},
+{
+"codigo": "15646",
+"nombre": "Samacá",
+"tipo": "municipio"
+},
+{
+"codigo": "15660",
+"nombre": "San Eduardo",
+"tipo": "municipio"
+},
+{
+"codigo": "15664",
+"nombre": "San José de Pare",
+"tipo": "municipio"
+},
+{
+"codigo": "15667",
+"nombre": "San Luis de Gaceno",
+"tipo": "municipio"
+},
+{
+"codigo": "15673",
+"nombre": "San Mateo",
+"tipo": "municipio"
+},
+{
+"codigo": "15676",
+"nombre": "San Miguel de Sema",
+"tipo": "municipio"
+},
+{
+"codigo": "15681",
+"nombre": "San Pablo de Borbur",
+"tipo": "municipio"
+},
+{
+"codigo": "15690",
+"nombre": "Santa María",
+"tipo": "municipio"
+},
+{
+"codigo": "15693",
+"nombre": "Santa Rosa de Viterbo",
+"tipo": "municipio"
+},
+{
+"codigo": "15696",
+"nombre": "Santa Sofía",
+"tipo": "municipio"
+},
+{
+"codigo": "15686",
+"nombre": "Santana",
+"tipo": "municipio"
+},
+{
+"codigo": "15720",
+"nombre": "Sativanorte",
+"tipo": "municipio"
+},
+{
+"codigo": "15723",
+"nombre": "Sativasur",
+"tipo": "municipio"
+},
+{
+"codigo": "15740",
+"nombre": "Siachoque",
+"tipo": "municipio"
+},
+{
+"codigo": "15753",
+"nombre": "Soatá",
+"tipo": "municipio"
+},
+{
+"codigo": "15757",
+"nombre": "Socha",
+"tipo": "municipio"
+},
+{
+"codigo": "15755",
+"nombre": "Socotá",
+"tipo": "municipio"
+},
+{
+"codigo": "15759",
+"nombre": "Sogamoso",
+"tipo": "municipio"
+},
+{
+"codigo": "15761",
+"nombre": "Somondoco",
+"tipo": "municipio"
+},
+{
+"codigo": "15762",
+"nombre": "Sora",
+"tipo": "municipio"
+},
+{
+"codigo": "15764",
+"nombre": "Soracá",
+"tipo": "municipio"
+},
+{
+"codigo": "15763",
+"nombre": "Sotaquirá",
+"tipo": "municipio"
+},
+{
+"codigo": "15774",
+"nombre": "Susacón",
+"tipo": "municipio"
+},
+{
+"codigo": "15776",
+"nombre": "Sutamarchán",
+"tipo": "municipio"
+},
+{
+"codigo": "15778",
+"nombre": "Sutatenza",
+"tipo": "municipio"
+},
+{
+"codigo": "15638",
+"nombre": "Sáchica",
+"tipo": "municipio"
+},
+{
+"codigo": "15790",
+"nombre": "Tasco",
+"tipo": "municipio"
+},
+{
+"codigo": "15798",
+"nombre": "Tenza",
+"tipo": "municipio"
+},
+{
+"codigo": "15804",
+"nombre": "Tibaná",
+"tipo": "municipio"
+},
+{
+"codigo": "15806",
+"nombre": "Tibasosa",
+"tipo": "municipio"
+},
+{
+"codigo": "15808",
+"nombre": "Tinjacá",
+"tipo": "municipio"
+},
+{
+"codigo": "15810",
+"nombre": "Tipacoque",
+"tipo": "municipio"
+},
+{
+"codigo": "15814",
+"nombre": "Toca",
+"tipo": "municipio"
+},
+{
+"codigo": "15816",
+"nombre": "Togüí",
+"tipo": "municipio"
+},
+{
+"codigo": "15822",
+"nombre": "Tota",
+"tipo": "municipio"
+},
+{
+"codigo": "15001",
+"nombre": "Tunja",
+"tipo": "municipio"
+},
+{
+"codigo": "15832",
+"nombre": "Tununguá",
+"tipo": "municipio"
+},
+{
+"codigo": "15835",
+"nombre": "Turmequé",
+"tipo": "municipio"
+},
+{
+"codigo": "15837",
+"nombre": "Tuta",
+"tipo": "municipio"
+},
+{
+"codigo": "15839",
+"nombre": "Tutazá",
+"tipo": "municipio"
+},
+{
+"codigo": "15820",
+"nombre": "Tópaga",
+"tipo": "municipio"
+},
+{
+"codigo": "15861",
+"nombre": "Ventaquemada",
+"tipo": "municipio"
+},
+{
+"codigo": "15407",
+"nombre": "Villa de Leyva",
+"tipo": "municipio"
+},
+{
+"codigo": "15879",
+"nombre": "Viracachá",
+"tipo": "municipio"
+},
+{
+"codigo": "15897",
+"nombre": "Zetaquira",
+"tipo": "municipio"
+},
+{
+"codigo": "15842",
+"nombre": "Úmbita",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "17",
+"nombre": "Caldas",
+"municipios": [
+{
+"codigo": "17013",
+"nombre": "Aguadas",
+"tipo": "municipio"
+},
+{
+"codigo": "17042",
+"nombre": "Anserma",
+"tipo": "municipio"
+},
+{
+"codigo": "17050",
+"nombre": "Aranzazu",
+"tipo": "municipio"
+},
+{
+"codigo": "17088",
+"nombre": "Belalcázar",
+"tipo": "municipio"
+},
+{
+"codigo": "17174",
+"nombre": "Chinchiná",
+"tipo": "municipio"
+},
+{
+"codigo": "17272",
+"nombre": "Filadelfia",
+"tipo": "municipio"
+},
+{
+"codigo": "17380",
+"nombre": "La Dorada",
+"tipo": "municipio"
+},
+{
+"codigo": "17388",
+"nombre": "La Merced",
+"tipo": "municipio"
+},
+{
+"codigo": "17001",
+"nombre": "Manizales",
+"tipo": "municipio"
+},
+{
+"codigo": "17433",
+"nombre": "Manzanares",
+"tipo": "municipio"
+},
+{
+"codigo": "17442",
+"nombre": "Marmato",
+"tipo": "municipio"
+},
+{
+"codigo": "17444",
+"nombre": "Marquetalia",
+"tipo": "municipio"
+},
+{
+"codigo": "17446",
+"nombre": "Marulanda",
+"tipo": "municipio"
+},
+{
+"codigo": "17486",
+"nombre": "Neira",
+"tipo": "municipio"
+},
+{
+"codigo": "17495",
+"nombre": "Norcasia",
+"tipo": "municipio"
+},
+{
+"codigo": "17524",
+"nombre": "Palestina",
+"tipo": "municipio"
+},
+{
+"codigo": "17541",
+"nombre": "Pensilvania",
+"tipo": "municipio"
+},
+{
+"codigo": "17513",
+"nombre": "Pácora",
+"tipo": "municipio"
+},
+{
+"codigo": "17614",
+"nombre": "Riosucio",
+"tipo": "municipio"
+},
+{
+"codigo": "17616",
+"nombre": "Risaralda",
+"tipo": "municipio"
+},
+{
+"codigo": "17653",
+"nombre": "Salamina",
+"tipo": "municipio"
+},
+{
+"codigo": "17662",
+"nombre": "Samaná",
+"tipo": "municipio"
+},
+{
+"codigo": "17665",
+"nombre": "San José",
+"tipo": "municipio"
+},
+{
+"codigo": "17777",
+"nombre": "Supía",
+"tipo": "municipio"
+},
+{
+"codigo": "17867",
+"nombre": "Victoria",
+"tipo": "municipio"
+},
+{
+"codigo": "17873",
+"nombre": "Villamaría",
+"tipo": "municipio"
+},
+{
+"codigo": "17877",
+"nombre": "Viterbo",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "18",
+"nombre": "Caquetá",
+"municipios": [
+{
+"codigo": "18029",
+"nombre": "Albania",
+"tipo": "municipio"
+},
+{
+"codigo": "18094",
+"nombre": "Belén de los Andaquíes",
+"tipo": "municipio"
+},
+{
+"codigo": "18150",
+"nombre": "Cartagena del Chairá",
+"tipo": "municipio"
+},
+{
+"codigo": "18205",
+"nombre": "Curillo",
+"tipo": "municipio"
+},
+{
+"codigo": "18247",
+"nombre": "El Doncello",
+"tipo": "municipio"
+},
+{
+"codigo": "18256",
+"nombre": "El Paujíl",
+"tipo": "municipio"
+},
+{
+"codigo": "18001",
+"nombre": "Florencia",
+"tipo": "municipio"
+},
+{
+"codigo": "18410",
+"nombre": "La Montañita",
+"tipo": "municipio"
+},
+{
+"codigo": "18460",
+"nombre": "Milán",
+"tipo": "municipio"
+},
+{
+"codigo": "18479",
+"nombre": "Morelia",
+"tipo": "municipio"
+},
+{
+"codigo": "18592",
+"nombre": "Puerto Rico",
+"tipo": "municipio"
+},
+{
+"codigo": "18610",
+"nombre": "San José del Fragua",
+"tipo": "municipio"
+},
+{
+"codigo": "18753",
+"nombre": "San Vicente del Caguán",
+"tipo": "municipio"
+},
+{
+"codigo": "18756",
+"nombre": "Solano",
+"tipo": "municipio"
+},
+{
+"codigo": "18785",
+"nombre": "Solita",
+"tipo": "municipio"
+},
+{
+"codigo": "18860",
+"nombre": "Valparaíso",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "85",
+"nombre": "Casanare",
+"municipios": [
+{
+"codigo": "85010",
+"nombre": "Aguazul",
+"tipo": "municipio"
+},
+{
+"codigo": "85015",
+"nombre": "Chámeza",
+"tipo": "municipio"
+},
+{
+"codigo": "85125",
+"nombre": "Hato Corozal",
+"tipo": "municipio"
+},
+{
+"codigo": "85136",
+"nombre": "La Salina",
+"tipo": "municipio"
+},
+{
+"codigo": "85139",
+"nombre": "Maní",
+"tipo": "municipio"
+},
+{
+"codigo": "85162",
+"nombre": "Monterrey",
+"tipo": "municipio"
+},
+{
+"codigo": "85225",
+"nombre": "Nunchía",
+"tipo": "municipio"
+},
+{
+"codigo": "85230",
+"nombre": "Orocué",
+"tipo": "municipio"
+},
+{
+"codigo": "85250",
+"nombre": "Paz de Ariporo",
+"tipo": "municipio"
+},
+{
+"codigo": "85263",
+"nombre": "Pore",
+"tipo": "municipio"
+},
+{
+"codigo": "85279",
+"nombre": "Recetor",
+"tipo": "municipio"
+},
+{
+"codigo": "85300",
+"nombre": "Sabanalarga",
+"tipo": "municipio"
+},
+{
+"codigo": "85325",
+"nombre": "San Luis de Palenque",
+"tipo": "municipio"
+},
+{
+"codigo": "85315",
+"nombre": "Sácama",
+"tipo": "municipio"
+},
+{
+"codigo": "85410",
+"nombre": "Tauramena",
+"tipo": "municipio"
+},
+{
+"codigo": "85430",
+"nombre": "Trinidad",
+"tipo": "municipio"
+},
+{
+"codigo": "85400",
+"nombre": "Támara",
+"tipo": "municipio"
+},
+{
+"codigo": "85440",
+"nombre": "Villanueva",
+"tipo": "municipio"
+},
+{
+"codigo": "85001",
+"nombre": "Yopal",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "19",
+"nombre": "Cauca",
+"municipios": [
+{
+"codigo": "19022",
+"nombre": "Almaguer",
+"tipo": "municipio"
+},
+{
+"codigo": "19050",
+"nombre": "Argelia",
+"tipo": "municipio"
+},
+{
+"codigo": "19075",
+"nombre": "Balboa",
+"tipo": "municipio"
+},
+{
+"codigo": "19100",
+"nombre": "Bolívar",
+"tipo": "municipio"
+},
+{
+"codigo": "19110",
+"nombre": "Buenos Aires",
+"tipo": "municipio"
+},
+{
+"codigo": "19130",
+"nombre": "Cajibío",
+"tipo": "municipio"
+},
+{
+"codigo": "19137",
+"nombre": "Caldono",
+"tipo": "municipio"
+},
+{
+"codigo": "19142",
+"nombre": "Caloto",
+"tipo": "municipio"
+},
+{
+"codigo": "19212",
+"nombre": "Corinto",
+"tipo": "municipio"
+},
+{
+"codigo": "19256",
+"nombre": "El Tambo",
+"tipo": "municipio"
+},
+{
+"codigo": "19290",
+"nombre": "Florencia",
+"tipo": "municipio"
+},
+{
+"codigo": "19300",
+"nombre": "Guachené",
+"tipo": "municipio"
+},
+{
+"codigo": "19318",
+"nombre": "Guapi",
+"tipo": "municipio"
+},
+{
+"codigo": "19355",
+"nombre": "Inzá",
+"tipo": "municipio"
+},
+{
+"codigo": "19364",
+"nombre": "Jambaló",
+"tipo": "municipio"
+},
+{
+"codigo": "19392",
+"nombre": "La Sierra",
+"tipo": "municipio"
+},
+{
+"codigo": "19397",
+"nombre": "La Vega",
+"tipo": "municipio"
+},
+{
+"codigo": "19418",
+"nombre": "López de Micay",
+"tipo": "municipio"
+},
+{
+"codigo": "19450",
+"nombre": "Mercaderes",
+"tipo": "municipio"
+},
+{
+"codigo": "19455",
+"nombre": "Miranda",
+"tipo": "municipio"
+},
+{
+"codigo": "19473",
+"nombre": "Morales",
+"tipo": "municipio"
+},
+{
+"codigo": "19513",
+"nombre": "Padilla",
+"tipo": "municipio"
+},
+{
+"codigo": "19532",
+"nombre": "Patía",
+"tipo": "municipio"
+},
+{
+"codigo": "19533",
+"nombre": "Piamonte",
+"tipo": "municipio"
+},
+{
+"codigo": "19548",
+"nombre": "Piendamó - Tunía",
+"tipo": "municipio"
+},
+{
+"codigo": "19001",
+"nombre": "Popayán",
+"tipo": "municipio"
+},
+{
+"codigo": "19573",
+"nombre": "Puerto Tejada",
+"tipo": "municipio"
+},
+{
+"codigo": "19585",
+"nombre": "Puracé",
+"tipo": "municipio"
+},
+{
+"codigo": "19517",
+"nombre": "Páez",
+"tipo": "municipio"
+},
+{
+"codigo": "19622",
+"nombre": "Rosas",
+"tipo": "municipio"
+},
+{
+"codigo": "19693",
+"nombre": "San Sebastián",
+"tipo": "municipio"
+},
+{
+"codigo": "19701",
+"nombre": "Santa Rosa",
+"tipo": "municipio"
+},
+{
+"codigo": "19698",
+"nombre": "Santander de Quilichao",
+"tipo": "municipio"
+},
+{
+"codigo": "19743",
+"nombre": "Silvia",
+"tipo": "municipio"
+},
+{
+"codigo": "19760",
+"nombre": "Sotará - Paispamba",
+"tipo": "municipio"
+},
+{
+"codigo": "19785",
+"nombre": "Sucre",
+"tipo": "municipio"
+},
+{
+"codigo": "19780",
+"nombre": "Suárez",
+"tipo": "municipio"
+},
+{
+"codigo": "19809",
+"nombre": "Timbiquí",
+"tipo": "municipio"
+},
+{
+"codigo": "19807",
+"nombre": "Timbío",
+"tipo": "municipio"
+},
+{
+"codigo": "19821",
+"nombre": "Toribío",
+"tipo": "municipio"
+},
+{
+"codigo": "19824",
+"nombre": "Totoró",
+"tipo": "municipio"
+},
+{
+"codigo": "19845",
+"nombre": "Villa Rica",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "20",
+"nombre": "Cesar",
+"municipios": [
+{
+"codigo": "20011",
+"nombre": "Aguachica",
+"tipo": "municipio"
+},
+{
+"codigo": "20013",
+"nombre": "Agustín Codazzi",
+"tipo": "municipio"
+},
+{
+"codigo": "20032",
+"nombre": "Astrea",
+"tipo": "municipio"
+},
+{
+"codigo": "20045",
+"nombre": "Becerril",
+"tipo": "municipio"
+},
+{
+"codigo": "20060",
+"nombre": "Bosconia",
+"tipo": "municipio"
+},
+{
+"codigo": "20175",
+"nombre": "Chimichagua",
+"tipo": "municipio"
+},
+{
+"codigo": "20178",
+"nombre": "Chiriguaná",
+"tipo": "municipio"
+},
+{
+"codigo": "20228",
+"nombre": "Curumaní",
+"tipo": "municipio"
+},
+{
+"codigo": "20238",
+"nombre": "El Copey",
+"tipo": "municipio"
+},
+{
+"codigo": "20250",
+"nombre": "El Paso",
+"tipo": "municipio"
+},
+{
+"codigo": "20295",
+"nombre": "Gamarra",
+"tipo": "municipio"
+},
+{
+"codigo": "20310",
+"nombre": "González",
+"tipo": "municipio"
+},
+{
+"codigo": "20383",
+"nombre": "La Gloria",
+"tipo": "municipio"
+},
+{
+"codigo": "20400",
+"nombre": "La Jagua de Ibirico",
+"tipo": "municipio"
+},
+{
+"codigo": "20621",
+"nombre": "La Paz",
+"tipo": "municipio"
+},
+{
+"codigo": "20443",
+"nombre": "Manaure Balcón del Cesar",
+"tipo": "municipio"
+},
+{
+"codigo": "20517",
+"nombre": "Pailitas",
+"tipo": "municipio"
+},
+{
+"codigo": "20550",
+"nombre": "Pelaya",
+"tipo": "municipio"
+},
+{
+"codigo": "20570",
+"nombre": "Pueblo Bello",
+"tipo": "municipio"
+},
+{
+"codigo": "20614",
+"nombre": "Río de Oro",
+"tipo": "municipio"
+},
+{
+"codigo": "20710",
+"nombre": "San Alberto",
+"tipo": "municipio"
+},
+{
+"codigo": "20750",
+"nombre": "San Diego",
+"tipo": "municipio"
+},
+{
+"codigo": "20770",
+"nombre": "San Martín",
+"tipo": "municipio"
+},
+{
+"codigo": "20787",
+"nombre": "Tamalameque",
+"tipo": "municipio"
+},
+{
+"codigo": "20001",
+"nombre": "Valledupar",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "27",
+"nombre": "Chocó",
+"municipios": [
+{
+"codigo": "27006",
+"nombre": "Acandí",
+"tipo": "municipio"
+},
+{
+"codigo": "27025",
+"nombre": "Alto Baudó",
+"tipo": "municipio"
+},
+{
+"codigo": "27050",
+"nombre": "Atrato",
+"tipo": "municipio"
+},
+{
+"codigo": "27073",
+"nombre": "Bagadó",
+"tipo": "municipio"
+},
+{
+"codigo": "27075",
+"nombre": "Bahía Solano",
+"tipo": "municipio"
+},
+{
+"codigo": "27077",
+"nombre": "Bajo Baudó",
+"tipo": "municipio"
+},
+{
+"codigo": "27099",
+"nombre": "Bojayá",
+"tipo": "municipio"
+},
+{
+"codigo": "27150",
+"nombre": "Carmen del Darién",
+"tipo": "municipio"
+},
+{
+"codigo": "27205",
+"nombre": "Condoto",
+"tipo": "municipio"
+},
+{
+"codigo": "27160",
+"nombre": "Cértegui",
+"tipo": "municipio"
+},
+{
+"codigo": "27135",
+"nombre": "El Cantón del San Pablo",
+"tipo": "municipio"
+},
+{
+"codigo": "27245",
+"nombre": "El Carmen de Atrato",
+"tipo": "municipio"
+},
+{
+"codigo": "27250",
+"nombre": "El Litoral del San Juan",
+"tipo": "municipio"
+},
+{
+"codigo": "27361",
+"nombre": "Istmina",
+"tipo": "municipio"
+},
+{
+"codigo": "27372",
+"nombre": "Juradó",
+"tipo": "municipio"
+},
+{
+"codigo": "27413",
+"nombre": "Lloró",
+"tipo": "municipio"
+},
+{
+"codigo": "27425",
+"nombre": "Medio Atrato",
+"tipo": "municipio"
+},
+{
+"codigo": "27430",
+"nombre": "Medio Baudó",
+"tipo": "municipio"
+},
+{
+"codigo": "27450",
+"nombre": "Medio San Juan",
+"tipo": "municipio"
+},
+{
+"codigo": "27493",
+"nombre": "Nuevo Belén de Bajirá",
+"tipo": "municipio"
+},
+{
+"codigo": "27495",
+"nombre": "Nuquí",
+"tipo": "municipio"
+},
+{
+"codigo": "27491",
+"nombre": "Nóvita",
+"tipo": "municipio"
+},
+{
+"codigo": "27001",
+"nombre": "Quibdó",
+"tipo": "municipio"
+},
+{
+"codigo": "27615",
+"nombre": "Riosucio",
+"tipo": "municipio"
+},
+{
+"codigo": "27580",
+"nombre": "Río Iró",
+"tipo": "municipio"
+},
+{
+"codigo": "27600",
+"nombre": "Río Quito",
+"tipo": "municipio"
+},
+{
+"codigo": "27660",
+"nombre": "San José del Palmar",
+"tipo": "municipio"
+},
+{
+"codigo": "27745",
+"nombre": "Sipí",
+"tipo": "municipio"
+},
+{
+"codigo": "27787",
+"nombre": "Tadó",
+"tipo": "municipio"
+},
+{
+"codigo": "27800",
+"nombre": "Unguía",
+"tipo": "municipio"
+},
+{
+"codigo": "27810",
+"nombre": "Unión Panamericana",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "25",
+"nombre": "Cundinamarca",
+"municipios": [
+{
+"codigo": "25001",
+"nombre": "Agua de Dios",
+"tipo": "municipio"
+},
+{
+"codigo": "25019",
+"nombre": "Albán",
+"tipo": "municipio"
+},
+{
+"codigo": "25035",
+"nombre": "Anapoima",
+"tipo": "municipio"
+},
+{
+"codigo": "25040",
+"nombre": "Anolaima",
+"tipo": "municipio"
+},
+{
+"codigo": "25599",
+"nombre": "Apulo",
+"tipo": "municipio"
+},
+{
+"codigo": "25053",
+"nombre": "Arbeláez",
+"tipo": "municipio"
+},
+{
+"codigo": "25086",
+"nombre": "Beltrán",
+"tipo": "municipio"
+},
+{
+"codigo": "25095",
+"nombre": "Bituima",
+"tipo": "municipio"
+},
+{
+"codigo": "25099",
+"nombre": "Bojacá",
+"tipo": "municipio"
+},
+{
+"codigo": "25120",
+"nombre": "Cabrera",
+"tipo": "municipio"
+},
+{
+"codigo": "25123",
+"nombre": "Cachipay",
+"tipo": "municipio"
+},
+{
+"codigo": "25126",
+"nombre": "Cajicá",
+"tipo": "municipio"
+},
+{
+"codigo": "25148",
+"nombre": "Caparrapí",
+"tipo": "municipio"
+},
+{
+"codigo": "25154",
+"nombre": "Carmen de Carupa",
+"tipo": "municipio"
+},
+{
+"codigo": "25168",
+"nombre": "Chaguaní",
+"tipo": "municipio"
+},
+{
+"codigo": "25178",
+"nombre": "Chipaque",
+"tipo": "municipio"
+},
+{
+"codigo": "25181",
+"nombre": "Choachí",
+"tipo": "municipio"
+},
+{
+"codigo": "25183",
+"nombre": "Chocontá",
+"tipo": "municipio"
+},
+{
+"codigo": "25175",
+"nombre": "Chía",
+"tipo": "municipio"
+},
+{
+"codigo": "25200",
+"nombre": "Cogua",
+"tipo": "municipio"
+},
+{
+"codigo": "25214",
+"nombre": "Cota",
+"tipo": "municipio"
+},
+{
+"codigo": "25224",
+"nombre": "Cucunubá",
+"tipo": "municipio"
+},
+{
+"codigo": "25151",
+"nombre": "Cáqueza",
+"tipo": "municipio"
+},
+{
+"codigo": "25245",
+"nombre": "El Colegio",
+"tipo": "municipio"
+},
+{
+"codigo": "25258",
+"nombre": "El Peñón",
+"tipo": "municipio"
+},
+{
+"codigo": "25260",
+"nombre": "El Rosal",
+"tipo": "municipio"
+},
+{
+"codigo": "25269",
+"nombre": "Facatativá",
+"tipo": "municipio"
+},
+{
+"codigo": "25281",
+"nombre": "Fosca",
+"tipo": "municipio"
+},
+{
+"codigo": "25286",
+"nombre": "Funza",
+"tipo": "municipio"
+},
+{
+"codigo": "25290",
+"nombre": "Fusagasugá",
+"tipo": "municipio"
+},
+{
+"codigo": "25279",
+"nombre": "Fómeque",
+"tipo": "municipio"
+},
+{
+"codigo": "25288",
+"nombre": "Fúquene",
+"tipo": "municipio"
+},
+{
+"codigo": "25293",
+"nombre": "Gachalá",
+"tipo": "municipio"
+},
+{
+"codigo": "25295",
+"nombre": "Gachancipá",
+"tipo": "municipio"
+},
+{
+"codigo": "25297",
+"nombre": "Gachetá",
+"tipo": "municipio"
+},
+{
+"codigo": "25299",
+"nombre": "Gama",
+"tipo": "municipio"
+},
+{
+"codigo": "25307",
+"nombre": "Girardot",
+"tipo": "municipio"
+},
+{
+"codigo": "25312",
+"nombre": "Granada",
+"tipo": "municipio"
+},
+{
+"codigo": "25317",
+"nombre": "Guachetá",
+"tipo": "municipio"
+},
+{
+"codigo": "25320",
+"nombre": "Guaduas",
+"tipo": "municipio"
+},
+{
+"codigo": "25322",
+"nombre": "Guasca",
+"tipo": "municipio"
+},
+{
+"codigo": "25324",
+"nombre": "Guataquí",
+"tipo": "municipio"
+},
+{
+"codigo": "25326",
+"nombre": "Guatavita",
+"tipo": "municipio"
+},
+{
+"codigo": "25328",
+"nombre": "Guayabal de Síquima",
+"tipo": "municipio"
+},
+{
+"codigo": "25335",
+"nombre": "Guayabetal",
+"tipo": "municipio"
+},
+{
+"codigo": "25339",
+"nombre": "Gutiérrez",
+"tipo": "municipio"
+},
+{
+"codigo": "25368",
+"nombre": "Jerusalén",
+"tipo": "municipio"
+},
+{
+"codigo": "25372",
+"nombre": "Junín",
+"tipo": "municipio"
+},
+{
+"codigo": "25377",
+"nombre": "La Calera",
+"tipo": "municipio"
+},
+{
+"codigo": "25386",
+"nombre": "La Mesa",
+"tipo": "municipio"
+},
+{
+"codigo": "25394",
+"nombre": "La Palma",
+"tipo": "municipio"
+},
+{
+"codigo": "25398",
+"nombre": "La Peña",
+"tipo": "municipio"
+},
+{
+"codigo": "25402",
+"nombre": "La Vega",
+"tipo": "municipio"
+},
+{
+"codigo": "25407",
+"nombre": "Lenguazaque",
+"tipo": "municipio"
+},
+{
+"codigo": "25426",
+"nombre": "Machetá",
+"tipo": "municipio"
+},
+{
+"codigo": "25430",
+"nombre": "Madrid",
+"tipo": "municipio"
+},
+{
+"codigo": "25436",
+"nombre": "Manta",
+"tipo": "municipio"
+},
+{
+"codigo": "25438",
+"nombre": "Medina",
+"tipo": "municipio"
+},
+{
+"codigo": "25473",
+"nombre": "Mosquera",
+"tipo": "municipio"
+},
+{
+"codigo": "25483",
+"nombre": "Nariño",
+"tipo": "municipio"
+},
+{
+"codigo": "25486",
+"nombre": "Nemocón",
+"tipo": "municipio"
+},
+{
+"codigo": "25488",
+"nombre": "Nilo",
+"tipo": "municipio"
+},
+{
+"codigo": "25489",
+"nombre": "Nimaima",
+"tipo": "municipio"
+},
+{
+"codigo": "25491",
+"nombre": "Nocaima",
+"tipo": "municipio"
+},
+{
+"codigo": "25513",
+"nombre": "Pacho",
+"tipo": "municipio"
+},
+{
+"codigo": "25518",
+"nombre": "Paime",
+"tipo": "municipio"
+},
+{
+"codigo": "25524",
+"nombre": "Pandi",
+"tipo": "municipio"
+},
+{
+"codigo": "25530",
+"nombre": "Paratebueno",
+"tipo": "municipio"
+},
+{
+"codigo": "25535",
+"nombre": "Pasca",
+"tipo": "municipio"
+},
+{
+"codigo": "25572",
+"nombre": "Puerto Salgar",
+"tipo": "municipio"
+},
+{
+"codigo": "25580",
+"nombre": "Pulí",
+"tipo": "municipio"
+},
+{
+"codigo": "25592",
+"nombre": "Quebradanegra",
+"tipo": "municipio"
+},
+{
+"codigo": "25594",
+"nombre": "Quetame",
+"tipo": "municipio"
+},
+{
+"codigo": "25596",
+"nombre": "Quipile",
+"tipo": "municipio"
+},
+{
+"codigo": "25612",
+"nombre": "Ricaurte",
+"tipo": "municipio"
+},
+{
+"codigo": "25645",
+"nombre": "San Antonio del Tequendama",
+"tipo": "municipio"
+},
+{
+"codigo": "25649",
+"nombre": "San Bernardo",
+"tipo": "municipio"
+},
+{
+"codigo": "25653",
+"nombre": "San Cayetano",
+"tipo": "municipio"
+},
+{
+"codigo": "25658",
+"nombre": "San Francisco",
+"tipo": "municipio"
+},
+{
+"codigo": "25662",
+"nombre": "San Juan de Rioseco",
+"tipo": "municipio"
+},
+{
+"codigo": "25718",
+"nombre": "Sasaima",
+"tipo": "municipio"
+},
+{
+"codigo": "25736",
+"nombre": "Sesquilé",
+"tipo": "municipio"
+},
+{
+"codigo": "25740",
+"nombre": "Sibaté",
+"tipo": "municipio"
+},
+{
+"codigo": "25743",
+"nombre": "Silvania",
+"tipo": "municipio"
+},
+{
+"codigo": "25745",
+"nombre": "Simijaca",
+"tipo": "municipio"
+},
+{
+"codigo": "25754",
+"nombre": "Soacha",
+"tipo": "municipio"
+},
+{
+"codigo": "25758",
+"nombre": "Sopó",
+"tipo": "municipio"
+},
+{
+"codigo": "25769",
+"nombre": "Subachoque",
+"tipo": "municipio"
+},
+{
+"codigo": "25772",
+"nombre": "Suesca",
+"tipo": "municipio"
+},
+{
+"codigo": "25777",
+"nombre": "Supatá",
+"tipo": "municipio"
+},
+{
+"codigo": "25779",
+"nombre": "Susa",
+"tipo": "municipio"
+},
+{
+"codigo": "25781",
+"nombre": "Sutatausa",
+"tipo": "municipio"
+},
+{
+"codigo": "25785",
+"nombre": "Tabio",
+"tipo": "municipio"
+},
+{
+"codigo": "25793",
+"nombre": "Tausa",
+"tipo": "municipio"
+},
+{
+"codigo": "25797",
+"nombre": "Tena",
+"tipo": "municipio"
+},
+{
+"codigo": "25799",
+"nombre": "Tenjo",
+"tipo": "municipio"
+},
+{
+"codigo": "25805",
+"nombre": "Tibacuy",
+"tipo": "municipio"
+},
+{
+"codigo": "25807",
+"nombre": "Tibirita",
+"tipo": "municipio"
+},
+{
+"codigo": "25815",
+"nombre": "Tocaima",
+"tipo": "municipio"
+},
+{
+"codigo": "25817",
+"nombre": "Tocancipá",
+"tipo": "municipio"
+},
+{
+"codigo": "25823",
+"nombre": "Topaipí",
+"tipo": "municipio"
+},
+{
+"codigo": "25839",
+"nombre": "Ubalá",
+"tipo": "municipio"
+},
+{
+"codigo": "25841",
+"nombre": "Ubaque",
+"tipo": "municipio"
+},
+{
+"codigo": "25845",
+"nombre": "Une",
+"tipo": "municipio"
+},
+{
+"codigo": "25506",
+"nombre": "Venecia",
+"tipo": "municipio"
+},
+{
+"codigo": "25862",
+"nombre": "Vergara",
+"tipo": "municipio"
+},
+{
+"codigo": "25867",
+"nombre": "Vianí",
+"tipo": "municipio"
+},
+{
+"codigo": "25843",
+"nombre": "Villa de San Diego de Ubaté",
+"tipo": "municipio"
+},
+{
+"codigo": "25871",
+"nombre": "Villagómez",
+"tipo": "municipio"
+},
+{
+"codigo": "25873",
+"nombre": "Villapinzón",
+"tipo": "municipio"
+},
+{
+"codigo": "25875",
+"nombre": "Villeta",
+"tipo": "municipio"
+},
+{
+"codigo": "25878",
+"nombre": "Viotá",
+"tipo": "municipio"
+},
+{
+"codigo": "25885",
+"nombre": "Yacopí",
+"tipo": "municipio"
+},
+{
+"codigo": "25898",
+"nombre": "Zipacón",
+"tipo": "municipio"
+},
+{
+"codigo": "25899",
+"nombre": "Zipaquirá",
+"tipo": "municipio"
+},
+{
+"codigo": "25851",
+"nombre": "Útica",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "23",
+"nombre": "Córdoba",
+"municipios": [
+{
+"codigo": "23068",
+"nombre": "Ayapel",
+"tipo": "municipio"
+},
+{
+"codigo": "23079",
+"nombre": "Buenavista",
+"tipo": "municipio"
+},
+{
+"codigo": "23090",
+"nombre": "Canalete",
+"tipo": "municipio"
+},
+{
+"codigo": "23162",
+"nombre": "Cereté",
+"tipo": "municipio"
+},
+{
+"codigo": "23168",
+"nombre": "Chimá",
+"tipo": "municipio"
+},
+{
+"codigo": "23182",
+"nombre": "Chinú",
+"tipo": "municipio"
+},
+{
+"codigo": "23189",
+"nombre": "Ciénaga de Oro",
+"tipo": "municipio"
+},
+{
+"codigo": "23300",
+"nombre": "Cotorra",
+"tipo": "municipio"
+},
+{
+"codigo": "23350",
+"nombre": "La Apartada",
+"tipo": "municipio"
+},
+{
+"codigo": "23417",
+"nombre": "Lorica",
+"tipo": "municipio"
+},
+{
+"codigo": "23419",
+"nombre": "Los Córdobas",
+"tipo": "municipio"
+},
+{
+"codigo": "23464",
+"nombre": "Momil",
+"tipo": "municipio"
+},
+{
+"codigo": "23466",
+"nombre": "Montelíbano",
+"tipo": "municipio"
+},
+{
+"codigo": "23001",
+"nombre": "Montería",
+"tipo": "municipio"
+},
+{
+"codigo": "23500",
+"nombre": "Moñitos",
+"tipo": "municipio"
+},
+{
+"codigo": "23555",
+"nombre": "Planeta Rica",
+"tipo": "municipio"
+},
+{
+"codigo": "23570",
+"nombre": "Pueblo Nuevo",
+"tipo": "municipio"
+},
+{
+"codigo": "23574",
+"nombre": "Puerto Escondido",
+"tipo": "municipio"
+},
+{
+"codigo": "23580",
+"nombre": "Puerto Libertador",
+"tipo": "municipio"
+},
+{
+"codigo": "23586",
+"nombre": "Purísima de la Concepción",
+"tipo": "municipio"
+},
+{
+"codigo": "23660",
+"nombre": "Sahagún",
+"tipo": "municipio"
+},
+{
+"codigo": "23670",
+"nombre": "San Andrés de Sotavento",
+"tipo": "municipio"
+},
+{
+"codigo": "23672",
+"nombre": "San Antero",
+"tipo": "municipio"
+},
+{
+"codigo": "23675",
+"nombre": "San Bernardo del Viento",
+"tipo": "municipio"
+},
+{
+"codigo": "23678",
+"nombre": "San Carlos",
+"tipo": "municipio"
+},
+{
+"codigo": "23682",
+"nombre": "San José de Uré",
+"tipo": "municipio"
+},
+{
+"codigo": "23686",
+"nombre": "San Pelayo",
+"tipo": "municipio"
+},
+{
+"codigo": "23807",
+"nombre": "Tierralta",
+"tipo": "municipio"
+},
+{
+"codigo": "23815",
+"nombre": "Tuchín",
+"tipo": "municipio"
+},
+{
+"codigo": "23855",
+"nombre": "Valencia",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "94",
+"nombre": "Guainía",
+"municipios": [
+{
+"codigo": "94343",
+"nombre": "Barrancominas",
+"tipo": "municipio"
+},
+{
+"codigo": "94886",
+"nombre": "Cacahual",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "94001",
+"nombre": "Inírida",
+"tipo": "municipio"
+},
+{
+"codigo": "94885",
+"nombre": "La Guadalupe",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "94888",
+"nombre": "Morichal",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "94887",
+"nombre": "Pana Pana",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "94884",
+"nombre": "Puerto Colombia",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "94883",
+"nombre": "San Felipe",
+"tipo": "area_no_municipalizada"
+}
+]
+},
+{
+"codigo": "95",
+"nombre": "Guaviare",
+"municipios": [
+{
+"codigo": "95015",
+"nombre": "Calamar",
+"tipo": "municipio"
+},
+{
+"codigo": "95025",
+"nombre": "El Retorno",
+"tipo": "municipio"
+},
+{
+"codigo": "95200",
+"nombre": "Miraflores",
+"tipo": "municipio"
+},
+{
+"codigo": "95001",
+"nombre": "San José del Guaviare",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "41",
+"nombre": "Huila",
+"municipios": [
+{
+"codigo": "41006",
+"nombre": "Acevedo",
+"tipo": "municipio"
+},
+{
+"codigo": "41013",
+"nombre": "Agrado",
+"tipo": "municipio"
+},
+{
+"codigo": "41016",
+"nombre": "Aipe",
+"tipo": "municipio"
+},
+{
+"codigo": "41020",
+"nombre": "Algeciras",
+"tipo": "municipio"
+},
+{
+"codigo": "41026",
+"nombre": "Altamira",
+"tipo": "municipio"
+},
+{
+"codigo": "41078",
+"nombre": "Baraya",
+"tipo": "municipio"
+},
+{
+"codigo": "41132",
+"nombre": "Campoalegre",
+"tipo": "municipio"
+},
+{
+"codigo": "41206",
+"nombre": "Colombia",
+"tipo": "municipio"
+},
+{
+"codigo": "41244",
+"nombre": "Elías",
+"tipo": "municipio"
+},
+{
+"codigo": "41298",
+"nombre": "Garzón",
+"tipo": "municipio"
+},
+{
+"codigo": "41306",
+"nombre": "Gigante",
+"tipo": "municipio"
+},
+{
+"codigo": "41319",
+"nombre": "Guadalupe",
+"tipo": "municipio"
+},
+{
+"codigo": "41349",
+"nombre": "Hobo",
+"tipo": "municipio"
+},
+{
+"codigo": "41359",
+"nombre": "Isnos",
+"tipo": "municipio"
+},
+{
+"codigo": "41378",
+"nombre": "La Argentina",
+"tipo": "municipio"
+},
+{
+"codigo": "41396",
+"nombre": "La Plata",
+"tipo": "municipio"
+},
+{
+"codigo": "41001",
+"nombre": "Neiva",
+"tipo": "municipio"
+},
+{
+"codigo": "41483",
+"nombre": "Nátaga",
+"tipo": "municipio"
+},
+{
+"codigo": "41503",
+"nombre": "Oporapa",
+"tipo": "municipio"
+},
+{
+"codigo": "41518",
+"nombre": "Paicol",
+"tipo": "municipio"
+},
+{
+"codigo": "41524",
+"nombre": "Palermo",
+"tipo": "municipio"
+},
+{
+"codigo": "41530",
+"nombre": "Palestina",
+"tipo": "municipio"
+},
+{
+"codigo": "41548",
+"nombre": "Pital",
+"tipo": "municipio"
+},
+{
+"codigo": "41551",
+"nombre": "Pitalito",
+"tipo": "municipio"
+},
+{
+"codigo": "41615",
+"nombre": "Rivera",
+"tipo": "municipio"
+},
+{
+"codigo": "41660",
+"nombre": "Saladoblanco",
+"tipo": "municipio"
+},
+{
+"codigo": "41668",
+"nombre": "San Agustín",
+"tipo": "municipio"
+},
+{
+"codigo": "41676",
+"nombre": "Santa María",
+"tipo": "municipio"
+},
+{
+"codigo": "41770",
+"nombre": "Suaza",
+"tipo": "municipio"
+},
+{
+"codigo": "41791",
+"nombre": "Tarqui",
+"tipo": "municipio"
+},
+{
+"codigo": "41799",
+"nombre": "Tello",
+"tipo": "municipio"
+},
+{
+"codigo": "41801",
+"nombre": "Teruel",
+"tipo": "municipio"
+},
+{
+"codigo": "41797",
+"nombre": "Tesalia",
+"tipo": "municipio"
+},
+{
+"codigo": "41807",
+"nombre": "Timaná",
+"tipo": "municipio"
+},
+{
+"codigo": "41872",
+"nombre": "Villavieja",
+"tipo": "municipio"
+},
+{
+"codigo": "41885",
+"nombre": "Yaguará",
+"tipo": "municipio"
+},
+{
+"codigo": "41357",
+"nombre": "Íquira",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "44",
+"nombre": "La Guajira",
+"municipios": [
+{
+"codigo": "44035",
+"nombre": "Albania",
+"tipo": "municipio"
+},
+{
+"codigo": "44078",
+"nombre": "Barrancas",
+"tipo": "municipio"
+},
+{
+"codigo": "44090",
+"nombre": "Dibulla",
+"tipo": "municipio"
+},
+{
+"codigo": "44098",
+"nombre": "Distracción",
+"tipo": "municipio"
+},
+{
+"codigo": "44110",
+"nombre": "El Molino",
+"tipo": "municipio"
+},
+{
+"codigo": "44279",
+"nombre": "Fonseca",
+"tipo": "municipio"
+},
+{
+"codigo": "44378",
+"nombre": "Hatonuevo",
+"tipo": "municipio"
+},
+{
+"codigo": "44420",
+"nombre": "La Jagua del Pilar",
+"tipo": "municipio"
+},
+{
+"codigo": "44430",
+"nombre": "Maicao",
+"tipo": "municipio"
+},
+{
+"codigo": "44560",
+"nombre": "Manaure",
+"tipo": "municipio"
+},
+{
+"codigo": "44001",
+"nombre": "Riohacha",
+"tipo": "municipio"
+},
+{
+"codigo": "44650",
+"nombre": "San Juan del Cesar",
+"tipo": "municipio"
+},
+{
+"codigo": "44847",
+"nombre": "Uribia",
+"tipo": "municipio"
+},
+{
+"codigo": "44855",
+"nombre": "Urumita",
+"tipo": "municipio"
+},
+{
+"codigo": "44874",
+"nombre": "Villanueva",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "47",
+"nombre": "Magdalena",
+"municipios": [
+{
+"codigo": "47030",
+"nombre": "Algarrobo",
+"tipo": "municipio"
+},
+{
+"codigo": "47053",
+"nombre": "Aracataca",
+"tipo": "municipio"
+},
+{
+"codigo": "47058",
+"nombre": "Ariguaní",
+"tipo": "municipio"
+},
+{
+"codigo": "47161",
+"nombre": "Cerro de San Antonio",
+"tipo": "municipio"
+},
+{
+"codigo": "47170",
+"nombre": "Chivolo",
+"tipo": "municipio"
+},
+{
+"codigo": "47189",
+"nombre": "Ciénaga",
+"tipo": "municipio"
+},
+{
+"codigo": "47205",
+"nombre": "Concordia",
+"tipo": "municipio"
+},
+{
+"codigo": "47245",
+"nombre": "El Banco",
+"tipo": "municipio"
+},
+{
+"codigo": "47258",
+"nombre": "El Piñón",
+"tipo": "municipio"
+},
+{
+"codigo": "47268",
+"nombre": "El Retén",
+"tipo": "municipio"
+},
+{
+"codigo": "47288",
+"nombre": "Fundación",
+"tipo": "municipio"
+},
+{
+"codigo": "47318",
+"nombre": "Guamal",
+"tipo": "municipio"
+},
+{
+"codigo": "47460",
+"nombre": "Nueva Granada",
+"tipo": "municipio"
+},
+{
+"codigo": "47541",
+"nombre": "Pedraza",
+"tipo": "municipio"
+},
+{
+"codigo": "47545",
+"nombre": "Pijiño del Carmen",
+"tipo": "municipio"
+},
+{
+"codigo": "47551",
+"nombre": "Pivijay",
+"tipo": "municipio"
+},
+{
+"codigo": "47555",
+"nombre": "Plato",
+"tipo": "municipio"
+},
+{
+"codigo": "47570",
+"nombre": "Puebloviejo",
+"tipo": "municipio"
+},
+{
+"codigo": "47605",
+"nombre": "Remolino",
+"tipo": "municipio"
+},
+{
+"codigo": "47660",
+"nombre": "Sabanas de San Ángel",
+"tipo": "municipio"
+},
+{
+"codigo": "47675",
+"nombre": "Salamina",
+"tipo": "municipio"
+},
+{
+"codigo": "47692",
+"nombre": "San Sebastián de Buenavista",
+"tipo": "municipio"
+},
+{
+"codigo": "47703",
+"nombre": "San Zenón",
+"tipo": "municipio"
+},
+{
+"codigo": "47707",
+"nombre": "Santa Ana",
+"tipo": "municipio"
+},
+{
+"codigo": "47720",
+"nombre": "Santa Bárbara de Pinto",
+"tipo": "municipio"
+},
+{
+"codigo": "47001",
+"nombre": "Santa Marta",
+"tipo": "municipio"
+},
+{
+"codigo": "47745",
+"nombre": "Sitionuevo",
+"tipo": "municipio"
+},
+{
+"codigo": "47798",
+"nombre": "Tenerife",
+"tipo": "municipio"
+},
+{
+"codigo": "47960",
+"nombre": "Zapayán",
+"tipo": "municipio"
+},
+{
+"codigo": "47980",
+"nombre": "Zona Bananera",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "50",
+"nombre": "Meta",
+"municipios": [
+{
+"codigo": "50006",
+"nombre": "Acacías",
+"tipo": "municipio"
+},
+{
+"codigo": "50110",
+"nombre": "Barranca de Upía",
+"tipo": "municipio"
+},
+{
+"codigo": "50124",
+"nombre": "Cabuyaro",
+"tipo": "municipio"
+},
+{
+"codigo": "50150",
+"nombre": "Castilla la Nueva",
+"tipo": "municipio"
+},
+{
+"codigo": "50223",
+"nombre": "Cubarral",
+"tipo": "municipio"
+},
+{
+"codigo": "50226",
+"nombre": "Cumaral",
+"tipo": "municipio"
+},
+{
+"codigo": "50245",
+"nombre": "El Calvario",
+"tipo": "municipio"
+},
+{
+"codigo": "50251",
+"nombre": "El Castillo",
+"tipo": "municipio"
+},
+{
+"codigo": "50270",
+"nombre": "El Dorado",
+"tipo": "municipio"
+},
+{
+"codigo": "50287",
+"nombre": "Fuente de Oro",
+"tipo": "municipio"
+},
+{
+"codigo": "50313",
+"nombre": "Granada",
+"tipo": "municipio"
+},
+{
+"codigo": "50318",
+"nombre": "Guamal",
+"tipo": "municipio"
+},
+{
+"codigo": "50350",
+"nombre": "La Macarena",
+"tipo": "municipio"
+},
+{
+"codigo": "50400",
+"nombre": "Lejanías",
+"tipo": "municipio"
+},
+{
+"codigo": "50325",
+"nombre": "Mapiripán",
+"tipo": "municipio"
+},
+{
+"codigo": "50330",
+"nombre": "Mesetas",
+"tipo": "municipio"
+},
+{
+"codigo": "50450",
+"nombre": "Puerto Concordia",
+"tipo": "municipio"
+},
+{
+"codigo": "50568",
+"nombre": "Puerto Gaitán",
+"tipo": "municipio"
+},
+{
+"codigo": "50577",
+"nombre": "Puerto Lleras",
+"tipo": "municipio"
+},
+{
+"codigo": "50573",
+"nombre": "Puerto López",
+"tipo": "municipio"
+},
+{
+"codigo": "50590",
+"nombre": "Puerto Rico",
+"tipo": "municipio"
+},
+{
+"codigo": "50606",
+"nombre": "Restrepo",
+"tipo": "municipio"
+},
+{
+"codigo": "50680",
+"nombre": "San Carlos de Guaroa",
+"tipo": "municipio"
+},
+{
+"codigo": "50683",
+"nombre": "San Juan de Arama",
+"tipo": "municipio"
+},
+{
+"codigo": "50686",
+"nombre": "San Juanito",
+"tipo": "municipio"
+},
+{
+"codigo": "50689",
+"nombre": "San Martín",
+"tipo": "municipio"
+},
+{
+"codigo": "50370",
+"nombre": "Uribe",
+"tipo": "municipio"
+},
+{
+"codigo": "50001",
+"nombre": "Villavicencio",
+"tipo": "municipio"
+},
+{
+"codigo": "50711",
+"nombre": "Vistahermosa",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "52",
+"nombre": "Nariño",
+"municipios": [
+{
+"codigo": "52019",
+"nombre": "Albán",
+"tipo": "municipio"
+},
+{
+"codigo": "52022",
+"nombre": "Aldana",
+"tipo": "municipio"
+},
+{
+"codigo": "52036",
+"nombre": "Ancuya",
+"tipo": "municipio"
+},
+{
+"codigo": "52051",
+"nombre": "Arboleda",
+"tipo": "municipio"
+},
+{
+"codigo": "52079",
+"nombre": "Barbacoas",
+"tipo": "municipio"
+},
+{
+"codigo": "52083",
+"nombre": "Belén",
+"tipo": "municipio"
+},
+{
+"codigo": "52110",
+"nombre": "Buesaco",
+"tipo": "municipio"
+},
+{
+"codigo": "52240",
+"nombre": "Chachagüí",
+"tipo": "municipio"
+},
+{
+"codigo": "52203",
+"nombre": "Colón",
+"tipo": "municipio"
+},
+{
+"codigo": "52207",
+"nombre": "Consacá",
+"tipo": "municipio"
+},
+{
+"codigo": "52210",
+"nombre": "Contadero",
+"tipo": "municipio"
+},
+{
+"codigo": "52224",
+"nombre": "Cuaspud Carlosama",
+"tipo": "municipio"
+},
+{
+"codigo": "52227",
+"nombre": "Cumbal",
+"tipo": "municipio"
+},
+{
+"codigo": "52233",
+"nombre": "Cumbitara",
+"tipo": "municipio"
+},
+{
+"codigo": "52215",
+"nombre": "Córdoba",
+"tipo": "municipio"
+},
+{
+"codigo": "52250",
+"nombre": "El Charco",
+"tipo": "municipio"
+},
+{
+"codigo": "52254",
+"nombre": "El Peñol",
+"tipo": "municipio"
+},
+{
+"codigo": "52256",
+"nombre": "El Rosario",
+"tipo": "municipio"
+},
+{
+"codigo": "52258",
+"nombre": "El Tablón de Gómez",
+"tipo": "municipio"
+},
+{
+"codigo": "52260",
+"nombre": "El Tambo",
+"tipo": "municipio"
+},
+{
+"codigo": "52520",
+"nombre": "Francisco Pizarro",
+"tipo": "municipio"
+},
+{
+"codigo": "52287",
+"nombre": "Funes",
+"tipo": "municipio"
+},
+{
+"codigo": "52317",
+"nombre": "Guachucal",
+"tipo": "municipio"
+},
+{
+"codigo": "52320",
+"nombre": "Guaitarilla",
+"tipo": "municipio"
+},
+{
+"codigo": "52323",
+"nombre": "Gualmatán",
+"tipo": "municipio"
+},
+{
+"codigo": "52352",
+"nombre": "Iles",
+"tipo": "municipio"
+},
+{
+"codigo": "52354",
+"nombre": "Imués",
+"tipo": "municipio"
+},
+{
+"codigo": "52356",
+"nombre": "Ipiales",
+"tipo": "municipio"
+},
+{
+"codigo": "52378",
+"nombre": "La Cruz",
+"tipo": "municipio"
+},
+{
+"codigo": "52381",
+"nombre": "La Florida",
+"tipo": "municipio"
+},
+{
+"codigo": "52385",
+"nombre": "La Llanada",
+"tipo": "municipio"
+},
+{
+"codigo": "52390",
+"nombre": "La Tola",
+"tipo": "municipio"
+},
+{
+"codigo": "52399",
+"nombre": "La Unión",
+"tipo": "municipio"
+},
+{
+"codigo": "52405",
+"nombre": "Leiva",
+"tipo": "municipio"
+},
+{
+"codigo": "52411",
+"nombre": "Linares",
+"tipo": "municipio"
+},
+{
+"codigo": "52418",
+"nombre": "Los Andes",
+"tipo": "municipio"
+},
+{
+"codigo": "52427",
+"nombre": "Magüí",
+"tipo": "municipio"
+},
+{
+"codigo": "52435",
+"nombre": "Mallama",
+"tipo": "municipio"
+},
+{
+"codigo": "52473",
+"nombre": "Mosquera",
+"tipo": "municipio"
+},
+{
+"codigo": "52480",
+"nombre": "Nariño",
+"tipo": "municipio"
+},
+{
+"codigo": "52490",
+"nombre": "Olaya Herrera",
+"tipo": "municipio"
+},
+{
+"codigo": "52506",
+"nombre": "Ospina",
+"tipo": "municipio"
+},
+{
+"codigo": "52001",
+"nombre": "Pasto",
+"tipo": "municipio"
+},
+{
+"codigo": "52540",
+"nombre": "Policarpa",
+"tipo": "municipio"
+},
+{
+"codigo": "52560",
+"nombre": "Potosí",
+"tipo": "municipio"
+},
+{
+"codigo": "52565",
+"nombre": "Providencia",
+"tipo": "municipio"
+},
+{
+"codigo": "52573",
+"nombre": "Puerres",
+"tipo": "municipio"
+},
+{
+"codigo": "52585",
+"nombre": "Pupiales",
+"tipo": "municipio"
+},
+{
+"codigo": "52612",
+"nombre": "Ricaurte",
+"tipo": "municipio"
+},
+{
+"codigo": "52621",
+"nombre": "Roberto Payán",
+"tipo": "municipio"
+},
+{
+"codigo": "52678",
+"nombre": "Samaniego",
+"tipo": "municipio"
+},
+{
+"codigo": "52835",
+"nombre": "San Andrés de Tumaco",
+"tipo": "municipio"
+},
+{
+"codigo": "52685",
+"nombre": "San Bernardo",
+"tipo": "municipio"
+},
+{
+"codigo": "52687",
+"nombre": "San Lorenzo",
+"tipo": "municipio"
+},
+{
+"codigo": "52693",
+"nombre": "San Pablo",
+"tipo": "municipio"
+},
+{
+"codigo": "52694",
+"nombre": "San Pedro de Cartago",
+"tipo": "municipio"
+},
+{
+"codigo": "52683",
+"nombre": "Sandoná",
+"tipo": "municipio"
+},
+{
+"codigo": "52696",
+"nombre": "Santa Bárbara",
+"tipo": "municipio"
+},
+{
+"codigo": "52699",
+"nombre": "Santacruz",
+"tipo": "municipio"
+},
+{
+"codigo": "52720",
+"nombre": "Sapuyes",
+"tipo": "municipio"
+},
+{
+"codigo": "52786",
+"nombre": "Taminango",
+"tipo": "municipio"
+},
+{
+"codigo": "52788",
+"nombre": "Tangua",
+"tipo": "municipio"
+},
+{
+"codigo": "52838",
+"nombre": "Túquerres",
+"tipo": "municipio"
+},
+{
+"codigo": "52885",
+"nombre": "Yacuanquer",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "54",
+"nombre": "Norte de Santander",
+"municipios": [
+{
+"codigo": "54051",
+"nombre": "Arboledas",
+"tipo": "municipio"
+},
+{
+"codigo": "54099",
+"nombre": "Bochalema",
+"tipo": "municipio"
+},
+{
+"codigo": "54109",
+"nombre": "Bucarasica",
+"tipo": "municipio"
+},
+{
+"codigo": "54172",
+"nombre": "Chinácota",
+"tipo": "municipio"
+},
+{
+"codigo": "54174",
+"nombre": "Chitagá",
+"tipo": "municipio"
+},
+{
+"codigo": "54206",
+"nombre": "Convención",
+"tipo": "municipio"
+},
+{
+"codigo": "54223",
+"nombre": "Cucutilla",
+"tipo": "municipio"
+},
+{
+"codigo": "54128",
+"nombre": "Cáchira",
+"tipo": "municipio"
+},
+{
+"codigo": "54125",
+"nombre": "Cácota",
+"tipo": "municipio"
+},
+{
+"codigo": "54239",
+"nombre": "Durania",
+"tipo": "municipio"
+},
+{
+"codigo": "54245",
+"nombre": "El Carmen",
+"tipo": "municipio"
+},
+{
+"codigo": "54250",
+"nombre": "El Tarra",
+"tipo": "municipio"
+},
+{
+"codigo": "54261",
+"nombre": "El Zulia",
+"tipo": "municipio"
+},
+{
+"codigo": "54313",
+"nombre": "Gramalote",
+"tipo": "municipio"
+},
+{
+"codigo": "54344",
+"nombre": "Hacarí",
+"tipo": "municipio"
+},
+{
+"codigo": "54347",
+"nombre": "Herrán",
+"tipo": "municipio"
+},
+{
+"codigo": "54385",
+"nombre": "La Esperanza",
+"tipo": "municipio"
+},
+{
+"codigo": "54398",
+"nombre": "La Playa",
+"tipo": "municipio"
+},
+{
+"codigo": "54377",
+"nombre": "Labateca",
+"tipo": "municipio"
+},
+{
+"codigo": "54405",
+"nombre": "Los Patios",
+"tipo": "municipio"
+},
+{
+"codigo": "54418",
+"nombre": "Lourdes",
+"tipo": "municipio"
+},
+{
+"codigo": "54480",
+"nombre": "Mutiscua",
+"tipo": "municipio"
+},
+{
+"codigo": "54498",
+"nombre": "Ocaña",
+"tipo": "municipio"
+},
+{
+"codigo": "54518",
+"nombre": "Pamplona",
+"tipo": "municipio"
+},
+{
+"codigo": "54520",
+"nombre": "Pamplonita",
+"tipo": "municipio"
+},
+{
+"codigo": "54553",
+"nombre": "Puerto Santander",
+"tipo": "municipio"
+},
+{
+"codigo": "54599",
+"nombre": "Ragonvalia",
+"tipo": "municipio"
+},
+{
+"codigo": "54660",
+"nombre": "Salazar",
+"tipo": "municipio"
+},
+{
+"codigo": "54670",
+"nombre": "San Calixto",
+"tipo": "municipio"
+},
+{
+"codigo": "54673",
+"nombre": "San Cayetano",
+"tipo": "municipio"
+},
+{
+"codigo": "54001",
+"nombre": "San José de Cúcuta",
+"tipo": "municipio"
+},
+{
+"codigo": "54680",
+"nombre": "Santiago",
+"tipo": "municipio"
+},
+{
+"codigo": "54720",
+"nombre": "Sardinata",
+"tipo": "municipio"
+},
+{
+"codigo": "54743",
+"nombre": "Silos",
+"tipo": "municipio"
+},
+{
+"codigo": "54800",
+"nombre": "Teorama",
+"tipo": "municipio"
+},
+{
+"codigo": "54810",
+"nombre": "Tibú",
+"tipo": "municipio"
+},
+{
+"codigo": "54820",
+"nombre": "Toledo",
+"tipo": "municipio"
+},
+{
+"codigo": "54871",
+"nombre": "Villa Caro",
+"tipo": "municipio"
+},
+{
+"codigo": "54874",
+"nombre": "Villa del Rosario",
+"tipo": "municipio"
+},
+{
+"codigo": "54003",
+"nombre": "Ábrego",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "86",
+"nombre": "Putumayo",
+"municipios": [
+{
+"codigo": "86219",
+"nombre": "Colón",
+"tipo": "municipio"
+},
+{
+"codigo": "86001",
+"nombre": "Mocoa",
+"tipo": "municipio"
+},
+{
+"codigo": "86320",
+"nombre": "Orito",
+"tipo": "municipio"
+},
+{
+"codigo": "86568",
+"nombre": "Puerto Asís",
+"tipo": "municipio"
+},
+{
+"codigo": "86569",
+"nombre": "Puerto Caicedo",
+"tipo": "municipio"
+},
+{
+"codigo": "86571",
+"nombre": "Puerto Guzmán",
+"tipo": "municipio"
+},
+{
+"codigo": "86573",
+"nombre": "Puerto Leguízamo",
+"tipo": "municipio"
+},
+{
+"codigo": "86755",
+"nombre": "San Francisco",
+"tipo": "municipio"
+},
+{
+"codigo": "86757",
+"nombre": "San Miguel",
+"tipo": "municipio"
+},
+{
+"codigo": "86760",
+"nombre": "Santiago",
+"tipo": "municipio"
+},
+{
+"codigo": "86749",
+"nombre": "Sibundoy",
+"tipo": "municipio"
+},
+{
+"codigo": "86865",
+"nombre": "Valle del Guamuez",
+"tipo": "municipio"
+},
+{
+"codigo": "86885",
+"nombre": "Villagarzón",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "63",
+"nombre": "Quindío",
+"municipios": [
+{
+"codigo": "63001",
+"nombre": "Armenia",
+"tipo": "municipio"
+},
+{
+"codigo": "63111",
+"nombre": "Buenavista",
+"tipo": "municipio"
+},
+{
+"codigo": "63130",
+"nombre": "Calarcá",
+"tipo": "municipio"
+},
+{
+"codigo": "63190",
+"nombre": "Circasia",
+"tipo": "municipio"
+},
+{
+"codigo": "63212",
+"nombre": "Córdoba",
+"tipo": "municipio"
+},
+{
+"codigo": "63272",
+"nombre": "Filandia",
+"tipo": "municipio"
+},
+{
+"codigo": "63302",
+"nombre": "Génova",
+"tipo": "municipio"
+},
+{
+"codigo": "63401",
+"nombre": "La Tebaida",
+"tipo": "municipio"
+},
+{
+"codigo": "63470",
+"nombre": "Montenegro",
+"tipo": "municipio"
+},
+{
+"codigo": "63548",
+"nombre": "Pijao",
+"tipo": "municipio"
+},
+{
+"codigo": "63594",
+"nombre": "Quimbaya",
+"tipo": "municipio"
+},
+{
+"codigo": "63690",
+"nombre": "Salento",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "66",
+"nombre": "Risaralda",
+"municipios": [
+{
+"codigo": "66045",
+"nombre": "Apía",
+"tipo": "municipio"
+},
+{
+"codigo": "66075",
+"nombre": "Balboa",
+"tipo": "municipio"
+},
+{
+"codigo": "66088",
+"nombre": "Belén de Umbría",
+"tipo": "municipio"
+},
+{
+"codigo": "66170",
+"nombre": "Dosquebradas",
+"tipo": "municipio"
+},
+{
+"codigo": "66318",
+"nombre": "Guática",
+"tipo": "municipio"
+},
+{
+"codigo": "66383",
+"nombre": "La Celia",
+"tipo": "municipio"
+},
+{
+"codigo": "66400",
+"nombre": "La Virginia",
+"tipo": "municipio"
+},
+{
+"codigo": "66440",
+"nombre": "Marsella",
+"tipo": "municipio"
+},
+{
+"codigo": "66456",
+"nombre": "Mistrató",
+"tipo": "municipio"
+},
+{
+"codigo": "66001",
+"nombre": "Pereira",
+"tipo": "municipio"
+},
+{
+"codigo": "66572",
+"nombre": "Pueblo Rico",
+"tipo": "municipio"
+},
+{
+"codigo": "66594",
+"nombre": "Quinchía",
+"tipo": "municipio"
+},
+{
+"codigo": "66682",
+"nombre": "Santa Rosa de Cabal",
+"tipo": "municipio"
+},
+{
+"codigo": "66687",
+"nombre": "Santuario",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "68",
+"nombre": "Santander",
+"municipios": [
+{
+"codigo": "68013",
+"nombre": "Aguada",
+"tipo": "municipio"
+},
+{
+"codigo": "68020",
+"nombre": "Albania",
+"tipo": "municipio"
+},
+{
+"codigo": "68051",
+"nombre": "Aratoca",
+"tipo": "municipio"
+},
+{
+"codigo": "68077",
+"nombre": "Barbosa",
+"tipo": "municipio"
+},
+{
+"codigo": "68079",
+"nombre": "Barichara",
+"tipo": "municipio"
+},
+{
+"codigo": "68081",
+"nombre": "Barrancabermeja",
+"tipo": "municipio"
+},
+{
+"codigo": "68092",
+"nombre": "Betulia",
+"tipo": "municipio"
+},
+{
+"codigo": "68101",
+"nombre": "Bolívar",
+"tipo": "municipio"
+},
+{
+"codigo": "68001",
+"nombre": "Bucaramanga",
+"tipo": "municipio"
+},
+{
+"codigo": "68121",
+"nombre": "Cabrera",
+"tipo": "municipio"
+},
+{
+"codigo": "68132",
+"nombre": "California",
+"tipo": "municipio"
+},
+{
+"codigo": "68147",
+"nombre": "Capitanejo",
+"tipo": "municipio"
+},
+{
+"codigo": "68152",
+"nombre": "Carcasí",
+"tipo": "municipio"
+},
+{
+"codigo": "68160",
+"nombre": "Cepitá",
+"tipo": "municipio"
+},
+{
+"codigo": "68162",
+"nombre": "Cerrito",
+"tipo": "municipio"
+},
+{
+"codigo": "68167",
+"nombre": "Charalá",
+"tipo": "municipio"
+},
+{
+"codigo": "68169",
+"nombre": "Charta",
+"tipo": "municipio"
+},
+{
+"codigo": "68176",
+"nombre": "Chima",
+"tipo": "municipio"
+},
+{
+"codigo": "68179",
+"nombre": "Chipatá",
+"tipo": "municipio"
+},
+{
+"codigo": "68190",
+"nombre": "Cimitarra",
+"tipo": "municipio"
+},
+{
+"codigo": "68207",
+"nombre": "Concepción",
+"tipo": "municipio"
+},
+{
+"codigo": "68209",
+"nombre": "Confines",
+"tipo": "municipio"
+},
+{
+"codigo": "68211",
+"nombre": "Contratación",
+"tipo": "municipio"
+},
+{
+"codigo": "68217",
+"nombre": "Coromoro",
+"tipo": "municipio"
+},
+{
+"codigo": "68229",
+"nombre": "Curití",
+"tipo": "municipio"
+},
+{
+"codigo": "68235",
+"nombre": "El Carmen de Chucurí",
+"tipo": "municipio"
+},
+{
+"codigo": "68245",
+"nombre": "El Guacamayo",
+"tipo": "municipio"
+},
+{
+"codigo": "68250",
+"nombre": "El Peñón",
+"tipo": "municipio"
+},
+{
+"codigo": "68255",
+"nombre": "El Playón",
+"tipo": "municipio"
+},
+{
+"codigo": "68264",
+"nombre": "Encino",
+"tipo": "municipio"
+},
+{
+"codigo": "68266",
+"nombre": "Enciso",
+"tipo": "municipio"
+},
+{
+"codigo": "68276",
+"nombre": "Floridablanca",
+"tipo": "municipio"
+},
+{
+"codigo": "68271",
+"nombre": "Florián",
+"tipo": "municipio"
+},
+{
+"codigo": "68296",
+"nombre": "Galán",
+"tipo": "municipio"
+},
+{
+"codigo": "68307",
+"nombre": "Girón",
+"tipo": "municipio"
+},
+{
+"codigo": "68318",
+"nombre": "Guaca",
+"tipo": "municipio"
+},
+{
+"codigo": "68320",
+"nombre": "Guadalupe",
+"tipo": "municipio"
+},
+{
+"codigo": "68322",
+"nombre": "Guapotá",
+"tipo": "municipio"
+},
+{
+"codigo": "68324",
+"nombre": "Guavatá",
+"tipo": "municipio"
+},
+{
+"codigo": "68298",
+"nombre": "Gámbita",
+"tipo": "municipio"
+},
+{
+"codigo": "68327",
+"nombre": "Güepsa",
+"tipo": "municipio"
+},
+{
+"codigo": "68344",
+"nombre": "Hato",
+"tipo": "municipio"
+},
+{
+"codigo": "68368",
+"nombre": "Jesús María",
+"tipo": "municipio"
+},
+{
+"codigo": "68370",
+"nombre": "Jordán",
+"tipo": "municipio"
+},
+{
+"codigo": "68377",
+"nombre": "La Belleza",
+"tipo": "municipio"
+},
+{
+"codigo": "68397",
+"nombre": "La Paz",
+"tipo": "municipio"
+},
+{
+"codigo": "68385",
+"nombre": "Landázuri",
+"tipo": "municipio"
+},
+{
+"codigo": "68406",
+"nombre": "Lebrija",
+"tipo": "municipio"
+},
+{
+"codigo": "68418",
+"nombre": "Los Santos",
+"tipo": "municipio"
+},
+{
+"codigo": "68425",
+"nombre": "Macaravita",
+"tipo": "municipio"
+},
+{
+"codigo": "68444",
+"nombre": "Matanza",
+"tipo": "municipio"
+},
+{
+"codigo": "68464",
+"nombre": "Mogotes",
+"tipo": "municipio"
+},
+{
+"codigo": "68468",
+"nombre": "Molagavita",
+"tipo": "municipio"
+},
+{
+"codigo": "68432",
+"nombre": "Málaga",
+"tipo": "municipio"
+},
+{
+"codigo": "68498",
+"nombre": "Ocamonte",
+"tipo": "municipio"
+},
+{
+"codigo": "68500",
+"nombre": "Oiba",
+"tipo": "municipio"
+},
+{
+"codigo": "68502",
+"nombre": "Onzaga",
+"tipo": "municipio"
+},
+{
+"codigo": "68522",
+"nombre": "Palmar",
+"tipo": "municipio"
+},
+{
+"codigo": "68524",
+"nombre": "Palmas del Socorro",
+"tipo": "municipio"
+},
+{
+"codigo": "68547",
+"nombre": "Piedecuesta",
+"tipo": "municipio"
+},
+{
+"codigo": "68549",
+"nombre": "Pinchote",
+"tipo": "municipio"
+},
+{
+"codigo": "68572",
+"nombre": "Puente Nacional",
+"tipo": "municipio"
+},
+{
+"codigo": "68573",
+"nombre": "Puerto Parra",
+"tipo": "municipio"
+},
+{
+"codigo": "68575",
+"nombre": "Puerto Wilches",
+"tipo": "municipio"
+},
+{
+"codigo": "68533",
+"nombre": "Páramo",
+"tipo": "municipio"
+},
+{
+"codigo": "68615",
+"nombre": "Rionegro",
+"tipo": "municipio"
+},
+{
+"codigo": "68655",
+"nombre": "Sabana de Torres",
+"tipo": "municipio"
+},
+{
+"codigo": "68669",
+"nombre": "San Andrés",
+"tipo": "municipio"
+},
+{
+"codigo": "68673",
+"nombre": "San Benito",
+"tipo": "municipio"
+},
+{
+"codigo": "68679",
+"nombre": "San Gil",
+"tipo": "municipio"
+},
+{
+"codigo": "68682",
+"nombre": "San Joaquín",
+"tipo": "municipio"
+},
+{
+"codigo": "68684",
+"nombre": "San José de Miranda",
+"tipo": "municipio"
+},
+{
+"codigo": "68686",
+"nombre": "San Miguel",
+"tipo": "municipio"
+},
+{
+"codigo": "68689",
+"nombre": "San Vicente de Chucurí",
+"tipo": "municipio"
+},
+{
+"codigo": "68705",
+"nombre": "Santa Bárbara",
+"tipo": "municipio"
+},
+{
+"codigo": "68720",
+"nombre": "Santa Helena del Opón",
+"tipo": "municipio"
+},
+{
+"codigo": "68745",
+"nombre": "Simacota",
+"tipo": "municipio"
+},
+{
+"codigo": "68755",
+"nombre": "Socorro",
+"tipo": "municipio"
+},
+{
+"codigo": "68770",
+"nombre": "Suaita",
+"tipo": "municipio"
+},
+{
+"codigo": "68773",
+"nombre": "Sucre",
+"tipo": "municipio"
+},
+{
+"codigo": "68780",
+"nombre": "Suratá",
+"tipo": "municipio"
+},
+{
+"codigo": "68820",
+"nombre": "Tona",
+"tipo": "municipio"
+},
+{
+"codigo": "68855",
+"nombre": "Valle de San José",
+"tipo": "municipio"
+},
+{
+"codigo": "68867",
+"nombre": "Vetas",
+"tipo": "municipio"
+},
+{
+"codigo": "68872",
+"nombre": "Villanueva",
+"tipo": "municipio"
+},
+{
+"codigo": "68861",
+"nombre": "Vélez",
+"tipo": "municipio"
+},
+{
+"codigo": "68895",
+"nombre": "Zapatoca",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "70",
+"nombre": "Sucre",
+"municipios": [
+{
+"codigo": "70110",
+"nombre": "Buenavista",
+"tipo": "municipio"
+},
+{
+"codigo": "70124",
+"nombre": "Caimito",
+"tipo": "municipio"
+},
+{
+"codigo": "70230",
+"nombre": "Chalán",
+"tipo": "municipio"
+},
+{
+"codigo": "70204",
+"nombre": "Colosó",
+"tipo": "municipio"
+},
+{
+"codigo": "70215",
+"nombre": "Corozal",
+"tipo": "municipio"
+},
+{
+"codigo": "70221",
+"nombre": "Coveñas",
+"tipo": "municipio"
+},
+{
+"codigo": "70233",
+"nombre": "El Roble",
+"tipo": "municipio"
+},
+{
+"codigo": "70235",
+"nombre": "Galeras",
+"tipo": "municipio"
+},
+{
+"codigo": "70265",
+"nombre": "Guaranda",
+"tipo": "municipio"
+},
+{
+"codigo": "70400",
+"nombre": "La Unión",
+"tipo": "municipio"
+},
+{
+"codigo": "70418",
+"nombre": "Los Palmitos",
+"tipo": "municipio"
+},
+{
+"codigo": "70429",
+"nombre": "Majagual",
+"tipo": "municipio"
+},
+{
+"codigo": "70473",
+"nombre": "Morroa",
+"tipo": "municipio"
+},
+{
+"codigo": "70508",
+"nombre": "Ovejas",
+"tipo": "municipio"
+},
+{
+"codigo": "70523",
+"nombre": "Palmito",
+"tipo": "municipio"
+},
+{
+"codigo": "70670",
+"nombre": "Sampués",
+"tipo": "municipio"
+},
+{
+"codigo": "70678",
+"nombre": "San Benito Abad",
+"tipo": "municipio"
+},
+{
+"codigo": "70823",
+"nombre": "San José de Toluviejo",
+"tipo": "municipio"
+},
+{
+"codigo": "70702",
+"nombre": "San Juan de Betulia",
+"tipo": "municipio"
+},
+{
+"codigo": "70742",
+"nombre": "San Luis de Sincé",
+"tipo": "municipio"
+},
+{
+"codigo": "70708",
+"nombre": "San Marcos",
+"tipo": "municipio"
+},
+{
+"codigo": "70713",
+"nombre": "San Onofre",
+"tipo": "municipio"
+},
+{
+"codigo": "70717",
+"nombre": "San Pedro",
+"tipo": "municipio"
+},
+{
+"codigo": "70820",
+"nombre": "Santiago de Tolú",
+"tipo": "municipio"
+},
+{
+"codigo": "70001",
+"nombre": "Sincelejo",
+"tipo": "municipio"
+},
+{
+"codigo": "70771",
+"nombre": "Sucre",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "73",
+"nombre": "Tolima",
+"municipios": [
+{
+"codigo": "73024",
+"nombre": "Alpujarra",
+"tipo": "municipio"
+},
+{
+"codigo": "73026",
+"nombre": "Alvarado",
+"tipo": "municipio"
+},
+{
+"codigo": "73030",
+"nombre": "Ambalema",
+"tipo": "municipio"
+},
+{
+"codigo": "73043",
+"nombre": "Anzoátegui",
+"tipo": "municipio"
+},
+{
+"codigo": "73055",
+"nombre": "Armero",
+"tipo": "municipio"
+},
+{
+"codigo": "73067",
+"nombre": "Ataco",
+"tipo": "municipio"
+},
+{
+"codigo": "73124",
+"nombre": "Cajamarca",
+"tipo": "municipio"
+},
+{
+"codigo": "73148",
+"nombre": "Carmen de Apicalá",
+"tipo": "municipio"
+},
+{
+"codigo": "73152",
+"nombre": "Casabianca",
+"tipo": "municipio"
+},
+{
+"codigo": "73168",
+"nombre": "Chaparral",
+"tipo": "municipio"
+},
+{
+"codigo": "73200",
+"nombre": "Coello",
+"tipo": "municipio"
+},
+{
+"codigo": "73217",
+"nombre": "Coyaima",
+"tipo": "municipio"
+},
+{
+"codigo": "73226",
+"nombre": "Cunday",
+"tipo": "municipio"
+},
+{
+"codigo": "73236",
+"nombre": "Dolores",
+"tipo": "municipio"
+},
+{
+"codigo": "73268",
+"nombre": "Espinal",
+"tipo": "municipio"
+},
+{
+"codigo": "73270",
+"nombre": "Falan",
+"tipo": "municipio"
+},
+{
+"codigo": "73275",
+"nombre": "Flandes",
+"tipo": "municipio"
+},
+{
+"codigo": "73283",
+"nombre": "Fresno",
+"tipo": "municipio"
+},
+{
+"codigo": "73319",
+"nombre": "Guamo",
+"tipo": "municipio"
+},
+{
+"codigo": "73347",
+"nombre": "Herveo",
+"tipo": "municipio"
+},
+{
+"codigo": "73349",
+"nombre": "Honda",
+"tipo": "municipio"
+},
+{
+"codigo": "73001",
+"nombre": "Ibagué",
+"tipo": "municipio"
+},
+{
+"codigo": "73352",
+"nombre": "Icononzo",
+"tipo": "municipio"
+},
+{
+"codigo": "73408",
+"nombre": "Lérida",
+"tipo": "municipio"
+},
+{
+"codigo": "73411",
+"nombre": "Líbano",
+"tipo": "municipio"
+},
+{
+"codigo": "73449",
+"nombre": "Melgar",
+"tipo": "municipio"
+},
+{
+"codigo": "73461",
+"nombre": "Murillo",
+"tipo": "municipio"
+},
+{
+"codigo": "73483",
+"nombre": "Natagaima",
+"tipo": "municipio"
+},
+{
+"codigo": "73504",
+"nombre": "Ortega",
+"tipo": "municipio"
+},
+{
+"codigo": "73520",
+"nombre": "Palocabildo",
+"tipo": "municipio"
+},
+{
+"codigo": "73547",
+"nombre": "Piedras",
+"tipo": "municipio"
+},
+{
+"codigo": "73555",
+"nombre": "Planadas",
+"tipo": "municipio"
+},
+{
+"codigo": "73563",
+"nombre": "Prado",
+"tipo": "municipio"
+},
+{
+"codigo": "73585",
+"nombre": "Purificación",
+"tipo": "municipio"
+},
+{
+"codigo": "73616",
+"nombre": "Rioblanco",
+"tipo": "municipio"
+},
+{
+"codigo": "73622",
+"nombre": "Roncesvalles",
+"tipo": "municipio"
+},
+{
+"codigo": "73624",
+"nombre": "Rovira",
+"tipo": "municipio"
+},
+{
+"codigo": "73671",
+"nombre": "Saldaña",
+"tipo": "municipio"
+},
+{
+"codigo": "73675",
+"nombre": "San Antonio",
+"tipo": "municipio"
+},
+{
+"codigo": "73678",
+"nombre": "San Luis",
+"tipo": "municipio"
+},
+{
+"codigo": "73443",
+"nombre": "San Sebastián de Mariquita",
+"tipo": "municipio"
+},
+{
+"codigo": "73686",
+"nombre": "Santa Isabel",
+"tipo": "municipio"
+},
+{
+"codigo": "73770",
+"nombre": "Suárez",
+"tipo": "municipio"
+},
+{
+"codigo": "73854",
+"nombre": "Valle de San Juan",
+"tipo": "municipio"
+},
+{
+"codigo": "73861",
+"nombre": "Venadillo",
+"tipo": "municipio"
+},
+{
+"codigo": "73870",
+"nombre": "Villahermosa",
+"tipo": "municipio"
+},
+{
+"codigo": "73873",
+"nombre": "Villarrica",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "76",
+"nombre": "Valle del Cauca",
+"municipios": [
+{
+"codigo": "76020",
+"nombre": "Alcalá",
+"tipo": "municipio"
+},
+{
+"codigo": "76036",
+"nombre": "Andalucía",
+"tipo": "municipio"
+},
+{
+"codigo": "76041",
+"nombre": "Ansermanuevo",
+"tipo": "municipio"
+},
+{
+"codigo": "76054",
+"nombre": "Argelia",
+"tipo": "municipio"
+},
+{
+"codigo": "76100",
+"nombre": "Bolívar",
+"tipo": "municipio"
+},
+{
+"codigo": "76109",
+"nombre": "Buenaventura",
+"tipo": "municipio"
+},
+{
+"codigo": "76113",
+"nombre": "Bugalagrande",
+"tipo": "municipio"
+},
+{
+"codigo": "76122",
+"nombre": "Caicedonia",
+"tipo": "municipio"
+},
+{
+"codigo": "76126",
+"nombre": "Calima",
+"tipo": "municipio"
+},
+{
+"codigo": "76130",
+"nombre": "Candelaria",
+"tipo": "municipio"
+},
+{
+"codigo": "76147",
+"nombre": "Cartago",
+"tipo": "municipio"
+},
+{
+"codigo": "76233",
+"nombre": "Dagua",
+"tipo": "municipio"
+},
+{
+"codigo": "76246",
+"nombre": "El Cairo",
+"tipo": "municipio"
+},
+{
+"codigo": "76248",
+"nombre": "El Cerrito",
+"tipo": "municipio"
+},
+{
+"codigo": "76250",
+"nombre": "El Dovio",
+"tipo": "municipio"
+},
+{
+"codigo": "76243",
+"nombre": "El Águila",
+"tipo": "municipio"
+},
+{
+"codigo": "76275",
+"nombre": "Florida",
+"tipo": "municipio"
+},
+{
+"codigo": "76306",
+"nombre": "Ginebra",
+"tipo": "municipio"
+},
+{
+"codigo": "76318",
+"nombre": "Guacarí",
+"tipo": "municipio"
+},
+{
+"codigo": "76111",
+"nombre": "Guadalajara de Buga",
+"tipo": "municipio"
+},
+{
+"codigo": "76364",
+"nombre": "Jamundí",
+"tipo": "municipio"
+},
+{
+"codigo": "76377",
+"nombre": "La Cumbre",
+"tipo": "municipio"
+},
+{
+"codigo": "76400",
+"nombre": "La Unión",
+"tipo": "municipio"
+},
+{
+"codigo": "76403",
+"nombre": "La Victoria",
+"tipo": "municipio"
+},
+{
+"codigo": "76497",
+"nombre": "Obando",
+"tipo": "municipio"
+},
+{
+"codigo": "76520",
+"nombre": "Palmira",
+"tipo": "municipio"
+},
+{
+"codigo": "76563",
+"nombre": "Pradera",
+"tipo": "municipio"
+},
+{
+"codigo": "76606",
+"nombre": "Restrepo",
+"tipo": "municipio"
+},
+{
+"codigo": "76616",
+"nombre": "Riofrío",
+"tipo": "municipio"
+},
+{
+"codigo": "76622",
+"nombre": "Roldanillo",
+"tipo": "municipio"
+},
+{
+"codigo": "76670",
+"nombre": "San Pedro",
+"tipo": "municipio"
+},
+{
+"codigo": "76001",
+"nombre": "Santiago de Cali",
+"tipo": "municipio"
+},
+{
+"codigo": "76736",
+"nombre": "Sevilla",
+"tipo": "municipio"
+},
+{
+"codigo": "76823",
+"nombre": "Toro",
+"tipo": "municipio"
+},
+{
+"codigo": "76828",
+"nombre": "Trujillo",
+"tipo": "municipio"
+},
+{
+"codigo": "76834",
+"nombre": "Tuluá",
+"tipo": "municipio"
+},
+{
+"codigo": "76845",
+"nombre": "Ulloa",
+"tipo": "municipio"
+},
+{
+"codigo": "76863",
+"nombre": "Versalles",
+"tipo": "municipio"
+},
+{
+"codigo": "76869",
+"nombre": "Vijes",
+"tipo": "municipio"
+},
+{
+"codigo": "76890",
+"nombre": "Yotoco",
+"tipo": "municipio"
+},
+{
+"codigo": "76892",
+"nombre": "Yumbo",
+"tipo": "municipio"
+},
+{
+"codigo": "76895",
+"nombre": "Zarzal",
+"tipo": "municipio"
+}
+]
+},
+{
+"codigo": "97",
+"nombre": "Vaupés",
+"municipios": [
+{
+"codigo": "97161",
+"nombre": "Carurú",
+"tipo": "municipio"
+},
+{
+"codigo": "97001",
+"nombre": "Mitú",
+"tipo": "municipio"
+},
+{
+"codigo": "97511",
+"nombre": "Pacoa",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "97777",
+"nombre": "Papunahua",
+"tipo": "area_no_municipalizada"
+},
+{
+"codigo": "97666",
+"nombre": "Taraira",
+"tipo": "municipio"
+},
+{
+"codigo": "97889",
+"nombre": "Yavaraté",
+"tipo": "area_no_municipalizada"
+}
+]
+},
+{
+"codigo": "99",
+"nombre": "Vichada",
+"municipios": [
+{
+"codigo": "99773",
+"nombre": "Cumaribo",
+"tipo": "municipio"
+},
+{
+"codigo": "99524",
+"nombre": "La Primavera",
+"tipo": "municipio"
+},
+{
+"codigo": "99001",
+"nombre": "Puerto Carreño",
+"tipo": "municipio"
+},
+{
+"codigo": "99624",
+"nombre": "Santa Rosalía",
+"tipo": "municipio"
+}
+]
+}
+]
+}
