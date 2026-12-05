@@ -414,6 +414,9 @@ CREATE TABLE IF NOT EXISTS `clientes` (
   `tipo_documento` ENUM('CC', 'CE', 'PAS', 'PPT') NOT NULL DEFAULT 'CC',
   `direccion` VARCHAR(120) NULL,
   `ciudad` VARCHAR(60) NULL,
+  -- 2026-12-05: lugar real segun la DIVIPOLA del DANE (src/data/divipola.json); ciudad = nombre del municipio
+  `departamento` VARCHAR(80) NULL,
+  `codigo_municipio` CHAR(5) NULL,
   `genero` VARCHAR(20) NULL,
   `acepta_datos` TINYINT(1) NOT NULL DEFAULT 0,
   `acepta_promociones` TINYINT(1) NOT NULL DEFAULT 0,
@@ -677,11 +680,40 @@ CREATE UNIQUE INDEX `nombre_usuario_UNIQUE` ON `usuarios` (`nombre_usuario` ASC)
 
 
 -- -----------------------------------------------------
+-- Table `personas_ingreso`  (2026-12-05: registro rapido en puerta, sin cuenta ni ficha de cliente)
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `personas_ingreso` (
+  `id_persona` INT(11) NOT NULL AUTO_INCREMENT,
+  `tipo_documento` ENUM('CC', 'CE', 'PAS', 'PPT') NOT NULL DEFAULT 'CC',
+  `documento` VARCHAR(15) NOT NULL,
+  `primer_nombre` VARCHAR(45) NOT NULL,
+  `primer_apellido` VARCHAR(45) NOT NULL,
+  `fecha_nacimiento` DATE NOT NULL,
+  `telefono` VARCHAR(20) NULL,
+  `acepta_datos` TINYINT(1) NOT NULL DEFAULT 0,
+  -- cliente al que pasaron sus ingresos al crear la cuenta (NULL mientras no tenga cuenta)
+  `id_cliente` INT(11) NULL,
+  `fecha_creacion` DATETIME NOT NULL,
+  PRIMARY KEY (`id_persona`),
+  CONSTRAINT `fk_personas_ingreso_clientes1`
+    FOREIGN KEY (`id_cliente`)
+    REFERENCES `clientes` (`id_cliente`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+
+CREATE UNIQUE INDEX `documento_UNIQUE` ON `personas_ingreso` (`documento` ASC);
+
+
+-- -----------------------------------------------------
 -- Table `ingresos`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `ingresos` (
   `id_ingreso` INT(11) NOT NULL AUTO_INCREMENT,
-  `id_cliente` INT(11) NOT NULL,
+  -- 2026-12-05: el ingreso es de un cliente o de una persona del registro rapido (sin cuenta);
+  -- cuando esa persona crea su cuenta o la registran como cliente, sus ingresos pasan al cliente.
+  `id_cliente` INT(11) NULL,
+  `id_persona` INT(11) NULL,
   `id_reserva` INT(11) NULL,
   `fecha` DATE NOT NULL,
   `hora` TIME NOT NULL,
@@ -698,6 +730,11 @@ CREATE TABLE IF NOT EXISTS `ingresos` (
   CONSTRAINT `fk_ingresos_clientes1`
     FOREIGN KEY (`id_cliente`)
     REFERENCES `clientes` (`id_cliente`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_ingresos_personas1`
+    FOREIGN KEY (`id_persona`)
+    REFERENCES `personas_ingreso` (`id_persona`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_ingresos_reservas1`

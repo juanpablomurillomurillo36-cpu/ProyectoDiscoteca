@@ -102,7 +102,7 @@ describe('HU-115 Asociar un cliente (FR-007)', () => {
   });
 
   test('RN-32: alcohol solo a mayores de edad', async () => {
-    const nuevo = await empleado.post('/api/v1/clientes').send({ primerNombre: 'Sin', primerApellido: 'Fecha', numeroDocumento: '1099111222', fechaNacimiento: '1990-01-01', idCategoria: 1, aceptaDatos: true });
+    const nuevo = await empleado.post('/api/v1/clientes').send({ primerNombre: 'Sin', primerApellido: 'Fecha', numeroDocumento: '1099111222', fechaNacimiento: '1990-01-01', telefono: '3009991112', correo: 'sin.fecha@correo.local', idCategoria: 1, aceptaDatos: true });
     await db.ejecutar('UPDATE clientes SET fecha_nacimiento = NULL WHERE id_cliente = ?', [nuevo.body.datos.id]);
     const res = await empleado.post('/api/v1/pedidos').send({ ubicacion: 'Barra', idEmpleado: 1, idCliente: nuevo.body.datos.id, metodoPagoPrevisto: 'efectivo', items: [{ idProducto, cantidad: 1 }] });
     expect(res.status).toBe(409);

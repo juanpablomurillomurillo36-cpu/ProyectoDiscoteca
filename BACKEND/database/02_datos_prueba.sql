@@ -633,3 +633,8 @@ INSERT INTO permiso_accion (id_permiso, id_accion)
   SELECT paquete.id_permiso, a.id_permiso FROM permisos paquete INNER JOIN permisos a
     ON (paquete.nombre_permiso = 'Consulta de permisos' AND a.nombre_permiso IN ('roles.ver', 'permisos.ver'))
     OR (paquete.nombre_permiso = 'Cajero de barra' AND a.nombre_permiso IN ('ventas.crear', 'ventas.ver', 'productos.ver', 'pedidos.ver'));
+
+-- 2026-12-05 Ciudades de los clientes semilla con su municipio DIVIPOLA (codigo DANE).
+UPDATE clientes SET ciudad = 'Medellín', departamento = 'Antioquia', codigo_municipio = '05001' WHERE ciudad IN ('Medellin', 'Medellín');
+UPDATE clientes SET ciudad = 'Envigado', departamento = 'Antioquia', codigo_municipio = '05266' WHERE ciudad = 'Envigado';
+UPDATE clientes SET ciudad = 'Sabaneta', departamento = 'Antioquia', codigo_municipio = '05631' WHERE ciudad = 'Sabaneta';

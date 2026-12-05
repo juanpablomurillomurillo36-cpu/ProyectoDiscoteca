@@ -11,6 +11,7 @@
  * Indicador de desempeno (spec 020)
  */
 
+const crypto = require('node:crypto');
 const bcrypt = require('bcryptjs');
 const db = require('../config/database');
 const { Cliente } = require('../models/Cliente');
@@ -21,6 +22,7 @@ const accesoService = require('./acceso.service');
 const categoriaService = require('./categoriaCliente.service');
 const codigoQRService = require('./codigoQR.service');
 const notificador = require('../utils/notificador');
+const ubicaciones = require('../utils/ubicaciones');
 const formato = require('../utils/formato');
 const fechas = require('../utils/fechas');
 const AppError = require('../utils/AppError');
@@ -51,6 +53,8 @@ class ClienteService {
     }
     if (typeof datos.correo === 'string') datos.correo = datos.correo.toLowerCase();
     if (typeof datos.tipoDocumento === 'string') datos.tipoDocumento = datos.tipoDocumento.toUpperCase();
+    // 2026-12-05: la ciudad ya no se escribe; se rechaza para que se elija el municipio de la lista.
+    if (campos.includes('codigoMunicipio') && datosCrudos && Object.hasOwn(datosCrudos, 'ciudad')) datos.ciudad = datosCrudos.ciudad;
     return datos;
   }
 
@@ -68,9 +72,13 @@ class ClienteService {
       if (!e.tieneError('fechaNacimiento') && !Cliente.esMayorDeEdad(datos.fechaNacimiento)) e.agregar('fechaNacimiento', MENSAJES.CLIENTE.MENOR_DE_EDAD);
     }
     if (hay('correo')) e.exigirEmail('correo', datos.correo, { requerido: exigirCorreo, maximo: 100 });
-    if (hay('telefono')) e.exigirTexto('telefono', datos.telefono, { requerido: false, patron: R.PATRON_TELEFONO, ejemplo: '10 digitos' });
+    // 2026-12-05: el telefono es obligatorio (al crear y no se puede borrar al actualizar).
+    if (hay('telefono')) e.exigirTexto('telefono', datos.telefono, { patron: R.PATRON_TELEFONO, ejemplo: '10 digitos' });
     if (hay('direccion')) e.exigirTexto('direccion', datos.direccion, { requerido: false, maximo: 120 });
-    if (hay('ciudad')) e.exigirTexto('ciudad', datos.ciudad, { requerido: false, maximo: 60 });
+    if (Object.hasOwn(datos, 'ciudad')) e.agregar('ciudad', MENSAJES.CLIENTE.CIUDAD_DE_LISTA);
+    if (Object.hasOwn(datos, 'codigoMunicipio') && datos.codigoMunicipio !== null && datos.codigoMunicipio !== '' && ubicaciones.municipio(datos.codigoMunicipio) === null) {
+      e.agregar('codigoMunicipio', MENSAJES.CLIENTE.CIUDAD_DE_LISTA);
+    }
     if (hay('genero')) e.exigirTexto('genero', datos.genero, { requerido: false, maximo: 20 });
     if (hay('aceptaPromociones')) e.exigirBooleano('aceptaPromociones', datos.aceptaPromociones, { requerido: false });
   }
@@ -114,7 +122,7 @@ class ClienteService {
     const f = cliente.aFilaBaseDatos();
     const columnas = [
       'tipo_documento', 'documento', 'primer_nombre', 'segundo_nombre', 'primer_apellido', 'segundo_apellido', 'fecha_nacimiento',
-      'email', 'telefono', 'direccion', 'ciudad', 'genero', 'id_categoria_cliente', 'acepta_promociones', 'id_usuario', 'fecha_actualizacion'
+      'email', 'telefono', 'direccion', 'ciudad', 'departamento', 'codigo_municipio', 'genero', 'id_categoria_cliente', 'acepta_promociones', 'id_usuario', 'fecha_actualizacion'
     ];
     await conexion.execute(`UPDATE clientes SET ${columnas.map((c) => `${c} = ?`).join(', ')} WHERE id_cliente = ?`, [
       ...columnas.map((c) => f[c]),
@@ -155,12 +163,61 @@ class ClienteService {
     return `${base}${Date.now() % 100000}`;
   }
 
+  /**
+   * 2026-12-05: los ingresos que la persona hizo con el registro rapido en puerta (mismo
+   * documento, sin cuenta) pasan al cliente. Corre en la transaccion que crea al cliente.
+   * @returns {Promise<number>} ingresos vinculados
+   */
+  async #vincularIngresosDePuerta(conexion, cliente) {
+    const [personas] = await conexion.execute('SELECT id_persona FROM personas_ingreso WHERE documento = ? AND id_cliente IS NULL FOR UPDATE', [cliente.numeroDocumento]);
+    if (personas.length === 0) return 0;
+    const idPersona = personas[0].id_persona;
+    const [r] = await conexion.execute('UPDATE ingresos SET id_cliente = ? WHERE id_persona = ? AND id_cliente IS NULL', [cliente.id, idPersona]);
+    await conexion.execute('UPDATE personas_ingreso SET id_cliente = ? WHERE id_persona = ?', [cliente.id, idPersona]);
+    return r.affectedRows;
+  }
+
+  /** Contrasena temporal que cumple la politica (mayuscula, minuscula, numero y simbolo). */
+  #contrasenaTemporal() {
+    const elegir = (texto) => texto[crypto.randomInt(texto.length)];
+    const base = [elegir('ABCDEFGHJKLMNPQRSTUVWXYZ'), elegir('abcdefghijkmnpqrstuvwxyz'), elegir('23456789'), elegir('*#$%&!?')];
+    while (base.length < 12) base.push(elegir('ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'));
+    for (let i = base.length - 1; i > 0; i -= 1) {
+      const j = crypto.randomInt(i + 1);
+      [base[i], base[j]] = [base[j], base[i]];
+    }
+    return base.join('');
+  }
+
+  /** Usuario con rol Cliente para la ficha (lo usan crear y el registro en linea). */
+  async #crearCuenta(conexion, datos, hash) {
+    const rol = await db.obtenerUno("SELECT id_rol FROM roles WHERE nombre_rol = ? AND estado = 'activo'", [ROLES_SISTEMA.CLIENTE]);
+    const cuenta = Usuario.desdeJSON({
+      idRol: rol.id_rol,
+      nombreUsuario: await this.#nombreUsuarioLibre(conexion, datos.correo),
+      primerNombre: datos.primerNombre,
+      segundoNombre: datos.segundoNombre,
+      primerApellido: datos.primerApellido,
+      segundoApellido: datos.segundoApellido,
+      correo: datos.correo,
+      telefono: datos.telefono,
+      estado: ESTADO.ACTIVO
+    });
+    cuenta.contrasenaHash = hash;
+    await usuarioService.insertarFila(conexion, cuenta);
+    return cuenta;
+  }
+
   // ---------------------------------------------------------------- publicos
-  /** HU-42 · FR-005..FR-007 */
+  /**
+   * HU-42 · FR-005..FR-007. 2026-12-05: registrar un cliente crea tambien su cuenta (rol Cliente)
+   * con una contrasena temporal que se envia a su correo junto con el usuario; sus ingresos del
+   * registro rapido (mismo documento) pasan a el.
+   */
   async crear(datosCrudos, autor) {
     const datos = this.#normalizar(datosCrudos, [...Cliente.CAMPOS_EDITABLES, 'aceptaDatos']);
     const e = new ColectorErrores();
-    this.#validar(e, datos, { creando: true });
+    this.#validar(e, datos, { creando: true, exigirCorreo: true });
     e.exigirId('idCategoria', datos.idCategoria);
     this.#exigirAutorizacion(e, datosCrudos?.aceptaDatos);
     e.lanzarSiHay('No se pudo registrar el cliente porque hay datos invalidos.');
@@ -169,13 +226,25 @@ class ClienteService {
     await this.#verificarDocumento(datos.numeroDocumento);
     await this.#verificarCorreo(datos.correo);
 
+    const contrasena = this.#contrasenaTemporal();
+    const hash = await bcrypt.hash(contrasena, REGLAS_USUARIO.COSTO_BCRYPT);
     const cliente = Cliente.desdeJSON({ ...datos, aceptaDatos: true, aceptaPromociones: datos.aceptaPromociones === true });
-    await db.conTransaccion(async (conexion) => {
+    const { cuenta, ingresosVinculados } = await db.conTransaccion(async (conexion) => {
+      const nueva = await this.#crearCuenta(conexion, datos, hash);
+      cliente.idUsuario = nueva.id;
       await this.#insertar(conexion, cliente);
       const qr = await codigoQRService.generar(conexion, cliente.id);
-      await this.#bitacora(conexion, autor.id, BITACORA.CREAR, cliente.id, null, { ...cliente.aInstantanea(), qr: qr.id });
+      const vinculados = await this.#vincularIngresosDePuerta(conexion, cliente);
+      await this.#bitacora(conexion, autor.id, BITACORA.CREAR, cliente.id, null, { ...cliente.aInstantanea(), qr: qr.id, idUsuario: nueva.id, ingresosVinculados: vinculados });
+      return { cuenta: nueva, ingresosVinculados: vinculados };
     });
-    return this.obtenerDetalle(cliente.id);
+
+    await notificador.enviar({
+      para: [datos.correo],
+      asunto: MENSAJES.CLIENTE.CORREO_CUENTA_ASUNTO,
+      texto: MENSAJES.CLIENTE.CORREO_CUENTA_TEXTO(datos.primerNombre, cuenta.nombreUsuario, contrasena)
+    });
+    return { ...(await this.obtenerDetalle(cliente.id)), cuenta: { usuario: cuenta.nombreUsuario, correoEnviadoA: datos.correo }, ingresosVinculados };
   }
 
   /** HU-43 · FR-008: ?q (nombre, documento, id o correo), ?categoria, ?vip, ?estado, ?sort */
@@ -384,25 +453,11 @@ class ClienteService {
     if (ficha !== null && !ficha.estaActivo()) throw AppError.reglaNegocio(MENSAJES.CLIENTE.INACTIVO);
     await this.#verificarCorreo(datos.correo, { idCliente: ficha?.id ?? 0 });
 
-    const rol = await db.obtenerUno("SELECT id_rol FROM roles WHERE nombre_rol = ? AND estado = 'activo'", [ROLES_SISTEMA.CLIENTE]);
     const categoria = ficha === null ? await categoriaService.porDefecto() : null;
     const hash = await bcrypt.hash(datosCrudos.contrasena, REGLAS_USUARIO.COSTO_BCRYPT);
-    const ahora = fechas.ahoraMySQL();
 
     const { cliente, qr, idUsuario } = await db.conTransaccion(async (conexion) => {
-      const cuenta = Usuario.desdeJSON({
-        idRol: rol.id_rol,
-        nombreUsuario: await this.#nombreUsuarioLibre(conexion, datos.correo),
-        primerNombre: datos.primerNombre,
-        segundoNombre: datos.segundoNombre,
-        primerApellido: datos.primerApellido,
-        segundoApellido: datos.segundoApellido,
-        correo: datos.correo,
-        telefono: datos.telefono,
-        estado: ESTADO.ACTIVO
-      });
-      cuenta.contrasenaHash = hash;
-      await usuarioService.insertarFila(conexion, cuenta);
+      const cuenta = await this.#crearCuenta(conexion, datos, hash);
       const idUsuarioNuevo = cuenta.id;
 
       let c;
@@ -412,7 +467,7 @@ class ClienteService {
         c = await this.#obtenerParaEditar(conexion, ficha.id);
         const anterior = c.aInstantanea();
         c.idUsuario = idUsuarioNuevo;
-        for (const campo of ['correo', 'telefono', 'direccion', 'ciudad', 'genero', 'aceptaPromociones']) {
+        for (const campo of ['correo', 'telefono', 'direccion', 'codigoMunicipio', 'genero', 'aceptaPromociones']) {
           if (Object.hasOwn(datos, campo) && datos[campo] !== undefined) c[campo] = datos[campo];
         }
         c.marcarActualizado();
@@ -428,6 +483,7 @@ class ClienteService {
         codigo = await codigoQRService.generar(conexion, c.id);
         await this.#bitacora(conexion, idUsuarioNuevo, BITACORA.REGISTRO_EN_LINEA, c.id, null, c.aInstantanea());
       }
+      await this.#vincularIngresosDePuerta(conexion, c);
       await accesoService.registrar({ idUsuario: idUsuarioNuevo, usuarioIngresado: datos.correo, tipoAccion: 'registro', exitoso: true, contexto: { ip: contexto.ip ?? null, tipoDispositivo: null } }, conexion);
       return { cliente: c, qr: codigo, idUsuario: idUsuarioNuevo };
     });

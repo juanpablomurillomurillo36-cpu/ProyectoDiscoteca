@@ -18,6 +18,7 @@
  *   estado                           estado            (RN-13)
  */
 
+const ubicaciones = require('../utils/ubicaciones');
 const fechas = require('../utils/fechas');
 const { ESTADO, REGLAS_CLIENTE } = require('../utils/constants');
 
@@ -35,6 +36,8 @@ class Cliente {
   #telefono;
   #direccion;
   #ciudad;
+  #departamento;
+  #codigoMunicipio;
   #genero;
   #idCategoria;
   #nombreCategoria;
@@ -60,6 +63,8 @@ class Cliente {
     this.#telefono = datos.telefono ?? null;
     this.#direccion = datos.direccion ?? null;
     this.#ciudad = datos.ciudad ?? null;
+    this.#departamento = datos.departamento ?? null;
+    this.#codigoMunicipio = datos.codigoMunicipio ?? null;
     this.#genero = datos.genero ?? null;
     this.#idCategoria = datos.idCategoria === undefined || datos.idCategoria === null ? null : Number(datos.idCategoria);
     this.#nombreCategoria = datos.nombreCategoria ?? null;
@@ -84,14 +89,14 @@ class Cliente {
     'correo',
     'telefono',
     'direccion',
-    'ciudad',
+    'codigoMunicipio',
     'genero',
     'idCategoria',
     'aceptaPromociones'
   ]);
 
   /** Campos que el propio cliente puede modificar (HU-48 / FR-014). */
-  static CAMPOS_PERFIL = Object.freeze(['direccion', 'telefono', 'correo', 'ciudad', 'genero', 'aceptaPromociones']);
+  static CAMPOS_PERFIL = Object.freeze(['direccion', 'telefono', 'correo', 'codigoMunicipio', 'genero', 'aceptaPromociones']);
 
   get id() {
     return this.#id;
@@ -201,6 +206,22 @@ class Cliente {
     this.#ciudad = valor;
   }
 
+  get departamento() {
+    return this.#departamento;
+  }
+
+  get codigoMunicipio() {
+    return this.#codigoMunicipio;
+  }
+
+  /** 2026-12-05: el lugar se elige de la DIVIPOLA; ciudad y departamento salen del codigo DANE. */
+  set codigoMunicipio(codigo) {
+    const lugar = codigo ? ubicaciones.municipio(codigo) : null;
+    this.#codigoMunicipio = lugar ? lugar.codigo : null;
+    this.#ciudad = lugar ? lugar.nombre : null;
+    this.#departamento = lugar ? lugar.departamento.nombre : null;
+  }
+
   get genero() {
     return this.#genero;
   }
@@ -304,6 +325,8 @@ class Cliente {
       telefono: fila.telefono,
       direccion: fila.direccion,
       ciudad: fila.ciudad,
+      departamento: fila.departamento ?? null,
+      codigoMunicipio: fila.codigo_municipio ?? null,
       genero: fila.genero,
       idCategoria: fila.id_categoria_cliente,
       nombreCategoria: fila.nombre_categoria ?? null,
@@ -318,7 +341,9 @@ class Cliente {
   }
 
   static desdeJSON(datos = {}) {
-    return new Cliente({ ...datos, id: null, esVip: false, saldoPuntos: 0, estado: ESTADO.ACTIVO, fechaCreacion: new Date() });
+    const cliente = new Cliente({ ...datos, id: null, esVip: false, saldoPuntos: 0, estado: ESTADO.ACTIVO, fechaCreacion: new Date() });
+    if (datos.codigoMunicipio) cliente.codigoMunicipio = datos.codigoMunicipio;
+    return cliente;
   }
 
   aFilaBaseDatos() {
@@ -335,6 +360,8 @@ class Cliente {
       telefono: this.#telefono,
       direccion: this.#direccion,
       ciudad: this.#ciudad,
+      departamento: this.#departamento,
+      codigo_municipio: this.#codigoMunicipio,
       genero: this.#genero,
       id_categoria_cliente: this.#idCategoria,
       es_vip: this.#esVip ? 1 : 0,
@@ -364,6 +391,8 @@ class Cliente {
       telefono: this.#telefono,
       direccion: this.#direccion,
       ciudad: this.#ciudad,
+      departamento: this.#departamento,
+      codigoMunicipio: this.#codigoMunicipio,
       genero: this.#genero,
       categoria: { id: this.#idCategoria, nombre: this.#nombreCategoria },
       esVip: this.#esVip,
