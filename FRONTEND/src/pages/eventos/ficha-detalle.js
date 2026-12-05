@@ -64,7 +64,11 @@ main.querySelector('[data-transiciones]').addEventListener('click', (e) => {
     peligro: estado === 'cancelado',
     pedirMotivo: true,
     etiquetaMotivo: 'Nota (opcional)',
-    accion: (nota) => fichasTecnicas.cambiarEstado(id, nota ? { estado, nota } : { estado }),
+    // Cancelar es DELETE /fichas-tecnicas/:id (con la nota, si la hay).
+    accion: (nota) =>
+      estado === 'cancelado'
+        ? fichasTecnicas.eliminar(id, nota ? { nota } : undefined).then(() => ({ mensaje: 'Ficha técnica cancelada.' }))
+        : fichasTecnicas.cambiarEstado(id, nota ? { estado, nota } : { estado }),
     alTerminar: () => bloque.recargar()
   });
 });

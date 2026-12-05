@@ -19,8 +19,9 @@
         <div class="organismo-encabezado__textos">
           <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Mi espacio / <span aria-current="page">Mis pedidos</span></nav>
           <h1 class="atomo-titulo--pagina">Mis pedidos</h1>
-          <p class="atomo-texto--secundario">Pedidos de bebidas y servicios asociados a sus reservas, con su estado de preparación.</p>
+          <p class="atomo-texto--secundario">Pida con anticipación bebidas y servicios para su reserva confirmada y siga su estado de preparación.</p>
         </div>
+        <div class="organismo-encabezado__acciones"><button class="atomo-boton atomo-boton--primario" type="button" data-nuevo><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo pre-pedido</button></div>
       </div>
       <section class="organismo-tabla" id="tabla-mis-pedidos" aria-labelledby="mpd-titulo">
         <h2 class="atomo-solo-lectores" id="mpd-titulo">Mis pedidos</h2>
@@ -28,7 +29,7 @@
           <div class="organismo-tabla__filtro"><label class="atomo-etiqueta" for="mpd-estado">Estado</label><select class="atomo-campo" id="mpd-estado" name="estado"><option value="">Todos</option><option value="pendiente_confirmacion">Pendiente de confirmación</option><option value="en_preparacion">En preparación</option><option value="entregado">Entregado</option><option value="pagado">Pagado</option><option value="cancelado">Cancelado</option></select></div>
         </form>
         <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla">
-          <thead><tr><th scope="col">Pedido</th><th scope="col">Fecha</th><th scope="col">Ubicación</th><th scope="col">Productos</th><th scope="col" class="organismo-tabla__numero">Total</th><th scope="col">Estado</th></tr></thead>
+          <thead><tr><th scope="col">Pedido</th><th scope="col">Fecha</th><th scope="col">Ubicación</th><th scope="col">Productos</th><th scope="col" class="organismo-tabla__numero">Total</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
           <tbody data-lista><template><tr>
             <td><span class="atomo-dato--codigo" data-campo="numero"></span><span class="organismo-tabla__secundario">Pago previsto: <span data-campo="metodoPagoPrevisto" data-formato="legible"></span></span></td>
             <td data-campo="fechaHora" data-formato="fechaHora"></td>
@@ -36,6 +37,10 @@
             <td data-campo="itemsTexto"></td>
             <td class="organismo-tabla__numero" data-campo="total" data-formato="moneda"></td>
             <td><span class="atomo-insignia" data-insignia="estado"></span><span class="organismo-tabla__secundario" data-mostrar-si="fechaEntrega">Entregado <span data-campo="fechaEntrega" data-formato="hora"></span></span></td>
+            <td class="organismo-tabla__acciones">
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="ver" data-etiqueta="Ver el pedido {numero}">Ver</button>
+              <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-mostrar-si="estado=pendiente_confirmacion" data-etiqueta="Editar el pedido {numero}">Editar</button>
+            </td>
           </tr></template></tbody>
         </table></div>
         <div data-parcial="estado-carga"></div>
@@ -43,6 +48,63 @@
       </section>
     </main>
   </div>
+  <!-- Pre-pedido (HU-117: POST /clientes/me/pedidos) y su modificación (HU-119: PUT /clientes/me/pedidos/:id). -->
+  <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-prepedido" aria-labelledby="dialogo-prepedido-titulo">
+    <form class="organismo-modal__caja organismo-formulario" novalidate>
+      <div class="organismo-modal__cabecera">
+        <h2 class="atomo-titulo--seccion" id="dialogo-prepedido-titulo" data-titulo-dialogo>Nuevo pre-pedido</h2>
+        <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button>
+      </div>
+      <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
+      <div class="organismo-formulario__rejilla">
+        <div class="molecula-campo" data-solo-crear><label class="atomo-etiqueta atomo-etiqueta--requerida" for="pp-reserva">Reserva confirmada</label><select class="atomo-campo" id="pp-reserva" name="idReserva" data-tipo="entero" required><option value="">Seleccione…</option><template><option></option></template></select><p class="molecula-campo__error" hidden></p></div>
+        <div class="molecula-campo"><label class="atomo-etiqueta atomo-etiqueta--requerida" for="pp-pago">Pago previsto</label><select class="atomo-campo" id="pp-pago" name="metodoPagoPrevisto" required><option value="">Seleccione…</option><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option><option value="mixto">Mixto</option></select><p class="molecula-campo__error" hidden></p></div>
+      </div>
+      <fieldset class="organismo-lineas" data-lineas-raiz data-ignorar>
+        <legend class="atomo-titulo--menor">Productos y servicios</legend>
+        <div class="organismo-tabla__desplazable">
+          <table class="organismo-tabla__tabla organismo-lineas__tabla">
+            <thead><tr><th scope="col">Ítem</th><th scope="col">Cantidad</th><th scope="col" class="organismo-tabla__numero">Subtotal</th><th scope="col"><span class="atomo-solo-lectores">Quitar</span></th></tr></thead>
+            <tbody data-lineas><template><tr class="organismo-lineas__linea">
+              <td><select class="atomo-campo atomo-campo--chico" data-campo-linea="clave" aria-label="Producto o servicio" required><option value="">Seleccione…</option><template><option></option></template></select></td>
+              <td><input class="atomo-campo atomo-campo--chico" data-campo-linea="cantidad" data-tipo="entero" type="number" min="1" max="200" step="1" value="1" aria-label="Cantidad" required></td>
+              <td class="organismo-tabla__numero" data-subtotal>$ 0</td>
+              <td class="organismo-tabla__acciones"><button class="atomo-boton atomo-boton--icono atomo-boton--fantasma" type="button" data-quitar-linea aria-label="Quitar ítem"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-trash"></use></svg></button></td>
+            </tr></template></tbody>
+            <tfoot><tr><th scope="row" colspan="2">Total estimado</th><td class="organismo-tabla__numero atomo-dato--fuerte" data-total>$ 0</td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <p class="molecula-campo__error" data-error-lineas hidden></p>
+        <button class="atomo-boton atomo-boton--secundario atomo-boton--chico" type="button" data-agregar-linea><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Agregar ítem</button>
+      </fieldset>
+      <p class="atomo-texto--secundario">Recibirá un correo de confirmación. Puede modificarlo mientras esté pendiente de confirmación.</p>
+      <div class="organismo-formulario__acciones">
+        <button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button>
+        <button class="atomo-boton atomo-boton--primario" type="submit">Guardar pedido</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Detalle de un pedido propio (GET /clientes/me/pedidos/:id). -->
+  <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-mi-pedido" aria-labelledby="dialogo-mi-pedido-titulo">
+    <div class="organismo-modal__caja">
+      <div class="organismo-modal__cabecera">
+        <h2 class="atomo-titulo--seccion" id="dialogo-mi-pedido-titulo">Pedido <span data-campo="numero"></span></h2>
+        <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button>
+      </div>
+      <dl class="molecula-detalle">
+        <div class="molecula-detalle__fila"><dt>Estado</dt><dd><span class="atomo-insignia" data-insignia="estado"></span></dd></div>
+        <div class="molecula-detalle__fila"><dt>Fecha</dt><dd data-campo="fechaHora" data-formato="fechaHora"></dd></div>
+        <div class="molecula-detalle__fila"><dt>Ubicación</dt><dd data-campo="ubicacion"></dd></div>
+        <div class="molecula-detalle__fila"><dt>Pago previsto</dt><dd data-campo="metodoPagoPrevisto" data-formato="legible"></dd></div>
+      </dl>
+      <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+        <thead><tr><th scope="col">Ítem</th><th scope="col" class="organismo-tabla__numero">Cantidad</th><th scope="col" class="organismo-tabla__numero">Precio</th><th scope="col" class="organismo-tabla__numero">Subtotal</th></tr></thead>
+        <tbody data-lista="items"><template><tr><td data-campo="nombre"></td><td class="organismo-tabla__numero" data-campo="cantidad"></td><td class="organismo-tabla__numero" data-campo="precioUnitario" data-formato="moneda"></td><td class="organismo-tabla__numero" data-campo="subtotal" data-formato="moneda"></td></tr></template></tbody>
+        <tfoot><tr><th scope="row" colspan="3">Total</th><td class="organismo-tabla__numero atomo-dato--fuerte" data-campo="total" data-formato="moneda"></td></tr></tfoot>
+      </table></div>
+    </div>
+  </dialog>
   <div data-parcial="modal-confirmacion"></div>
   <div data-parcial="notificacion"></div>
 </body>

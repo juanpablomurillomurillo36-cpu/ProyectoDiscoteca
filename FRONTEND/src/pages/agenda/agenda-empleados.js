@@ -27,6 +27,7 @@ const tabla = new TablaDatos(raiz, {
 // El filtro "Fecha" no aplica a la vista "Todas".
 const alternarFecha = () => { filtros.elements.fecha.disabled = filtros.elements.vista.value === 'lista'; };
 filtros.elements.vista.addEventListener('change', alternarFecha);
+alternarFecha();
 
 if (sesion.tienePermiso('agenda_empleados.todas') && sesion.tienePermiso('empleados.ver')) {
   listarTodo(empleados.listar, { estado: 'activo' })
@@ -70,5 +71,17 @@ const transicion = (estado, verbo) => (a) =>
     alTerminar: () => tabla.recargar()
   });
 
-tabla.alAccion({ editar: (a) => dialogo.editar({ ...a, inicio: a.inicio?.slice(0, 16), fin: a.fin?.slice(0, 16) }), completar: transicion('completada', 'Completar'), cancelar: transicion('cancelada', 'Cancelar') });
+// Editar abre la actividad vigente del servidor (GET /agenda-empleados/:id).
+async function editar(fila, boton) {
+  boton.disabled = true;
+  try {
+    const { datos: a } = await agendaEmpleados.obtener(fila.id);
+    dialogo.editar({ ...a, inicio: a.inicio?.slice(0, 16), fin: a.fin?.slice(0, 16) });
+  } catch (error) {
+    notificar(error.mensajeUsuario ?? error.message, 'error');
+  } finally {
+    boton.disabled = false;
+  }
+}
+tabla.alAccion({ editar, completar: transicion('completada', 'Completar'), cancelar: transicion('cancelada', 'Cancelar') });
 if (!parametroUrl('empleado') || !sesion.tienePermiso('agenda_empleados.todas')) tabla.recargar();

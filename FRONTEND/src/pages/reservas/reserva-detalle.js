@@ -14,7 +14,9 @@ let reserva = null;
 const bloque = bloqueDeDatos({
   estado: estadoDe(main),
   contenido: main.querySelector('[data-contenido]'),
-  cargar: () => reservas.obtener(id),
+  // Encabezado (GET /reservas/:id) y líneas (GET /reservas/:id/detalles) en paralelo.
+  cargar: () =>
+    Promise.all([reservas.obtener(id), reservas.detalles(id)]).then(([registro, lineas]) => ({ ...registro, datos: { ...registro.datos, servicios: lineas.datos } })),
   pintar: ({ datos }) => {
     reserva = datos;
     rellenar(main, datos);
