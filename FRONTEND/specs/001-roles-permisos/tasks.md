@@ -30,3 +30,11 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T001-013 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T001-014 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T001-015 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T001-016 Organismo `selector-acciones` (fieldset con grupos `<details>` por módulo, búsqueda, *Todas / Ninguna* y total marcado).
+- [X] T001-017 Permisos: diálogo de paquete con el selector, filtro y columna de tipo, «Editar» para paquetes (`PUT /permisos/:id`).
+- [X] T001-018 Roles: «Permisos iniciales» con el selector de acciones.
+- [X] T001-019 Formulario: los errores de un grupo de casillas (RadioNodeList) van al aviso del formulario.
+- [X] T001-020 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.
