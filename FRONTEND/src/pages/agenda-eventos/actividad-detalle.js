@@ -36,8 +36,14 @@ const bloque = bloqueDeDatos({
   estado: estadoDe(main),
   contenido: main.querySelector('[data-contenido]'),
   cargar: async () => {
-    const [r, notif, [opcionesEmpleados, opcionesServicios]] = await Promise.all([agendaEventos.obtener(id), agendaEventos.notificaciones(id).catch(() => ({ datos: [] })), opciones]);
-    return { ...r, datos: { ...r.datos, notificaciones: notif.datos ?? [], opcionesEmpleados, opcionesServicios } };
+    // Actividad, sus servicios asignados (GET /agenda-eventos/:id/servicios) y sus notificaciones.
+    const [r, asignados, notif, [opcionesEmpleados, opcionesServicios]] = await Promise.all([
+      agendaEventos.obtener(id),
+      agendaEventos.servicios(id),
+      agendaEventos.notificaciones(id).catch(() => ({ datos: [] })),
+      opciones
+    ]);
+    return { ...r, datos: { ...r.datos, servicios: asignados.datos, notificaciones: notif.datos ?? [], opcionesEmpleados, opcionesServicios } };
   },
   pintar: ({ datos }) => {
     actividad = datos;

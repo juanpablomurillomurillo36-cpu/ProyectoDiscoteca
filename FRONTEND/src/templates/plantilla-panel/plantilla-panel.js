@@ -52,6 +52,11 @@ export async function montarPanel({ permiso, titulo } = {}) {
   if (permiso && !permiso.split('|').some((p) => sesion.tienePermiso(p))) {
     return irA(RUTAS.accesoDenegado, { pagina: volver });
   }
+  // El cliente usa solo su portal: las pantallas del personal le quedan cerradas aunque
+  // comparta algún permiso de lectura (p. ej. el catálogo para su pre-pedido).
+  if (permiso && esRolCliente(usuario) && !location.pathname.includes('/pages/cliente/')) {
+    return irA(RUTAS.accesoDenegado, { pagina: volver });
+  }
 
   definirVerificadorPermisos((p) => sesion.tienePermiso(p));
   aplicarPermisos(document.body);

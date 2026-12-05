@@ -32,7 +32,21 @@ const perfil = bloqueDeDatos({
     pintarComandos(datos.comandos ?? []);
   }
 });
-panelPerfil.querySelector('[data-refrescar]').addEventListener('click', () => perfil.recargar());
+// "Consultar en vivo": estado de la conexión sin caché (GET /telegram/estado?fresco=true).
+// Solo actualiza las tarjetas (bot, recepción, latencia) y los botones de pausa; no toca el formulario.
+panelPerfil.querySelector('[data-refrescar]').addEventListener('click', async ({ currentTarget: boton }) => {
+  boton.disabled = true;
+  try {
+    const { datos, mensaje } = await telegram.estado(true);
+    rellenar(panelPerfil.querySelector('.plantilla-contenido__indicadores'), datos);
+    rellenar(boton.parentElement, datos);
+    notificar(mensaje, 'info');
+  } catch (error) {
+    notificar(error.mensajeUsuario ?? error.message, 'error');
+  } finally {
+    boton.disabled = false;
+  }
+});
 conectarFormulario(formPerfil, {
   enviar: (datos) => telegram.actualizarPerfil(datos),
   alExito: ({ datos }) => datos && rellenar(panelPerfil, datos)

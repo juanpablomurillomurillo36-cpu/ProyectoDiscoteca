@@ -21,7 +21,9 @@ let compra = null;
 const bloque = bloqueDeDatos({
   estado: estadoDe(main),
   contenido: main.querySelector('[data-contenido]'),
-  cargar: () => compras.obtener(id),
+  // Encabezado (GET /compras/:id) y líneas (GET /compras/:id/detalles) en paralelo.
+  cargar: () =>
+    Promise.all([compras.obtener(id), compras.detalles(id)]).then(([registro, lineas]) => ({ ...registro, datos: { ...registro.datos, productos: lineas.datos } })),
   pintar: ({ datos }) => {
     compra = datos;
     rellenar(main, datos);

@@ -208,5 +208,6 @@ Sin tablas ni columnas nuevas: los indicadores son consultas de solo lectura sob
 | Fecha | Spec | Cambio | Justificación |
 |---|---|---|---|
 | 2026-12-04 | 022-administracion-telegram | Permiso `telegram.administrar` (módulo `telegram`, solo Administrador) | FR-009, RNF-SEG-04 |
+| 2026-12-05 | 016 / 015 (datos de prueba) | El rol Cliente recibe `productos.ver` y `servicios.ver` (solo lectura) | HU-117, HU-119 y HU-110: el cliente arma su pre-pedido y elige los servicios de su fiesta desde el catálogo |
 
 Sin tablas ni columnas nuevas: el perfil del bot vive en Telegram; los vínculos y envíos reutilizan `vinculos_telegram` y `envios` (018).
