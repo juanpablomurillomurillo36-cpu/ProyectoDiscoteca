@@ -37,3 +37,10 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T013-020 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T013-021 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T013-022 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T013-023 Búsqueda automática de espacios en Mis reservas y en el formulario del personal.
+- [X] T013-024 Texto de cada espacio con consumo mínimo y valor de la reserva.
+- [X] T013-025 Espacios: columna y campo del valor de la reserva.
+- [X] T013-026 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.
