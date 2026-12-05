@@ -1,6 +1,6 @@
 # Especificación de interfaz: Agenda de eventos
 
-**Rama**: `015-agenda-eventos` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada
+**Rama**: `015-agenda-eventos` (frontend) · **Creada**: 2026-12-04 · **Estado**: Implementada · actualizada 2026-12-05
 **Spec del backend**: [`specs/015-agenda-eventos/spec.md`](../../../specs/015-agenda-eventos/spec.md) (fuente de las historias, reglas y contratos)
 **Constitución**: `.specify/memory/constitution.md` v2.2.0 (Principio V y anexo de frontend)
 
@@ -13,6 +13,12 @@
 - P: ¿La spec de interfaz reemplaza a la del backend? → R: No. Va en `FRONTEND/specs/NNN-modulo`, paralela, y enlaza la del backend para reglas y contratos.
 - P: ¿Qué puede hacer el JavaScript de la página? → R: Solo rellenar nodos ya maquetados (`textContent`, `value`, `src`, `href`, clases de estado, `hidden`, `disabled`, `checked`, `aria-*`) y clonar `<template>`; no construye componentes.
 - P: ¿Dónde vive el token de sesión? → R: En `sessionStorage`; nunca en el HTML ni en la consola. Un 401 con token lleva al login con «Su sesión expiró».
+
+### Sesión 2026-12-05
+
+- P: ¿Quién ve la agenda de eventos? → R: El empleado solo ve, reporta y modifica las actividades que creó o en las que está asignado. El Administrador (`agenda_eventos.todas`) ve y gestiona todas. El reporte del empleado trae solo sus actividades.
+- P: ¿Se asigna personal al crear la actividad? → R: Sí: «Nueva actividad» trae las casillas de empleados y servicios. Al guardar se crea la actividad y después se guardan las asignaciones.
+- P: ¿Y si un empleado tiene un cruce de horario? → R: La actividad queda creada; la interfaz va a su detalle con el aviso del cruce para ajustar el personal.
 
 ## Pantallas
 
@@ -98,6 +104,12 @@
 - **Dado** una sesión con el acceso indicado, **cuando** la persona usa «Agenda de eventos», «Actividad del evento», «Recordatorios de eventos», «Reporte de agenda de eventos», «Mis fiestas privadas» y confirma la acción, **entonces** la interfaz llama a la API, muestra la notificación de éxito y actualiza los datos sin recargar.
 - **Dado** que la API rechaza la acción (409/422), **entonces** el mensaje aparece junto al campo afectado o en el aviso del formulario, sin perder lo escrito.
 
+### HU-99/HU-103 (actualizadas) — Programar con personal y servicios (P1)
+
+- **Dado** el personal en «Agenda de eventos», **cuando** crea una actividad marcando empleados y servicios, **entonces** se crea con sus asignaciones y se abre su detalle.
+- **Dado** que un empleado elegido tiene otra actividad a esa hora, **entonces** la actividad queda creada y el detalle muestra el cruce.
+- **Dado** un empleado sin `agenda_eventos.todas`, **entonces** la lista y el reporte solo traen sus actividades.
+
 ## Comportamiento por pantalla
 
 ### Agenda de eventos (`agenda-eventos/agenda-eventos.html`)
@@ -105,6 +117,7 @@
 Agenda de eventos (spec 015 · HU-99..HU-101). ?evento= filtra por evento. 409 evento cancelado/finalizado, cruce de horario o actividad no editable; 422 fin ≤ inicio.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — evento cancelado/finalizado, cruce de horario o actividad no editable
 - `422` — fin ≤ inicio
 
@@ -113,6 +126,7 @@ Errores de la API que la pantalla muestra al usuario:
 Actividad de un evento (spec 015 · HU-100, HU-102, HU-103, HU-105): datos, transiciones, asignación de empleados y servicios (409 cruce o inactivo) y recordatorios programados.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — cruce o inactivo
 
 ### Recordatorios de eventos (`agenda-eventos/recordatorios.html`)
@@ -128,8 +142,28 @@ Reporte de agenda de eventos (spec 015 · HU-104): GET /reportes/agenda-eventos 
 Mis fiestas privadas (cliente · spec 014 HU-107..HU-109): solicitar, modificar o cancelar mientras está «solicitado» (409 si ya no lo está) y ver servicios, personal asignado e historial. 422 fin ≤ inicio.
 
 Errores de la API que la pantalla muestra al usuario:
+
 - `409` — si ya no lo está
 - `422` — fin ≤ inicio
+
+## Cambios 2026-12-05 (ajustes del equipo)
+
+### Agenda de eventos (`agenda-eventos/agenda-eventos.html`)
+
+Diálogo ancho con casillas de empleados (si hay `empleados.ver`) y servicios, visibles solo al crear y con `agenda_eventos.asignar`. `crearConAsignaciones` hace `POST /agenda-eventos` y luego `PUT /agenda-eventos/:id/asignaciones`; si la asignación falla, abre el detalle con `?cruce=<mensaje>`.
+
+Errores de la API que la pantalla muestra al usuario:
+
+- `409` — cruce de horario de un empleado (se muestra en el detalle)
+- `403` — actividad que no es del usuario
+
+### Detalle de actividad (`agenda-eventos/actividad-detalle.html`)
+
+Con `?cruce=` muestra un aviso de advertencia: «La actividad quedó creada, pero no se guardaron las asignaciones: … Ajuste el personal aquí.»
+
+### Reporte (`agenda-eventos/reporte-agenda-eventos.html`)
+
+El texto aclara que sin gestionar la agenda de todos solo salen las actividades propias.
 
 ## Estados de la interfaz (obligatorio en cada pantalla)
 

@@ -104,3 +104,21 @@ FRONTEND/
 - Los formularios de alta/edición rápidos van en `<dialog>` (organismo modal); los de varias líneas tienen página propia (`*-formulario.html`).
 - Los reportes usan `montarReporte`: filtros con validación «desde ≤ hasta», tabla y exportación desde la API.
 - Cada fallo de la API se traduce con `ErrorApi.mensajeUsuario`; los 422 se pintan por campo.
+
+## Ajustes del 2026-12-05
+
+Pedido del equipo (17 puntos); ver `FRONTEND/CAMBIOS.md` [1.2.0].
+
+**Componentes nuevos o ampliados**
+
+- `src/organisms/campos-cliente/` (selects de ubicación)
+
+**Endpoints que se agregan o cambian**
+
+- `GET /ubicaciones/departamentos`
+- `GET /ubicaciones/departamentos/:codigo/municipios`
+
+**Decisiones**
+
+- Los lugares vienen del backend (`GET /ubicaciones/...`, datos DIVIPOLA del DANE); el frontend no guarda listas propias.
+- Mientras no haya SMTP, el correo con la contraseña se escribe en la consola del backend (decisión del usuario: configurará SMTP después).

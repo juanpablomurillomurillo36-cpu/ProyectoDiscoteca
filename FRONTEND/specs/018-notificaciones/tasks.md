@@ -44,3 +44,10 @@ Formato: `[ID] [P?] Descripción`. `[P]` = puede hacerse en paralelo (archivos d
 - [X] T018-027 Revisión automática de las pantallas (consola limpia, sin parciales vacíos, íconos resueltos).
 - [X] T018-028 Casos de éxito y error en `docs/pruebas-interfaz.md`.
 - [X] T018-029 Capturas de escritorio y celular en `docs/capturas/`.
+
+## Fase 5 — Ajustes del equipo (2026-12-05)
+
+- [X] T018-030 Listas: filtro de origen, marca «Automática» y acciones ocultas.
+- [X] T018-031 Criterios por municipio y mes; descripción legible con nombres de municipio.
+- [X] T018-032 Detalle: sin agregar, importar ni quitar en las automáticas.
+- [X] T018-033 Recorrido en navegador con Live Server y backend de pruebas; capturas actualizadas.
