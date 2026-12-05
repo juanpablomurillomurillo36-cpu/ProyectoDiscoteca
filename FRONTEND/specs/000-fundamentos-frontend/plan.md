@@ -39,3 +39,20 @@ FRONTEND/
 - `organisms/tabla-datos/tabla-datos.js` → `TablaDatos` (filtros, orden, paginación y estados).
 - `organisms/formulario/formulario.js` → `conectarFormulario` (validación, 422 por campo).
 - `organisms/modal/modal.js` → `confirmar`, `dialogoFormulario`.
+
+## Ajustes del 2026-12-05
+
+Pedido del equipo (17 puntos); ver `FRONTEND/CAMBIOS.md` [1.2.0].
+
+**Componentes nuevos o ampliados**
+
+- `src/organisms/barra-superior/` (menú de cuenta)
+
+**Endpoints que se agregan o cambian**
+
+- `GET /salud` (código del fallo cuando el panel no carga)
+
+**Decisiones**
+
+- El menú responde al clic y no al paso del mouse: funciona igual con ratón, teclado y pantalla táctil.
+- El límite de 10 pantallas para el menú plano vive en `menu-lateral.js` (`LIMITE_PLANO`).
