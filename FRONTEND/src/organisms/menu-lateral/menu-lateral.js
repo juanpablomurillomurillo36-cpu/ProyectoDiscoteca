@@ -1,9 +1,13 @@
 /**
  * Organismo menú lateral: oculta (hidden) los enlaces sin permiso y los grupos vacíos,
- * pliega cada sección hasta que se pasa el mouse o se toca su título, marca el enlace
- * de la página actual (clase es-activo + aria-current) y abre/cierra el menú en celulares.
+ * marca el enlace de la página actual (clase es-activo + aria-current) y abre/cierra el menú
+ * en celulares. Con más de LIMITE_PLANO pantallas visibles muestra solo los títulos de sección
+ * y cada una se despliega o se pliega al presionarla; con LIMITE_PLANO o menos muestra todos
+ * los enlaces seguidos, sin secciones (clase es-plano).
  */
 import { aplicarPermisos } from '../../atoms/dato/dato.js';
+
+const LIMITE_PLANO = 10;
 
 export function prepararMenu(menu, { esCliente }) {
   aplicarPermisos(menu);
@@ -11,34 +15,36 @@ export function prepararMenu(menu, { esCliente }) {
   menu.querySelectorAll('[data-solo-personal]').forEach((item) => {
     if (esCliente) item.hidden = true;
   });
-  menu.querySelectorAll('.organismo-menu__grupo').forEach((grupo) => {
+  const grupos = [...menu.querySelectorAll('.organismo-menu__grupo')];
+  grupos.forEach((grupo) => {
     grupo.hidden = ![...grupo.querySelectorAll('li')].some((li) => !li.hidden);
   });
-  menu.querySelectorAll('.organismo-menu__grupo').forEach(conectarSeccion);
   const actual = location.pathname;
   menu.querySelectorAll('.organismo-menu__enlace').forEach((enlace) => {
     const activo = new URL(enlace.href).pathname === actual;
     enlace.classList.toggle('es-activo', activo);
     if (activo) enlace.setAttribute('aria-current', 'page');
   });
+
+  const visibles = menu.querySelectorAll('.organismo-menu__grupo:not([hidden]) li:not([hidden])').length;
+  const plano = visibles <= LIMITE_PLANO;
+  menu.classList.toggle('es-plano', plano);
+  if (plano) return;
+  grupos.forEach((grupo) => {
+    conectarSeccion(grupo);
+    // La sección de la página actual empieza desplegada.
+    if (grupo.querySelector('.es-activo')) abrirSeccion(grupo, true);
+  });
 }
 
-/**
- * Sección plegable: con mouse se despliega al pasar por encima (CSS :hover) y se pliega al salir;
- * el título también la abre o cierra con clic, toque o Enter. Se cierra al salir el mouse o el foco.
- */
+function abrirSeccion(grupo, abierta) {
+  grupo.classList.toggle('esta-abierto', abierta);
+  grupo.querySelector('.organismo-menu__seccion').setAttribute('aria-expanded', String(abierta));
+}
+
+/** Sección plegable: presionar su título la despliega; presionarlo de nuevo la oculta. */
 function conectarSeccion(grupo) {
-  const boton = grupo.querySelector('.organismo-menu__seccion');
-  const abrir = (abierta) => {
-    grupo.classList.toggle('esta-abierto', abierta);
-    boton.setAttribute('aria-expanded', String(abierta));
-  };
-  boton.addEventListener('click', () => abrir(!grupo.classList.contains('esta-abierto')));
-  grupo.addEventListener('mouseenter', () => boton.setAttribute('aria-expanded', 'true'));
-  grupo.addEventListener('mouseleave', () => abrir(false));
-  grupo.addEventListener('focusout', (evento) => {
-    if (!grupo.contains(evento.relatedTarget)) abrir(false);
-  });
+  grupo.querySelector('.organismo-menu__seccion').addEventListener('click', () => abrirSeccion(grupo, !grupo.classList.contains('esta-abierto')));
 }
 
 /**
