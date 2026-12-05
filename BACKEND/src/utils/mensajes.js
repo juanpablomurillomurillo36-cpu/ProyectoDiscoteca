@@ -594,7 +594,10 @@ const MENSAJES = Object.freeze({
     CLIENTES_NO_EXISTEN: (ids) => `No existen los clientes: ${ids.join(', ')}`,
     MIEMBROS_VACIO: 'Indique "agregar" o "quitar"',
     IMPORTACION_VACIA: 'Indique "documentos" o "ids" de los clientes a importar',
-    EN_USO: 'La lista se usa en campanas y no se puede eliminar'
+    EN_USO: 'La lista se usa en campanas y no se puede eliminar',
+    AUTOMATICA: 'Esta lista es automatica: la mantiene el sistema y no se puede modificar ni eliminar',
+    MES_INVALIDO: 'El mes de nacimiento debe ser un numero de 1 a 12',
+    MUNICIPIO_INVALIDO: 'El municipio no esta en la lista DIVIPOLA del DANE'
   }),
 
   CAMPANA: Object.freeze({

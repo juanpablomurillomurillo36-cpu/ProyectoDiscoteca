@@ -441,13 +441,13 @@ INSERT INTO agenda_empleado (id_empleados, id_servicios, fecha, hora_inicio, hor
 -- ---------------------------------------------------------------------
 -- [013-reservas] Espacios y reservas (el codigo se guarda en codigo_qr)
 -- ---------------------------------------------------------------------
-INSERT INTO espacios (id_espacio, nombre, tipo, zona, capacidad, consumo_minimo, estado, fecha_creacion) VALUES
-  (1, 'Mesa 1',      'mesa',     'Pista',         4,  300000, 'activo',   @ahora),
-  (2, 'Mesa 2',      'mesa',     'Pista',         6,  450000, 'activo',   @ahora),
-  (3, 'Mesa 3',      'mesa',     'Terraza',       4,  300000, 'activo',   @ahora),
-  (4, 'Sala VIP 1',  'sala_vip', 'Segundo piso', 12, 1200000, 'activo',   @ahora),
-  (5, 'Sala VIP 2',  'sala_vip', 'Segundo piso', 10, 1000000, 'activo',   @ahora),
-  (6, 'Mesa 4',      'mesa',     'Terraza',       4,  300000, 'inactivo', @ahora);
+INSERT INTO espacios (id_espacio, nombre, tipo, zona, capacidad, consumo_minimo, precio_reserva, estado, fecha_creacion) VALUES
+  (1, 'Mesa 1',      'mesa',     'Pista',         4,  300000,  50000, 'activo',   @ahora),
+  (2, 'Mesa 2',      'mesa',     'Pista',         6,  450000,  70000, 'activo',   @ahora),
+  (3, 'Mesa 3',      'mesa',     'Terraza',       4,  300000,  50000, 'activo',   @ahora),
+  (4, 'Sala VIP 1',  'sala_vip', 'Segundo piso', 12, 1200000, 200000, 'activo',   @ahora),
+  (5, 'Sala VIP 2',  'sala_vip', 'Segundo piso', 10, 1000000, 180000, 'activo',   @ahora),
+  (6, 'Mesa 4',      'mesa',     'Terraza',       4,  300000,  50000, 'inactivo', @ahora);
 
 INSERT INTO reservas (id_reserva, codigo_qr, id_cliente, id_espacio, tipo_espacio, fecha, hora, hora_fin, numero_personas, descuento,
                       estado, origen, observaciones, id_usuario, fecha_creacion) VALUES

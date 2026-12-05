@@ -590,6 +590,7 @@ CREATE TABLE IF NOT EXISTS `espacios` (
   `zona` VARCHAR(40) NULL,
   `capacidad` TINYINT NOT NULL,
   `consumo_minimo` DECIMAL(12,2) NOT NULL DEFAULT 0,
+  `precio_reserva` DECIMAL(12,2) NOT NULL DEFAULT 0 COMMENT '2026-12-05: valor de reservar el espacio',
   `estado` ENUM('activo', 'inactivo') NOT NULL,
   `fecha_creacion` DATETIME NOT NULL,
   `fecha_actualizacion` DATETIME NULL,
@@ -1334,19 +1335,24 @@ CREATE UNIQUE INDEX `plantilla_nombre_UNIQUE` ON `plantillas_mensaje` (`nombre` 
 
 -- -----------------------------------------------------
 -- Table `listas_destinatarios`  (ListaDestinatarios · FR-010)
--- criterios: { categoria, nivelVip, soloVip, ciudad, genero }
+-- criterios: { categoria, nivelVip, soloVip, ciudad, codigoMunicipio, genero, mesNacimiento }
+-- 2026-12-05: automatica = 1 la mantiene el sistema (todos los suscritos, por genero,
+-- por ciudad y por mes de cumpleanos); clave_automatica la identifica al sincronizar.
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `listas_destinatarios` (
   `id_lista` INT(11) NOT NULL AUTO_INCREMENT,
   `nombre` VARCHAR(80) NOT NULL,
   `tipo_notificacion` ENUM('promocion', 'evento', 'cumpleanos', 'general') NOT NULL,
   `criterios` JSON NULL,
+  `automatica` TINYINT(1) NOT NULL DEFAULT 0,
+  `clave_automatica` VARCHAR(40) NULL,
   `fecha_creacion` DATETIME NOT NULL,
   `fecha_actualizacion` DATETIME NULL,
   PRIMARY KEY (`id_lista`))
 ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 CREATE UNIQUE INDEX `lista_nombre_UNIQUE` ON `listas_destinatarios` (`nombre` ASC);
+CREATE UNIQUE INDEX `lista_clave_automatica_UNIQUE` ON `listas_destinatarios` (`clave_automatica` ASC);
 
 -- -----------------------------------------------------
 -- Table `lista_cliente`  (ListaCliente · FR-010, FR-011: miembros manuales)

@@ -2,6 +2,7 @@
  * models/Espacio.js
  * ---------------------------------------------------------------------
  * Mesa o sala VIP reservable (spec 013, FR-001). Tabla `espacios`.
+ * precioReserva (2026-12-05): valor de reservar el espacio; se muestra junto al consumo minimo.
  */
 
 const fechas = require('../utils/fechas');
@@ -14,6 +15,7 @@ class Espacio {
   #zona;
   #capacidad;
   #consumoMinimo;
+  #precioReserva;
   #estado;
   #fechaCreacion;
   #fechaActualizacion;
@@ -25,12 +27,13 @@ class Espacio {
     this.#zona = d.zona ?? null;
     this.#capacidad = Number(d.capacidad);
     this.#consumoMinimo = Number(d.consumoMinimo ?? 0);
+    this.#precioReserva = Number(d.precioReserva ?? 0);
     this.#estado = d.estado ?? ESTADO.ACTIVO;
     this.#fechaCreacion = d.fechaCreacion ?? null;
     this.#fechaActualizacion = d.fechaActualizacion ?? null;
   }
 
-  static CAMPOS_EDITABLES = Object.freeze(['nombre', 'tipo', 'zona', 'capacidad', 'consumoMinimo']);
+  static CAMPOS_EDITABLES = Object.freeze(['nombre', 'tipo', 'zona', 'capacidad', 'consumoMinimo', 'precioReserva']);
 
   get id() {
     return this.#id;
@@ -80,6 +83,14 @@ class Espacio {
     this.#consumoMinimo = Number(v);
   }
 
+  get precioReserva() {
+    return this.#precioReserva;
+  }
+
+  set precioReserva(v) {
+    this.#precioReserva = Number(v);
+  }
+
   get estado() {
     return this.#estado;
   }
@@ -102,7 +113,7 @@ class Espacio {
   }
 
   aInstantanea() {
-    return { nombre: this.#nombre, tipo: this.#tipo, zona: this.#zona, capacidad: this.#capacidad, consumoMinimo: this.#consumoMinimo, estado: this.#estado };
+    return { nombre: this.#nombre, tipo: this.#tipo, zona: this.#zona, capacidad: this.#capacidad, consumoMinimo: this.#consumoMinimo, precioReserva: this.#precioReserva, estado: this.#estado };
   }
 
   static desdeFila(fila) {
@@ -114,6 +125,7 @@ class Espacio {
       zona: fila.zona,
       capacidad: fila.capacidad,
       consumoMinimo: fila.consumo_minimo,
+      precioReserva: fila.precio_reserva,
       estado: fila.estado,
       fechaCreacion: fila.fecha_creacion,
       fechaActualizacion: fila.fecha_actualizacion
@@ -127,6 +139,7 @@ class Espacio {
       zona: this.#zona,
       capacidad: this.#capacidad,
       consumo_minimo: this.#consumoMinimo.toFixed(2),
+      precio_reserva: this.#precioReserva.toFixed(2),
       estado: this.#estado,
       fecha_creacion: fechas.aFechaHoraMySQL(this.#fechaCreacion ?? new Date()),
       fecha_actualizacion: this.#fechaActualizacion === null ? null : fechas.aFechaHoraMySQL(this.#fechaActualizacion)
