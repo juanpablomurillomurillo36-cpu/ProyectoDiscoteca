@@ -2,6 +2,13 @@
 
 Formato: versión, fecha y qué cambió. Las decisiones que afectan a varias specs quedan explicadas aquí.
 
+## [1.2.2] — 2026-12-05 · versión 1.3.2 del proyecto
+
+### Corregido
+
+- Auditoría de las reglas del frontend (sin frameworks, fetch solo en `services/`, sin `innerHTML` armado ni `createElement`, sin datos simulados, JWT fuera del HTML y la consola): se cumplen. Faltaba `src/atoms/codigo-qr/codigo-qr.html`, ya agregado.
+- Los 10 escenarios de error se volvieron a ejecutar tras los ajustes del equipo: 10/10, con capturas nuevas.
+
 ## [1.2.1] — 2026-12-05 · versión 1.3.1 del proyecto
 
 ### Documentación
