@@ -68,7 +68,7 @@
         <div data-parcial="paginador"></div>
       </section>
 
-      <dialog class="organismo-modal" id="dialogo-rol" aria-labelledby="dialogo-rol-titulo">
+      <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-rol" aria-labelledby="dialogo-rol-titulo">
         <form class="organismo-modal__caja organismo-formulario" novalidate>
           <div class="organismo-modal__cabecera">
             <h2 class="atomo-titulo--seccion" id="dialogo-rol-titulo" data-titulo-dialogo>Nuevo rol</h2>
@@ -85,11 +85,9 @@
             <textarea class="atomo-campo atomo-campo--area" id="rol-descripcion" name="descripcion" maxlength="200" data-vacio="null"></textarea>
             <p class="molecula-campo__error" hidden></p>
           </div>
-          <div class="molecula-campo" data-bloque-permisos>
-            <label class="atomo-etiqueta atomo-etiqueta--requerida" for="rol-permisos">Permisos iniciales</label>
-            <select class="atomo-campo" id="rol-permisos" name="permisos" data-tipo="entero" multiple size="8" required data-solo-crear aria-describedby="rol-permisos-ayuda"><template><option></option></template></select>
-            <p class="molecula-campo__ayuda" id="rol-permisos-ayuda">Mantenga Ctrl (o Cmd) para elegir varios. Después puede ajustarlos en «Permisos».</p>
-            <p class="molecula-campo__error" hidden></p>
+          <div data-bloque-permisos>
+            <div data-parcial="selector-acciones"></div>
+            <p class="molecula-campo__ayuda">Marque los permisos iniciales del rol (al menos uno). Después puede ajustarlos en «Permisos» de cada rol.</p>
           </div>
           <div class="organismo-formulario__acciones">
             <button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button>

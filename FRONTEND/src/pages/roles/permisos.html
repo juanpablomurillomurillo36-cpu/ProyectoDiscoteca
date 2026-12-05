@@ -19,7 +19,7 @@
         <div class="organismo-encabezado__textos">
           <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Seguridad / <span aria-current="page">Permisos</span></nav>
           <h1 class="atomo-titulo--pagina">Permisos</h1>
-          <p class="atomo-texto--secundario">Catálogo de acciones del sistema con el formato <code class="atomo-dato--codigo">modulo.accion</code>.</p>
+          <p class="atomo-texto--secundario">Las <strong>acciones</strong> son las cosas que se pueden hacer en la aplicación (por ejemplo, ver permisos o crearlos). Un <strong>permiso creado</strong> agrupa las acciones que usted elija; al asignarlo a un rol, sus usuarios podrán hacer exactamente esas acciones y verán las pantallas que las usan.</p>
         </div>
         <div class="organismo-encabezado__acciones">
           <button class="atomo-boton atomo-boton--primario" type="button" data-nuevo data-permiso="permisos.crear"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-plus"></use></svg>Nuevo permiso</button>
@@ -39,21 +39,27 @@
             <select class="atomo-campo" id="permisos-modulo" name="modulo"><option value="">Todos</option><template><option></option></template></select>
           </div>
           <div class="organismo-tabla__filtro">
+            <label class="atomo-etiqueta" for="permisos-tipo">Tipo</label>
+            <select class="atomo-campo" id="permisos-tipo" name="tipo"><option value="">Todos</option><option value="paquete">Creados por el administrador</option><option value="accion">Acciones del sistema</option></select>
+          </div>
+          <div class="organismo-tabla__filtro">
             <label class="atomo-etiqueta" for="permisos-estado">Estado</label>
             <select class="atomo-campo" id="permisos-estado" name="estado"><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select>
           </div>
         </form>
         <div class="organismo-tabla__desplazable">
           <table class="organismo-tabla__tabla">
-            <thead><tr><th scope="col">Permiso</th><th scope="col">Módulo</th><th scope="col">Descripción</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
+            <thead><tr><th scope="col">Permiso</th><th scope="col">Tipo</th><th scope="col">Módulo</th><th scope="col">Descripción</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Acciones</span></th></tr></thead>
             <tbody data-lista>
               <template>
                 <tr>
                   <td class="atomo-dato--codigo" data-campo="nombre"></td>
+                  <td><span class="atomo-insignia atomo-insignia--dorada" data-mostrar-si="tipo=paquete">Creado</span><span class="atomo-insignia" data-mostrar-si="tipo=accion">Acción</span></td>
                   <td data-campo="modulo" data-formato="legible"></td>
                   <td data-campo="descripcion"></td>
                   <td><span class="atomo-insignia" data-insignia="estado"></span></td>
                   <td class="organismo-tabla__acciones">
+                    <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="editar" data-mostrar-si="tipo=paquete" data-permiso="permisos.editar">Editar</button>
                     <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=activo" data-permiso="permisos.cambiar_estado">Inactivar</button>
                     <button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="estado" data-mostrar-si="estado=inactivo" data-permiso="permisos.cambiar_estado">Activar</button>
                   </td>
@@ -66,7 +72,7 @@
         <div data-parcial="paginador"></div>
       </section>
 
-      <dialog class="organismo-modal organismo-modal--chico" id="dialogo-permiso" aria-labelledby="dialogo-permiso-titulo">
+      <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-permiso" aria-labelledby="dialogo-permiso-titulo">
         <form class="organismo-modal__caja organismo-formulario" novalidate>
           <div class="organismo-modal__cabecera">
             <h2 class="atomo-titulo--seccion" id="dialogo-permiso-titulo" data-titulo-dialogo>Nuevo permiso</h2>
@@ -75,15 +81,16 @@
           <div class="molecula-aviso" role="alert" hidden><p class="molecula-aviso__texto"></p></div>
           <div class="molecula-campo">
             <label class="atomo-etiqueta atomo-etiqueta--requerida" for="permiso-nombre">Nombre</label>
-            <input class="atomo-campo" id="permiso-nombre" name="nombre" required maxlength="60" pattern="[a-z_]+\.[a-z_]+" data-mensaje-patron="Use el formato modulo.accion en minúsculas, por ejemplo reservas.exportar." placeholder="modulo.accion" aria-describedby="permiso-nombre-ayuda">
-            <p class="molecula-campo__ayuda" id="permiso-nombre-ayuda">Ejemplo: reservas.exportar</p>
+            <input class="atomo-campo" id="permiso-nombre" name="nombre" required minlength="3" maxlength="60" placeholder="Ej.: Cajero de barra" aria-describedby="permiso-nombre-ayuda">
+            <p class="molecula-campo__ayuda" id="permiso-nombre-ayuda">Un nombre que describa el conjunto de acciones, por ejemplo «Cajero de barra» o «Consulta de permisos».</p>
             <p class="molecula-campo__error" hidden></p>
           </div>
           <div class="molecula-campo">
             <label class="atomo-etiqueta" for="permiso-descripcion">Descripción</label>
-            <textarea class="atomo-campo atomo-campo--area" id="permiso-descripcion" name="descripcion" maxlength="200" data-vacio="null"></textarea>
+            <textarea class="atomo-campo atomo-campo--area" id="permiso-descripcion" name="descripcion" maxlength="150" data-vacio="null"></textarea>
             <p class="molecula-campo__error" hidden></p>
           </div>
+          <div data-parcial="selector-acciones"></div>
           <div class="organismo-formulario__acciones">
             <button class="atomo-boton atomo-boton--secundario" type="button" data-cerrar-modal>Cancelar</button>
             <button class="atomo-boton atomo-boton--primario" type="submit">Guardar</button>

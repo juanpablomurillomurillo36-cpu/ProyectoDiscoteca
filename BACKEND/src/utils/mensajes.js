@@ -89,6 +89,7 @@ const MENSAJES = Object.freeze({
 
   PERMISO: Object.freeze({
     REGISTRADO: 'Permiso registrado correctamente',
+    ACTUALIZADO: 'Permiso actualizado correctamente',
     ESTADO_ACTUALIZADO: (estado) => `Estado del permiso actualizado a ${estado}`,
     MODULOS: 'Modulos de permisos obtenidos correctamente.',
     NO_EXISTE: (id) => `No existe un permiso con id ${id}.`,

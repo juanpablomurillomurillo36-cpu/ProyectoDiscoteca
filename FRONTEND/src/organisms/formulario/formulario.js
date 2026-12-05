@@ -134,7 +134,9 @@ export function limpiarErrores(form) {
 
 /** Busca el control de un campo de la API: name exacto, "comandos[0].comando" o data-campo-api. */
 function controlDe(form, campo) {
-  return form.elements[campo] ?? form.querySelector(`[data-campo-api="${CSS.escape(campo)}"]`) ?? form.elements[campo.split('[')[0]] ?? null;
+  // Un grupo de casillas con el mismo name (RadioNodeList) no tiene un único campo: su error va al aviso.
+  const control = form.elements[campo] ?? form.querySelector(`[data-campo-api="${CSS.escape(campo)}"]`) ?? form.elements[campo.split('[')[0]] ?? null;
+  return control instanceof RadioNodeList ? null : control;
 }
 
 /**
