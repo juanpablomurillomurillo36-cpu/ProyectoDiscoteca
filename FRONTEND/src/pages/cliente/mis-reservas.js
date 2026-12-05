@@ -2,6 +2,8 @@
  * Mis reservas (cliente · spec 013 HU-80..HU-84): listado propio, nueva reserva con búsqueda de
  * espacios libres y cancelación. 409 espacio ocupado o capacidad (con sugerencias), cancelación
  * a menos de 2 h; 422 datos.
+ * 2026-12-05: los espacios libres se buscan solos al cambiar fecha, hora, personas o tipo; solo salen
+ * los que no tienen reserva esa noche, con su consumo mínimo y el valor de la reserva.
  */
 import { montarPanel } from '../../templates/plantilla-panel/plantilla-panel.js';
 import { cambiarEstado } from '../../templates/plantilla-contenido/plantilla-contenido.js';
@@ -20,24 +22,28 @@ const form = dialogoEl.querySelector('form');
 const resultado = dialogoEl.querySelector('[data-resultado-espacios]');
 const botonBuscar = dialogoEl.querySelector('[data-buscar-espacios]');
 
-const textoEspacio = (e) => `${e.nombre} · ${formatear(e.tipo, 'legible')} · hasta ${e.capacidad} personas${e.consumoMinimo ? ` · consumo mínimo ${formatear(e.consumoMinimo, 'moneda')}` : ''}`;
-botonBuscar.addEventListener('click', async () => {
+const textoEspacio = (e) => `${e.nombre} · ${formatear(e.tipo, 'legible')} · hasta ${e.capacidad} personas · consumo mínimo ${formatear(e.consumoMinimo ?? 0, 'moneda')} · reserva ${formatear(e.precioReserva ?? 0, 'moneda')}`;
+async function buscarEspacios() {
   const { fecha, horaInicio, horaFin, numeroPersonas, tipo } = form.elements;
   if (!fecha.value || !horaInicio.value) {
-    resultado.textContent = 'Indique la fecha y la hora de llegada para buscar.';
+    resultado.textContent = 'Elija la fecha y la hora de llegada para ver los espacios libres.';
     return;
   }
   ponerCargando(botonBuscar, true);
   try {
     const { datos } = await espacios.disponibles({ fecha: fecha.value, horaInicio: horaInicio.value, horaFin: horaFin.value, personas: numeroPersonas.value, tipo: tipo.value });
-    llenarOpciones(form.elements.idEspacio, datos, { texto: textoEspacio });
-    resultado.textContent = datos.length ? `${datos.length} espacio(s) libre(s). Elija uno.` : 'No hay espacios libres en ese horario. Pruebe otra hora o menos personas.';
+    llenarOpciones(form.elements.idEspacio, datos, { texto: textoEspacio, seleccionado: form.elements.idEspacio.value });
+    form.elements.idEspacio.options[0].textContent = datos.length ? 'Elija un espacio…' : 'Sin espacios libres';
+    resultado.textContent = datos.length ? `${datos.length} espacio(s) libre(s) esa noche. Elija uno.` : 'No hay espacios libres esa noche. Pruebe otra fecha o menos personas.';
   } catch (error) {
-    resultado.textContent = error.mensajeUsuario;
+    resultado.textContent = error.mensajeUsuario ?? error.message;
   } finally {
     ponerCargando(botonBuscar, false);
   }
-});
+}
+botonBuscar.addEventListener('click', buscarEspacios);
+// Se buscan solos al cambiar los datos que deciden la disponibilidad.
+for (const nombre of ['fecha', 'horaInicio', 'horaFin', 'numeroPersonas', 'tipo']) form.elements[nombre].addEventListener('change', buscarEspacios);
 
 const dialogo = dialogoFormulario(dialogoEl, {
   crear: (datos) => misReservas.crear(datos),
@@ -53,7 +59,8 @@ const dialogo = dialogoFormulario(dialogoEl, {
 document.querySelector('[data-nuevo]').addEventListener('click', async () => {
   await dialogo.nuevo({ numeroPersonas: 2, horaInicio: '22:00', horaFin: '02:00' });
   llenarOpciones(form.elements.idEspacio, []);
-  resultado.textContent = '';
+  form.elements.idEspacio.options[0].textContent = 'Elija primero la fecha…';
+  resultado.textContent = 'Elija la fecha y la hora de llegada para ver los espacios libres.';
 });
 tabla.alAccion({
   cancelar: (r) =>

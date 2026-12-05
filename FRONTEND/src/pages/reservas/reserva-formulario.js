@@ -36,7 +36,7 @@ const lineas = new ListaLineas(form.querySelector('[data-lineas-raiz]'), {
   precioDe: (s) => Number(s.precio)
 });
 
-const textoEspacio = (e) => `${e.nombre} · ${formatear(e.tipo, 'legible')} · capacidad ${e.capacidad}${e.consumoMinimo ? ` · consumo mínimo ${formatear(e.consumoMinimo, 'moneda')}` : ''}`;
+const textoEspacio = (e) => `${e.nombre} · ${formatear(e.tipo, 'legible')} · capacidad ${e.capacidad} · consumo mínimo ${formatear(e.consumoMinimo ?? 0, 'moneda')} · reserva ${formatear(e.precioReserva ?? 0, 'moneda')}`;
 
 /** HU-82: espacios libres para la fecha, horario y personas del formulario. */
 async function buscarEspacios() {
@@ -51,7 +51,7 @@ async function buscarEspacios() {
     // Al editar, el espacio actual sigue siendo elegible aunque la propia reserva lo ocupe.
     const lista = reservaActual && !datos.some((e) => e.id === reservaActual.espacio.id) ? [{ ...reservaActual.espacio, capacidad: '—' }, ...datos] : datos;
     llenarOpciones(form.elements.idEspacio, lista, { texto: textoEspacio, seleccionado: form.elements.idEspacio.value });
-    resultado.textContent = datos.length ? `${datos.length} espacio(s) libre(s) en ese horario.` : 'No hay espacios libres en ese horario. Pruebe otra hora o menos personas.';
+    resultado.textContent = datos.length ? `${datos.length} espacio(s) libre(s) esa noche.` : 'No hay espacios libres esa noche. Pruebe otra fecha o menos personas.';
   } catch (error) {
     resultado.textContent = error.mensajeUsuario;
   } finally {
@@ -59,6 +59,8 @@ async function buscarEspacios() {
   }
 }
 botonBuscar.addEventListener('click', buscarEspacios);
+// 2026-12-05: se buscan solos al cambiar fecha, horario, personas o tipo.
+for (const nombre of ['fecha', 'horaInicio', 'horaFin', 'numeroPersonas', 'tipo']) form.elements[nombre]?.addEventListener('change', buscarEspacios);
 
 try {
   mostrarEstado(estado, 'cargando');

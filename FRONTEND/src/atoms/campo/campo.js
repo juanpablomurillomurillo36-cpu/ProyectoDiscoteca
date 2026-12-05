@@ -5,7 +5,7 @@
  * @param {Array<object>} lista registros de la API
  * @param {{ valor?: string|Function, texto?: string|Function, seleccionado?: any }} opciones
  */
-export function llenarOpciones(select, lista, { valor = 'id', texto = 'nombre', seleccionado } = {}) {
+export function llenarOpciones(select, lista, { valor = 'id', texto = 'nombre', seleccionado, deshabilitado } = {}) {
   const plantilla = select.querySelector('template');
   // Las opciones clonadas van después del <template>; las fijas (p. ej. "Seleccione…") van antes.
   while (plantilla.nextElementSibling) plantilla.nextElementSibling.remove();
@@ -14,6 +14,8 @@ export function llenarOpciones(select, lista, { valor = 'id', texto = 'nombre', 
     const opcion = plantilla.content.firstElementChild.cloneNode(true);
     opcion.value = String(leer(item, valor));
     opcion.textContent = String(leer(item, texto));
+    // deshabilitado(item): la opción se ve pero no se puede elegir (p. ej. producto agotado).
+    opcion.disabled = Boolean(deshabilitado?.(item));
     select.append(opcion);
   }
   if (seleccionado !== undefined && seleccionado !== null) select.value = String(seleccionado);
