@@ -45,8 +45,8 @@
               <article class="molecula-tarjeta-dato"><p class="molecula-tarjeta-dato__etiqueta">Por temática</p><p class="molecula-tarjeta-dato__nota" data-campo="porTematica" data-formato="pares"></p></article>
             </div>
             <section class="organismo-tabla" aria-labelledby="re-lista-titulo"><h2 class="atomo-titulo--menor" id="re-lista-titulo">Eventos</h2>
-              <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla"><thead><tr><th scope="col">Código</th><th scope="col">Evento</th><th scope="col">Inicio</th><th scope="col">Tipo</th><th scope="col">Temática</th><th scope="col" class="organismo-tabla__numero">Aforo</th><th scope="col">Estado</th></tr></thead>
-              <tbody data-lista="eventos"><template><tr><td class="atomo-dato--codigo" data-campo="codigo"></td><td><a class="atomo-enlace" data-href="evento-detalle.html?id={id}" data-campo="nombre"></a></td><td data-campo="inicio" data-formato="fechaHora"></td><td data-campo="tipo" data-formato="legible"></td><td data-campo="tematica"></td><td class="organismo-tabla__numero" data-campo="capacidadMaxima"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td></tr></template></tbody></table></div>
+              <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla"><thead><tr><th scope="col">Código</th><th scope="col">Evento</th><th scope="col">Inicio</th><th scope="col">Tipo</th><th scope="col">Temática</th><th scope="col" class="organismo-tabla__numero">Aforo</th><th scope="col">Estado</th><th scope="col"><span class="atomo-solo-lectores">Asistentes</span></th></tr></thead>
+              <tbody data-lista="eventos"><template><tr><td class="atomo-dato--codigo" data-campo="codigo"></td><td><a class="atomo-enlace" data-href="evento-detalle.html?id={id}" data-campo="nombre"></a></td><td data-campo="inicio" data-formato="fechaHora"></td><td data-campo="tipo" data-formato="legible"></td><td data-campo="tematica"></td><td class="organismo-tabla__numero" data-campo="capacidadMaxima"></td><td><span class="atomo-insignia" data-insignia="estado"></span></td><td><button class="atomo-boton atomo-boton--fantasma atomo-boton--chico" type="button" data-accion="asistentes" data-etiqueta="Asistentes de {nombre}">Asistentes</button></td></tr></template></tbody></table></div>
               <p class="atomo-texto--secundario" data-vacio-lista hidden>Sin eventos para estos filtros.</p></section>
           </div>
         </section>
@@ -77,6 +77,21 @@
       </div>
     </main>
   </div>
+  <!-- Asistentes de un evento (HU-93): GET /eventos/:id/asistentes -->
+  <dialog class="organismo-modal organismo-modal--ancho" id="dialogo-asistentes" aria-labelledby="dialogo-asistentes-titulo">
+    <div class="organismo-modal__caja">
+      <div class="organismo-modal__cabecera">
+        <h2 class="atomo-titulo--seccion" id="dialogo-asistentes-titulo">Asistentes de <span data-evento-asistentes></span></h2>
+        <button class="atomo-boton atomo-boton--fantasma atomo-boton--icono" type="button" data-cerrar-modal aria-label="Cerrar"><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-x"></use></svg></button>
+      </div>
+      <p class="organismo-modal__texto"><span data-total-asistentes>0</span> cliente(s) con ingreso registrado durante el evento.</p>
+      <div class="organismo-tabla__desplazable"><table class="organismo-tabla__tabla organismo-tabla__tabla--compacta">
+        <thead><tr><th scope="col">Cliente</th><th scope="col">Documento</th><th scope="col">Hora de ingreso</th></tr></thead>
+        <tbody data-lista-asistentes><template><tr><td><a class="atomo-enlace" data-href="../clientes/cliente-detalle.html?id={idCliente}" data-campo="nombreCompleto"></a></td><td data-campo="numeroDocumento"></td><td data-campo="horaIngreso" data-formato="fechaHora"></td></tr></template></tbody>
+      </table></div>
+      <p class="atomo-texto--secundario" data-sin-asistentes hidden>Aún no hay ingresos registrados durante este evento.</p>
+    </div>
+  </dialog>
   <div data-parcial="modal-confirmacion"></div>
   <div data-parcial="notificacion"></div>
 </body>

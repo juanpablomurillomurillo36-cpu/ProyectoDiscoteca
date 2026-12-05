@@ -10,5 +10,14 @@ conectarCatalogo({
   servicio: servicios,
   titulos: { crear: 'Nuevo servicio', editar: 'Editar servicio' },
   nombre: (s) => `el servicio «${s.nombre}»`,
-  mensajeVacio: 'No se encontraron servicios.'
+  mensajeVacio: 'No se encontraron servicios.',
+  // Edición parcial (HU-64): solo viajan los campos que cambiaron, por PATCH /servicios/:id.
+  preparar: (datos, original) => (original ? soloCambios(datos, original) : datos),
+  actualizar: (id, cambios) =>
+    Object.keys(cambios).length ? servicios.actualizarParcial(id, cambios) : Promise.resolve({ mensaje: 'No hubo cambios para guardar.' })
 });
+
+/** Campos del formulario cuyo valor difiere del registro cargado. */
+function soloCambios(datos, original) {
+  return Object.fromEntries(Object.entries(datos).filter(([campo, valor]) => String(valor ?? '') !== String(original[campo] ?? '')));
+}

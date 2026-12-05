@@ -10,5 +10,7 @@ conectarCatalogo({
   servicio: categoriasClientes,
   titulos: { crear: 'Nueva categoría', editar: 'Editar categoría' },
   nombre: (c) => `la categoría «${c.nombre}»`,
-  mensajeVacio: 'No se encontraron categorías.'
+  mensajeVacio: 'No se encontraron categorías.',
+  // DELETE /categorias-clientes/:id es la baja lógica (queda inactiva).
+  inactivar: (id) => categoriasClientes.eliminar(id)
 });

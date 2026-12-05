@@ -30,7 +30,9 @@ if (parametroUrl('advertencia')) {
 const bloque = bloqueDeDatos({
   estado: estadoDe(main),
   contenido: main.querySelector('[data-contenido]'),
-  cargar: () => ventas.obtener(id),
+  // Encabezado (GET /ventas/:id) y líneas (GET /ventas/:id/detalles) en paralelo.
+  cargar: () =>
+    Promise.all([ventas.obtener(id), ventas.detalles(id)]).then(([registro, lineas]) => ({ ...registro, datos: { ...registro.datos, items: lineas.datos } })),
   pintar: ({ datos }) => {
     venta = datos;
     rellenar(main, datos);

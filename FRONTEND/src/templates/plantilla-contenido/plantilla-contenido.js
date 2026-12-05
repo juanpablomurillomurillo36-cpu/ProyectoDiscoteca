@@ -128,15 +128,18 @@ export function pintarListas(contenedor, datos) {
  * Botones de la fila: data-accion="editar" y data-accion="estado"; botón [data-nuevo] en el encabezado.
  * @param {{ tabla: HTMLElement, dialogo?: HTMLDialogElement, servicio: object, titulos?: object,
  *           nombre: (registro) => string, mensajeVacio?: string, preparar?: Function,
- *           antesDeAbrir?: Function, acciones?: object, filtrosFijos?: object, estadoInactivo?: string }} o
+ *           antesDeAbrir?: Function, acciones?: object, filtrosFijos?: object, estadoInactivo?: string,
+ *           inactivar?: (id) => Promise, actualizar?: (id, datos) => Promise }} o
+ *   inactivar: baja lógica propia del recurso (DELETE) en lugar de PATCH /estado.
+ *   actualizar: reemplaza el PUT por defecto (p. ej. edición parcial con PATCH).
  */
-export function conectarCatalogo({ tabla, dialogo, servicio, titulos, nombre, mensajeVacio, preparar, antesDeAbrir, acciones = {}, filtrosFijos, estadoInactivo = 'inactivo' }) {
+export function conectarCatalogo({ tabla, dialogo, servicio, titulos, nombre, mensajeVacio, preparar, antesDeAbrir, acciones = {}, filtrosFijos, estadoInactivo = 'inactivo', inactivar, actualizar = (id, datos) => servicio.actualizar(id, datos) }) {
   const lista = new TablaDatos(tabla, { cargar: (query) => servicio.listar(query), mensajeVacio });
   if (filtrosFijos) lista.fijarFiltros(filtrosFijos);
   const formulario = dialogo
     ? dialogoFormulario(dialogo, {
         crear: (datos) => servicio.crear(datos),
-        actualizar: (id, datos) => servicio.actualizar(id, datos),
+        actualizar,
         titulos,
         notificar,
         preparar,
@@ -146,7 +149,18 @@ export function conectarCatalogo({ tabla, dialogo, servicio, titulos, nombre, me
     : null;
   document.querySelector('[data-nuevo]')?.addEventListener('click', () => formulario?.nuevo());
   lista.alAccion({
-    editar: (registro) => formulario?.editar(registro),
+    // Se edita el registro vigente del servidor (GET /recurso/:id), no la copia de la lista.
+    editar: async (registro, boton) => {
+      if (!formulario) return;
+      boton.disabled = true;
+      try {
+        formulario.editar((await servicio.obtener(registro.id)).datos);
+      } catch (error) {
+        notificar(error.mensajeUsuario ?? error.message, 'error');
+      } finally {
+        boton.disabled = false;
+      }
+    },
     estado: (registro) => {
       const activo = registro.estado !== estadoInactivo;
       const nuevo = activo ? estadoInactivo : 'activo';
@@ -157,7 +171,11 @@ export function conectarCatalogo({ tabla, dialogo, servicio, titulos, nombre, me
         mensaje: `¿Desea ${activo ? 'inactivar' : 'activar'} ${nombre(registro)}?`,
         textoConfirmar: activo ? 'Inactivar' : 'Activar',
         peligro: activo,
-        accion: () => servicio.cambiarEstado(registro.id, { estado: nuevo }),
+        accion: async () => {
+          if (!activo || !inactivar) return servicio.cambiarEstado(registro.id, { estado: nuevo });
+          await inactivar(registro.id);
+          return { mensaje: `Se inactivó ${nombre(registro)}.` };
+        },
         alTerminar: () => lista.recargar()
       });
     },

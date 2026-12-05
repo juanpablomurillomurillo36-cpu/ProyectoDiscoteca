@@ -4,7 +4,7 @@
  * 409 documento o correo duplicado.
  */
 import { montarPanel } from '../../templates/plantilla-panel/plantilla-panel.js';
-import { cambiarEstado, estadoOpuesto } from '../../templates/plantilla-contenido/plantilla-contenido.js';
+import { cambiarEstado } from '../../templates/plantilla-contenido/plantilla-contenido.js';
 import { clientes, categoriasClientes } from '../../services/clientes.service.js';
 import { TablaDatos } from '../../organisms/tabla-datos/tabla-datos.js';
 import { dialogoFormulario, confirmar } from '../../organisms/modal/modal.js';
@@ -55,7 +55,11 @@ tabla.alAccion({
       mensaje: c.estado === 'activo' ? `${c.nombreCompleto} no podrá ingresar ni reservar mientras esté inactivo.` : `${c.nombreCompleto} volverá a estar activo.`,
       textoConfirmar: c.estado === 'activo' ? 'Inactivar' : 'Activar',
       peligro: c.estado === 'activo',
-      accion: () => clientes.cambiarEstado(c.id, { estado: estadoOpuesto(c.estado) }),
+      // Inactivar es la baja lógica DELETE /clientes/:id; activar usa PATCH /estado.
+      accion: () =>
+        c.estado === 'activo'
+          ? clientes.eliminar(c.id).then(() => ({ mensaje: `${c.nombreCompleto} quedó inactivo.` }))
+          : clientes.cambiarEstado(c.id, { estado: 'activo' }),
       alTerminar: () => tabla.recargar()
     })
 });

@@ -23,7 +23,12 @@ function pintar(datos) {
 const bloque = bloqueDeDatos({
   estado: estadoDe(main),
   contenido: main.querySelector('[data-contenido]'),
-  cargar: () => miPerfil.obtener(),
+  // Perfil (GET /clientes/me) y QR vigente (GET /clientes/me/qr; 404 = aún no tiene).
+  cargar: () =>
+    Promise.all([
+      miPerfil.obtener(),
+      miPerfil.qr().then((r) => r.datos.qr, (error) => (error.estado === 404 ? null : Promise.reject(error)))
+    ]).then(([perfil, qr]) => ({ ...perfil, datos: { ...perfil.datos, qr } })),
   pintar: ({ datos }) => pintar(datos)
 });
 conectarFormulario(form, { enviar: (datos) => miPerfil.actualizar(datos), alExito: () => bloque.recargar() });

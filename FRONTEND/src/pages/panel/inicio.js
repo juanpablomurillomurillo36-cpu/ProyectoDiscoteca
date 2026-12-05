@@ -7,6 +7,7 @@ import { ingresos } from '../../services/entradas.service.js';
 import { reservas } from '../../services/reservas.service.js';
 import { productos } from '../../services/productos.service.js';
 import { indicadores } from '../../services/indicadores.service.js';
+import { sistema } from '../../services/sistema.service.js';
 import { rellenar } from '../../atoms/dato/dato.js';
 import { marcarAlerta } from '../../molecules/tarjeta-dato/tarjeta-dato.js';
 import { pintarFilas } from '../../organisms/tabla-datos/tabla-datos.js';
@@ -36,6 +37,14 @@ llenarTarjeta('ocupacion', async () => (await ingresos.ocupacion()).datos, { ale
 llenarTarjeta('reservas', async () => ({ total: (await reservas.listar({ estado: 'pendiente', limit: 1 })).meta?.total ?? 0 }));
 llenarTarjeta('alertas', async () => ({ total: ((await productos.alertas()).datos ?? []).length }), { alerta: (d) => d.total > 0 });
 llenarTarjeta('ventas', async () => (await indicadores.ventasMensuales()).datos);
+llenarTarjeta(
+  'sistema',
+  async () => {
+    const [salud, info] = await Promise.all([sistema.salud(), sistema.info()]);
+    return { estado: salud.datos.api === 'activa' ? 'En línea' : 'Con fallas', baseDatos: salud.datos.baseDatos, version: `v${info.datos.version}` };
+  },
+  { alerta: (d) => d.baseDatos !== 'conectada' }
+);
 
 const seccion = document.getElementById('proximas-reservas');
 async function cargarReservas() {
