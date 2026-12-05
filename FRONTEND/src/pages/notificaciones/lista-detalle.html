@@ -22,6 +22,7 @@
             <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación"><a class="atomo-enlace atomo-enlace--discreto" href="listas.html">Listas de destinatarios</a> / <span aria-current="page">Detalle</span></nav>
             <h1 class="atomo-titulo--pagina" data-campo="nombre"></h1>
             <p class="atomo-texto--secundario">Notificaciones de <span data-campo="tipoNotificacion" data-formato="legible"></span> · <span data-campo="criteriosTexto"></span></p>
+            <p class="atomo-texto--secundario" data-mostrar-si="automatica" hidden>Lista automática: el sistema la mantiene con los clientes que aceptan notificaciones. No se agregan ni quitan miembros a mano.</p>
           </div>
           <div class="organismo-encabezado__acciones">
             <button class="atomo-boton atomo-boton--secundario" type="button" data-exportar><svg class="atomo-icono" aria-hidden="true"><use data-icono="i-file"></use></svg>Exportar CSV</button>
@@ -48,7 +49,7 @@
             </table></div>
             <p class="atomo-texto--secundario" data-vacio-lista hidden>La lista no tiene miembros.</p>
           </section>
-          <div class="plantilla-contenido__pila">
+          <div class="plantilla-contenido__pila" data-ocultar-si="automatica">
             <section class="organismo-tarjeta" aria-labelledby="ld-agregar-titulo">
               <h2 class="atomo-titulo--menor" id="ld-agregar-titulo">Agregar cliente</h2>
               <form class="organismo-formulario" id="form-agregar" novalidate>

@@ -12,6 +12,7 @@ import { listarTodo } from '../../services/api.js';
 import { confirmar } from '../../organisms/modal/modal.js';
 import { conectarFormulario } from '../../organisms/formulario/formulario.js';
 import { notificar } from '../../organisms/notificacion/notificacion.js';
+import { mostrarAviso } from '../../molecules/aviso/aviso.js';
 import { rellenar } from '../../atoms/dato/dato.js';
 import { marcar } from '../../atoms/casilla/casilla.js';
 import { textoLegible } from '../../atoms/insignia/insignia.js';
@@ -36,8 +37,14 @@ const bloque = bloqueDeDatos({
   estado: estadoDe(main),
   contenido: main.querySelector('[data-contenido]'),
   cargar: async () => {
-    const [r, notif, [opcionesEmpleados, opcionesServicios]] = await Promise.all([agendaEventos.obtener(id), agendaEventos.notificaciones(id).catch(() => ({ datos: [] })), opciones]);
-    return { ...r, datos: { ...r.datos, notificaciones: notif.datos ?? [], opcionesEmpleados, opcionesServicios } };
+    // Actividad, sus servicios asignados (GET /agenda-eventos/:id/servicios) y sus notificaciones.
+    const [r, asignados, notif, [opcionesEmpleados, opcionesServicios]] = await Promise.all([
+      agendaEventos.obtener(id),
+      agendaEventos.servicios(id),
+      agendaEventos.notificaciones(id).catch(() => ({ datos: [] })),
+      opciones
+    ]);
+    return { ...r, datos: { ...r.datos, servicios: asignados.datos, notificaciones: notif.datos ?? [], opcionesEmpleados, opcionesServicios } };
   },
   pintar: ({ datos }) => {
     actividad = datos;
@@ -52,6 +59,11 @@ const bloque = bloqueDeDatos({
     form.querySelector('button[type="submit"]').disabled = !editable;
   }
 });
+
+// 2026-12-05: viene de «Nueva actividad» y las asignaciones no se pudieron guardar (p. ej. un cruce).
+if (parametroUrl('cruce')) {
+  mostrarAviso(form.querySelector('.molecula-aviso'), 'advertencia', `La actividad quedó creada, pero no se guardaron las asignaciones: ${parametroUrl('cruce').replace(/\.?$/, '.')} Ajuste el personal aquí.`);
+}
 
 conectarFormulario(form, {
   enviar: (datos) => agendaEventos.asignar(id, { empleados: datos.empleados ?? [], servicios: datos.servicios ?? [] }),

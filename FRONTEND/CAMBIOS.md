@@ -2,6 +2,50 @@
 
 Formato: versión, fecha y qué cambió. Las decisiones que afectan a varias specs quedan explicadas aquí.
 
+## [1.2.0] — 2026-12-05 · versión 1.3.0 del proyecto
+
+### Agregado
+
+- **Permisos como paquetes de acciones**: «Nuevo permiso» muestra todas las acciones del sistema agrupadas por módulo, con buscador y botones *Todas / Ninguna*; el permiso concede exactamente las acciones marcadas y se puede editar. «Nuevo rol» usa la misma lista de casillas.
+- **Ubicación real**: en Mi perfil, el registro en línea y Clientes se elige departamento y luego municipio, distrito o área no municipalizada (DIVIPOLA del DANE). Ya no se acepta texto libre. El teléfono es obligatorio.
+- **Crear cliente crea su cuenta**: se envía por correo el usuario y la contraseña. El registro rápido de la puerta solo registra a la persona y su entrada (sin cuenta); si después se crea el cliente con el mismo documento, sus ingresos pasan a él.
+- **Listas automáticas** de destinatarios: todos los que aceptan notificaciones, por género, por ciudad y por mes de cumpleaños. No se editan ni eliminan; se filtran con «Origen». Las listas manuales admiten ciudad (municipio) y mes de cumpleaños como criterios.
+- **Evento con su ficha técnica** en un solo formulario: temática o tipo de fiesta (salsa, halloween…), invitados, observaciones y servicios. La ubicación se quitó (siempre es la discoteca); la cartelera muestra la temática.
+- **Nueva actividad** de la agenda de eventos con empleados y servicios. Si un empleado tiene un cruce, la actividad queda creada y su detalle muestra el aviso.
+- **Reservas**: los espacios libres se cargan solos al elegir fecha, hora, personas o tipo; solo salen los que no tienen reserva esa noche, con su consumo mínimo y el valor de la reserva (nuevo campo en Espacios).
+
+### Cambiado
+
+- **Menú lateral**: los enlaces de una sección se abren y cierran al presionar su título (antes, al pasar el mouse). Con 10 pantallas o menos (p. ej. el cliente) se muestran sin secciones.
+- **Barra superior**: solo la foto (iniciales) de la cuenta; al presionarla se abre un menú con «Mi cuenta» y «Cerrar sesión».
+- **Inicio** ya no muestra el estado del sistema; si el panel no carga, solo se ve el código del motivo. **Mi cuenta** ya no lista «Lo que puede hacer».
+- **Pre-pedido del cliente**: no se muestra la existencia; los productos agotados salen en rojo con «No disponible» y la cantidad no puede superar lo disponible.
+- **Mis puntos**: sin barra de avance; solo el saldo y las recompensas que ya puede canjear (las administra el Administrador en Puntos › Recompensas).
+- **Agenda**: cada empleado ve y reporta solo su agenda; el Administrador ve y gestiona la de todos.
+- **Campañas**: si Telegram falla (incluso con el bot bloqueado), el mensaje se intenta por correo.
+
+## [1.1.0] — 2026-12-05 · versión 1.3.0 del proyecto
+
+### Agregado
+
+- **Todos los endpoints de la API se consumen desde la interfaz (259 de 259).** Los que faltaban:
+  - Portal del cliente: **pre-pedido** para una reserva confirmada, su detalle y su modificación mientras está pendiente (HU-117, HU-119); **servicios de la fiesta privada** con valor estimado (HU-110); el QR sale de `GET /clientes/me/qr`.
+  - Detalles de compras, reservas, pedidos y ventas: las líneas vienen de `GET /…/:id/detalles`.
+  - **Asistentes de un evento** en el reporte de eventos (HU-93).
+  - Editar en los catálogos (categorías, niveles VIP, servicios, espacios, plantillas, recompensas, reglas, temáticas) y en la agenda abre el registro vigente (`GET /…/:id`).
+  - Servicios: edición parcial con `PATCH /servicios/:id` (solo viajan los campos cambiados, HU-64).
+  - Inactivar categorías de clientes y clientes, y cancelar eventos y fichas técnicas, usan sus `DELETE` (baja lógica).
+  - Permisos y roles: `GET /permisos/:id` antes de cambiar el estado; la cabecera del rol muestra su descripción y usuarios (`GET /roles/:id`).
+  - Bot de Telegram: «Consultar en vivo» usa `GET /telegram/estado?fresco=true`.
+  - Inicio: tarjeta **Estado del sistema** con `GET /salud` y `GET /`.
+- **Menú lateral por secciones**: solo se ven los títulos; los enlaces se despliegan al pasar el mouse y se pliegan al salir. Con teclado se abren al enfocarlos; en pantallas táctiles, al tocar el título. La sección de la pantalla actual se marca en dorado.
+
+### Corregido
+
+- **Live Server**: la aplicación quedaba vacía (sin datos, sin nombre en la barra y sin «Cerrar sesión»). Live Server inyecta su script de recarga en cada `.html`, y en los fragmentos sin `</body>` lo ponía antes de cada `</svg>` y cortaba el archivo. Cada fragmento lleva ahora un comentario-marca con `</body>` (una sola inyección) y `parciales.service.js` la quita. El sprite de íconos ya no menciona `</svg>` en su comentario.
+- La agenda de empleados abre en «Todas»: con «Semana» no mostraba nada cuando las actividades eran de otra semana.
+- Un cliente ya no puede abrir pantallas del personal escribiendo su dirección: solo usa su portal.
+
 ## [1.0.0] — 2026-12-04 · versión 1.2.0 del proyecto
 
 Primera versión del frontend vanilla con Atomic Design. Reemplaza el prototipo anterior (páginas sueltas en `FRONTEND/pages`): de ese prototipo se conservó solo la identidad visual (paleta violeta y dorado, tipografías, logo IBIZA); el código se rehízo completo.
@@ -39,7 +83,7 @@ Primera versión del frontend vanilla con Atomic Design. Reemplaza el prototipo 
 ### Observaciones para el backend (no se cambiaron)
 
 - El usuario de prueba **`portero`** (rol «Personal de ingreso») solo tiene `clientes.ver`. Por eso no puede abrir «Control de ingreso», «Ingresos» ni «Aforo»; para probarlas use `admin`, o asigne a ese rol los permisos del módulo de entradas.
-- El rol **Cliente** no tiene catálogo de productos ni de servicios (`GET /productos` y `GET /servicios` → 403). Por eso «Mis pedidos» es de solo lectura y los pedidos los toma el personal.
+- ~~El rol Cliente no tenía catálogo de productos ni de servicios~~: resuelto en 1.1.0 con permisos de solo lectura (`productos.ver`, `servicios.ver`) en los datos de prueba.
 - Un servicio de los datos de prueba tiene una `imagenUrl` de un dominio inexistente. La interfaz oculta la imagen y muestra el respaldo, pero el navegador registra el fallo de red en la consola.
 
 ### Datos creados durante las pruebas

@@ -85,7 +85,7 @@ describe('HU-82 Registrar una reserva (FR-002..FR-004, RN-21)', () => {
   test('HU-82 esc.2: cliente nuevo en el mismo flujo con sus validaciones', async () => {
     const res = await empleado.post('/api/v1/reservas').send({
       ...datos({ idCliente: undefined, idEspacio: 2, tipo: 'mesa', numeroPersonas: 4 }),
-      cliente: { primerNombre: 'Ana', primerApellido: 'Toro', numeroDocumento: '1040555666', fechaNacimiento: '1998-08-08', idCategoria: 1, aceptaDatos: true }
+      cliente: { primerNombre: 'Ana', primerApellido: 'Toro', numeroDocumento: '1040555666', fechaNacimiento: '1998-08-08', telefono: '3004445566', correo: 'ana.toro@correo.local', idCategoria: 1, aceptaDatos: true }
     });
     expect(res.status).toBe(201);
     expect(res.body.datos.cliente.nombreCompleto).toBe('Ana Toro');
@@ -134,6 +134,29 @@ describe('HU-84 Actualizar una reserva (FR-006)', () => {
   });
 });
 
+describe('2026-12-05 Un espacio por noche y valor de la reserva', () => {
+  test('reservado esa noche -> no aparece en disponibles y otra reserva en otro horario da 409', async () => {
+    const noche = dia(40);
+    const primera = await empleado.post('/api/v1/reservas').send({ fecha: noche, horaInicio: '18:00', horaFin: '20:00', idEspacio: 1, numeroPersonas: 2, idCliente: 3 });
+    expect(primera.status).toBe(201);
+    const libres = await empleado.get(`/api/v1/espacios/disponibles?fecha=${noche}&horaInicio=22:00&personas=2&tipo=mesa`);
+    expect(libres.body.datos.map((e) => e.id)).not.toContain(1);
+    expect(libres.body.datos[0]).toHaveProperty('precioReserva');
+    expect(libres.body.datos[0]).toHaveProperty('consumoMinimo');
+    const segunda = await empleado.post('/api/v1/reservas').send({ fecha: noche, horaInicio: '22:00', horaFin: '02:00', idEspacio: 1, numeroPersonas: 2, idCliente: 2 });
+    expect(segunda.status).toBe(409);
+    const otraNoche = await empleado.get(`/api/v1/espacios/disponibles?fecha=${dia(41)}&horaInicio=22:00&personas=2&tipo=mesa`);
+    expect(otraNoche.body.datos.map((e) => e.id)).toContain(1);
+  });
+
+  test('el administrador fija el valor de la reserva del espacio', async () => {
+    const res = await admin.put('/api/v1/espacios/3').send({ precioReserva: 65000 });
+    expect(res.status).toBe(200);
+    expect(res.body.datos.precioReserva).toBe(65000);
+    expect((await admin.put('/api/v1/espacios/3').send({ precioReserva: -1 })).status).toBe(422);
+  });
+});
+
 describe('HU-85 Cambiar el estado de una reserva (FR-007, FR-008, RN-23)', () => {
   test('HU-85 esc.1: confirmar envia correo al cliente', async () => {
     const espia = jest.spyOn(notificador, 'enviar').mockResolvedValue(true);
@@ -145,7 +168,7 @@ describe('HU-85 Cambiar el estado de una reserva (FR-007, FR-008, RN-23)', () =>
   });
 
   test('HU-85 esc.2 / RN-23: la reserva confirmada de la noche pasa a cumplida al registrar el ingreso', async () => {
-    const nuevo = await empleado.post('/api/v1/clientes').send({ primerNombre: 'Pablo', primerApellido: 'Rios', numeroDocumento: '1040777888', fechaNacimiento: '1990-01-01', idCategoria: 1, aceptaDatos: true });
+    const nuevo = await empleado.post('/api/v1/clientes').send({ primerNombre: 'Pablo', primerApellido: 'Rios', numeroDocumento: '1040777888', fechaNacimiento: '1990-01-01', telefono: '3007778888', correo: 'pablo.rios@correo.local', idCategoria: 1, aceptaDatos: true });
     const idCliente = nuevo.body.datos.id;
     const noche = Ingreso.nocheDe();
     await db.ejecutar(

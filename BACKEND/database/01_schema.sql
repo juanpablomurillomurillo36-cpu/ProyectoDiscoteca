@@ -176,6 +176,8 @@ CREATE TABLE IF NOT EXISTS `agenda_eventos` (
   `ubicacion` VARCHAR(80) NULL,
   `hora_fin` TIME NULL,
   `id_usuario_actualiza` INT(11) NULL,
+  -- 2026-12-05: quien la creo (sin agenda_eventos.todas solo se ven las propias o asignadas)
+  `id_usuario_crea` INT(11) NULL,
   `fecha_creacion` DATETIME NULL,
   `fecha_actualizacion` DATETIME NULL,
   PRIMARY KEY (`id_agenda_evento`),
@@ -414,6 +416,9 @@ CREATE TABLE IF NOT EXISTS `clientes` (
   `tipo_documento` ENUM('CC', 'CE', 'PAS', 'PPT') NOT NULL DEFAULT 'CC',
   `direccion` VARCHAR(120) NULL,
   `ciudad` VARCHAR(60) NULL,
+  -- 2026-12-05: lugar real segun la DIVIPOLA del DANE (src/data/divipola.json); ciudad = nombre del municipio
+  `departamento` VARCHAR(80) NULL,
+  `codigo_municipio` CHAR(5) NULL,
   `genero` VARCHAR(20) NULL,
   `acepta_datos` TINYINT(1) NOT NULL DEFAULT 0,
   `acepta_promociones` TINYINT(1) NOT NULL DEFAULT 0,
@@ -587,6 +592,7 @@ CREATE TABLE IF NOT EXISTS `espacios` (
   `zona` VARCHAR(40) NULL,
   `capacidad` TINYINT NOT NULL,
   `consumo_minimo` DECIMAL(12,2) NOT NULL DEFAULT 0,
+  `precio_reserva` DECIMAL(12,2) NOT NULL DEFAULT 0 COMMENT '2026-12-05: valor de reservar el espacio',
   `estado` ENUM('activo', 'inactivo') NOT NULL,
   `fecha_creacion` DATETIME NOT NULL,
   `fecha_actualizacion` DATETIME NULL,
@@ -677,11 +683,40 @@ CREATE UNIQUE INDEX `nombre_usuario_UNIQUE` ON `usuarios` (`nombre_usuario` ASC)
 
 
 -- -----------------------------------------------------
+-- Table `personas_ingreso`  (2026-12-05: registro rapido en puerta, sin cuenta ni ficha de cliente)
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `personas_ingreso` (
+  `id_persona` INT(11) NOT NULL AUTO_INCREMENT,
+  `tipo_documento` ENUM('CC', 'CE', 'PAS', 'PPT') NOT NULL DEFAULT 'CC',
+  `documento` VARCHAR(15) NOT NULL,
+  `primer_nombre` VARCHAR(45) NOT NULL,
+  `primer_apellido` VARCHAR(45) NOT NULL,
+  `fecha_nacimiento` DATE NOT NULL,
+  `telefono` VARCHAR(20) NULL,
+  `acepta_datos` TINYINT(1) NOT NULL DEFAULT 0,
+  -- cliente al que pasaron sus ingresos al crear la cuenta (NULL mientras no tenga cuenta)
+  `id_cliente` INT(11) NULL,
+  `fecha_creacion` DATETIME NOT NULL,
+  PRIMARY KEY (`id_persona`),
+  CONSTRAINT `fk_personas_ingreso_clientes1`
+    FOREIGN KEY (`id_cliente`)
+    REFERENCES `clientes` (`id_cliente`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+
+CREATE UNIQUE INDEX `documento_UNIQUE` ON `personas_ingreso` (`documento` ASC);
+
+
+-- -----------------------------------------------------
 -- Table `ingresos`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `ingresos` (
   `id_ingreso` INT(11) NOT NULL AUTO_INCREMENT,
-  `id_cliente` INT(11) NOT NULL,
+  -- 2026-12-05: el ingreso es de un cliente o de una persona del registro rapido (sin cuenta);
+  -- cuando esa persona crea su cuenta o la registran como cliente, sus ingresos pasan al cliente.
+  `id_cliente` INT(11) NULL,
+  `id_persona` INT(11) NULL,
   `id_reserva` INT(11) NULL,
   `fecha` DATE NOT NULL,
   `hora` TIME NOT NULL,
@@ -698,6 +733,11 @@ CREATE TABLE IF NOT EXISTS `ingresos` (
   CONSTRAINT `fk_ingresos_clientes1`
     FOREIGN KEY (`id_cliente`)
     REFERENCES `clientes` (`id_cliente`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_ingresos_personas1`
+    FOREIGN KEY (`id_persona`)
+    REFERENCES `personas_ingreso` (`id_persona`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_ingresos_reservas1`
@@ -1039,6 +1079,9 @@ CREATE TABLE IF NOT EXISTS `permisos` (
   -- [001-roles-permisos] FR-008/FR-009: modulo (prefijo de modulo.accion) y fecha de creacion
   `modulo` VARCHAR(40) NOT NULL,
   `fecha_creacion` DATETIME NOT NULL,
+  -- 2026-12-05: 'accion' = cosa que se puede hacer (modulo.accion, la revisa el backend);
+  -- 'paquete' = permiso creado por el administrador que agrupa acciones (tabla permiso_accion).
+  `tipo` ENUM('accion', 'paquete') NOT NULL DEFAULT 'accion',
   PRIMARY KEY (`id_permiso`))
 ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
@@ -1065,6 +1108,28 @@ CREATE TABLE IF NOT EXISTS `rol_permiso` (
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+
+
+-- -----------------------------------------------------
+-- Table `permiso_accion`  (2026-12-05: acciones que concede un permiso tipo paquete)
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `permiso_accion` (
+  `id_permiso` INT(11) NOT NULL,
+  `id_accion` INT(11) NOT NULL,
+  PRIMARY KEY (`id_permiso`, `id_accion`),
+  CONSTRAINT `fk_permiso_accion_paquete`
+    FOREIGN KEY (`id_permiso`)
+    REFERENCES `permisos` (`id_permiso`)
+    ON DELETE CASCADE
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_permiso_accion_accion`
+    FOREIGN KEY (`id_accion`)
+    REFERENCES `permisos` (`id_permiso`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+
+CREATE INDEX `fk_permiso_accion_accion_idx` ON `permiso_accion` (`id_accion` ASC);
 
 
 -- -----------------------------------------------------
@@ -1272,19 +1337,24 @@ CREATE UNIQUE INDEX `plantilla_nombre_UNIQUE` ON `plantillas_mensaje` (`nombre` 
 
 -- -----------------------------------------------------
 -- Table `listas_destinatarios`  (ListaDestinatarios · FR-010)
--- criterios: { categoria, nivelVip, soloVip, ciudad, genero }
+-- criterios: { categoria, nivelVip, soloVip, ciudad, codigoMunicipio, genero, mesNacimiento }
+-- 2026-12-05: automatica = 1 la mantiene el sistema (todos los suscritos, por genero,
+-- por ciudad y por mes de cumpleanos); clave_automatica la identifica al sincronizar.
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `listas_destinatarios` (
   `id_lista` INT(11) NOT NULL AUTO_INCREMENT,
   `nombre` VARCHAR(80) NOT NULL,
   `tipo_notificacion` ENUM('promocion', 'evento', 'cumpleanos', 'general') NOT NULL,
   `criterios` JSON NULL,
+  `automatica` TINYINT(1) NOT NULL DEFAULT 0,
+  `clave_automatica` VARCHAR(40) NULL,
   `fecha_creacion` DATETIME NOT NULL,
   `fecha_actualizacion` DATETIME NULL,
   PRIMARY KEY (`id_lista`))
 ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 CREATE UNIQUE INDEX `lista_nombre_UNIQUE` ON `listas_destinatarios` (`nombre` ASC);
+CREATE UNIQUE INDEX `lista_clave_automatica_UNIQUE` ON `listas_destinatarios` (`clave_automatica` ASC);
 
 -- -----------------------------------------------------
 -- Table `lista_cliente`  (ListaCliente · FR-010, FR-011: miembros manuales)

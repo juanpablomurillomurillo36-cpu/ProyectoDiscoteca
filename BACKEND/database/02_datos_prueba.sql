@@ -27,6 +27,7 @@ INSERT INTO permisos (nombre_permiso, descripcion, estado, modulo, fecha_creacio
   ('permisos.crear',          'Registrar permisos',                      'activo', 'permisos',  @ahora),
   ('permisos.ver',            'Consultar permisos',                      'activo', 'permisos',  @ahora),
   ('permisos.cambiar_estado', 'Activar o inactivar permisos',            'activo', 'permisos',  @ahora),
+  ('permisos.editar',         'Modificar los permisos creados (paquetes de acciones)', 'activo', 'permisos', @ahora),
   ('usuarios.crear',          'Registrar usuarios',                      'activo', 'usuarios',  @ahora),
   ('usuarios.ver',            'Consultar usuarios',                      'activo', 'usuarios',  @ahora),
   ('usuarios.editar',         'Actualizar usuarios',                     'activo', 'usuarios',  @ahora),
@@ -120,6 +121,8 @@ INSERT INTO permisos (nombre_permiso, descripcion, estado, modulo, fecha_creacio
   ('agenda_eventos.programar',   'Programar y editar actividades de eventos', 'activo', 'agenda_eventos', @ahora),
   ('agenda_eventos.asignar',     'Asignar empleados y servicios a actividades', 'activo', 'agenda_eventos', @ahora),
   ('agenda_eventos.reporte',     'Generar el reporte de agenda de eventos', 'activo', 'agenda_eventos', @ahora),
+  -- 2026-12-05: sin este permiso el empleado solo ve, reporta y modifica las actividades en las que esta asignado
+  ('agenda_eventos.todas',       'Ver y gestionar la agenda de eventos de todos', 'activo', 'agenda_eventos', @ahora),
   ('recordatorios.configurar',   'Configurar recordatorios de eventos',    'activo', 'recordatorios', @ahora),
   ('eventos.propios',            'Solicitar y seguir fiestas privadas (cliente)', 'activo', 'eventos', @ahora),
   -- [016-pedidos] (pedidos.crear y pedidos.ver ya existen)
@@ -236,6 +239,10 @@ INSERT INTO rol_permiso (roles_id_rol, permisos_id_permisos)
   SELECT 2, id_permiso FROM permisos WHERE nombre_permiso IN ('pedidos.editar', 'pedidos.cambiar_estado', 'pedidos.reporte');
 INSERT INTO rol_permiso (roles_id_rol, permisos_id_permisos)
   SELECT 3, id_permiso FROM permisos WHERE nombre_permiso = 'pedidos.propios';
+-- Cliente: lee el catálogo de productos y servicios para armar su pre-pedido (HU-117, HU-119)
+-- y elegir los servicios de su fiesta privada (HU-110). Solo lectura.
+INSERT INTO rol_permiso (roles_id_rol, permisos_id_permisos)
+  SELECT 3, id_permiso FROM permisos WHERE nombre_permiso IN ('productos.ver', 'servicios.ver');
 DELETE rp FROM rol_permiso rp INNER JOIN permisos p ON p.id_permiso = rp.permisos_id_permisos
   WHERE rp.roles_id_rol = 1 AND p.nombre_permiso = 'pedidos.propios';
 -- [018-notificaciones] Empleado: campanas, listas, cumpleanos y vincular clientes (eventos, plantillas y metricas: Administrador)
@@ -436,13 +443,13 @@ INSERT INTO agenda_empleado (id_empleados, id_servicios, fecha, hora_inicio, hor
 -- ---------------------------------------------------------------------
 -- [013-reservas] Espacios y reservas (el codigo se guarda en codigo_qr)
 -- ---------------------------------------------------------------------
-INSERT INTO espacios (id_espacio, nombre, tipo, zona, capacidad, consumo_minimo, estado, fecha_creacion) VALUES
-  (1, 'Mesa 1',      'mesa',     'Pista',         4,  300000, 'activo',   @ahora),
-  (2, 'Mesa 2',      'mesa',     'Pista',         6,  450000, 'activo',   @ahora),
-  (3, 'Mesa 3',      'mesa',     'Terraza',       4,  300000, 'activo',   @ahora),
-  (4, 'Sala VIP 1',  'sala_vip', 'Segundo piso', 12, 1200000, 'activo',   @ahora),
-  (5, 'Sala VIP 2',  'sala_vip', 'Segundo piso', 10, 1000000, 'activo',   @ahora),
-  (6, 'Mesa 4',      'mesa',     'Terraza',       4,  300000, 'inactivo', @ahora);
+INSERT INTO espacios (id_espacio, nombre, tipo, zona, capacidad, consumo_minimo, precio_reserva, estado, fecha_creacion) VALUES
+  (1, 'Mesa 1',      'mesa',     'Pista',         4,  300000,  50000, 'activo',   @ahora),
+  (2, 'Mesa 2',      'mesa',     'Pista',         6,  450000,  70000, 'activo',   @ahora),
+  (3, 'Mesa 3',      'mesa',     'Terraza',       4,  300000,  50000, 'activo',   @ahora),
+  (4, 'Sala VIP 1',  'sala_vip', 'Segundo piso', 12, 1200000, 200000, 'activo',   @ahora),
+  (5, 'Sala VIP 2',  'sala_vip', 'Segundo piso', 10, 1000000, 180000, 'activo',   @ahora),
+  (6, 'Mesa 4',      'mesa',     'Terraza',       4,  300000,  50000, 'inactivo', @ahora);
 
 INSERT INTO reservas (id_reserva, codigo_qr, id_cliente, id_espacio, tipo_espacio, fecha, hora, hora_fin, numero_personas, descuento,
                       estado, origen, observaciones, id_usuario, fecha_creacion) VALUES
@@ -616,3 +623,20 @@ INSERT INTO movimientos_puntos (id_cliente, tipo, puntos, saldo_resultante, desc
   SELECT id_cliente, 'ajuste', puntos_acumulados, puntos_acumulados, 'Saldo inicial del programa', 1, NOW() - INTERVAL 30 DAY
   FROM clientes WHERE COALESCE(puntos_acumulados, 0) > 0;
 UPDATE clientes SET puntos_acumulados = COALESCE(puntos_acumulados, 0), fecha_actualizacion_puntos = NOW() - INTERVAL 30 DAY;
+
+-- ---------------------------------------------------------------------
+-- 2026-12-05 Permisos creados por el administrador = paquetes de acciones (permiso_accion).
+-- Ejemplo: "Consulta de permisos" deja VER roles y permisos, pero no crearlos ni editarlos.
+-- ---------------------------------------------------------------------
+INSERT INTO permisos (nombre_permiso, descripcion, estado, modulo, fecha_creacion, tipo) VALUES
+  ('Consulta de permisos', 'Ver roles y permisos sin poder crearlos ni modificarlos', 'activo', 'personalizados', @ahora, 'paquete'),
+  ('Cajero de barra',      'Registrar ventas y consultar productos y pedidos',      'activo', 'personalizados', @ahora, 'paquete');
+INSERT INTO permiso_accion (id_permiso, id_accion)
+  SELECT paquete.id_permiso, a.id_permiso FROM permisos paquete INNER JOIN permisos a
+    ON (paquete.nombre_permiso = 'Consulta de permisos' AND a.nombre_permiso IN ('roles.ver', 'permisos.ver'))
+    OR (paquete.nombre_permiso = 'Cajero de barra' AND a.nombre_permiso IN ('ventas.crear', 'ventas.ver', 'productos.ver', 'pedidos.ver'));
+
+-- 2026-12-05 Ciudades de los clientes semilla con su municipio DIVIPOLA (codigo DANE).
+UPDATE clientes SET ciudad = 'Medellín', departamento = 'Antioquia', codigo_municipio = '05001' WHERE ciudad IN ('Medellin', 'Medellín');
+UPDATE clientes SET ciudad = 'Envigado', departamento = 'Antioquia', codigo_municipio = '05266' WHERE ciudad = 'Envigado';
+UPDATE clientes SET ciudad = 'Sabaneta', departamento = 'Antioquia', codigo_municipio = '05631' WHERE ciudad = 'Sabaneta';

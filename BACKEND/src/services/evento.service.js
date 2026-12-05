@@ -103,6 +103,19 @@ class EventoService {
   async crear(datosCrudos, autor, { alInsertar = null } = {}) {
     const datos = this.#normalizar(datosCrudos);
     await this.#validar(datos, true);
+    // 2026-12-05: la ficha tecnica se registra en el mismo formulario del evento.
+    // { fichaTecnica: { idTematica | tematica, cantidadInvitados, observaciones, servicios } };
+    // su franja es el horario del evento si no se indica.
+    const fichaService = require('./fichaTecnica.service');
+    const crudaFicha = datosCrudos?.fichaTecnica;
+    const ficha = crudaFicha && typeof crudaFicha === 'object'
+      ? fichaService.validarNueva({ franjaInicio: datos.inicio, franjaFin: datos.fin, ...crudaFicha }, { prefijo: 'fichaTecnica.', sinEvento: true })
+      : null;
+    const despues = alInsertar;
+    alInsertar = ficha === null ? despues : async (conexion, evento) => {
+      await fichaService.crearEn(conexion, evento, ficha, autor);
+      if (despues) await despues(conexion, evento);
+    };
     const evento = new Evento({ ...datos, idCliente: datos.idCliente ?? null, estado: datos.estado ?? R.ESTADO.PROGRAMADO, fechaCreacion: new Date() });
     await db.conTransaccion(async (conexion) => {
       await this.#verificarCoherencia(conexion, evento);

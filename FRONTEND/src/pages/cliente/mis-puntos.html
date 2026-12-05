@@ -19,7 +19,7 @@
         <div class="organismo-encabezado__textos">
           <nav class="organismo-encabezado__migas" aria-label="Ruta de navegación">Mi espacio / <span aria-current="page">Mis puntos</span></nav>
           <h1 class="atomo-titulo--pagina">Mis puntos</h1>
-          <p class="atomo-texto--secundario">Acumule puntos con sus consumos e ingresos y canjéelos en la barra o la taquilla por estas recompensas.</p>
+          <p class="atomo-texto--secundario">Acumule puntos con sus consumos e ingresos y canjéelos en la barra o la taquilla. Aquí ve su saldo y lo que ya puede canjear con él.</p>
         </div>
       </div>
       <div data-parcial="estado-carga"></div>
@@ -29,13 +29,12 @@
           <article class="molecula-tarjeta-dato" data-mostrar-si="vip.esVip"><p class="molecula-tarjeta-dato__etiqueta">Beneficio VIP</p><p class="molecula-tarjeta-dato__valor">× <span data-campo="vip.multiplicadorPuntos"></span></p><p class="molecula-tarjeta-dato__nota">Sus puntos se multiplican por ser VIP.</p></article>
         </div>
         <section class="organismo-tarjeta" aria-labelledby="mpt-rec-titulo" data-seccion>
-          <h2 class="atomo-titulo--menor" id="mpt-rec-titulo">Recompensas</h2>
-          <ul class="plantilla-contenido__pila" data-lista="recompensas"><template><li class="molecula-progreso molecula-progreso--amplia">
-            <span class="molecula-progreso__etiqueta"><strong data-campo="nombre"></strong> · <span data-campo="puntosRequeridos" data-formato="puntos"></span> <span class="atomo-insignia atomo-insignia--ok" data-mostrar-si="alcanzable">¡Ya puede canjearla!</span><span class="organismo-tabla__secundario" data-ocultar-si="alcanzable">Le faltan <span data-campo="faltan" data-formato="puntos"></span></span><span class="organismo-tabla__secundario" data-campo="descripcion"></span></span>
-            <progress class="molecula-progreso__barra" max="100" data-progreso="avance"></progress>
-            <span class="molecula-progreso__valor" data-campo="avance" data-formato="porcentaje"></span>
+          <h2 class="atomo-titulo--menor" id="mpt-rec-titulo">Puede canjear</h2>
+          <ul class="plantilla-contenido__pila" data-lista="recompensas"><template><li>
+            <strong data-campo="nombre"></strong> · <span data-campo="puntosRequeridos" data-formato="puntos"></span>
+            <span class="organismo-tabla__secundario" data-campo="descripcion"></span>
           </li></template></ul>
-          <p class="atomo-texto--secundario" data-vacio-lista hidden>No hay recompensas disponibles por ahora.</p>
+          <p class="atomo-texto--secundario" data-vacio-lista hidden>Con su saldo actual todavía no alcanza ninguna recompensa.</p>
         </section>
         <section class="organismo-tabla" aria-labelledby="mpt-mov-titulo">
           <h2 class="atomo-titulo--menor" id="mpt-mov-titulo">Mis movimientos</h2>

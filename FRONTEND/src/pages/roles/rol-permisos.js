@@ -39,8 +39,9 @@ async function cargar() {
   mostrarEstado(estado, 'cargando');
   lista.hidden = true;
   try {
-    const { datos } = await roles.permisosDelRol(id);
-    pintar(datos);
+    // Matriz de permisos (GET /roles/:id/permisos) y ficha del rol (GET /roles/:id): descripción y usuarios.
+    const [{ datos }, { datos: rol }] = await Promise.all([roles.permisosDelRol(id), roles.obtener(id)]);
+    pintar({ ...datos, rol });
     lista.hidden = false;
     mostrarEstado(estado, 'listo');
   } catch (error) {

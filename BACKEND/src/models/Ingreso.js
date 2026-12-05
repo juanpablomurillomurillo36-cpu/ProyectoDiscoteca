@@ -23,6 +23,7 @@ const { REGLAS_INGRESO: R } = require('../utils/constants');
 class Ingreso {
   #id;
   #idCliente;
+  #idPersona;
   #cliente;
   #tipo;
   #fechaHora;
@@ -36,7 +37,8 @@ class Ingreso {
 
   constructor(d = {}) {
     this.#id = d.id ?? null;
-    this.#idCliente = Number(d.idCliente);
+    this.#idCliente = d.idCliente === null || d.idCliente === undefined ? null : Number(d.idCliente);
+    this.#idPersona = d.idPersona === null || d.idPersona === undefined ? null : Number(d.idPersona);
     this.#cliente = d.cliente ?? null;
     this.#tipo = d.tipo ?? R.TIPO.ENTRADA;
     this.#fechaHora = d.fechaHora ?? new Date();
@@ -73,6 +75,11 @@ class Ingreso {
     return this.#idCliente;
   }
 
+  /** Persona del registro rapido (sin cuenta), 2026-12-05. */
+  get idPersona() {
+    return this.#idPersona;
+  }
+
   get tipo() {
     return this.#tipo;
   }
@@ -91,9 +98,12 @@ class Ingreso {
     return new Ingreso({
       id: fila.id_ingreso,
       idCliente: fila.id_cliente,
+      idPersona: fila.id_persona ?? null,
       cliente: fila.c_documento
         ? {
             id: fila.id_cliente,
+            idPersona: fila.id_persona ?? null,
+            sinCuenta: fila.id_cliente === null,
             nombreCompleto: [fila.c_primer_nombre, fila.c_primer_apellido].filter(Boolean).join(' '),
             numeroDocumento: fila.c_documento
           }
@@ -114,6 +124,7 @@ class Ingreso {
     const texto = fechas.aFechaHoraMySQL(this.#fechaHora);
     return {
       id_cliente: this.#idCliente,
+      id_persona: this.#idPersona,
       tipo: this.#tipo,
       fecha: texto.slice(0, 10),
       hora: texto.slice(11),
@@ -132,6 +143,7 @@ class Ingreso {
     return {
       id: this.#id,
       idCliente: this.#idCliente,
+      idPersona: this.#idPersona,
       cliente: this.#cliente,
       tipo: this.#tipo,
       fechaHora: typeof this.#fechaHora === 'string' ? this.#fechaHora : fechas.aFechaHoraISO(this.#fechaHora),

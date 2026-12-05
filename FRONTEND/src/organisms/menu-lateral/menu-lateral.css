@@ -1,9 +1,26 @@
 /* Organismo: menú lateral del panel. */
-.organismo-menu { position: fixed; inset: 0 auto 0 0; z-index: 40; display: flex; flex-direction: column; gap: var(--esp-4); width: var(--ancho-menu); padding: var(--esp-5) var(--esp-3); overflow-y: auto; background: linear-gradient(180deg, #120d20 0%, var(--color-negro) 100%); border-right: 1px solid var(--color-borde); transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-.organismo-menu__logo { padding: 0 var(--esp-2) var(--esp-2); }
-.organismo-menu__grupo { display: grid; gap: var(--esp-1); }
-.organismo-menu__titulo { padding: 0 var(--esp-3); font-family: var(--fuente-texto); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-dorado); }
-.organismo-menu__lista { display: grid; gap: 2px; }
+.organismo-menu { position: fixed; inset: 0 auto 0 0; z-index: 40; display: flex; flex-direction: column; gap: var(--esp-1); width: var(--ancho-menu); padding: var(--esp-5) var(--esp-3); overflow-y: auto; background: linear-gradient(180deg, #120d20 0%, var(--color-negro) 100%); border-right: 1px solid var(--color-borde); transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.organismo-menu__logo { padding: 0 var(--esp-2) var(--esp-4); }
+/* Secciones plegables: solo se ve el título; sus enlaces se despliegan al presionarlo y se
+   ocultan al presionarlo de nuevo. Plegada, la lista queda invisible (no recibe el foco). */
+.organismo-menu__grupo { display: grid; grid-template-rows: auto 0fr; transition: grid-template-rows 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.organismo-menu__grupo.esta-abierto { grid-template-rows: auto 1fr; }
+.organismo-menu__titulo { font-family: var(--fuente-texto); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.organismo-menu__seccion { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2); width: 100%; padding: 0.6rem 0.75rem; border: 0; border-radius: var(--radio-s); background: none; color: var(--color-gris); font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; transition: background var(--transicion), color var(--transicion); }
+.organismo-menu__seccion:hover { background: rgba(90, 47, 160, 0.12); color: var(--color-blanco); }
+.organismo-menu__seccion:focus-visible { outline: 2px solid var(--color-dorado); outline-offset: 2px; }
+.organismo-menu__flecha { width: 0.9rem; height: 0.9rem; flex-shrink: 0; opacity: 0.7; transition: transform 260ms ease; }
+.organismo-menu__grupo:has(.es-activo) .organismo-menu__seccion { color: var(--color-dorado); }
+.organismo-menu__grupo.esta-abierto .organismo-menu__seccion { background: rgba(90, 47, 160, 0.16); color: var(--color-dorado-claro); }
+.organismo-menu__grupo.esta-abierto .organismo-menu__flecha { transform: rotate(90deg); }
+.organismo-menu__grupo:not(.esta-abierto) .organismo-menu__lista { visibility: hidden; transition: visibility 0s 260ms; }
+/* Pocas pantallas (10 o menos): todos los enlaces seguidos, sin títulos de sección. */
+.organismo-menu.es-plano .organismo-menu__titulo { display: none; }
+.organismo-menu.es-plano .organismo-menu__grupo { grid-template-rows: 1fr; }
+.organismo-menu.es-plano .organismo-menu__lista { visibility: visible; padding-left: 0; }
+.organismo-menu.es-plano .organismo-menu__lista > li:first-child { margin-top: 0; }
+.organismo-menu__lista { display: grid; gap: 2px; min-height: 0; overflow: hidden; padding-left: var(--esp-2); }
+.organismo-menu__lista > li:first-child { margin-top: var(--esp-1); }
 .organismo-menu__enlace { display: flex; align-items: center; gap: var(--esp-3); padding: 0.45rem 0.75rem; border-left: 3px solid transparent; border-radius: var(--radio-s); color: var(--color-gris); font-size: 0.9rem; transition: background var(--transicion), color var(--transicion), padding-left var(--transicion); }
 .organismo-menu__enlace:hover { padding-left: 0.95rem; background: rgba(90, 47, 160, 0.2); color: var(--color-blanco); }
 .organismo-menu__enlace.es-activo { background: rgba(212, 175, 55, 0.1); border-left-color: var(--color-dorado); color: var(--color-dorado-claro); }

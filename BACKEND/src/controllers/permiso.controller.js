@@ -55,6 +55,16 @@ class PermisoController {
     }
   };
 
+  /** PUT /permisos/:id  (2026-12-05: nombre, descripcion y acciones de un permiso-paquete) */
+  actualizar = async (req, res, next) => {
+    try {
+      const permiso = await permisoService.actualizar(req.idsValidados.id, req.body, req.usuario);
+      return respuesta.exito(res, { mensaje: MENSAJES.PERMISO.ACTUALIZADO, datos: permiso });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
   /** PATCH /permisos/:id/estado  (HU-08) */
   cambiarEstado = async (req, res, next) => {
     try {

@@ -25,7 +25,7 @@ node scripts/generar-env.mjs      # 2. convierte .env en src/env.js (el navegado
 ```
 
 3. Sirva la carpeta `FRONTEND/` en el puerto 5500 con cualquiera de estas opciones:
-   - VS Code → extensión **Live Server** → «Open with Live Server» sobre `index.html` (usa el 5500 por defecto).
+   - VS Code → extensión **Live Server** → «Open with Live Server» sobre `index.html` (usa el 5500 por defecto). Si abre la carpeta raíz del proyecto, la dirección es `http://localhost:5500/FRONTEND/`.
    - `python -m http.server 5500`
    - `npx http-server -p 5500` (herramienta externa; el proyecto no depende de ella).
 4. Abra `http://localhost:5500/`. La portada pública lleva a «Ingresar».
@@ -69,6 +69,8 @@ El backend arma los enlaces con `APP_URL` (`http://localhost:5500`):
 | «No se pudo conectar con el servidor…» | La API está apagada o `API_URL` no coincide. Encienda el backend o corrija `.env` y vuelva a ejecutar `node scripts/generar-env.mjs`. |
 | Error de CORS en la consola | El frontend no está en el puerto 5500. Use ese puerto o agregue el origen a `CORS_ORIGIN` del backend. |
 | Las páginas no cargan los módulos (`file://`) | Los módulos ES exigen un servidor HTTP: no abra los `.html` con doble clic. |
+| Panel vacío: sin datos, sin nombre en la barra ni «Cerrar sesión» | Un fragmento (`.html` de un componente) llegó cortado. Con Live Server ya está resuelto: cada fragmento empieza con un comentario-marca que no debe borrarse (ver `src/services/parciales.service.js`). |
+| «Las actividades… no salen» en la agenda | Revise la vista: «Semana», «Día» y «Mes» filtran por fecha; «Todas» muestra todo. |
 
 ---
 
@@ -88,7 +90,7 @@ FRONTEND/
 │   ├── services/                 # api.js (único cliente HTTP) + un servicio por recurso
 │   ├── atoms/        (12)        # botón, campo, etiqueta, ícono, insignia, enlace, logo, título, dato, cargador, casilla, código QR
 │   ├── molecules/    (9)         # campo de formulario, buscador, aviso, estados de carga, paginador, tarjeta de dato, detalle, grupo de botones, barra de progreso
-│   ├── organisms/    (16)        # tabla de datos, formulario, modal, pestañas, menú, barra, comprobante, cartelera, vínculo Telegram…
+│   ├── organisms/    (17)        # tabla de datos, formulario, modal, pestañas, menú, barra, comprobante, cartelera, vínculo Telegram…
 │   ├── templates/    (4)         # panel, autenticación, pública, contenido + parciales.js
 │   └── pages/<modulo>/<pagina>.{html,js}   # 90 pantallas + vitrina/
 ├── specs/                        # specs de interfaz por módulo (spec, plan, tasks)
@@ -102,6 +104,8 @@ Cada componente tiene su `.html` (muestra) y su `.css` en la misma carpeta, y un
 
 ### 2.2 Diseño, pantallas y movimiento
 
+- **Menú lateral por secciones**: solo se ven los títulos; los enlaces de una sección se abren al presionar su título y se cierran al presionarlo otra vez. La sección de la pantalla actual empieza abierta y en dorado. Con 10 pantallas o menos se muestran los enlaces sin secciones. Las pantallas sin permiso no aparecen.
+- **Cuenta en la barra superior**: la foto (iniciales) abre un menú con «Mi cuenta» y «Cerrar sesión».
 - **Marca**: emblema `assets/img/logo.svg` (luna dorada sobre disco violeta) en el menú, la barra del celular, la cabecera pública, las pantallas de acceso y el favicon. Paleta violeta y dorado definida en `assets/css/variables.css`.
 - **Tamaños de pantalla** (`assets/css/responsive.css`):
 

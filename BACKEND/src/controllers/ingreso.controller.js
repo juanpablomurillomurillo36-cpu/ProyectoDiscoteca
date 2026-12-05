@@ -52,7 +52,7 @@ class IngresoController {
 
   registroRapido = async (req, res, next) => {
     try {
-      const resultado = await ingresoService.registroRapido(req.body, req.usuario);
+      const resultado = await ingresoService.registroRapido(req.body, req.usuario, { userAgent: req.get('user-agent') });
       if (resultado.existente) return respuesta.exito(res, { mensaje: MENSAJES.INGRESO.CLIENTE_EXISTENTE, datos: resultado });
       return respuesta.creado(res, { mensaje: MENSAJES.INGRESO.REGISTRO_RAPIDO, datos: resultado });
     } catch (error) {

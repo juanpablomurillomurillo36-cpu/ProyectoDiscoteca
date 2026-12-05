@@ -203,6 +203,78 @@
     }
   },
   "paths": {
+    "/api/v1/ubicaciones/departamentos": {
+      "get": {
+        "tags": [
+          "000 Preparacion (tokens y salud)"
+        ],
+        "summary": "GET /api/v1/ubicaciones/departamentos",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK: Departamentos (DIVIPOLA del DANE)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado: Ruta mal escrita -> 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ubicaciones/departamentos/{codigo}/municipios": {
+      "get": {
+        "tags": [
+          "000 Preparacion (tokens y salud)"
+        ],
+        "summary": "GET /api/v1/ubicaciones/departamentos/:codigo/municipios",
+        "parameters": [
+          {
+            "name": "codigo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK: Municipios de Antioquia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado: Departamento inexistente -> 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/accesos": {
       "get": {
         "tags": [
@@ -2187,7 +2259,7 @@
                 "fechaNacimiento": "1996-03-10",
                 "telefono": "3108887766",
                 "correo": "juliana.{{sufijo}}@correo.local",
-                "ciudad": "Envigado",
+                "codigoMunicipio": "05266",
                 "idCategoria": "{{idCategoriaCliente}}",
                 "aceptaDatos": true,
                 "aceptaPromociones": true
@@ -6866,8 +6938,12 @@
           "content": {
             "application/json": {
               "example": {
-                "nombre": "postman{{sufijoLetras}}.probar",
-                "descripcion": "Permiso de la coleccion Postman"
+                "nombre": "Paquete Postman {{sufijo}}",
+                "descripcion": "Permiso de la coleccion Postman",
+                "acciones": [
+                  1,
+                  2
+                ]
               }
             }
           }
@@ -6884,7 +6960,7 @@
             }
           },
           "422": {
-            "description": "Validacion de campos: Formato modulo.accion invalido -> 422",
+            "description": "Validacion de campos: Permiso sin acciones -> 422",
             "content": {
               "application/json": {
                 "schema": {
@@ -6955,6 +7031,57 @@
           },
           "404": {
             "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "001 Roles y permisos"
+        ],
+        "summary": "PUT /api/v1/permisos/:id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "descripcion": "Paquete editado desde Postman",
+                "acciones": [
+                  1
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SobreExito"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto (duplicado o regla de negocio): Accion del sistema -> 409",
             "content": {
               "application/json": {
                 "schema": {

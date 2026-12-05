@@ -60,9 +60,11 @@ class ReservaService {
     const espacio = Espacio.desdeFila(filas[0]);
     if (!espacio.estaActivo()) throw AppError.reglaNegocio(MENSAJES.ESPACIO.INACTIVO(espacio.nombre));
     const sinCapacidad = !espacio.admite(reserva.numeroPersonas);
-    const ocupado = !sinCapacidad && (await espacioService.tieneReservaQueCruza(conexion, espacio.id, reserva.inicio, reserva.fin, idExcluido));
+    // 2026-12-05: un espacio se reserva una sola vez por noche (fecha de la reserva).
+    const noche = fechas.aFechaHoraMySQL(reserva.inicio).slice(0, 10);
+    const ocupado = !sinCapacidad && (await espacioService.tieneReservaQueCruza(conexion, espacio.id, reserva.inicio, reserva.fin, idExcluido, noche));
     if (sinCapacidad || ocupado) {
-      const libres = await espacioService.disponibles({ inicio: reserva.inicio, fin: reserva.fin, personas: reserva.numeroPersonas, tipo: espacio.tipo, excluirReserva: idExcluido });
+      const libres = await espacioService.disponibles({ inicio: reserva.inicio, fin: reserva.fin, personas: reserva.numeroPersonas, tipo: espacio.tipo, excluirReserva: idExcluido, noche });
       const sugerencias = libres.filter((l) => l.id !== espacio.id).map((l) => ({ campo: 'sugerencias', mensaje: MENSAJES.RESERVA.SUGERENCIA(l.nombre, l.id) }));
       throw new AppError(
         sinCapacidad ? MENSAJES.RESERVA.CAPACIDAD(espacio.capacidad) : MENSAJES.RESERVA.OCUPADO,

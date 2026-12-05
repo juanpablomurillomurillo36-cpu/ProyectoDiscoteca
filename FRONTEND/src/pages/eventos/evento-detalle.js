@@ -44,7 +44,11 @@ main.querySelector('[data-transiciones]').addEventListener('click', (e) => {
     pedirMotivo: cancelar,
     motivoObligatorio: cancelar,
     etiquetaMotivo: 'Motivo de la cancelación',
-    accion: (motivo) => eventos.cambiarEstado(id, cancelar ? { estado, motivo } : { estado }),
+    // Cancelar es DELETE /eventos/:id con el motivo (el backend avisa a los clientes con reserva).
+    accion: (motivo) =>
+      cancelar
+        ? eventos.eliminar(id, { motivo }).then(() => ({ mensaje: 'Evento cancelado. Se avisó a los clientes con reserva.' }))
+        : eventos.cambiarEstado(id, { estado }),
     alTerminar: (r) => {
       if (r?.datos?.notificados?.length) notificar(`${r.mensaje} Se notificó a ${r.datos.notificados.length} cliente(s).`);
       bloque.recargar();

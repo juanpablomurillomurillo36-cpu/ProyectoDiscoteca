@@ -172,13 +172,15 @@ describe('FR-013 / RN-38b Canal transversal: Telegram, si no correo, si no omiti
     expect(enviadosA(200000003)).toHaveLength(1);
   });
 
-  test('SC-003: Telegram 403 -> fallido, vinculo inactivo y el siguiente aviso usa el correo', async () => {
+  test('SC-003: Telegram 403 -> vinculo inactivo, ese aviso sale por correo y los siguientes tambien', async () => {
     fallos.set('200000003', () => {
       throw new ErrorTelegram(403, 'Forbidden: bot was blocked by the user');
     });
-    expect(await notificador.enviar({ para: [CORREO_MOSTRADOR], asunto: 'Bloqueo 1', texto: 'x' })).toBe(false);
+    expect(await notificador.enviar({ para: [CORREO_MOSTRADOR], asunto: 'Bloqueo 1', texto: 'x' })).toBe(true);
     const [f] = await db.ejecutar("SELECT canal, estado, motivo FROM envios WHERE asunto = 'Bloqueo 1'");
-    expect(f).toEqual({ canal: 'telegram', estado: 'fallido', motivo: 'El usuario bloqueo el bot' });
+    expect(f).toEqual({ canal: 'correo', estado: 'enviado', motivo: 'El usuario bloqueo el bot' });
+    const [v] = await db.ejecutar("SELECT estado FROM vinculos_telegram WHERE chat_id = '200000003'");
+    expect(v.estado).toBe('inactivo');
     const correo = jest.spyOn(notificador, 'enviarCorreo');
     await notificador.enviar({ para: [CORREO_MOSTRADOR], asunto: 'Bloqueo 2', texto: 'x' });
     expect(correo).toHaveBeenCalledWith(expect.objectContaining({ para: [CORREO_MOSTRADOR] }));
@@ -241,6 +243,30 @@ describe('HU-131 Gestionar listas de destinatarios (FR-010, FR-011)', () => {
     expect((await cliente.get('/api/v1/listas')).status).toBe(403);
     const listado = await empleado.get('/api/v1/listas?q=Envigado');
     expect(listado.body.datos[0]).toHaveProperty('conteo');
+  });
+
+  test('2026-12-05 listas automaticas: todos, genero, ciudad y mes; solo suscritos y no editables', async () => {
+    const res = await empleado.get('/api/v1/listas?automatica=true&limit=100');
+    expect(res.status).toBe(200);
+    const nombres = res.body.datos.map((l) => l.nombre);
+    expect(nombres).toEqual(expect.arrayContaining(['Todos los que aceptan notificaciones', 'Cumpleaños en enero', 'Cumpleaños en diciembre', 'Ciudad: Envigado (Antioquia)']));
+    expect(res.body.datos.every((l) => l.automatica === true)).toBe(true);
+    const todos = res.body.datos.find((l) => l.nombre === 'Todos los que aceptan notificaciones');
+    const detalle = await empleado.get(`/api/v1/listas/${todos.id}`);
+    expect(detalle.body.datos.miembros.length).toBeGreaterThan(0);
+    expect(detalle.body.datos.miembros.every((m) => m.elegible)).toBe(true);
+    expect(detalle.body.datos.miembros.map((m) => m.id)).not.toContain(4); // no acepta promociones
+    const envigado = res.body.datos.find((l) => l.nombre === 'Ciudad: Envigado (Antioquia)');
+    expect(envigado.criterios).toEqual({ codigoMunicipio: '05266' });
+    expect((await empleado.put(`/api/v1/listas/${todos.id}`).send({ nombre: 'Otra' })).status).toBe(409);
+    expect((await empleado.delete(`/api/v1/listas/${todos.id}`)).status).toBe(409);
+    expect((await empleado.post(`/api/v1/listas/${todos.id}/miembros`).send({ agregar: [4] })).status).toBe(409);
+    expect((await empleado.get(`/api/v1/listas/${todos.id}/exportacion`)).status).toBe(200);
+    // Una segunda sincronizacion no duplica.
+    const otra = await empleado.get('/api/v1/listas?automatica=true&limit=100');
+    expect(otra.body.meta.total).toBe(res.body.meta.total);
+    expect((await empleado.post('/api/v1/listas').send({ nombre: 'Mes malo', tipoNotificacion: 'general', criterios: { mesNacimiento: 13 } })).status).toBe(422);
+    expect((await empleado.post('/api/v1/listas').send({ nombre: 'Ciudad mala', tipoNotificacion: 'general', criterios: { codigoMunicipio: '99999' } })).status).toBe(422);
   });
 });
 

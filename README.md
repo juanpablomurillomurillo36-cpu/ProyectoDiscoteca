@@ -3,7 +3,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
-![Jest](https://img.shields.io/badge/Jest-411%20pruebas-C21325?logo=jest&logoColor=white)
+![Jest](https://img.shields.io/badge/Jest-435%20pruebas-C21325?logo=jest&logoColor=white)
 ![Postman](https://img.shields.io/badge/Newman-2099%20aserciones-FF6C37?logo=postman&logoColor=white)
 ![Telegram](https://img.shields.io/badge/API%20externa-Telegram%20Bot%20API-26A5E4?logo=telegram&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-HTML%20%2B%20CSS%20%2B%20JS%20vanilla-E34F26?logo=html5&logoColor=white)
@@ -16,9 +16,9 @@ El proyecto se construyó con **Desarrollo Guiado por Especificaciones (Spec-Dri
 | | |
 |---|---|
 | **Specs implementadas** | 22 (`specs/001` … `specs/022`) |
-| **Endpoints REST** | 259 bajo `/api/v1` (251 + 8 de la spec 022) |
-| **Pruebas automáticas** | 411 (Jest + Supertest), una por escenario de aceptación |
-| **Pruebas de API** | 527 peticiones y 2 099 aserciones (Postman + Newman), con éxito y error por endpoint |
+| **Endpoints REST** | 262 bajo `/api/v1` |
+| **Pruebas automáticas** | 435 (Jest + Supertest), una por escenario de aceptación |
+| **Pruebas de API** | 549 peticiones y 2 187 aserciones (Postman + Newman), con éxito y error por endpoint |
 | **Documentación** | Swagger UI en `/api/v1/docs` (OpenAPI 3.0) |
 | **Interfaz web** | 90 pantallas (panel, portal del cliente, acceso y sitio público), adaptadas de 320 a 1920 px |
 | **API externa** | Telegram Bot API (bot `@IbizaNightClubBot`) |
@@ -158,12 +158,12 @@ La guía completa (variables de entorno, problemas comunes, arquitectura y segur
 
 | Qué | Cómo | Resultado |
 |---|---|---|
-| Pruebas de cada escenario de las specs | `npm test` | 411 pruebas en 23 archivos: un archivo por spec y una `describe` por historia de usuario |
-| Colección Postman con **una carpeta por spec** y casos de **éxito y error** por endpoint | `npm run test:api` (Newman) o importar `BACKEND/docs/postman/` en Postman | 527 peticiones, 2 099 aserciones, 0 fallas. Reporte JUnit en `BACKEND/docs/postman/reporte-newman.xml` |
-| Swagger / OpenAPI | `/api/v1/docs` | 259 operaciones agrupadas por spec |
+| Pruebas de cada escenario de las specs | `npm test` | 435 pruebas en 24 archivos: un archivo por spec y una `describe` por historia de usuario |
+| Colección Postman con **una carpeta por spec** y casos de **éxito y error** por endpoint | `npm run test:api` (Newman) o importar `BACKEND/docs/postman/` en Postman | 549 peticiones, 2 187 aserciones, 0 fallas. Reporte JUnit en `BACKEND/docs/postman/reporte-newman.xml` |
+| Swagger / OpenAPI | `/api/v1/docs` | 262 operaciones agrupadas por spec |
 | Prueba en vivo con Telegram | `npm run telegram:probar` | Vinculación, aviso, campaña con foto y baja por botón contra el bot real |
 
-**Probar a mano:** la guía de la sección [Cómo probar todos los endpoints](#cómo-probar-todos-los-endpoints) explica las tres formas y trae la lista de los 251 endpoints. La guía detallada de Postman (importar, obtener los tokens, el orden de las carpetas, los tokens que llegan por correo y la lista de todos los GET) está en [BACKEND/README.md, sección 3.5](BACKEND/README.md#35-ejecutar-a-mano-en-postman).
+**Probar a mano:** la guía de la sección [Cómo probar todos los endpoints](#cómo-probar-todos-los-endpoints) explica las tres formas y trae la lista de los 262 endpoints. La guía detallada de Postman (importar, obtener los tokens, el orden de las carpetas, los tokens que llegan por correo y la lista de todos los GET) está en [BACKEND/README.md, sección 3.5](BACKEND/README.md#35-ejecutar-a-mano-en-postman).
 
 Todas las respuestas usan el mismo sobre (`{ ok, mensaje, datos, meta }` o `{ ok: false, error: { codigo, mensaje, detalles } }`) y códigos HTTP coherentes: 400, 401, 403, 404, 409, 422 y 500, más 502, 503 y 504 cuando falla la API externa.
 
@@ -173,7 +173,7 @@ La colección Postman y el OpenAPI **se generan desde las rutas reales de Expres
 
 ## Cómo probar todos los endpoints
 
-Hay tres formas de probar la API. Las dos primeras (con Jest y Newman o con curl, y con la colección de Postman) prueban los 251 endpoints de una sola vez. La tercera sirve para revisarlos a mano, uno por uno, con la [lista completa](#lista-completa-de-endpoints) que aparece al final de esta sección.
+Hay tres formas de probar la API. Las dos primeras (con Jest y Newman o con curl, y con la colección de Postman) prueban los 262 endpoints de una sola vez. La tercera sirve para revisarlos a mano, uno por uno, con la [lista completa](#lista-completa-de-endpoints) que aparece al final de esta sección.
 
 Antes de cualquiera de las tres, deje la base limpia y la API encendida:
 
@@ -188,11 +188,11 @@ Para comprobar que todo responde, abra <http://localhost:3000/api/v1/salud>. Deb
 ### Opción 1 · Automática con Jest y Newman
 
 ```bash
-npm test              # 411 pruebas Jest (usa la base DB_NAME_TEST)
-npm run test:api      # 527 peticiones Postman con Newman: éxito y error de cada endpoint
+npm test              # 435 pruebas Jest (usa la base DB_NAME_TEST)
+npm run test:api      # 549 peticiones Postman con Newman: éxito y error de cada endpoint
 ```
 
-`npm run test:api` hace todo solo: recrea la base de pruebas, levanta la API en un puerto libre, simula Telegram y siembra los tokens que normalmente llegan por correo. El resultado esperado es `527 peticiones, 2099 aserciones, 0 fallas`, y el reporte queda en `BACKEND/docs/postman/reporte-newman.xml`. Para esta opción no hace falta tener `npm run dev` encendido.
+`npm run test:api` hace todo solo: recrea la base de pruebas, levanta la API en un puerto libre, simula Telegram y siembra los tokens que normalmente llegan por correo. El resultado esperado es `549 peticiones, 2187 aserciones, 0 fallas`, y el reporte queda en `BACKEND/docs/postman/reporte-newman.xml`. Para esta opción no hace falta tener `npm run dev` encendido.
 
 ### Opción 1b · Automática con curl
 
@@ -200,7 +200,7 @@ npm run test:api      # 527 peticiones Postman con Newman: éxito y error de cad
 npm run test:curl
 ```
 
-Hace las mismas 527 peticiones de la colección Postman (el caso de éxito y los de error de los 251 endpoints), pero cada una con el comando `curl` real:
+Hace las mismas 549 peticiones de la colección Postman (el caso de éxito y los de error de los 262 endpoints), pero cada una con el comando `curl` real:
 
 1. Recrea la base de pruebas `DB_NAME_TEST` y siembra los tokens que normalmente llegan por correo.
 2. Levanta la API en un puerto libre con Telegram simulado.
@@ -210,8 +210,8 @@ Hace las mismas 527 peticiones de la colección Postman (el caso de éxito y los
 Al terminar muestra un resumen como este:
 
 ```
-Peticiones curl: 527 · correctas: 527 · fallas: 0
-Endpoints de la API: 251 · con su caso de exito correcto: 251
+Peticiones curl: 549 · correctas: 549 · fallas: 0
+Endpoints de la API: 262 · con su caso de exito correcto: 262
 ```
 
 Deja dos archivos en `BACKEND/docs/curl/`:
@@ -311,7 +311,7 @@ Las filas marcadas *Sin token* se envían con **Auth Type → No Auth**.
 
 ### Lista completa de endpoints
 
-Son 259 endpoints agrupados por spec (los 8 de la 022 se agregaron con el frontend). Haga clic en cada spec para desplegar sus endpoints. La carpeta de Postman tiene el mismo nombre que la spec, por si prefiere abrir allí la petición ya armada.
+Son 262 endpoints agrupados por spec. Haga clic en cada spec para desplegar sus endpoints. La carpeta de Postman tiene el mismo nombre que la spec, por si prefiere abrir allí la petición ya armada.
 
 - **Token**: con qué rol se hizo el caso de éxito. El rol Admin también tiene acceso a las rutas marcadas *Empleado*.
 - **Éxito**: código HTTP esperado si todo sale bien.
@@ -334,7 +334,7 @@ Son 259 endpoints agrupados por spec (los 8 de la 022 se agregaron con el fronte
 | # | Método | Ruta | Token | Éxito | Errores probados | Cuerpo de ejemplo |
 |---|---|---|---|---|---|---|
 | 4 | `GET` | `/permisos` | Admin | 200 | 401 | — |
-| 5 | `POST` | `/permisos` | Admin | 201 | 422 | `{"nombre":"postman{{sufijoLetras}}.probar","descripcion":"Permiso de la coleccion Postman"}` |
+| 5 | `POST` | `/permisos` | Admin | 201 | 422 | `{"nombre":"Paquete Postman","descripcion":"Permiso de la coleccion Postman","acciones":[1,2]}` |
 | 6 | `GET` | `/permisos/:id` | Admin | 200 | 404 | — |
 | 7 | `PATCH` | `/permisos/:id/estado` | Admin | 200 | 422 | `{"estado":"inactivo"}` |
 | 8 | `GET` | `/permisos/modulos` | Admin | 200 | 403 | — |
@@ -760,6 +760,17 @@ Son 259 endpoints agrupados por spec (los 8 de la 022 se agregaron con el fronte
 
 </details>
 
+<details>
+<summary><b>2026-12-05 · Permisos como paquetes y ubicaciones</b> · 3 endpoints</summary>
+
+| # | Método | Ruta | Token | Éxito | Errores probados | Cuerpo de ejemplo |
+|---|---|---|---|---|---|---|
+| 260 | `PUT` | `/permisos/:id` | Admin | 200 | 409 | `{"descripcion":"Paquete editado","acciones":[1]}` |
+| 261 | `GET` | `/ubicaciones/departamentos` | Sin token | 200 | 404 | — |
+| 262 | `GET` | `/ubicaciones/departamentos/:codigo/municipios` | Sin token | 200 | 404 | — |
+
+</details>
+
 ---
 
 ## Cómo se trabajó
@@ -880,9 +891,9 @@ Se consideró que estas desventajas eran aceptables frente al mayor valor de apr
 ## Estado del proyecto
 
 - ✅ **Backend completo**: 22 specs implementadas, con sus pruebas y documentación.
-- ✅ Pruebas en verde: 411 de Jest y 2 099 aserciones de Newman.
+- ✅ Pruebas en verde: 435 de Jest y 2 187 aserciones de Newman.
 - ✅ Integración con Telegram probada en vivo.
-- ✅ **Frontend completo** (`FRONTEND/`): 90 pantallas de las specs 001–022, specs de interfaz 000–022, adaptado a celular, tableta y escritorio (320 a 1920 px), con animaciones y respeto por `prefers-reduced-motion`.
+- ✅ **Frontend completo** (`FRONTEND/`): 90 pantallas de las specs 001–022 que consumen los endpoints de la API, specs de interfaz 000–022, adaptado a celular, tableta y escritorio (320 a 1920 px), con animaciones y respeto por `prefers-reduced-motion`.
 - ✅ Interfaz verificada con navegador automatizado: todas las pantallas sin errores de consola ni desborde, y los 10 escenarios de error superados (`FRONTEND/docs/escenarios-error.md`).
 
 ---

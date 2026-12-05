@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-  <!-- Sprite de íconos (trazo de 24 px). Uso: <svg class="atomo-icono"><use href="…/assets/img/iconos.svg#i-user"/></svg> -->
+  <!-- Sprite de íconos (trazo de 24 px). Uso: un <svg class="atomo-icono"> con <use href="…/assets/img/iconos.svg#i-user"/> dentro. -->
 <symbol id="i-grid" viewBox="0 0 24 24">
   <rect x="3" y="3" width="7" height="7"/>
   <rect x="14" y="3" width="7" height="7"/>

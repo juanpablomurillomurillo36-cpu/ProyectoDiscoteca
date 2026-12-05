@@ -69,6 +69,7 @@ const PERMISOS = Object.freeze({
   ROLES_ASIGNAR_PERMISOS: 'roles.asignar_permisos',
   PERMISOS_CREAR: 'permisos.crear',
   PERMISOS_VER: 'permisos.ver',
+  PERMISOS_EDITAR: 'permisos.editar',
   PERMISOS_CAMBIAR_ESTADO: 'permisos.cambiar_estado',
   // 002-gestion-usuarios
   USUARIOS_CREAR: 'usuarios.crear',
@@ -170,6 +171,7 @@ const PERMISOS = Object.freeze({
   AGENDA_EVENTOS_PROGRAMAR: 'agenda_eventos.programar',
   AGENDA_EVENTOS_ASIGNAR: 'agenda_eventos.asignar',
   AGENDA_EVENTOS_REPORTE: 'agenda_eventos.reporte',
+  AGENDA_EVENTOS_TODAS: 'agenda_eventos.todas',
   RECORDATORIOS_CONFIGURAR: 'recordatorios.configurar',
   EVENTOS_PROPIOS: 'eventos.propios',
   // 016-pedidos
